@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OF (v2606 upstream) vs Park experiment: centre/surface temperature, all available levels.
+"""OF (OF8 upstream) vs Park experiment: centre/surface temperature, all available levels.
 
 Reads:
   data/reference/park_macro_tga/<T>K/ofax/temperature_probes_1s.csv   (new, 2026-10-21)
@@ -60,7 +60,7 @@ def main():
         a.set_xlabel('time [s]'); a.set_ylabel('T [K]')
         a.grid(alpha=0.3); a.set_xlim(0, 800)
         a.legend(fontsize=7.5, ncol=2)
-    fig.suptitle('porousGasificationFoam @ OpenFOAM-v2606 (upstream a9da3e5), six furnace levels', fontsize=12)
+    fig.suptitle('porousGasificationFoam @ OpenFOAM-8 (upstream a9da3e5), six furnace levels', fontsize=12)
     fig.tight_layout(rect=[0,0,1,0.95])
     fig.savefig(FIG/'fig_of_vs_exp_temperature.png', dpi=140, bbox_inches='tight')
     print('saved fig_of_vs_exp_temperature.png')

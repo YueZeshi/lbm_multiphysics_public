@@ -3,7 +3,7 @@ sys.path.insert(0, '/home/yzs/dev/an')
 import ofstat
 
 CASES = [(633,'T633'),(688,'T688'),(736,'UP'),(783,'T783'),(831,'T831'),(879,'T879')]
-BASE = '/home/yzs/dev/benchmarks/v2606/'
+BASE = '/home/yzs/dev/benchmarks/OF8/'
 OUT = '/mnt/d/YZS/lbm_multiphysics/docs/audit/data/'
 
 def times(case):

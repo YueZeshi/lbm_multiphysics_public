@@ -90,7 +90,7 @@ def build(text: str, name: str) -> str:
                 "# [ofprops 2026-10-22] 固相 k/cp 换成上游 OF macroTGA_879K 的配对值（bulk 口径）：\n"
                 "#   wood 0.2046 = 0.341*(1-0.4), cp 1800;  intermediate/char 0.0936 = 0.156*(1-0.4), cp 1054\n"
                 "#   分母仍是 rhos_ref=630（表观），故 α = 1.804e-7 / 1.409e-7，与 OF 的 K/(rho*Cp) 逐位一致。\n"
-                "#   OF 字典与映射见 tests/docs/experiments/of_v2606_macroTGA_parameter_map_2026-10-22.md。")
+                "#   OF 字典与映射见 tests/docs/experiments/of8_macroTGA_parameter_map_2026-10-22.md。")
     return text
 
 

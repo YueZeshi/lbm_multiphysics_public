@@ -1,6 +1,6 @@
 #!/bin/bash
 D=/mnt/d/YZS/lbm_multiphysics/docs/audit/data
-B=/home/yzs/dev/benchmarks/v2606
+B=/home/yzs/dev/benchmarks/OF8
 echo "=== case log mtime vs derived csv mtime ==="
 for p in UP:up_736 T633:T633 T688:T688 T783:T783 T831:T831 T879:T879; do
   c=${p%%:*}; n=${p##*:}

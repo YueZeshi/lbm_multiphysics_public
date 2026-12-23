@@ -31,7 +31,7 @@ DERIVED = """  thermalDiff:
 """
 CONSTANT = """  thermalDiff:
     type: constant
-    value: 1.8042328042328043e-07 # 实测配对 0.2046/(630*1800)；常数口径对照族（OF v2606 体相基准）
+    value: 1.8042328042328043e-07 # 实测配对 0.2046/(630*1800)；常数口径对照族（OF8 体相基准）
 """
 
 PATH_RE = re.compile(r"(path: runs/[a-z]+_axT\d+_final_u01)|(output_dir: runs/sampling_axT\d+_final_u01)")

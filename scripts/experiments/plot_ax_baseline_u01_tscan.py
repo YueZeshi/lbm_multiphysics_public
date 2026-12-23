@@ -3,8 +3,8 @@
 Two rows x six temperatures: top = solid mass fraction ``m/m0`` (sum of the
 wood + intermediate + char global integrals over its t=0 value), bottom =
 centre temperature (solid, with the gas centre as a thin dash-dot).  Each panel
-overlays Park's Fig. 3 digitisation and the upstream OpenFOAM v2606 run, both
-from ``data/reference/park_macro_tga_of_v2606``.
+overlays Park's Fig. 3 digitisation and the upstream OpenFOAM 8 run, both
+from ``data/reference/park_macro_tga_of8``.
 
 The family under ``benchmarks/park3_ax/baseline_u01_`` is the frozen
 reference for later iterations: OF's dynamic viscosity (``basis: dynamic``),
@@ -32,7 +32,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 RUNS = ROOT / "runs"
-REF = ROOT / "data" / "reference" / "park_macro_tga_of_v2606"
+REF = ROOT / "data" / "reference" / "park_macro_tga_of8"
 FIG = ROOT / "tests" / "docs" / "experiments" / "figs"
 DAT = ROOT / "tests" / "docs" / "experiments" / "data"
 LOGS = RUNS / "baseline_u01_2026-10-24"
@@ -132,7 +132,7 @@ def main() -> int:
                 label="LBM" + ("" if fin else " (running)"),
             )
         if of_m:
-            ax.plot(*zip(*of_m), color="tab:red", lw=1.3, ls="--", label="OpenFOAM v2606")
+            ax.plot(*zip(*of_m), color="tab:red", lw=1.3, ls="--", label="OpenFOAM 8")
         if exp_m:
             ax.plot(*zip(*exp_m), "k.-", ms=4, lw=1.1, label="Park exp")
         ax.axhline(0.5, color="0.7", lw=0.7, ls=":")

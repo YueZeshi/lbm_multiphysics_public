@@ -1,4 +1,4 @@
-"""Compare the gas path around the pellet: our ax legs vs the OpenFOAM v2606 run.
+"""Compare the gas path around the pellet: our ax legs vs the OpenFOAM 8 run.
 
 Role:
     Print the gas and solid temperature on both sides of the particle surface,
@@ -6,7 +6,7 @@ Role:
     path can be compared channel by channel instead of inferred:
 
     * OpenFOAM: ``T_gas_surface_K`` / ``T_solid_surface_K`` from
-      ``data/reference/park_macro_tga_of_v2606/of_ax_level{K}.csv``;
+      ``data/reference/park_macro_tga_of8/of_ax_level{K}.csv``;
     * Park experiment: ``T_center_K`` / ``T_surface_K`` from
       ``exp_level{K}.csv``;
     * our ax legs: ``runs/sampling_ax_T{K}_<tag>/TS_surface_point.csv`` and
@@ -28,7 +28,7 @@ import csv
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REF = ROOT / "data" / "reference" / "park_macro_tga_of_v2606"
+REF = ROOT / "data" / "reference" / "park_macro_tga_of8"
 
 
 def _rows(path: Path) -> list[dict[str, str]]:

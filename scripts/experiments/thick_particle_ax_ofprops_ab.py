@@ -1,4 +1,4 @@
-"""热厚颗粒 ax 腿 A/B——原热参数 vs 远程最新 ax 热参数（OF v2606 体相基准）。
+"""热厚颗粒 ax 腿 A/B——原热参数 vs 远程最新 ax 热参数（OF8 体相基准）。
 
 两腿除固相热物性外逐字同配置（configs/thick_particle_ax.yaml）：
 
@@ -8,7 +8,7 @@
   Trange [250,2300]、thermalDiff **derived**（α=k/(cp·rhos_ref)，rhos_ref 冻结
   t=0 表观密度，Zuk Table 6 配对口径， d3692667 定）、conductivity/
   capacity **mixture**（wood 1800/0.2046、intermediate/char 1054/0.0936，
-  OF v2606 体相基准 k 已含 (1−ε)）
+  OF8 体相基准 k 已含 (1−ε)）
 
 几何/动力学/BC/归档钉位全部不动（含 pyroMassSource/pyroMassSourceEnthalpy=false
 与 dragSeedCompensation/wallMassProjection）。生产模式 45 s 全程，解析

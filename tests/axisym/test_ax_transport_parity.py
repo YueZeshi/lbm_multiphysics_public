@@ -1,4 +1,4 @@
-"""Transport parity gate: the ax viscosity book against OpenFOAM v2606.
+"""Transport parity gate: the ax viscosity book against OpenFOAM 8.
 
 Role:
     Pins the *book* (which density multiplies which transport property), not
@@ -16,7 +16,7 @@ Callers:
 
 Reads:
     data/reference/of_case_macroTGA_879K/constant__thermo.compressibleGas
-    (upstream pjzuk/porousGasificationFoam @ a9da3e5, OF-v2606).
+    (upstream pjzuk/porousGasificationFoam @ a9da3e5, OF-OF8).
 """
 
 from __future__ import annotations

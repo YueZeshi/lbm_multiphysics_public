@@ -2,7 +2,7 @@
 ========================= ⚠️ 数据替换横幅（必读） =========================
 
 本目录的 ofax（轴对称）数据已由上游原版重跑替换：
-  求解器：pjzuk/porousGasificationFoam @ a9da3e5 (origin/main)，OpenFOAM-v2606
+  求解器：pjzuk/porousGasificationFoam @ a9da3e5 (origin/main)，OpenFOAM-8
   实跑  ： 03:53–07:27（六个炉温 633/688/736/783/831/879，均 0→800 s）
   生成器：docs/audit/tools/regen_refdata.py + regen_anchors.py + regen_manifest.py
 
@@ -12,7 +12,7 @@
   R2  RRg(i) 应为 RRg(j)      ⇒ gas / targas 组分源项互换
 旧备份：/home/yzs/dev/refdata_backup/（18 文件，逐字节校验）
 缺陷详情：docs/audit/porousGasificationFoam_original_defects.md
-替换报告：docs/audit/porousGasificationFoam_v2606_six_temperature.md
+替换报告：docs/audit/porousGasificationFoam_OF8_six_temperature.md
 
 ⚠️ of3d 仍是 旧构建，本轮未重跑。
    ⇒ 下文「3D 与 ax 的差异：晚期温度 ≤0.1 K、终产率 0.0%」等一致性结论

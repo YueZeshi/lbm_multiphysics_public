@@ -6,7 +6,7 @@
 读数树：`develop`（工作树，HEAD `174bdf00` 之后未提交改动不涉及热路径），腿
 `benchmarks/park3_ax/baseline_band/ax_T879_baseline_band.yaml`（band 沉积、ε=1、
 `a_s=180 1/m`、`λ=1.5 mm`、darcy 6e10、DT 2.5e-3、DX 1e-3）。对照
-`data/reference/park_macro_tga_of_v2606/of_ax_level879.csv` 与 `exp_level879.csv`。
+`data/reference/park_macro_tga_of8/of_ax_level879.csv` 与 `exp_level879.csv`。
 
 ## 1 分叉点：表面温度，不是动力学
 

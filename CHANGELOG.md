@@ -1351,7 +1351,7 @@ DEFAULT-FLIP`、`C1`/`C2` 记 `SUPERSEDED-BY-OPERATOR`、`C3`/`C4` 仍 `RECORD_O
   （参考算例的初值）只把 20 s 表面抬 **+2.20 K**（`Q_ex` 由 t=0 的 568 W 上限掉到 10 s 的 3.9 W）。
   三臂只拿到 `passes = 2`（+64.1 K），`passes = 3` 与 `emissivity = 0` 被热闸停（D-R4 作废）。
   ⇒ 判据配置一律显式 `bandPasses: 3.25`（配置层，R19/R16，不改内核；取值由解析值固定，不许扫参）。- **对同源 Park macro-TGA 参考比出「表面热输入少 3–4 倍」，并把辐射簿与气相通道写成互斥候选（审计 §5.97、设计文档 §8.6/§9）**：
-  `data/reference/park_macro_tga_of_v2606/`（实验 + 上游 porousGasificationFoam）与 park6 是同一个制样
+  `data/reference/park_macro_tga_of8/`（实验 + 上游 porousGasificationFoam）与 park6 是同一个制样
   （R = 12.7 mm、ε0 = 0.40、h = 2.0、SAV = 1e5、borderAs = 180 / borderL = 1.5 mm、初温 305 K）。t ≤ 20 s 化学尚未起跳，
   两条 3D 腿表面几乎同值（783 K：330.4/330.9、349.8/355.8、376.7/397.1 K；879 K：345.1/346.0、374.6/383.4 K）⇒
   **差不在算子，在热输入**：表面升温 5 K/s 对参考 17 K/s，0–1.5 mm 球壳 20 s 只存 ≈340 J（≈17 W）而实验需要 ≈900 J（≈45 W）。

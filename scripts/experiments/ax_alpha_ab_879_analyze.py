@@ -26,7 +26,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-REF = REPO / "data/reference/park_macro_tga_of_v2606"
+REF = REPO / "data/reference/park_macro_tga_of8"
 FIGS = REPO / "tests/docs/experiments/figs"
 DATA = REPO / "tests/docs/experiments/data"
 FIELDS = ("wood", "intermediate", "char")
@@ -129,7 +129,7 @@ def main() -> int:
     ax_m.plot(exp["t"], exp["m"], color="#000000", lw=2.2, marker="o", ms=4.0, mfc="none",
               mew=1.3, markevery=6, zorder=6, label="Park experiment (Fig. 3)")
     ax_m.plot(of["t"], of["m"], color="#7f8c8d", lw=1.8, ls=(0, (7, 3)), zorder=5,
-              label="OpenFOAM ax v2606")
+              label="OpenFOAM ax OF8")
     ax_m.axhline(0.5, color="#999999", lw=0.9, ls="--")
     ax_m.set_xlabel("physical time (s)")
     ax_m.set_ylabel(r"solid mass fraction  $m/m_0$ (-)")
@@ -138,7 +138,7 @@ def main() -> int:
     ax_t.plot(exp["t"], exp["T"], color="#000000", lw=2.2, marker="o", ms=4.0, mfc="none",
               mew=1.3, markevery=6, zorder=6, label="Park experiment (Fig. 3)")
     ax_t.plot(of["t"], of["T"], color="#7f8c8d", lw=1.8, ls=(0, (7, 3)), zorder=5,
-              label="OpenFOAM ax v2606")
+              label="OpenFOAM ax OF8")
     ax_t.set_xlabel("physical time (s)")
     ax_t.set_ylabel("centre temperature (K)")
     ax_t.set_title("(b) centre temperature", fontsize=10)

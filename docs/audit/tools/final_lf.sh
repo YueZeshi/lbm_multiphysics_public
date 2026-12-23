@@ -4,8 +4,8 @@ cd /mnt/d/YZS/lbm_multiphysics
 echo "=== final LF check on every file I will commit ==="
 FILES="docs/INDEX.md
 docs/audit/porousGasificationFoam_original_defects_2026-10-21.md
-docs/audit/porousGasificationFoam_upstream_v2606_validation_2026-10-21.md
-docs/audit/porousGasificationFoam_v2606_six_temperature_2026-10-21.md
+docs/audit/porousGasificationFoam_upstream_OF8_validation_2026-10-21.md
+docs/audit/porousGasificationFoam_OF8_six_temperature_2026-10-21.md
 docs/audit/porousGasificationFoam_srho_cache_2026-10-21.md
 data/reference/park_macro_tga/README.md
 data/reference/park_macro_tga/anchors.csv

@@ -178,7 +178,7 @@ CLEAN_INLET = [("    chemical:\n      type: fixedValue\n      N2: 1.0",
 # 观测：surf_slowflow（入口 0.05 mm/s，近无对流）与 analyticSphere 基线**逐点相同**
 #   （t=150 s：TS 中心 559.9 vs 560.4 K、边心差 68.9 vs 69.4 K）⇒ 剖面过平**不是对流**造成，
 #   而是**纯扩散通道**（孔隙气导热）——所以旋钮是 α_g 而非 Darcy/入口速度。
-# OF 源码事实（porousGasificationFoam-v2606）：
+# OF 源码事实（porousGasificationFoam-OF8）：
 #   固相 volPyrolysis::solveEnergy(): composedK = K·(1−eps) = 0.6·0.341 = 0.2046，
 #     rhoCp = rho·Cp·(1−eps) = 1050·1800·0.6 = 1.134e6 ⇒ alpha_s = 1.804e-7（与 OF_SOLID 腿同）
 #   气相 EEqn.H: fvm::ddt(porosityF*rho, he) − fvm::laplacian(alphaEff, he)

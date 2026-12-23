@@ -28,7 +28,7 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 RUNS = REPO / "runs"
-REF = REPO / "data/reference/park_macro_tga_of_v2606"
+REF = REPO / "data/reference/park_macro_tga_of8"
 OUT_FIG = REPO / "tests/docs/experiments/figs/ax_T879_dh6e10_family_vs_exp_of_2026-10-22.png"
 OUT_TXT = REPO / "tests/docs/experiments/data/ax_dh6e10_879_2026-10-22.txt"
 
@@ -73,7 +73,7 @@ def interpolate_crossing(t: np.ndarray, ys: np.ndarray, level: float) -> float:
 
 
 def read_reference() -> dict[str, np.ndarray]:
-    """Experiment (Park 2010 Fig. 3) and OpenFOAM ax v2606, 879 K."""
+    """Experiment (Park 2010 Fig. 3) and OpenFOAM ax OF8, 879 K."""
     exp = {}
     with (REF / "exp_level879.csv").open("r", encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
@@ -178,7 +178,7 @@ def main() -> int:
     exp_style = dict(color="#000000", lw=2.6, marker="o", ms=4.6, mfc="none", mew=1.5,
                      markevery=6, zorder=8, label="Park experiment (2010 Fig. 3)")
     of_style = dict(color="#c0392b", lw=2.2, ls=(0, (7, 3)), zorder=7,
-                    label="OpenFOAM ax v2606")
+                    label="OpenFOAM ax OF8")
     ax_m.plot(exp["t"], exp["m"], **exp_style)
     ax_m.plot(of["t"], of["m"], **of_style)
     ax_t.plot(exp["t"], exp["T"], **exp_style)
@@ -196,7 +196,7 @@ def main() -> int:
     legend_handles, legend_labels = ax_m.get_legend_handles_labels()
     fig.legend(legend_handles, legend_labels, loc="lower center", ncol=4, frameon=False,
                fontsize=8.2, handlelength=2.6)
-    fig.suptitle("879 K park_macro — LBM (darcy 6e10 + one knob) vs PARK EXPERIMENT (black) and OpenFOAM ax v2606 (red dashed)",
+    fig.suptitle("879 K park_macro — LBM (darcy 6e10 + one knob) vs PARK EXPERIMENT (black) and OpenFOAM ax OF8 (red dashed)",
                  fontsize=10.2)
     fig.tight_layout(rect=(0, 0.09, 1, 0.95))
     fig.savefig(OUT_FIG)

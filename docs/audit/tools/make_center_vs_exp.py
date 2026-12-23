@@ -76,7 +76,7 @@ for ax, (Tm, Te, name, efn, tfn, title) in zip(axes, panels):
 axes[0].set_ylabel("temperature (K)")
 axes[0].set_ylim(280, 900)
 axes[0].legend(loc="lower right", fontsize=8.5, framealpha=0.9)
-fig.suptitle("Pellet centre / surface temperature: model (v2606 upstream) vs Park experiment", fontsize=13)
+fig.suptitle("Pellet centre / surface temperature: model (OF8 upstream) vs Park experiment", fontsize=13)
 fig.tight_layout(rect=[0, 0, 1, 0.94])
 fig.savefig(F + "fig_center_T_vs_exp.png", dpi=140, bbox_inches="tight")
 print("saved fig_center_T_vs_exp.png")

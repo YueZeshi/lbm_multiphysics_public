@@ -86,7 +86,7 @@ SCOPE_NOTE = (
 )
 
 # Printed with every verdict, pass or fail.  The battery compares us with of3d, but the SAME
-# reference case ships a second format (ofax: pjzuk fork on ESI v2606, 4180-cell wedge sector)
+# reference case ships a second format (ofax: pjzuk fork on ESI OF8, 4180-cell wedge sector)
 # whose rim differs from of3d by -117 / -146 / -145 K at 20 / 50 / 150 s (783 K) and by
 # -5.9 pp in X_mass, while the two agree to +0.72 K at the centre (audit 5.208,
 # scripts/experiments/ref_cross_format.py).  So every surface criterion here answers "do we
@@ -94,7 +94,7 @@ SCOPE_NOTE = (
 # is 4..5x the 30 K band it is judged in.
 REFERENCE_FLOOR = (
     "FLOOR: the surface criteria below are of3d-relative. The reference ships a second format",
-    "  (ofax: pjzuk fork on ESI v2606, 4180-cell wedge) that differs from of3d by -117.32 /",
+    "  (ofax: pjzuk fork on ESI OF8, 4180-cell wedge) that differs from of3d by -117.32 /",
     "  -146.40 / -145.39 K at 20 / 50 / 150 s and by -5.887 pp in X_mass (audit 5.208,",
     "  ref_cross_format.py); the two agree to +0.72 K at the centre, so centre and X criteria",
     "  do not inherit this floor.",

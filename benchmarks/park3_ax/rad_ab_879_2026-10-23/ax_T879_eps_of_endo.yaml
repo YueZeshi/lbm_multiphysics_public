@@ -299,11 +299,11 @@ chemicalProperties:
     wood:
       type: solid
       molemass: 100
-      thermal: {capacity: 1800, conductivity: 0.2046}   # OF v2606: 0.341*0.6 / Cp 1800（体相基准）
+      thermal: {capacity: 1800, conductivity: 0.2046}   # OF8: 0.341*0.6 / Cp 1800（体相基准）
     intermediate:
       type: solid
       molemass: 100
-      thermal: {capacity: 1054, conductivity: 0.0936}   # OF v2606: 0.156*0.6 / Cp 1054（体相基准）
+      thermal: {capacity: 1054, conductivity: 0.0936}   # OF8: 0.156*0.6 / Cp 1054（体相基准）
     tar:
       type: fluid
       molemass: 100
@@ -319,7 +319,7 @@ chemicalProperties:
     char:
       type: solid
       molemass: 100
-      thermal: {capacity: 1054, conductivity: 0.0936}   # OF v2606: 0.156*0.6 / Cp 1054（体相基准）
+      thermal: {capacity: 1054, conductivity: 0.0936}   # OF8: 0.156*0.6 / Cp 1054（体相基准）
     moisture:
       molemass: 18.0
       state: solid
@@ -379,7 +379,7 @@ initialCondition:
       darcy: 6.0e10
       exchangeSurface: 100000.0
       exchangeCoef: 2.0
-      emissivityUdf: "0.2366" # OF v2606 P1 边界等效：1 - exp(-borderAs*borderL) = 1 - exp(-180*1.5e-3)
+      emissivityUdf: "0.2366" # OF8 P1 边界等效：1 - exp(-borderAs*borderL) = 1 - exp(-180*1.5e-3)
   flow:
     rho: 1.0
     velocity: [0, 0, 0]

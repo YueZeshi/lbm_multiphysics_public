@@ -1,6 +1,6 @@
 #!/bin/bash
 # after batch1 (UP3D T688_3D T783_3D) finish, launch batch2 (T831_3D T879_3D)
-B=/home/yzs/dev/benchmarks/v2606
+B=/home/yzs/dev/benchmarks/OF8
 R=/mnt/d/YZS/lbm_multiphysics/docs/audit/tools/run_case3d.sh
 alive() { for p in $(pgrep -f porousGasificationFoam); do [ "$(readlink /proc/$p/cwd 2>/dev/null)" = "$1" ] && return 0; done; return 1; }
 while :; do

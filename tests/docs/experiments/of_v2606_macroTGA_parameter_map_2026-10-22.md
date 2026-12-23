@@ -1,7 +1,7 @@
-# OpenFOAM v2606 `macroTGA_879K` 算例参数对照（ax Park 木球热解基准）
+# OpenFOAM 8 `macroTGA_879K` 算例参数对照（ax Park 木球热解基准）
 
 **日期**： · **上游**：[`pjzuk/porousGasificationFoam`](https://github.com/pjzuk/porousGasificationFoam) @ `a9da3e5ea848cdd614f17dab50f8702b46754dea`
-· **OF 版本**：OpenFOAM-v2606 · **数据侧**：`data/reference/park_macro_tga_of_v2606/`（六温度结果）
+· **OF 版本**：OpenFOAM-8 · **数据侧**：`data/reference/park_macro_tga_of8/`（六温度结果）
 
 本文是"我们到底有没有照抄 OF"的取证页：把上游 tutorial 的字典逐项抄下来，与
 `configs/park_macro_ax_m3_T736_asphere_dry_ofgeom_h300_kt_ngs_dh_nb.yaml`（生产基腿）对齐，

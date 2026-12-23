@@ -1,7 +1,7 @@
 # docs/audit/tools — porousGasificationFoam 对标工具链
 
-本目录是 [`porousGasificationFoam_v2606_six_temperature.md`](../porousGasificationFoam_v2606_six_temperature.md)
-与 [`porousGasificationFoam_upstream_v2606_validation.md`](../porousGasificationFoam_upstream_v2606_validation.md)
+本目录是 [`porousGasificationFoam_OF8_six_temperature.md`](../porousGasificationFoam_OF8_six_temperature.md)
+与 [`porousGasificationFoam_upstream_OF8_validation.md`](../porousGasificationFoam_upstream_OF8_validation.md)
 两份报告的可复算脚本。全部只用 Python 3 标准库（WSL 侧无 numpy）；作图脚本需要 matplotlib，
 通过 Windows 侧 `.venv/Scripts/python.exe` 运行。
 
@@ -70,8 +70,8 @@ cd /mnt/d/YZS/lbm_multiphysics/docs/audit/tools
 
 ## 环境注意
 
-- 编译与运行必须 `source /home/yzs/OpenFOAM/OpenFOAM-v2606/etc/bashrc`；
+- 编译与运行必须 `source /home/yzs/OpenFOAM/OpenFOAM-8/etc/bashrc`；
   `Allwmake` 是 `#!/bin/sh`，须用 `bash ./Allwmake`（直接执行会在 dash 下 `source` 失败）。
 - 运行脚本**不要**加 `set -e`：bashrc 的 `pop_var_context` 会报错并提前退出。
-- `controlDict` 的 `#includeFunc` 是 OpenFOAM.org 语法，ESI v2606 不支持，须改写成显式 function object。
-- `constant/radiationProperties` 的 `scatterModel constant` 在 v2606 应写 `constantScatter`。
+- `controlDict` 的 `#includeFunc` 是 OpenFOAM.org 语法，ESI OF8 不支持，须改写成显式 function object。
+- `constant/radiationProperties` 的 `scatterModel constant` 在 OF8 应写 `constantScatter`。

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Export 3D (decomposed, 4 processors) macro-TGA results into a tidy CSV.
 
-No reconstructPar is available (the v2606 tree ships no applications/), so the
+No reconstructPar is available (the OF8 tree ships no applications/), so the
 four processor sub-meshes are read directly and their extensive quantities summed.
 """
 import os, sys
@@ -10,11 +10,11 @@ import ofstat
 
 # Runs under the Windows venv python (D:/ paths) — Linux-side /mnt/d is not
 # visible to it, and vice versa. Detect which side we are on.
-if os.path.isdir('/home/yzs/dev/benchmarks/v2606'):
-    BASE = '/home/yzs/dev/benchmarks/v2606'
+if os.path.isdir('/home/yzs/dev/benchmarks/OF8'):
+    BASE = '/home/yzs/dev/benchmarks/OF8'
     OUT  = '/mnt/d/YZS/lbm_multiphysics/docs/audit/data'
 else:
-    BASE = r'\\wsl.localhost\Ubuntu2204\home\yzs\dev\benchmarks\v2606'
+    BASE = r'\\wsl.localhost\Ubuntu2204\home\yzs\dev\benchmarks\OF8'
     OUT  = 'D:/YZS/lbm_multiphysics/docs/audit/data'
 LEVELS = [('UP3D',736), ('T633_3D',633), ('T688_3D',688),
           ('T783_3D',783), ('T831_3D',831), ('T879_3D',879)]

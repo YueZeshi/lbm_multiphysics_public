@@ -9,14 +9,14 @@ m = json.loads((REF/'manifest.json').read_text(encoding='utf-8'))
 m['generated_utc'] = '2026-10-22T04:30:00Z'
 m['description'] = (
     'Park 25.4 mm 木球 macro-TGA 实验 + porousGasificationFoam 仿真的六温度（633-879 K）对标数据集。'
-    '**ofax 已于 2026-10-22 用上游原版 a9da3e5 / OpenFOAM-v2606 重跑替换（endTime 统一 800 s）；'
+    '**ofax 已于 2026-10-22 用上游原版 a9da3e5 / OpenFOAM-8 重跑替换（endTime 统一 800 s）；'
     'of3d 仍为 2026-09 旧构建，二者不可同表比较。**'
 )
 m['criteria_source'] = ('scripts/cases/of_macro_tga_anchors.py（crossing = 线性插值首穿越）；'
                         '2026-10-22 由 docs/audit/tools/regen_anchors.py 重算 ofax 行')
 
 NEW_SOLVER = ('porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) '
-              'built against OpenFOAM-v2606')
+              'built against OpenFOAM-8')
 OLD_SOLVER_NOTE = ('porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — '
                    '2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only')
 

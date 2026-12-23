@@ -1,9 +1,9 @@
 {
   "source": "ofax",
-  "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606",
+  "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-8",
   "solver_provenance": {
     "upstream_commit": "a9da3e5",
-    "openfoam": "v2606 (ESI)",
+    "openfoam": "OF8 (ESI)",
     "binary_built_utc": "2026-10-21T03:57:04+08:00",
     "run_completed_utc": "2026-10-21",
     "supersedes": "2026-09-22 build with Srho-cache (R1) and RRg(i) (R2) regressions"

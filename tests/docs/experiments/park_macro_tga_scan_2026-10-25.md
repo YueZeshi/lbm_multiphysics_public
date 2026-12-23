@@ -401,8 +401,8 @@ OpenFOAM 的 `heterogeneousP1` 把辐射源同时加进 `EEqn`（气+固混合�
 固相导热写成了 **×0.6**：
 
 ```yaml
-thermal: {capacity: 1800, conductivity: 0.2046}   # OF v2606: 0.341*0.6 / Cp 1800（体相基准）
-thermal: {capacity: 1054, conductivity: 0.0936}   # OF v2606: 0.156*0.6 / Cp 1054（体相基准）
+thermal: {capacity: 1800, conductivity: 0.2046}   # OF8: 0.341*0.6 / Cp 1800（体相基准）
+thermal: {capacity: 1054, conductivity: 0.0936}   # OF8: 0.156*0.6 / Cp 1054（体相基准）
 ```
 
 注释给出的理由是“体相基准”：OF 的 0.341/0.156 是纯固相值，而 LBM 的固相能量簿已经按

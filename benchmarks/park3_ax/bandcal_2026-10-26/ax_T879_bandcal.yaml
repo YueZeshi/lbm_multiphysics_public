@@ -344,11 +344,11 @@ chemicalProperties:
     wood:
       type: solid
       molemass: 100
-      thermal: {capacity: 1800, conductivity: 0.341}   # OF v2606 raw 0.341 (2026-10-25: the x0.6 bulk-basis factor doubled the radial gradient, report 7.10) / Cp 1800
+      thermal: {capacity: 1800, conductivity: 0.341}   # OF8 raw 0.341 (2026-10-25: the x0.6 bulk-basis factor doubled the radial gradient, report 7.10) / Cp 1800
     intermediate:
       type: solid
       molemass: 100
-      thermal: {capacity: 1054, conductivity: 0.156}   # OF v2606 raw 0.156 (2026-10-25 undo the x0.6 factor, report 7.10) / Cp 1054
+      thermal: {capacity: 1054, conductivity: 0.156}   # OF8 raw 0.156 (2026-10-25 undo the x0.6 factor, report 7.10) / Cp 1054
     tar:
       type: fluid
       molemass: 100
@@ -364,7 +364,7 @@ chemicalProperties:
     char:
       type: solid
       molemass: 100
-      thermal: {capacity: 1054, conductivity: 0.156}   # OF v2606 raw 0.156 (2026-10-25 undo the x0.6 factor, report 7.10) / Cp 1054
+      thermal: {capacity: 1054, conductivity: 0.156}   # OF8 raw 0.156 (2026-10-25 undo the x0.6 factor, report 7.10) / Cp 1054
     moisture:
       molemass: 18.0
       state: solid

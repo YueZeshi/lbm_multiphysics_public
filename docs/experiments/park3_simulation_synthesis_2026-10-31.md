@@ -20,7 +20,7 @@
 | 固相热物性 | k = 0.6·K_OF = 0.2046 / 0.0936 W/(m·K)，cp 1800 / 1054 J/(kg·K)；初态等效 α 与 OF 逐位相同（1.8042e-7 / 1.4100e-7 m²/s） |
 | 气相 | N2 物性（M 28.0134）、Sutherland μ、Eucken k、NASA7 cp、可压；D 常数 1.083e-4 m²/s |
 | 辐射 | `deposition: band`、`bandThickness` 1.5 mm、`bandAbsorption` 180 1/m、`bandEnergyBook: continuous`、`bandPasses: 3`（仅最后一轮） |
-| 参考 | OpenFOAM ax v2606（`data/reference/park_macro_tga/{T}K/ofax`）+ Park 2010 实验（Fig. 3 数字化全六档；独立温度记录只有 633/688/879 K） |
+| 参考 | OpenFOAM ax OF8（`data/reference/park_macro_tga/{T}K/ofax`）+ Park 2010 实验（Fig. 3 数字化全六档；独立温度记录只有 633/688/879 K） |
 
 反应网络：**model-3** = M1 wood→tar、M2 wood→intermediate、M3 intermediate→0.65 char+0.35 syngas；
 **六反应** = Park Table 10 的 R1–R6（tar→char、tar→syngas 不再是惰性产物）。
@@ -109,7 +109,7 @@
 
 | # | 问题 | 答案 | 证据 |
 |---|---|---|---|
-| Q1 | 算例参数和 OF 完全一致吗？ | 不逐项一致：A/ΔH/产率/cp 同；Ea 用 Park 论文值（与 OF `Ta` 差 0.002–1.9 %）、气相 M 与 NASA7 重算、辐射是自建 band 而非 P1。按 OF 字典对齐输入后（`park3_ofaligned`）温度侧改善、失重侧不改善 | `of_v2606_macroTGA_parameter_map_2026-10-22.md`、`park3_ofaligned_2026-10-28/README.md` |
+| Q1 | 算例参数和 OF 完全一致吗？ | 不逐项一致：A/ΔH/产率/cp 同；Ea 用 Park 论文值（与 OF `Ta` 差 0.002–1.9 %）、气相 M 与 NASA7 重算、辐射是自建 band 而非 P1。按 OF 字典对齐输入后（`park3_ofaligned`）温度侧改善、失重侧不改善 | `of8_macroTGA_parameter_map_2026-10-22.md`、`park3_ofaligned_2026-10-28/README.md` |
 | Q2 | 有没有拟合实验曲线？ | 没有。轮 1 是对 OF 输入的映射（Ea = Ta·R 等），没有按实验曲线调参；轮 7 的物性差异来自已发表值，不是拟合 | 同上 + 轮 7 配置 diff（只动物性块） |
 | Q3 | 为什么 831 K 对得好、高温快低温慢？ | 六温扫描跨温运行来源树不完全一致，不能据此将该趋势归因于传热或排除反应网络；需要同树控制对照 | `park6_tscan_2026-10-30/README.md` §0、§4 |
 | Q4 | 是不是六反应的组分参数（导热/扩散/物性）问题？ | 六温扫描来源树不完全一致，不能据此断言或排除该类因素；paper 物性包的异树记录及 D ±6.375× 探针详见各自报告，但不能由六温扫描推导普遍结论 | 轮 7 §3.1、轮 3 `park3_modelterm_probe2`、`park6_tscan` §0/§5 |

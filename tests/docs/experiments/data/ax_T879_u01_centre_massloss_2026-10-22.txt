@@ -1,10 +1,10 @@
-﻿D:\yzs\lbm_multiphysics\tests\docs\experiments\figs\ax_T879_u01_centre_temperature_2026-10-22.png
+D:\yzs\lbm_multiphysics\tests\docs\experiments\figs\ax_T879_u01_centre_temperature_2026-10-22.png
 D:\yzs\lbm_multiphysics\tests\docs\experiments\figs\ax_T879_u01_centre_temperature_2026-10-22.pdf
 D:\yzs\lbm_multiphysics\tests\docs\experiments\figs\ax_T879_u01_massloss_2026-10-22.png
 D:\yzs\lbm_multiphysics\tests\docs\experiments\figs\ax_T879_u01_massloss_2026-10-22.pdf
 
-=== 879 K leg vs corrected OpenFOAM-v2606 / Park dataset ===
-quantity                                   LBM   OF ax v2606         exp
+=== 879 K leg vs corrected OpenFOAM-8 / Park dataset ===
+quantity                                   LBM   OF ax OF8         exp
 solid centre T @ 50 s [K]               314.85        330.80      347.30
 solid centre T @ 100 s [K]              421.17        471.80      443.57
 solid centre T @ 150 s [K]              543.26        574.33      529.25

@@ -85,7 +85,7 @@ capped 旧缺省参照：Y_solid rms 0.025（≈OF 自身离散，但由钳位�
   `thermalDiff.type: derived`。
 - **OF = 多值**：`solidThermophysicalProperties` 按物种字典 wood
   K=0.341/Cp=1800/ρ=1050（表观 630）、char1/char K=0.156/Cp=1054，
-  逐格 ρCp=rho·Cp·(1−porosity) 随组分演化（porGasiFoam-v2606 源码逐行读）。
+  逐格 ρCp=rho·Cp·(1−porosity) 随组分演化（porGasiFoam-OF8 源码逐行读）。
 - **mixture 不是免费午餐（已有实测）**：plic 忠实腿族 `_688_plic_drymix`
   （§18.2）tec99 1040 s vs dry 1095 s（te 略向 OF 移 5%）但 T_eff 634 K
   方向不利（§22）；688 cleanout 家族因此钉单值 OF-wood α 作为基准定义。

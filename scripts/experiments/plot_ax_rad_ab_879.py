@@ -2,7 +2,7 @@
 
 Role:
     Draws the 2x2 radiation / birth-enthalpy study against the Park experiment (Fig. 3) and the
-    upstream OpenFOAM v2606 ax run: mass loss, centre temperature, and a te50 bar chart with the
+    upstream OpenFOAM 8 ax run: mass loss, centre temperature, and a te50 bar chart with the
     two reference lines. Legs come from `runs/sampling_axT879_*`; the corner that is missing is
     skipped instead of being faked.
 Callers: operator (2026-10-23 "visualise the radiation/enchthalpy 2x2").
@@ -26,7 +26,7 @@ import numpy as np  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 RUNS = REPO / "runs"
-REF = REPO / "data/reference/park_macro_tga_of_v2606"
+REF = REPO / "data/reference/park_macro_tga_of8"
 FIGS = REPO / "tests/docs/experiments/figs"
 DATA = REPO / "tests/docs/experiments/data"
 
@@ -115,11 +115,11 @@ def main() -> int:
     ax_m.plot(exp["t"], exp["m"], color="#000000", lw=2.4, marker="o", ms=4.2, mfc="none",
               mew=1.3, markevery=6, zorder=8, label="Park experiment (Fig. 3)")
     ax_m.plot(of["t"], of["m"], color="#c0392b", lw=2.0, ls=(0, (7, 3)), zorder=7,
-              label="OpenFOAM ax v2606")
+              label="OpenFOAM ax OF8")
     ax_t.plot(exp["t"], exp["T"], color="#000000", lw=2.4, marker="o", ms=4.2, mfc="none",
               mew=1.3, markevery=6, zorder=8, label="Park experiment (Fig. 3)")
     ax_t.plot(of["t"], of["T"], color="#c0392b", lw=2.0, ls=(0, (7, 3)), zorder=7,
-              label="OpenFOAM ax v2606")
+              label="OpenFOAM ax OF8")
 
     rows = [f"879 K, corrected baseline (OF solid k/Cp), darcy 6e10, NASA-7 gas cp, inlet 0.010 m/s",
             f"OpenFOAM P1 border equivalent emissivity = 1 - exp(-180*1.5e-3) = {1-math.exp(-0.27):.4f}",
@@ -175,7 +175,7 @@ def main() -> int:
     ax_b.grid(alpha=0.25, lw=0.6, axis="x")
     ax_b.set_xlim(0, max(tes + [te_exp]) * 1.12)
 
-    fig.suptitle("879 K Park sphere — surface emissivity x birth enthalpy, both against the OF v2606 reference",
+    fig.suptitle("879 K Park sphere — surface emissivity x birth enthalpy, both against the OF8 reference",
                  fontsize=10.6)
     fig.tight_layout(rect=(0, 0, 1, 0.94))
     FIGS.mkdir(parents=True, exist_ok=True)

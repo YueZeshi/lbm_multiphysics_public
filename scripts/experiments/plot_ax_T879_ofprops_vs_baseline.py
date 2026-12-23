@@ -3,7 +3,7 @@
 Role:
     Compares two legs that differ only in the solid thermophysical numbers --
     `final_u01` (our Zuk-paired k=0.25/Cp=2400 @ rho_bulk=630) and `ofprops`
-    (the OpenFOAM v2606 pair, folded to the same bulk basis: k=0.2046/0.0936,
+    (the OpenFOAM 8 pair, folded to the same bulk basis: k=0.2046/0.0936,
     Cp=1800/1054) -- against the Park experiment and the upstream OF ax run.
     Both legs must exist under `runs/sampling_axT879_*`.
 Callers: operator (2026-10-23 "test the parameters first").
@@ -27,7 +27,7 @@ import numpy as np  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 RUNS = REPO / "runs"
-REF = REPO / "data/reference/park_macro_tga_of_v2606"
+REF = REPO / "data/reference/park_macro_tga_of8"
 FIGS = REPO / "tests/docs/experiments/figs"
 DATA = REPO / "tests/docs/experiments/data"
 FIELDS = ("wood", "intermediate", "char")
@@ -99,7 +99,7 @@ def main() -> int:
     ax_m.plot(exp["t"], exp["m"], color="#000000", lw=2.2, marker="o", ms=4.0, mfc="none",
               mew=1.3, markevery=6, zorder=6, label="Park experiment (Fig. 3)")
     ax_m.plot(of["t"], of["m"], color="#c0392b", lw=1.8, ls=(0, (7, 3)), zorder=5,
-              label="OpenFOAM ax v2606")
+              label="OpenFOAM ax OF8")
     ax_m.plot(base["t"], base["ys"], color="#1f5fa8", lw=2.2, zorder=7,
               label="LBM: Zuk k/Cp (0.25/2400)")
     ax_m.plot(ofp["t"], ofp["ys"], color="#7f8c8d", lw=2.0, ls=(0, (5, 2)), zorder=7,
@@ -114,7 +114,7 @@ def main() -> int:
     ax_t.plot(exp["t"], exp["T"], color="#000000", lw=2.2, marker="o", ms=4.0, mfc="none",
               mew=1.3, markevery=6, zorder=6, label="Park experiment (Fig. 3)")
     ax_t.plot(of["t"], of["T"], color="#c0392b", lw=1.8, ls=(0, (7, 3)), zorder=5,
-              label="OpenFOAM ax v2606")
+              label="OpenFOAM ax OF8")
     ax_t.plot(base["t"], base["ts"], color="#1f5fa8", lw=2.2, zorder=7, label="LBM: Zuk k/Cp")
     ax_t.plot(ofp["t"], ofp["ts"], color="#7f8c8d", lw=2.0, ls=(0, (5, 2)), zorder=7,
               label="LBM: OF k/Cp")

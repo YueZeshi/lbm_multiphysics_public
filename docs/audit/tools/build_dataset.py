@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Consolidate OF (v2606 upstream) + Park experiment into ONE tidy dataset.
+"""Consolidate OF (OF8 upstream) + Park experiment into ONE tidy dataset.
 
-Output tree (under data/reference/park_macro_tga_of_v2606/):
+Output tree (under data/reference/park_macro_tga_of8/):
     README.md
     manifest.json
     of_ax_level<K>.csv        one row per output time: gas/solid centre+surface T,
@@ -22,7 +22,7 @@ from pathlib import Path
 REPO   = Path('D:/YZS/lbm_multiphysics')
 REF    = REPO/'data/reference/park_macro_tga'
 AUD    = REPO/'docs/audit/data'
-OUT    = REPO/'data/reference/park_macro_tga_of_v2606'
+OUT    = REPO/'data/reference/park_macro_tga_of8'
 LEVELS = [633, 688, 736, 783, 831, 879]
 CASE   = {633:'T633', 688:'T688', 736:'up_736', 783:'T783', 831:'T831', 879:'T879'}
 EXPCOL = {633:633, 688:683, 736:736, 783:783, 831:831, 879:879}   # 688 case <-> 683 exp column

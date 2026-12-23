@@ -5,7 +5,7 @@
 > `data/reference/park_macro_tga/` 的 ofax 部分已于 用上游原版删除重跑替换，
 > 本报告正文的 OF 数字**未随之更新**，请勿再引用。
 > 
-> 新读数见：[`docs/audit/porousGasificationFoam_v2606_six_temperature.md`](../../docs/audit/porousGasificationFoam_v2606_six_temperature.md)
+> 新读数见：[`docs/audit/porousGasificationFoam_OF8_six_temperature.md`](../../docs/audit/porousGasificationFoam_OF8_six_temperature.md)
 > 缺陷详情：[`docs/audit/porousGasificationFoam_original_defects.md`](../../docs/audit/porousGasificationFoam_original_defects.md)
 
 # ax macro-TGA ↔ porousGasificationFoam 同判据对标（）
@@ -75,7 +75,7 @@ M3 活化能最高（161 kJ/mol ⇒ d ln k/dT = Ea/RT² = 4.1 %/K），25 K 即 
 
 ## 3. OF 侧真值盘点（直接读 tutorial 字典，不再靠论文转述）
 
-`porGasiFoam-v2606/tutorials/macroTGA_688K_fine/`：
+`porGasiFoam-OF8/tutorials/macroTGA_688K_fine/`：
 
 | 项 | OF 真值 | LBM 现值 | 判定 |
 |---|---|---|---|
@@ -272,7 +272,7 @@ surf_slowflow   559.9        628.8            68.9       0.904（同）
 也不需要靠修入口速度 口径（§7 的 ofvel 腿）或 Park 量级 Darcy 来解释——
 唯一剩下的径向前输通道是**孔隙气导热**。
 
-**(d) 气相导热口径：OF 源码给出「容量乘 ε、导热不乘 ε」，我们的合并有效扩散率 1.47× 偏大。** 直接读 `porousGasificationFoam-v2606` 源码（不再是论文转述）：
+**(d) 气相导热口径：OF 源码给出「容量乘 ε、导热不乘 ε」，我们的合并有效扩散率 1.47× 偏大。** 直接读 `porousGasificationFoam-OF8` 源码（不再是论文转述）：
 
 | 通道 | OF 实现（文件:符号） | 数值 |
 |---|---|---|
@@ -3205,7 +3205,7 @@ PYTHONIOENCODING=utf-8 .venv/Scripts/python.exe \
 §26.5.3 把修复写成「推导任务，不是系数任务」，本节兑现它：先给 OF 权威写法的逐行证据，
 再给本实现通道的形式推导，然后是实现、单位级验证、以及**读腿之前**写下的验收判据。
 
-### 27.0 OF 把同一个质量源记了两次（逐行读 `v2606` 源码，非论文转述）
+### 27.0 OF 把同一个质量源记了两次（逐行读 `OF8` 源码，非论文转述）
 
 - `porousGasificationFoam/pEqn.H:66-73` —— 压力方程
   `fvm::ddt(porosityF*psi, p) + fvc::div(phiHbyA) - fvm::laplacian(rhorAUf, p) == fvOptions(...) + Srho*(1.0 - porosityF)`

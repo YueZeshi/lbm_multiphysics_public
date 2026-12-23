@@ -27,7 +27,7 @@ import numpy as np  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 RUNS = REPO / "runs"
-REF = REPO / "data/reference/park_macro_tga_of_v2606"
+REF = REPO / "data/reference/park_macro_tga_of8"
 FIGS = REPO / "tests/docs/experiments/figs"
 DATA = REPO / "tests/docs/experiments/data"
 
@@ -120,10 +120,10 @@ def main() -> int:
 
     ax_m.plot(exp["t"], exp["m"], "o", ms=3.6, mfc="none", mec="#111111", mew=1.1,
               label="Park experiment (Fig. 3)", zorder=6)
-    ax_m.plot(of["t"], of["m"], "-.", color="#d35400", lw=1.6, label="OpenFOAM ax v2606", zorder=5)
+    ax_m.plot(of["t"], of["m"], "-.", color="#d35400", lw=1.6, label="OpenFOAM ax OF8", zorder=5)
     ax_t.plot(exp["t"], exp["T"], "o", ms=3.6, mfc="none", mec="#111111", mew=1.1,
               label="Park experiment (Fig. 3)", zorder=6)
-    ax_t.plot(of["t"], of["T"], "-.", color="#d35400", lw=1.6, label="OpenFOAM ax v2606", zorder=5)
+    ax_t.plot(of["t"], of["T"], "-.", color="#d35400", lw=1.6, label="OpenFOAM ax OF8", zorder=5)
 
     for ax, ylab, title in (
         (ax_m, "solid mass fraction  $m/m_0$  (-)", "(a) mass loss"),

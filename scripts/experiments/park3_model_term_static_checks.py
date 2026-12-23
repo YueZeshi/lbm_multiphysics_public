@@ -35,7 +35,7 @@ CP_CHAR, K_CHAR = 1054.0, 0.0936
 CP_INTER = 1054.0
 RHO_INTRINSIC, EPS0 = 1050.0, 0.4
 RHO_APP = RHO_INTRINSIC * (1.0 - EPS0)  # 630 kg/m3, initial apparent density
-# OF v2606 originals: data/reference/of_case_macroTGA_879K/constant__thermophysicalProperties
+# OF8 originals: data/reference/of_case_macroTGA_879K/constant__thermophysicalProperties
 K_OF_WOOD, K_OF_CHAR = 0.341, 0.156
 CP_OF_WOOD, CP_OF_CHAR = 1800.0, 1054.0
 RHO_OF_MATRIX = 1050.0

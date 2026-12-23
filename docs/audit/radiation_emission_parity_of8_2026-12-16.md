@@ -58,7 +58,7 @@ a       0;   as      0;   borderAs  180;
 E       0.0; borderL 1.5e-3;
 ```
 
-**`v2606` 修改版已弃用，不能用来判这份参考。** 本机 `yzs-8` 只有编译库
+**`OF8` 修改版已弃用，不能用来判这份参考。** 本机 `yzs-8` 只有编译库
 （`yzs-8/platforms/linux64GccDPInt32Opt/lib/libHGSradiationModels.so`），故以下为符号/vtable 级证据：
 
 1. `heterogeneousConstantAbsorptionEmission` 构造函数只 `lookup` 五个键：`a`、`as`、`borderAs`、`E`、`borderL`；

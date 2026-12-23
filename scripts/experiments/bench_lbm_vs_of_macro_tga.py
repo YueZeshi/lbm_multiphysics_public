@@ -284,7 +284,7 @@ def main(argv=None) -> int:
     print("=" * 96)
     print("目标 = Park 实验（target）；OpenFOAM 只是参考（reference），不是验收标准")
     print("OF 参考数据口径（data/reference/park_macro_tga，2026-10-22 更新）：")
-    print("  ofax = 上游 pjzuk/porousGasificationFoam @ a9da3e5 / OpenFOAM-v2606 六温度重跑"
+    print("  ofax = 上游 pjzuk/porousGasificationFoam @ a9da3e5 / OpenFOAM-8 六温度重跑"
           "（0→800 s 统一，替代 2026-09 构建的 R1/R2 两个回归）")
     print("  of3d = 仍是 2026-09 旧构建 ⇒ 陈旧；数据集 README 明令 of3d 不得与 ofax 同表比较")
     print("  ofax m0 = 4.451175e-05 kg（几何初始固相质量）⇒ 只有归一量 m/m0 可比")

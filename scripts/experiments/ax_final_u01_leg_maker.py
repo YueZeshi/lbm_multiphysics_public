@@ -36,7 +36,7 @@ END_TIME = {633: 1500.0, 688: 1200.0, 736: 800.0, 783: 800.0, 831: 600.0, 879: 5
 
 SOLID_CONST = """  thermalDiff:
     type: constant
-    value: 1.8042328042328043e-07 # 参考值（wood 锚定）；OF v2606 配对 = 0.2046/(1800*630)；传输容量走 mixture
+    value: 1.8042328042328043e-07 # 参考值（wood 锚定）；OF8 配对 = 0.2046/(1800*630)；传输容量走 mixture
 """
 SOLID_DERIVED = """  thermalDiff:
     type: derived # alpha = k/(cp*rhos_ref)，rhos_ref 冻结在 t=0 表观密度（Zuk Table 6 配对； 二次改）

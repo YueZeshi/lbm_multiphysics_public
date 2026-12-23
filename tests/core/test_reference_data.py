@@ -171,7 +171,7 @@ class TestLoadParkMacroTgaAnchors:
         level" (REPORT §3.1, ax-vs-3D simplification).  That comparison was
         valid only while both columns came from the same build.  Commit
         1384df92 replaced the ofax column with a rerun of the upstream solver
-        (pjzuk/porousGasificationFoam @ a9da3e5, OpenFOAM-v2606, endTime
+        (pjzuk/porousGasificationFoam @ a9da3e5, OpenFOAM-8, endTime
         unified to 800 s, m0 = 4.451175e-05 kg) and kept of3d on the 2026-09
         build (m0 = 5.42606e-03 kg, per-level endTimes 1500/1200/800/600/600/
         500 s).  The ratio is now 1.44 at 633 K and +3.4…+5.9 % elsewhere, and

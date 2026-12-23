@@ -2,7 +2,7 @@
 
 Role:  Measure how far the *reference* itself drifts between its two formats
        (of3d = porousGasificationFoam on OpenFOAM 8; ofax = pjzuk fork on ESI
-       v2606), so that our own cross-format deltas (C-A1/C-A2/C-A3) and our
+       OF8), so that our own cross-format deltas (C-A1/C-A2/C-A3) and our
        surface targets (C-B1/C-B2, defined against of3d) can be read against a
        reference-side floor instead of against zero.
 Callers: operator / agent reports on docs/audit/lbm3d_pyrolysis_acceptance_2026-11-21.md

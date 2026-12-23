@@ -22,7 +22,7 @@
 
 set -euo pipefail
 
-SRC_CASE="${1:-/home/yzs/dev/benchmarks/v2606/UP}"
+SRC_CASE="${1:-/home/yzs/dev/benchmarks/OF8/UP}"
 END_TIME="${2:-800}"
 RUN_NPROCS="${RUN_NPROCS:-4}"
 SOLVER="${SOLVER:-porousGasificationFoam}"
@@ -34,7 +34,7 @@ mkdir -p "$WORK"
 
 if [[ ! -d "$SRC_CASE" ]]; then
     echo "ERROR: 算例目录不存在: $SRC_CASE" >&2
-    echo "       试: ls /home/yzs/dev/benchmarks/v2606/" >&2
+    echo "       试: ls /home/yzs/dev/benchmarks/OF8/" >&2
     exit 2
 fi
 if ! command -v "$SOLVER" >/dev/null 2>&1; then

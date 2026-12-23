@@ -5,7 +5,7 @@
 > `data/reference/park_macro_tga/` 的 ofax 部分已于 用上游原版删除重跑替换，
 > 本报告正文的 OF 数字**未随之更新**，请勿再引用。
 > 
-> 新读数见：[`docs/audit/porousGasificationFoam_v2606_six_temperature.md`](../../docs/audit/porousGasificationFoam_v2606_six_temperature.md)
+> 新读数见：[`docs/audit/porousGasificationFoam_OF8_six_temperature.md`](../../docs/audit/porousGasificationFoam_OF8_six_temperature.md)
 > 缺陷详情：[`docs/audit/porousGasificationFoam_original_defects.md`](../../docs/audit/porousGasificationFoam_original_defects.md)
 
 # OF 对标: porousGasificationFoam macro-TGA (Park 25.4mm 球) — LBM ax 复现

@@ -1,4 +1,4 @@
-# 热厚颗粒 ax 腿 A/B：原热参数 vs 远程最新 ax 热参数（OF v2606 体相基准）
+# 热厚颗粒 ax 腿 A/B：原热参数 vs 远程最新 ax 热参数（OF8 体相基准）
 
 日期 · 分支 `develop`（`100e9fa7`，含 P0 冻结表观口径修复）· 算例 `configs/thick_particle_ax.yaml` 家族
 
@@ -7,7 +7,7 @@
 把热厚单颗粒 ax 算例的**固相热物性**从原配置（constant α=3.4e-7 / k=0.20487 /
 cp=1500）切换为**远程最新 ax 家族同款**（`benchmarks/park3_ax/final_u01/`：
 Trange [250,2300]、thermalDiff **derived** = k/(cp·rhos_ref) 冻结表观口径、
-conductivity/capacity **mixture**，OF v2606 体相基准 species 热值），45 s 闭炉
+conductivity/capacity **mixture**，OF8 体相基准 species 热值），45 s 闭炉
 热解的响应是什么？其余一切（几何、动力学、BC、归档钉位）逐字不动。
 
 这不是"哪个参数对"的裁决——本算例（闭炉 873 K、6 mm 球）没有直接实验锚点，

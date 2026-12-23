@@ -14,7 +14,7 @@ Callers:
 
 Data provenance :
     * `ofax` rows in `data/reference/park_macro_tga/anchors.csv` were replaced
-      by the upstream pjzuk/porousGasificationFoam @ a9da3e5 (OpenFOAM-v2606)
+      by the upstream pjzuk/porousGasificationFoam @ a9da3e5 (OpenFOAM-8)
       six-temperature rerun; `of3d` is still the build and the dataset
       README forbids tabulating of3d next to ofax.  This script therefore
       prints of3d in a separate, explicitly stale block.
@@ -143,7 +143,7 @@ def main() -> int:
     emit("=" * 118)
     emit("")
     emit("OF data provenance (2026-10-22):")
-    emit("  ofax = upstream pjzuk/porousGasificationFoam @ a9da3e5 / OpenFOAM-v2606 six-temperature rerun")
+    emit("  ofax = upstream pjzuk/porousGasificationFoam @ a9da3e5 / OpenFOAM-8 six-temperature rerun")
     emit("         (endTime 800 s for all six levels; replaces the 2026-09 build with regressions R1/R2).")
     emit("  of3d = still the 2026-09 build -> STALE; the dataset README forbids tabulating it next to ofax.")
     emit("  ofax m0 = 4.451175e-05 kg (geometric initial solid mass) -> only normalised m/m0 is comparable.")
@@ -183,7 +183,7 @@ def main() -> int:
 
     # ---------------- OF reference block (ofax only) + stale of3d ----------
     emit("-" * 118)
-    emit("B) reference block: new ofax (upstream v2606) vs experiment")
+    emit("B) reference block: new ofax (upstream OF8) vs experiment")
     emit("-" * 118)
     emit(f"{'level':>6} {'source':>6} {'t_end':>7} {'te50':>8} {'te025':>8} {'te090':>8} {'Ys_end':>9} "
          f"{'TsC_peak':>9} {'@t':>7}")
@@ -249,7 +249,7 @@ def _figures(plt, fig_dir: Path, anchors, legs, rows) -> None:
     ofax50 = [anchors.get((t, "ofax"), {}).get("te_Ys_050") for t in lv]
     ax.plot(lv, exp50, "o-", color=C_EXP, linewidth=1.8, markersize=6, label="Park experiment (target)")
     ax.plot(lv, ofax50, "s--", color=C_OFAX, linewidth=1.5, markersize=5.5,
-            label="OF ofax v2606 (reference)")
+            label="OF ofax OF8 (reference)")
     seen = set()
     for r in rows:
         if r["level"] not in lv:
@@ -299,7 +299,7 @@ def _figures(plt, fig_dir: Path, anchors, legs, rows) -> None:
     ax.set_title("Ratio to the experiment (target); 1.0 = exact")
     ax.grid(True, color="#d9dfe7", linewidth=0.65)
     ax.legend(loc="best", framealpha=0.95)
-    fig.suptitle("Park macro-TGA scoreboard | exp = target, OF ofax (v2606) = reference", fontsize=11)
+    fig.suptitle("Park macro-TGA scoreboard | exp = target, OF ofax (OF8) = reference", fontsize=11)
     png = fig_dir / "ax_multitemp_scoreboard_2026-10-22.png"
     fig.savefig(png, bbox_inches="tight", facecolor="white")
     fig.savefig(png.with_suffix(".pdf"), bbox_inches="tight", facecolor="white")
@@ -353,7 +353,7 @@ def _figures(plt, fig_dir: Path, anchors, legs, rows) -> None:
             label="Park experiment mass loss (target)")
     # OF ofax mass loss
     to, yo = read_pairs(ref / "ofax" / "mass_yields.csv", "time_s", "m_total_m0")
-    ax.plot(to, 100.0 * (1.0 - yo), "-", color=C_OFAX, linewidth=1.8, label="OF ofax v2606 (reference)")
+    ax.plot(to, 100.0 * (1.0 - yo), "-", color=C_OFAX, linewidth=1.8, label="OF ofax OF8 (reference)")
     for label in ("LBM 736K suth", "LBM 736K suth_nasa7", "LBM 736K suth_solidderived"):
         for run_label, (p, _n) in legs.items():
             if run_label != label:
@@ -379,7 +379,7 @@ def _figures(plt, fig_dir: Path, anchors, legs, rows) -> None:
     ax.plot(t_exp, tc_exp, "--", color=C_EXP, linewidth=1.8, label="Park experiment centre (Fig.3, target)")
     # OF ofax centre probe
     t_of, tc_of = read_pairs(ref / "ofax" / "temperature_probes_1s.csv", "time_s", "Ts_solid_center_K")
-    ax.plot(t_of, tc_of, "-", color=C_OFAX, linewidth=1.8, label="OF ofax v2606 solid centre (reference)")
+    ax.plot(t_of, tc_of, "-", color=C_OFAX, linewidth=1.8, label="OF ofax OF8 solid centre (reference)")
     for label in ("LBM 736K suth", "LBM 736K suth_solidderived"):
         for run_label, (p, _n) in legs.items():
             if run_label != label:
@@ -396,7 +396,7 @@ def _figures(plt, fig_dir: Path, anchors, legs, rows) -> None:
     ax.grid(True, color="#d9dfe7", linewidth=0.65)
     ax.legend(loc="lower right", framealpha=0.95)
     ax.set_ylim(290, 900)
-    fig.suptitle("Park macro-TGA 736 K | exp = target, OF ofax (v2606) = reference | 800 s", fontsize=11)
+    fig.suptitle("Park macro-TGA 736 K | exp = target, OF ofax (OF8) = reference | 800 s", fontsize=11)
     png2 = fig_dir / "ax_T736_curves_vs_exp_ofref_2026-10-22.png"
     fig.savefig(png2, bbox_inches="tight", facecolor="white")
     fig.savefig(png2.with_suffix(".pdf"), bbox_inches="tight", facecolor="white")

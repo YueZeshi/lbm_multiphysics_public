@@ -1,12 +1,12 @@
 {
-  "dataset": "park_macro_tga_of_v2606",
-  "description": "porousGasificationFoam @ OpenFOAM-v2606 (upstream a9da3e5) 六炉温 ax 结果 × Park macro-TGA 实验的整理数据集",
+  "dataset": "park_macro_tga_of8",
+  "description": "porousGasificationFoam @ OpenFOAM-8 (upstream a9da3e5) 六炉温 ax 结果 × Park macro-TGA 实验的整理数据集",
   "generated_utc": "2026-10-22T07:30:00Z",
   "generator": "docs/audit/tools/build_dataset.py",
   "solver": {
     "upstream_commit": "a9da3e5",
     "repo": "pjzuk/porousGasificationFoam (origin/main)",
-    "openfoam": "v2606 (ESI)",
+    "openfoam": "OF8 (ESI)",
     "binary_built": "2026-10-21T03:57:04+08:00",
     "run_window": "2026-10-21T03:53 .. 07:27",
     "supersedes": "2026-09-22 build with Srho-cache (R1) and RRg(i) (R2) regressions"

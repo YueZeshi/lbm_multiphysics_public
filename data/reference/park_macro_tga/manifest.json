@@ -1,6 +1,6 @@
 {
   "dataset": "park_macro_tga",
-  "description": "Park 25.4 mm 木球 macro-TGA 实验 + porousGasificationFoam 仿真的六温度（633-879 K）对标数据集。**ofax 已于 2026-10-22 用上游原版 a9da3e5 / OpenFOAM-v2606 重跑替换（endTime 统一 800 s）；of3d 仍为 2026-09 旧构建，二者不可同表比较。**",
+  "description": "Park 25.4 mm 木球 macro-TGA 实验 + porousGasificationFoam 仿真的六温度（633-879 K）对标数据集。**ofax 已于 2026-10-22 用上游原版 a9da3e5 / OpenFOAM-8 重跑替换（endTime 统一 800 s）；of3d 仍为 2026-09 旧构建，二者不可同表比较。**",
   "generated_utc": "2026-10-22T04:30:00Z",
   "generator": "scripts/cases/import_park_macro_tga_benchmark.py",
   "source_untracked": {
@@ -16,7 +16,7 @@
     "633": {
       "wall_temperature_K": 633,
       "endTime_s": "1500",
-      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
+      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-8 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
       "files": {
         "massdrop_633K_column.csv": {
           "bytes": 320
@@ -39,7 +39,7 @@
           "wall_time_s": 29303.41,
           "probe_rows_source": 161,
           "probe_rows_distilled": 801,
-          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606",
+          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-8",
           "endTime_s": "800",
           "regenerated": "2026-10-22",
           "supersedes": "porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only"
@@ -49,7 +49,7 @@
     "688": {
       "wall_temperature_K": 688,
       "endTime_s": "1200",
-      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
+      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-8 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
       "files": {
         "688K_temperature_errors.dat": {
           "bytes": 124
@@ -75,7 +75,7 @@
           "wall_time_s": 10603.38,
           "probe_rows_source": 161,
           "probe_rows_distilled": 801,
-          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606",
+          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-8",
           "endTime_s": "800",
           "regenerated": "2026-10-22",
           "supersedes": "porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only"
@@ -85,7 +85,7 @@
     "736": {
       "wall_temperature_K": 736,
       "endTime_s": "800",
-      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
+      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-8 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
       "files": {
         "massdrop_736K_column.csv": {
           "bytes": 222
@@ -105,7 +105,7 @@
           "wall_time_s": 16126.2,
           "probe_rows_source": 161,
           "probe_rows_distilled": 801,
-          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606",
+          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-8",
           "endTime_s": "800",
           "regenerated": "2026-10-22",
           "supersedes": "porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only"
@@ -115,7 +115,7 @@
     "783": {
       "wall_temperature_K": 783,
       "endTime_s": "600",
-      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
+      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-8 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
       "files": {
         "massdrop_783K_column.csv": {
           "bytes": 153
@@ -135,7 +135,7 @@
           "wall_time_s": 11650.73,
           "probe_rows_source": 161,
           "probe_rows_distilled": 801,
-          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606",
+          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-8",
           "endTime_s": "800",
           "regenerated": "2026-10-22",
           "supersedes": "porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only"
@@ -145,7 +145,7 @@
     "831": {
       "wall_temperature_K": 831,
       "endTime_s": "600",
-      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
+      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-8 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
       "files": {
         "massdrop_831K_column.csv": {
           "bytes": 152
@@ -165,7 +165,7 @@
           "wall_time_s": 11768.98,
           "probe_rows_source": 161,
           "probe_rows_distilled": 801,
-          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606",
+          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-8",
           "endTime_s": "800",
           "regenerated": "2026-10-22",
           "supersedes": "porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only"
@@ -175,7 +175,7 @@
     "879": {
       "wall_temperature_K": 879,
       "endTime_s": "500",
-      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
+      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-8 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
       "files": {
         "879K_temperatura_errors.dat": {
           "bytes": 96
@@ -201,7 +201,7 @@
           "wall_time_s": 10532.03,
           "probe_rows_source": 161,
           "probe_rows_distilled": 801,
-          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606",
+          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-8",
           "endTime_s": "800",
           "regenerated": "2026-10-22",
           "supersedes": "porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only"

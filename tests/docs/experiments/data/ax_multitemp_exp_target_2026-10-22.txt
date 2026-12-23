@@ -3,7 +3,7 @@ Park macro-TGA scoreboard -- TARGET = Park experiment;  OpenFOAM = reference onl
 ======================================================================================================================
 
 OF data provenance (2026-10-22):
-  ofax = upstream pjzuk/porousGasificationFoam @ a9da3e5 / OpenFOAM-v2606 six-temperature rerun
+  ofax = upstream pjzuk/porousGasificationFoam @ a9da3e5 / OpenFOAM-8 six-temperature rerun
          (endTime 800 s for all six levels; replaces the 2026-09 build with regressions R1/R2).
   of3d = still the 2026-09 build -> STALE; the dataset README forbids tabulating it next to ofax.
   ofax m0 = 4.451175e-05 kg (geometric initial solid mass) -> only normalised m/m0 is comparable.
@@ -46,7 +46,7 @@ notes:
   LBM 736K suth_scmschmidt : 736 K current-tree + species Schmidt/Sutherland diffusivity
 
 ----------------------------------------------------------------------------------------------------------------------
-B) reference block: new ofax (upstream v2606) vs experiment
+B) reference block: new ofax (upstream OF8) vs experiment
 ----------------------------------------------------------------------------------------------------------------------
  level source   t_end     te50    te025    te090    Ys_end  TsC_peak      @t
    633 experiment    1000    570.4      n/a    303.3    0.3210       n/a     n/a
@@ -84,7 +84,7 @@ Park macro-TGA scoreboard -- TARGET = Park experiment;  OpenFOAM = reference onl
 ======================================================================================================================
 
 OF data provenance (2026-10-22):
-  ofax = upstream pjzuk/porousGasificationFoam @ a9da3e5 / OpenFOAM-v2606 six-temperature rerun
+  ofax = upstream pjzuk/porousGasificationFoam @ a9da3e5 / OpenFOAM-8 six-temperature rerun
          (endTime 800 s for all six levels; replaces the 2026-09 build with regressions R1/R2).
   of3d = still the 2026-09 build -> STALE; the dataset README forbids tabulating it next to ofax.
   ofax m0 = 4.451175e-05 kg (geometric initial solid mass) -> only normalised m/m0 is comparable.
@@ -127,7 +127,7 @@ notes:
   LBM 736K suth_scmschmidt : 736 K current-tree + species Schmidt/Sutherland diffusivity
 
 ----------------------------------------------------------------------------------------------------------------------
-B) reference block: new ofax (upstream v2606) vs experiment
+B) reference block: new ofax (upstream OF8) vs experiment
 ----------------------------------------------------------------------------------------------------------------------
  level source   t_end     te50    te025    te090    Ys_end  TsC_peak      @t
    633 experiment    1000    570.4      n/a    303.3    0.3210       n/a     n/a

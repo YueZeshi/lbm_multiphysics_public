@@ -8,7 +8,7 @@ numeric-only legs: see module docstring for provenance
 6e10 + NASA-7 + derived ($\rho_\mathrm{bulk}$)  ·  $\varepsilon$ ramp   ← this change    77.8 s
 6e10 + NASA-7 + derived ($\rho_\mathrm{bulk}$)  ·  $\varepsilon$ 0.6             108.1 s
 experiment (Park 2010 Fig. 3)                                                    139.9 s
-OpenFOAM ax v2606 (upstream a9da3e5)                                             128.5 s
+OpenFOAM ax OF8 (upstream a9da3e5)                                             128.5 s
 alpha basis effect (83.2 -> 77.80): -6.5 %
 eps effect (108.14 -> 77.80): -28.1 %
 figure tests\docs\experiments\figs\ax_T879_alpha_eps_levers_2026-10-22.png

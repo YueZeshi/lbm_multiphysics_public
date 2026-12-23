@@ -6474,9 +6474,9 @@ current value; absent species fall back to the global TS_capacity」）。按 R1
 
 ### 5.97.1 参考数据集与同源性
 
-仓库里一直躺着一套从未用于 park6 判据的参考：`data/reference/park_macro_tga_of_v2606/`
+仓库里一直躺着一套从未用于 park6 判据的参考：`data/reference/park_macro_tga_of8/`
 （README、`summary.csv`、`exp_level<K>.csv`、`of_ax_level<K>.csv`，K = 633/688/736/783/831/879），
-以及上游算例 `data/reference/of_case_macroTGA_879K/`（OpenFOAM-v2606 的 porousGasificationFoam，
+以及上游算例 `data/reference/of_case_macroTGA_879K/`（OpenFOAM-8 的 porousGasificationFoam，
 轴对称 3° 楔形，4180 格，球 R = 12.7 mm）。它和 park6 是**同一个物理制样**：
 
 | 量 | 参考 | park6（本仓） |
@@ -6773,7 +6773,7 @@ G1 把**气相**整体初始化到 879 K（这正是参考算例的初值：`dat
 | 来源 | 783 K，150 s | 879 K，150 s | 比值 X(879)/X(783) |
 |---|---|---|---|
 | 实验（Park macro-TGA 失重） | 30.44 % | 53.84 % | **1.77** |
-| 参考实现（OpenFOAM v2606 实跑） | 36.65 % | 57.59 % | 1.57 |
+| 参考实现（OpenFOAM 8 实跑） | 36.65 % | 57.59 % | 1.57 |
 | 本仓求解器（Park proposed 六反应） | 13.87 % | 52.78 % | 3.81 |
 | 同温度场 + Park model-3 三反应（0-D） | 18.97 % | 58.79 % | 3.10 |
 
@@ -7129,7 +7129,7 @@ as the judged configuration before the acceptance table is re-preregistered.
 #### 5.103 The reference solver source settles two of the three open levers (OI-29 is void, OI-30 narrows)
 
 `data/reference/of_case_macroTGA_879K/SOURCE.txt` names the upstream: `pjzuk/porousGasificationFoam`,
-tutorial `macroTGA_879K` (OpenFOAM-v2606), commit `a9da3e5ea848cdd614f17dab50f8702b46754dea`. The source is
+tutorial `macroTGA_879K` (OpenFOAM-8), commit `a9da3e5ea848cdd614f17dab50f8702b46754dea`. The source is
 public, so the solid energy equation can be read instead of inferred. Files were fetched through the GitHub
 contents API (`api.github.com/repos/pjzuk/porousGasificationFoam/contents/<path>?ref=<sha>`), the only route
 that works from this host (`raw.githubusercontent.com` fails with `TypeError: fetch failed`).
@@ -11239,7 +11239,7 @@ at 0.80 mm vs ax:1.0mm、+0.116 pp）。末行 **`ACCEPTED: every criterion pass
 `data/reference/of_case_macroTGA_879K/` 是 OpenFOAM tutorial `macroTGA_879K` 的 `constant/` 与 `system/`
 外加 879 K 初场（`save879__{Df,p,porosityF,T,Ts,U}`，即算例 `0/` 目录的拷贝）。`SOURCE.txt` 记
 `pjzuk/porousGasificationFoam @ a9da3e5ea848cdd614f17dab50f8702b46754dea`、`tutorials/macroTGA_879K`、
-OpenFOAM-v2606。数据侧 `data/reference/park_macro_tga/783K/of3d/meta.json` 记求解器
+OpenFOAM-8。数据侧 `data/reference/park_macro_tga/783K/of3d/meta.json` 记求解器
 `porousGasificationFoam @ OpenFOAM 8`、`18132` 格、`full 360deg O-grid cylinder, 2-level hex refinement`、
 `wall_time_s 13416.82`（783 K）/ `9678.68`（879 K）、`m0_kg 0.005426059616`。
 
@@ -17508,7 +17508,7 @@ X_wood **62.19 %**、char 6.86 %。对参考：**表面 −88.5 K、球心 −58
 | 格式 | solver | 网格 | n_cells | m0_kg |
 |---|---|---|---|---|
 | of3d | porousGasificationFoam @ OpenFOAM 8（Foundation 官方 deb） | full 360° O-grid 圆柱，两级六面体加密 | 18132 | 5.426060e-03 |
-| ofax | pjzuk/porousGasificationFoam @ a9da3e5（origin/main），构建于 ESI OpenFOAM v2606 | 轴对称 ±1.5° 楔形扇区，轴=z，r 0–0.5 mm 格到 26 mm + 3×9 mm 到 53 mm 壁 | 4180 | 4.451175e-05（×120 = 5.341e-03） |
+| ofax | pjzuk/porousGasificationFoam @ a9da3e5（origin/main），构建于 ESI OpenFOAM 8 | 轴对称 ±1.5° 楔形扇区，轴=z，r 0–0.5 mm 格到 26 mm + 3×9 mm 到 53 mm 壁 | 4180 | 4.451175e-05（×120 = 5.341e-03） |
 
 我们从来没有量过这两套参考彼此差多少。工具 `scripts/experiments/ref_cross_format.py`（本提交入库，
 读数全文 `tests/docs/experiments/ref_cross_format_2026-11-27.txt`）把这件事变成一条命令。

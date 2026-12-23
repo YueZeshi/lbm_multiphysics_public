@@ -56,7 +56,7 @@ above (or restored from the archived runs).
 ## Not reproducible from this repository alone
 
 - **Finite-volume reference solution.**  It was produced with `porousGasificationFoam`
-  (upstream `pjzuk/porousGasificationFoam` @ `a9da3e5`) on OpenFOAM v2606, an external code base.
+  (upstream `pjzuk/porousGasificationFoam` @ `a9da3e5`) on OpenFOAM 8, an external code base.
 - **Wall-clock timings.**  They depend on the machine and the GPU.
 
 ## Status and caveats

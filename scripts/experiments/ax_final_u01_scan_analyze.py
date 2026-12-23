@@ -4,7 +4,7 @@ Role:
     Reads `runs/sampling_axT{level}_final_u01/` for the six Park temperatures,
     rebuilds the solid mass fraction from the species pool integrals, takes the
     te75/te50/te25 anchors, the terminal char yield and the centre-temperature
-    peaks, and prints + plots them against the PCHIP-v2606 OpenFOAM ax runs and
+    peaks, and prints + plots them against the PCHIP-OF8 OpenFOAM ax runs and
     the Park (2010) Fig. 3 experiment.
 Callers: operator (2026-10-22 "all temperatures" scan request).
 
@@ -27,7 +27,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-REF = REPO / "data/reference/park_macro_tga_of_v2606"
+REF = REPO / "data/reference/park_macro_tga_of8"
 FIGS = REPO / "tests/docs/experiments/figs"
 DATA = REPO / "tests/docs/experiments/data"
 FIELDS = ("wood", "intermediate", "char")
@@ -144,7 +144,7 @@ def main() -> int:
     fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(12.6, 4.9), dpi=160)
     T = [r["level"] for r in rows]
     ax_a.plot(T, [r["exp_te50"] for r in rows], "o--", color="#000000", label="Park experiment (Fig. 3)")
-    ax_a.plot(T, [r["of_te50"] for r in rows], "s--", color="#c0392b", label="OpenFOAM ax v2606")
+    ax_a.plot(T, [r["of_te50"] for r in rows], "s--", color="#c0392b", label="OpenFOAM ax OF8")
     ax_a.plot(T, [r["lbm_te50"] for r in rows], "o-", color="#1f5fa8", lw=2.0,
               label="LBM final (6e10, NASA-7, derived $\\alpha$, $\\varepsilon$ ramp, 0.010 m/s)")
     ax_a.set_xlabel("reactor temperature (K)")
@@ -153,7 +153,7 @@ def main() -> int:
     ax_a.set_yscale("log")
 
     ax_b.plot(T, [r["exp_x"] for r in rows], "o--", color="#000000", label="Park experiment (Fig. 3)")
-    ax_b.plot(T, [r["of_x"] for r in rows], "s--", color="#c0392b", label="OpenFOAM ax v2606")
+    ax_b.plot(T, [r["of_x"] for r in rows], "s--", color="#c0392b", label="OpenFOAM ax OF8")
     ax_b.plot(T, [r["lbm_x"] for r in rows], "o-", color="#1f5fa8", lw=2.0, label="LBM final")
     ax_b.set_xlabel("reactor temperature (K)")
     ax_b.set_ylabel("X_end [%]")

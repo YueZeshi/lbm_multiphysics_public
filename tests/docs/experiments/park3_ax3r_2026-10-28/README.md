@@ -6,7 +6,7 @@ Re-run of the Park macro-TGA axisymmetric case with exactly the model content of
 OpenFOAM reference case, after the four conditions the user named were checked one by
 one. Source of truth for the parameters: the WSL tutorial/reference case
 `//wsl$/Ubuntu2204/home/yzs/dev/porousGasificationFoam-openFoam8/tutorials/macroTGA_879K/constant/`
-and its v2606 twin `.../benchmarks/v2606/T879/constant/`.
+and its OF8 twin `.../benchmarks/OF8/T879/constant/`.
 
 | User condition | Implementation | Evidence |
 |---|---|---|

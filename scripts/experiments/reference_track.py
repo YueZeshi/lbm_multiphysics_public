@@ -5,13 +5,13 @@ Role:
     Side-by-side reference track for one or more run directories.  Prints, per leg and
     per requested time, the sampled solid surface / centre temperature and the total
     solid mass fraction next to the Park macro-TGA experiment and the upstream
-    porousGasificationFoam (OpenFOAM v2606) run for the same furnace level.
+    porousGasificationFoam (OpenFOAM 8) run for the same furnace level.
 Callers:
     docs/audit/lbm3d_pyrolysis_acceptance_2026-11-21.md (section 5.97), the acceptance
     re-scoping design note, and any hand check of a 3D/ax leg against the reference.
     No production code calls it.
 
-Reference tables: data/reference/park_macro_tga_of_v2606/{exp,of_ax}_level<K>.csv.
+Reference tables: data/reference/park_macro_tga_of8/{exp,of_ax}_level<K>.csv.
 Mass fraction is built from the sampling integrals wood + intermediate + char, so it
 is comparable to the reference m_over_m0 (which also sums the three solid species).
 """
@@ -24,7 +24,7 @@ import io
 import os
 import sys
 
-REF_DIR = os.path.join("data", "reference", "park_macro_tga_of_v2606")
+REF_DIR = os.path.join("data", "reference", "park_macro_tga_of8")
 SPECIES = ("wood", "intermediate", "char")
 
 

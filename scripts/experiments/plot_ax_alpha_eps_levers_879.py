@@ -34,7 +34,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-REF = REPO / "data/reference/park_macro_tga_of_v2606"
+REF = REPO / "data/reference/park_macro_tga_of8"
 FIGS = REPO / "tests/docs/experiments/figs"
 DATA = REPO / "tests/docs/experiments/data"
 FIELDS = ("wood", "intermediate", "char")
@@ -113,7 +113,7 @@ def main() -> int:
     ax_m.plot(exp["t"], exp["m"], color="#000000", lw=2.4, marker="o", ms=4.0, mfc="none",
               mew=1.3, markevery=6, zorder=8, label="Park experiment (Fig. 3)")
     ax_m.plot(of["t"], of["m"], color="#c0392b", lw=2.0, ls=(0, (7, 3)), zorder=7,
-              label="OpenFOAM ax v2606")
+              label="OpenFOAM ax OF8")
     ax_m.plot(ramp["t"], ramp["ys"], color="#1f5fa8", lw=2.0, zorder=6,
               label=f"LBM: eps 0.70$\\to$0.92 ramp  ({ramp['te50']:.1f} s)")
     ax_m.plot(eps06["t"], eps06["ys"], color="#1f8a5f", lw=2.0, zorder=6,
@@ -126,7 +126,7 @@ def main() -> int:
     ax_t.plot(exp["t"], exp["T"], color="#000000", lw=2.4, marker="o", ms=4.0, mfc="none",
               mew=1.3, markevery=6, zorder=8, label="Park experiment (Fig. 3)")
     ax_t.plot(of["t"], of["T"], color="#c0392b", lw=2.0, ls=(0, (7, 3)), zorder=7,
-              label="OpenFOAM ax v2606")
+              label="OpenFOAM ax OF8")
     ax_t.plot(ramp["t"], ramp["ts"], color="#1f5fa8", lw=2.0, zorder=6,
               label="LBM solid centre: eps ramp")
     ax_t.plot(eps06["t"], eps06["ts"], color="#1f8a5f", lw=2.0, zorder=6,
@@ -196,7 +196,7 @@ def main() -> int:
         "numeric-only legs: see module docstring for provenance",
     ] + [f"{lab:78s} {val:7.1f} s" for lab, val, _ in rows] + [
         f"{'experiment (Park 2010 Fig. 3)':78s} {139.9:7.1f} s",
-        f"{'OpenFOAM ax v2606 (upstream a9da3e5)':78s} {128.5:7.1f} s",
+        f"{'OpenFOAM ax OF8 (upstream a9da3e5)':78s} {128.5:7.1f} s",
         f"alpha basis effect (83.2 -> {ramp['te50']:.2f}): {100 * (ramp['te50'] / 83.2 - 1):+.1f} %",
         f"eps effect ({eps06['te50']:.2f} -> {ramp['te50']:.2f}): {100 * (ramp['te50'] / eps06['te50'] - 1):+.1f} %",
         f"figure {png.relative_to(REPO)}",

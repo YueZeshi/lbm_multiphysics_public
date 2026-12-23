@@ -6,7 +6,7 @@ P2 C_f: physical rho_g                   189.8   268.1   441.3   78.97  783.31  
 P1+P2                                    186.1   245.8   351.1   79.64  773.16   390.6   558.5   615.2
 D: seepage momentum book                 200.9   301.4   538.5   78.20  734.66   395.5   560.8   590.3
 experiment (Park Fig.3)                      -   265.5       -   78.90
-OpenFOAM v2606 ax                            -   246.3       -   77.89
+OpenFOAM 8 ax                            -   246.3       -   77.89
 
 deltas vs baseline (te50 s / X_end pp / Ts@100 K):
   P1 alpha: instantaneous rhos          -30.57 s   +0.10 pp  +51.49 K

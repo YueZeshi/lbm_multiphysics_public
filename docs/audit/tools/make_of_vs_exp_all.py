@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OF (v2606 upstream) vs Park experiment, WITH experimental error bars.
+"""OF (OF8 upstream) vs Park experiment, WITH experimental error bars.
 
 Experimental sources handled here:
   massdrop_park.dat          6 columns: 633/683/736/783/831/879 (the yield reference)
@@ -79,7 +79,7 @@ def main():
         # model (ofax)
         m = read_kv(REF / ('%dK' % T) / 'ofax' / 'mass_yields.csv')
         ax.plot(col(m,'time_s'), col(m,'m_total_m0'), color=COL[T], lw=2.0,
-                label='OF (v2606)')
+                label='OF (OF8)')
         # experiment curve
         e = REF / ('%dK' % T) / 'experiment' / ('massdrop_%dK_column.csv' % T)
         if e.exists():
@@ -96,7 +96,7 @@ def main():
         ax.set_xlabel('time [s]'); ax.set_ylabel('m / m$_0$')
         ax.set_xlim(0, 820); ax.set_ylim(0, 1.05); ax.grid(alpha=0.3)
         ax.legend(fontsize=8, loc='lower left')
-    fig.suptitle('mass loss: OF @ v2606 (a9da3e5) vs Park experiment, with experimental error bars',
+    fig.suptitle('mass loss: OF @ OF8 (a9da3e5) vs Park experiment, with experimental error bars',
                  fontsize=12)
     fig.tight_layout(rect=[0,0,1,0.95])
     fig.savefig(FIG/'fig_of_vs_exp_mass.png', dpi=140, bbox_inches='tight')

@@ -17,7 +17,7 @@
 
 ## 1 规模对照（三档并列）
 
-| 项 | ofax（上游 @ a9da3e5 / OF-v2606） | **LBM 对齐档（本次实测）** | LBM 生产基腿（对照） |
+| 项 | ofax（上游 @ a9da3e5 / OF-OF8） | **LBM 对齐档（本次实测）** | LBM 生产基腿（对照） |
 |---|---|---|---|
 | 配置 | `tutorials/macroTGA_879K` | `configs/_ofscale_ax_4180_dt1e3.yaml` | `configs/park_macro_ax_m3_T879_asphere_dry_ofgeom_h300_kt_ngs_dh_nb.yaml` |
 | 离散 | 3° 楔形（轴对称 FVM） | 轴对称 (r,z) D2Q9 + D2Q5 | 同左 |
@@ -76,7 +76,7 @@
 
 ### 2.3 ofax（折算，非抄录）
 
-`data/reference/park_macro_tga_of_v2606/README.md`：
+`data/reference/park_macro_tga_of8/README.md`：
 **「求解器实跑： 03:53–07:27（六温度并行，均 t = 0 → 800 s）」**
 ⇒ 六例并行共享 16 核，墙钟 **3 h 34 min = 12 840 s**。
 
@@ -167,7 +167,7 @@ PYTHONPATH=src .venv/Scripts/python.exe _tmp/perf/bench_ax_step.py \
 
 # ⑤ ofax 真值 —— 在 DESKTOP-2TT9FKC 的 WSL 里（本机执行不了）
 bash scripts/experiments/ofax_timing_run.sh              # 串行 + 4 子域两档
-RUN_NPROCS=4 bash scripts/experiments/ofax_timing_run.sh /home/yzs/dev/benchmarks/v2606/UP 800
+RUN_NPROCS=4 bash scripts/experiments/ofax_timing_run.sh /home/yzs/dev/benchmarks/OF8/UP 800
 # 产出 _tmp/ofax_timing/<stamp>/timing_full.csv，把其中两行抄回 §2.3 即可闭合缺口 1、2。
 ```
 

@@ -19,7 +19,7 @@
 `develop`（本地）与 `origin/develop` **有**共同祖先 —— `dd839d39`（ 01:37），
 但两侧各有自己的提交：本地领先 11 条，远端领先 17 条。**纯落后不成立 ⇒ 必须合并，不能快进。**
 
-- 本地领先 11 条（`origin/develop..dcd0561c`）：`dcd0561c` OF-v2606 数据集、`ab8dba1e` audit 清理、
+- 本地领先 11 条（`origin/develop..dcd0561c`）：`dcd0561c` OF-OF8 数据集、`ab8dba1e` audit 清理、
   `1384df92` 替换 ofax 数据、`f76fde0a` 合并点，以及 `9597d82c`…`b5300816` 的 src 重构一组。
 - 远端领先 17 条（`dd839d39..origin/develop`）：`9a0e7538` docs 索引、`7db32048`/`b4c69a1a` R13 依据与
   新格式审计、`6fb1df7b`/`ad859720` β 扫描脚本与 T 扫描腿、`94d3dcbf`/`9e2368ed` 推送前复核、
@@ -41,8 +41,8 @@
 | ⑤ 不丢对方记载 | `git diff --name-status origin/develop HEAD -- CONTRIBUTING.md docs/ internal_reports/` | **0 条删除**；差异全部是本地新增（`docs/design/src-restructure-.md`、`docs/audit/tools/*` 等 75 个文件 / +19036 行） |
 
 **冲突**：唯一一处 `docs/INDEX.md`（Audit Reports 表）。按**并集**解 —— 保留本地的
-`porousGasificationFoam_upstream_v2606_validation.md` +
-`porousGasificationFoam_v2606_six_temperature.md` 两行，同时保留远端的
+`porousGasificationFoam_upstream_OF8_validation.md` +
+`porousGasificationFoam_OF8_six_temperature.md` 两行，同时保留远端的
 `../internal_reports/format_audit.md` 一行。全树 `<<<<<<<`/`>>>>>>>` 计数 **0**。
 
 **R82 复核**：`compileall` 过；合并后两侧「两键都在」逐行核对（INDEX 表三行共存即为证据）。
@@ -207,5 +207,5 @@ $env:NUMEXPR_NUM_THREADS=1; $env:VECLIB_MAXIMUM_THREADS=1; $env:TI_CPU_MULTI_THR
 ```
 
 **输入**：`benchmarks/park3_ax/ofstrict/ax_T736_park3_ofstrict.yaml`（仓内，未跟踪）
-+ `data/reference/park_macro_tga_of_v2606/`（OF 参考，已跟踪）。
++ `data/reference/park_macro_tga_of8/`（OF 参考，已跟踪）。
 **输出**：`runs/benchmarks/park3_ax/ofstrict/`（**gitignored**，本地）。

@@ -3,7 +3,7 @@
 Role:
     Reads the two band legs (`runs/sampling_axT879_radband*`), overlays the two shell
     corners measured earlier (``eps ramp`` 107.2 s and the OpenFOAM-optical-depth
-    ``eps 0.2366`` 206.8 s), the Park experiment (Fig.3) and OpenFOAM v2606, and writes
+    ``eps 0.2366`` 206.8 s), the Park experiment (Fig.3) and OpenFOAM 8, and writes
     one figure + one readings file.  The point of the figure is the ordering: the band
     geometry buys ~75 s relative to the same blackbody flux on a thin shell, and it lands
     on the SLOW side of the experiment.
@@ -26,7 +26,7 @@ import numpy as np  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 RUNS = REPO / "runs"
-REF = REPO / "data/reference/park_macro_tga_of_v2606"
+REF = REPO / "data/reference/park_macro_tga_of8"
 FIGS = REPO / "tests/docs/experiments/figs"
 DATA = REPO / "tests/docs/experiments/data"
 
@@ -133,10 +133,10 @@ def main() -> int:
         ax_t.plot(d["t_ts"], d["ts"], color=colour, lw=1.7, label=f"LBM {label}")
     ax_m.plot(exp["t"], exp["m"], "o", ms=4.0, mfc="none", mec="#111111", mew=1.1,
               label="Park experiment (Fig. 3)")
-    ax_m.plot(of["t"], of["m"], "-.", color="#c0392b", lw=1.5, label="OpenFOAM ax v2606")
+    ax_m.plot(of["t"], of["m"], "-.", color="#c0392b", lw=1.5, label="OpenFOAM ax OF8")
     ax_t.plot(exp["t"], exp["T"], "o", ms=4.0, mfc="none", mec="#111111", mew=1.1,
               label="Park experiment (Fig. 3)")
-    ax_t.plot(of["t"], of["T"], "-.", color="#c0392b", lw=1.5, label="OpenFOAM ax v2606")
+    ax_t.plot(of["t"], of["T"], "-.", color="#c0392b", lw=1.5, label="OpenFOAM ax OF8")
     for ax in (ax_m, ax_t):
         ax.set_xlim(0, 520)
         ax.grid(alpha=0.25, lw=0.6)
@@ -167,7 +167,7 @@ def main() -> int:
     for label, t50, xend, tpk in rows:
         print(f"{label:46s} {t50:9.1f} {xend:10.2f} {tpk:12.1f}")
     print(f"{'Park experiment (Fig. 3)':46s} {139.9:9.1f} {82.90:10.2f} {862.6:12.1f}")
-    print(f"{'OpenFOAM ax v2606':46s} {128.5:9.1f} {80.77:10.2f} {865.1:12.1f}")
+    print(f"{'OpenFOAM ax OF8':46s} {128.5:9.1f} {80.77:10.2f} {865.1:12.1f}")
 
     if args.write:
         FIG2 = FIGS

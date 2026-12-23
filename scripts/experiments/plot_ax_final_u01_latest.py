@@ -3,7 +3,7 @@
 Role:
     Turns whatever legs of `benchmarks/park3_ax/final_u01_2026-10-22/` have
     finished into a single comparison against the Park experiment (Fig. 3) and
-    the upstream OpenFOAM v2606 ax run, so a partially finished scan can still be
+    the upstream OpenFOAM 8 ax run, so a partially finished scan can still be
     shown honestly (missing levels are dropped, not faked).
 Callers: operator (2026-10-22 "visualise the latest run").
 
@@ -28,7 +28,7 @@ import numpy as np  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 RUNS = REPO / "runs"
-REF = REPO / "data/reference/park_macro_tga_of_v2606"
+REF = REPO / "data/reference/park_macro_tga_of8"
 FIGS = REPO / "tests/docs/experiments/figs"
 DATA = REPO / "tests/docs/experiments/data"
 FIELDS = ("wood", "intermediate", "char")
@@ -112,7 +112,7 @@ def main() -> int:
 
     n = len(have)
     fig, axes = plt.subplots(n, 2, figsize=(13.0, 3.5 * n + 0.9), dpi=160, squeeze=False)
-    lines = ["final_u01 legs vs Park experiment and OpenFOAM v2606",
+    lines = ["final_u01 legs vs Park experiment and OpenFOAM 8",
              "LBM = darcy 6e10, NASA-7 gas cp, solid alpha = k/(cp*rhos_ref), eps 0.70->0.92, inlet 0.010 m/s",
              f"{'T [K]':>6}{'te50 [s]':>10}{'exp':>8}{'OF':>8}{'X_end %':>10}{'exp':>8}{'OF':>8}{'Ts_peak':>9}"]
 
@@ -132,7 +132,7 @@ def main() -> int:
         ax_m.plot(exp["t"], exp["m"], color="#000000", lw=2.2, marker="o", ms=4.0, mfc="none",
                   mew=1.3, markevery=6, zorder=6, label="Park experiment (Fig. 3)")
         ax_m.plot(of["t"], of["m"], color="#c0392b", lw=1.8, ls=(0, (7, 3)), zorder=5,
-                  label="OpenFOAM ax v2606")
+                  label="OpenFOAM ax OF8")
         ax_m.plot(d["t"], d["ys"], color="#1f5fa8", lw=2.2, zorder=7, label="LBM final_u01")
         ax_m.axhline(0.5, color="#999999", lw=0.9, ls="--")
         ax_m.set_xlabel("physical time (s)")
@@ -143,7 +143,7 @@ def main() -> int:
         ax_t.plot(exp["t"], exp["T"], color="#000000", lw=2.2, marker="o", ms=4.0, mfc="none",
                   mew=1.3, markevery=6, zorder=6, label="Park experiment (Fig. 3)")
         ax_t.plot(of["t"], of["T"], color="#c0392b", lw=1.8, ls=(0, (7, 3)), zorder=5,
-                  label="OpenFOAM ax v2606")
+                  label="OpenFOAM ax OF8")
         ax_t.plot(d["t"], d["ts"], color="#1f5fa8", lw=2.2, zorder=7, label="LBM solid centre")
         ax_t.plot(d["t"], d["tf"], color="#1f5fa8", lw=1.4, ls=(0, (4, 2)), alpha=0.85,
                   zorder=7, label="LBM gas centre")

@@ -26,7 +26,7 @@ This is **not** complete OF-model equivalence:
 4. Birth enthalpy is enabled, but full variable-mass energy accounting and OF `heatUpGas` phase routing are not proved identical.
 5. Geometry, inlet, and pressure-evolution closure remain unchanged to isolate input changes.
 
-Sources: `data/reference/of_case_macroTGA_879K/constant__chemistryProperties`, `data/reference/of_case_macroTGA_879K/constant__thermo.compressibleGas`, and source-bound equation excerpts in `tests/docs/experiments/of_v2606_macroTGA_parameter_map_2026-10-22.md`. An older raw-K recommendation conflicts with the initial effective-property mapping and is not treated as decisive proof.
+Sources: `data/reference/of_case_macroTGA_879K/constant__chemistryProperties`, `data/reference/of_case_macroTGA_879K/constant__thermo.compressibleGas`, and source-bound equation excerpts in `tests/docs/experiments/of8_macroTGA_parameter_map_2026-10-22.md`. An older raw-K recommendation conflicts with the initial effective-property mapping and is not treated as decisive proof.
 
 ## Six-temperature results
 

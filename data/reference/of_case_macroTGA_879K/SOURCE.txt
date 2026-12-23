@@ -3,6 +3,6 @@
 \*---------------------------------------------------------------------------*/
 /*
   Source: pjzuk/porousGasificationFoam @ a9da3e5ea848cdd614f17dab50f8702b46754dea
-  Case: tutorials/macroTGA_879K (OpenFOAM-v2606)
+  Case: tutorials/macroTGA_879K (OpenFOAM-8)
   Repository path separators are represented by "__" in filenames.
 */

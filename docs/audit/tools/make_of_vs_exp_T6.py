@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""OF (v2606 upstream) vs Park experiment for ALL SIX furnace levels.
+"""OF (OF8 upstream) vs Park experiment for ALL SIX furnace levels.
 
 Experiment temperature history comes from fig3/ (Park 2010 Fig.3, digitised from
 the vector PDF and validated against four independent records to within 0.5 K):
@@ -82,7 +82,7 @@ def main():
         ax.set_xlabel('time [s]'); ax.set_ylabel('T$_{centre}$ [K]')
         ax.set_xlim(0, 820); ax.grid(alpha=0.3)
         ax.legend(fontsize=6.8, loc='lower right')
-    fig.suptitle('pellet CENTRE temperature — OF (v2606 a9da3e5, ax) vs Park experiment (Fig.3 digitised)',
+    fig.suptitle('pellet CENTRE temperature — OF (OF8 a9da3e5, ax) vs Park experiment (Fig.3 digitised)',
                  fontsize=13)
     fig.tight_layout(rect=[0,0,1,0.955])
     fig.savefig(FIG/'fig_of_vs_exp_T_6panel.png', dpi=135, bbox_inches='tight')

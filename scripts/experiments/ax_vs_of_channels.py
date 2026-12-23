@@ -1,4 +1,4 @@
-"""Channel-by-channel ax vs OpenFOAM v2606 comparison for one furnace temperature.
+"""Channel-by-channel ax vs OpenFOAM 8 comparison for one furnace temperature.
 
 The question this answers: during the inert heat-up we agree with OpenFOAM, and
 after gas production starts we drift.  Which channel carries the drift?  This
@@ -27,7 +27,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
-REF = ROOT / "data" / "reference" / "park_macro_tga_of_v2606"
+REF = ROOT / "data" / "reference" / "park_macro_tga_of8"
 RUNS = ROOT / "runs"
 
 DX = 1.0e-3          # production grid pitch

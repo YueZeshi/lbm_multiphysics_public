@@ -1,6 +1,6 @@
 #!/bin/bash
-# status of the six macroTGA furnace runs (upstream v2606 build)
-B=/home/yzs/dev/benchmarks/v2606
+# status of the six macroTGA furnace runs (upstream OF8 build)
+B=/home/yzs/dev/benchmarks/OF8
 for d in UP T633 T688 T783 T831 T879; do
   D=$B/$d
   if [ ! -d "$D" ]; then echo "$d MISSING"; continue; fi

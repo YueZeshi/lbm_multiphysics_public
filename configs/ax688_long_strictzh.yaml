@@ -28,7 +28,7 @@ basic:
 #   - 简化说明: LBM 单一固体物性 (不能区分 wood/char1/char 的 k/cp), 取折中:
 #     k_s=0.20487, cp=1500, rho_s=630 -> thermalDiff=0.20487/(630*1500)=2.17e-7。
 #     本文件值 k_s=0.20487=0.6·0.341（把孔隙率折进固体导热，与 OF composedK 同值）。
-#     (2026-09-23 逐行读 porGasiFoam-v2606 源码更正) OF solidThermophysicalProperties 的
+#     (2026-09-23 逐行读 porGasiFoam-OF8 源码更正) OF solidThermophysicalProperties 的
 #     wood 实际用 K=0.341 / Cp=1800 / rho=1050（表观 630），char1/char K=0.156/Cp=1054；
 #     论文 Table 6 的 wood k=0.25/cp=2400 与算例字典不符，勿再按 2400 推算。
 #     ⇒ 固相 α_OF = 0.2046/(630·1800) = 1.807e-7（我们 2.17e-7 = +20 %）。

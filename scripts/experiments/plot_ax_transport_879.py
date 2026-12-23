@@ -2,7 +2,7 @@
 
 Role:
     Plot ``runs/sampling_*`` of the 879 K legs against the Park experiment
-    (Fig. 3) and the OpenFOAM-v2606 reference:
+    (Fig. 3) and the OpenFOAM-8 reference:
       * baseline            -> epsfit e0.54  (kinematic nu, DT 5e-3)
       * kinematic, DT 2.5e-3 -> isolates the TIME STEP
       * dynamic,   DT 2.5e-3 -> the corrected OF mu book (nu = mu/rho_g)
@@ -28,7 +28,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[2]
 FIG = ROOT / "tests" / "docs" / "experiments" / "figs" / "ax_T879_transport_2026-10-24"
 TXT = ROOT / "tests" / "docs" / "experiments" / "data" / "ax_T879_transport_2026-10-24.txt"
-REF = ROOT / "data" / "reference" / "park_macro_tga_of_v2606"
+REF = ROOT / "data" / "reference" / "park_macro_tga_of8"
 
 LEGS = [
     ("kinematic nu, DT 5e-3 (baseline)",
@@ -127,7 +127,7 @@ def main() -> int:
         lines.append((label, leg.name, te50(t, m), float(np.max(T)), float(t[np.argmax(T)]), float(m[-1])))
 
     axes[0].plot(exp_t, exp_m, "o-", color="black", ms=3.4, lw=1.4, label="Park experiment (Fig. 3)", zorder=6)
-    axes[0].plot(of_t, of_m, color="#ff7f0e", lw=2.2, ls=(0, (5, 2)), label="OpenFOAM v2606", zorder=5)
+    axes[0].plot(of_t, of_m, color="#ff7f0e", lw=2.2, ls=(0, (5, 2)), label="OpenFOAM 8", zorder=5)
     axes[0].axhline(0.5, color="0.7", lw=0.9, ls=":")
     axes[0].set_xlabel("time [s]")
     axes[0].set_ylabel("m / m0 [-]")
@@ -136,7 +136,7 @@ def main() -> int:
     axes[0].set_ylim(0.12, 1.04)
 
     axes[1].plot(exp_tt, exp_T, "o-", color="black", ms=3.4, lw=1.4, label="Park experiment (Fig. 3)", zorder=6)
-    axes[1].plot(of_tt, of_T, color="#ff7f0e", lw=2.2, ls=(0, (5, 2)), label="OpenFOAM v2606", zorder=5)
+    axes[1].plot(of_tt, of_T, color="#ff7f0e", lw=2.2, ls=(0, (5, 2)), label="OpenFOAM 8", zorder=5)
     axes[1].axhline(879.0, color="0.55", lw=0.9, ls="--")
     axes[1].annotate("wall 879 K", xy=(6, 879.0), xytext=(6, 856), fontsize=9, color="0.35")
     axes[1].set_xlabel("time [s]")
@@ -155,7 +155,7 @@ def main() -> int:
 
     texp = read_ref("exp_level879.csv", "m_over_m0")
     lines.append(("Park experiment", "exp_level879", te50(*texp), float(np.max(exp_T)), float(exp_tt[np.argmax(exp_T)]), float(exp_m[-1])))
-    lines.append(("OpenFOAM v2606", "of_ax_level879", te50(of_t, of_m), float(np.max(of_T)), float(of_tt[np.argmax(of_T)]), float(of_m[-1])))
+    lines.append(("OpenFOAM 8", "of_ax_level879", te50(of_t, of_m), float(np.max(of_T)), float(of_tt[np.argmax(of_T)]), float(of_m[-1])))
 
     with TXT.open("w", encoding="utf-8", newline="\n") as fh:
         fh.write("# 879 K transport book comparison (ax AB/BGK, DT 2.5e-3 unless noted)\n")

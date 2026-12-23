@@ -12,7 +12,7 @@ Role:
           ``tests/docs/experiments/data/ax_darcy_sens_879_carrier_<tag>.txt``
 
     The reference curves come from the corrected upstream dataset
-    ``data/reference/park_macro_tga_of_v2606`` (OpenFOAM-v2606 @ a9da3e5).
+    ``data/reference/park_macro_tga_of8`` (OpenFOAM-8 @ a9da3e5).
 Callers: none (command-line; writes the figure next to the report).
 
 Usage:
@@ -31,7 +31,7 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 RUNS = REPO / "runs"
-REF = REPO / "data/reference/park_macro_tga_of_v2606"
+REF = REPO / "data/reference/park_macro_tga_of8"
 OUT_FIG = REPO / "tests/docs/experiments/figs/ax_darcy_sens_879_curves_2026-10-22.png"
 
 LEGS = [
@@ -119,9 +119,9 @@ def main() -> int:
     of_ts = np.array([float(r["T_solid_center_K"]) for r in of])
     keep = of_t <= WINDOW + 1e-9
     ax_a.plot(of_t[keep], of_m[keep], color="#111111", lw=1.7, ls="-.",
-              label="OpenFOAM ax (v2606)")
+              label="OpenFOAM ax (OF8)")
     ax_b.plot(of_t[keep], of_ts[keep], color="#111111", lw=1.7, ls="-.",
-              label="OpenFOAM ax (v2606)")
+              label="OpenFOAM ax (OF8)")
 
     exp = read_csv(REF / "exp_level879.csv")
     exp_t, exp_m, exp_tc = [], [], []

@@ -271,7 +271,7 @@ C7/C7b 仍缺 3D 0.80 mm 一条腿（`T783_park6_3d_probe150s_judge_dx0p80_fv.ya
 
 ### 8.6 C7/C7b 暂停（2026-11-24 04:0x，写于判别实验之前）
 
-审计 §5.97 把 park6 与同源参考（`data/reference/park_macro_tga_of_v2606/`，同一个 R = 12.7 mm、
+审计 §5.97 把 park6 与同源参考（`data/reference/park_macro_tga_of8/`，同一个 R = 12.7 mm、
 同一组 h = 2.0 / SAV = 1e5 / borderAs 180 / borderL 1.5 mm 的 Park macro-TGA 制样）摆在一起后，
 t ≤ 20 s（化学未起跳）的表面温度是 **330/350/377 K 对参考 390/448/529 K**：两侧的**热输入**就差 3.4 倍，
 而这条差与算子口径无关（两条 3D 腿在 t ≤ 20 s 几乎同值）。
@@ -4957,7 +4957,7 @@ args 应回到物理值 passes=1（gain = 1−e^(−0.27) = 0.2366）。
 #### 8.77.1 事实
 
 审计 §5.208 用新工具 `scripts/experiments/ref_cross_format.py` 量了参考自己两种格式的落差
-（of3d = porousGasificationFoam @ OF8 官方 deb、18132 格；ofax = pjzuk fork @ a9da3e5 构建于 ESI v2606、
+（of3d = porousGasificationFoam @ OF8 官方 deb、18132 格；ofax = pjzuk fork @ a9da3e5 构建于 ESI OF8、
 4180 格楔形扇区）：
 
 | 量 | 783 K | 879 K |

@@ -3,7 +3,7 @@
 Role:
     Per-temperature visual check for runs/sampling_axT{T}_final_u01: solid mass
     fraction (wood + intermediate + char) and centre temperature, overlaid with
-    Park 2010 Fig.3 (digitised) and OpenFOAM v2606 (upstream a9da3e5).
+    Park 2010 Fig.3 (digitised) and OpenFOAM 8 (upstream a9da3e5).
 Callers: the operator after each leg; scripts/experiments/ax_final_u01_watch.py.
 
 Usage:
@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
-REF = REPO / "data/reference/park_macro_tga_of_v2606"
+REF = REPO / "data/reference/park_macro_tga_of8"
 FIGS = REPO / "tests/docs/experiments/figs"
 DATA = REPO / "tests/docs/experiments/data"
 
@@ -113,7 +113,7 @@ def main() -> int:
     ax_m.plot(exp["t"], exp["m"], color="#000000", lw=2.4, marker="o", ms=4.2, mfc="none",
               mew=1.4, markevery=6, zorder=8, label="Park experiment (Fig. 3)")
     ax_m.plot(of["t"], of["m"], color="#c0392b", lw=2.0, ls=(0, (7, 3)), zorder=7,
-              label="OpenFOAM ax v2606")
+              label="OpenFOAM ax OF8")
     ax_m.plot(t, ys, color="#1f5fa8", lw=2.0, zorder=6,
               label=("LBM final (6e10, NASA-7 cp, derived alpha, "
                      + ("eps 0.6 constant)" if suffix else "eps 0.70->0.92 ramp)")))
@@ -125,7 +125,7 @@ def main() -> int:
     ax_t.plot(exp["t"], exp["T"], color="#000000", lw=2.4, marker="o", ms=4.2, mfc="none",
               mew=1.4, markevery=6, zorder=8, label="Park experiment (Fig. 3)")
     ax_t.plot(of["t"], of["T"], color="#c0392b", lw=2.0, ls=(0, (7, 3)), zorder=7,
-              label="OpenFOAM ax v2606")
+              label="OpenFOAM ax OF8")
     ax_t.plot(ts["t (s)"], ts[ts_col], color="#1f5fa8", lw=2.0, zorder=6,
               label="LBM solid centre")
     ax_t.plot(tf["t (s)"], tf[tf_col], color="#4a90d9", lw=1.4, ls="--", zorder=5,
@@ -140,7 +140,7 @@ def main() -> int:
         ax.legend(frameon=False, fontsize=8.0, loc="best")
 
     fig.suptitle(
-        f"{level} K  Park 25.4 mm wood sphere  —  LBM final family vs experiment and OpenFOAM v2606\n"
+        f"{level} K  Park 25.4 mm wood sphere  —  LBM final family vs experiment and OpenFOAM 8\n"
         f"te50:  LBM {t50:.1f} s   |   experiment {t50_exp:.1f} s   |   OpenFOAM {t50_of:.1f} s"
         f"      centre peak:  solid {ts_peak:.1f} K, gas {tf_peak:.1f} K",
         fontsize=9.6,

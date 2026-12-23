@@ -1,11 +1,11 @@
-# porousGasificationFoam @ OpenFOAM-v2606 — OF × 实验 整理数据集
+# porousGasificationFoam @ OpenFOAM-8 — OF × 实验 整理数据集
 
-本目录把 **上游原版 `porousGasificationFoam`（`pjzuk/porousGasificationFoam` @ `a9da3e5`，OpenFOAM-v2606）**
+本目录把 **上游原版 `porousGasificationFoam`（`pjzuk/porousGasificationFoam` @ `a9da3e5`，OpenFOAM-8）**
 的六炉温运行结果，与 **Park macro-TGA 实验**（失重 + 中心/表面温度）整理成可直接对比的表。
 
 - **求解器实跑**： 03:53–07:27（六温度并行，均 `t = 0 → 800 s`）
 - **生成脚本**：`docs/audit/tools/build_dataset.py`（可重跑，无手抄）
-- **上游报告**：`docs/audit/porousGasificationFoam_v2606_six_temperature.md`
+- **上游报告**：`docs/audit/porousGasificationFoam_OF8_six_temperature.md`
 - **本目录取代**：`data/reference/park_macro_tga/*/ofax/`（ 带 R1/R2 回归的旧构建）
 
 ---

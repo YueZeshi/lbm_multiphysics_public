@@ -2,8 +2,8 @@
 # Timestamp audit: every number in the report must come from 2026-10-20/21/22 runs
 echo "NOW: $(date '+%F %T %Z')"
 echo
-echo "=== A. upstream v2606 six runs: log + newest/oldest time dir ==="
-B=/home/yzs/dev/benchmarks/v2606
+echo "=== A. upstream OF8 six runs: log + newest/oldest time dir ==="
+B=/home/yzs/dev/benchmarks/OF8
 for d in UP T633 T688 T783 T831 T879; do
   D=$B/$d
   echo "--- $d"
@@ -35,7 +35,7 @@ O=/home/yzs/dev/benchmarks/of8/macroTGA_736K-ax
 [ -d $O ] && echo "  case dir      : $(stat -c %y $O | cut -c1-19)" &&   echo "  log.porousGasificationFoam: $(stat -c %y $O/log.porousGasificationFoam | cut -c1-19)" &&   echo "  first/last time dir: $(ls -d $O/[0-9]* | sort -g | head -1) $(stat -c %y $(ls -d $O/[0-9]* | sort -g | head -1) | cut -c1-19)" &&   echo "                        $(ls -d $O/[0-9]* | sort -g | tail -1) $(stat -c %y $(ls -d $O/[0-9]* | sort -g | tail -1) | cut -c1-19)"
 echo
 echo "=== E. solver binary + libs actually linked ==="
-L=/home/yzs/OpenFOAM/yzs-v2606/platforms/linux64GccDPInt32Opt
+L=/home/yzs/OpenFOAM/yzs-OF8/platforms/linux64GccDPInt32Opt
 echo "  $(stat -c %y $L/bin/porousGasificationFoam | cut -c1-19)  bin/porousGasificationFoam"
 for f in $L/lib/*.so; do echo "  $(stat -c %y $f | cut -c1-19)  lib/$(basename $f)"; done
 echo

@@ -310,7 +310,7 @@ Canary before launch (`_tmp/derived_ab_canary.py`, 1000 steps): `TS_diff_model=D
 
 2. **`_io.py::set_solid_k_species`** attributed this repo's porous-folded convention to
    OF's own dictionary: "porousGasificationFoam's values are wood 0.2046 = 0.341*(1-eps)
-   and char1/char 0.0936 = 0.156*(1-eps)". The line-by-line read of porGasiFoam-v2606
+   and char1/char 0.0936 = 0.156*(1-eps)". The line-by-line read of porGasiFoam-OF8
    recorded in `configs/ax688_long_solidK.yaml`'s header  says OF's
    `solidThermophysicalProperties` is wood K=0.341 / Cp=1800 / rho=1050 with the
    (1-eps) applied separately in `volPyrolysis::solveEnergy`. The two keys in fact use

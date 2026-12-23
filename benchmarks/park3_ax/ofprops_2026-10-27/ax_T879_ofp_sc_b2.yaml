@@ -7,7 +7,7 @@
 # 几何 r 53 mm × z 300 mm，球心 z=0.150（OF hf/2）、R=12.7 mm；DX 1e-3、DT 2.5e-3
 # （DT 5e-3 时 tau→2.10 会崩，见 viscosity 注释）。
 #
-# 物性 ↔ 孔隙率耦合口径（2026-10-27 用 OF a9da3e5 / v2606 源码复核）：
+# 物性 ↔ 孔隙率耦合口径（2026-10-27 用 OF a9da3e5 / OF8 源码复核）：
 #   气相  alpha_g = kappa/(phi*rho*cp)，体积热容 = rho*cp*phi        (EEqn.H)
 #   固相  alpha_s = K_/(rho_int*Cp) 本征常数，体积热容 = rho*Cp*(1-phi)
 #         (volPyrolysis.C:163-228：composedK=K_(1-phi)、rhoCp=rhoCp(1-phi) 相消)

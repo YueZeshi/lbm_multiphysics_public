@@ -15,7 +15,7 @@ import ofstat
 
 CASES = [(633, 'T633'), (688, 'T688'), (736, 'UP'),
          (783, 'T783'), (831, 'T831'), (879, 'T879')]
-BASE = '/home/yzs/dev/benchmarks/v2606/'
+BASE = '/home/yzs/dev/benchmarks/OF8/'
 REF = '/mnt/d/YZS/lbm_multiphysics/data/reference/park_macro_tga/'
 DAT = '/mnt/d/YZS/lbm_multiphysics/docs/audit/data/'
 RHOS = 1050.0
@@ -86,7 +86,7 @@ def main():
             f.write('# m0 = %.6e kg (geometric initial solid mass: 1050 * sum(1-eps0)*V over pellet cells; '
                     'temperature-independent)\n' % m0)
             f.write('# REGENERATED 2026-10-22 from upstream pjzuk/porousGasificationFoam @ a9da3e5 '
-                    'on OpenFOAM-v2606 (run 2026-10-21). Old 2026-09 build superseded.\n')
+                    'on OpenFOAM-8 (run 2026-10-21). Old 2026-09 build superseded.\n')
             for r in rows:
                 f.write('%g,%.6e,%.6e,%.6e,%.6e,%.6f,%.6f,%.6f,%.6f,%.6f,%.3f\n' % (
                     r['t'], r['m_tot'], r['m_w'], r['m_c1'], r['m_ch'],
@@ -120,10 +120,10 @@ def main():
         meta = {
             "source": "ofax",
             "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) "
-                      "built against OpenFOAM-v2606",
+                      "built against OpenFOAM-8",
             "solver_provenance": {
                 "upstream_commit": "a9da3e5",
-                "openfoam": "v2606 (ESI)",
+                "openfoam": "OF8 (ESI)",
                 "binary_built_utc": "2026-10-21T03:57:04+08:00",
                 "run_completed_utc": "2026-10-21",
                 "supersedes": "2026-09-22 build with Srho-cache (R1) and RRg(i) (R2) regressions"

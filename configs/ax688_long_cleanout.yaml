@@ -34,7 +34,7 @@ basic:
 #     求解器自 2026-09-22 支持 MIXTURE（cp=ΣYk·cpk，solid_capacity_model 单一定义，
 #     输运/反应热共用）；plic 忠实腿族实测 mixture te 略好 5% 但 T_eff 不利
 #     （§18.2/§22），故本家族钉单值 OF-wood α 为基准定义。
-#     (2026-09-23 逐行读 porGasiFoam-v2606 源码更正) OF solidThermophysicalProperties 的
+#     (2026-09-23 逐行读 porGasiFoam-OF8 源码更正) OF solidThermophysicalProperties 的
 #     wood 实际用 K=0.341 / Cp=1800 / rho=1050（表观 630），char1/char K=0.156/Cp=1054；
 #     论文 Table 6 的 wood k=0.25/cp=2400 与算例字典不符，勿再按 2400 推算。
 #   - 质量源：2026-09-28 起 drho_cap 已整体删除（用户裁决：不物理，永不恢复，

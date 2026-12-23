@@ -198,7 +198,7 @@ def main(argv=None) -> int:
     print(f"A/B 黏度模型：constant -> Sutherland   炉温 {args.level} K")
     print("目标 = Park 实验；OpenFOAM 只是参考（不是验收标准）")
     print("OF 参考数据口径（2026-10-22 更新）：")
-    print("  ofax  = 上游 pjzuk/porousGasificationFoam @ a9da3e5 / OpenFOAM-v2606 六温度重跑"
+    print("  ofax  = 上游 pjzuk/porousGasificationFoam @ a9da3e5 / OpenFOAM-8 六温度重跑"
           "（0→800 s 统一，替代 2026-09 构建的两个回归）")
     print("  of3d  = 仍是 2026-09 旧构建 ⇒ 陈旧；数据集 README 明令 of3d 不得与 ofax 同表比较")
     print("  ofax m0 = 4.451175e-05 kg（几何初始固相质量）⇒ 只有归一量 m/m0 可比，绝对 kg 不可比")
@@ -249,7 +249,7 @@ def main(argv=None) -> int:
           f"{fmt(runs['new']['X_end'], 16, 3)}"
           f"{fmt(None if runs['base']['X_end'] is None else runs['new']['X_end'] - runs['base']['X_end'], 10, 3)}"
           f"{'':>10}{fmt(x_of[0], 10, 3)}{fmt(x_of[1], 10, 3)}{fmt(x_of[2], 10, 3)}"
-          f"   ← of3d(旧)/ofax(v2606)/exp")
+          f"   ← of3d(旧)/ofax(OF8)/exp")
 
     # ---- 同刻轨迹对比
     print("-" * 100)
@@ -276,7 +276,7 @@ def main(argv=None) -> int:
 
     # ---- 峰值
     print("-" * 100)
-    print(f"{'峰值':<22}{'base K @ s':>20}{'new K @ s':>20}{'ΔK':>10}   OF 峰值 (of3d 旧 / ofax v2606)")
+    print(f"{'峰值':<22}{'base K @ s':>20}{'new K @ s':>20}{'ΔK':>10}   OF 峰值 (of3d 旧 / ofax OF8)")
     for label, key in (("TS_center", "TS_center"), ("TS_surface", "TS_surface"),
                        ("TF_center", "TF_center"), ("TF_surface", "TF_surface")):
         cells = []

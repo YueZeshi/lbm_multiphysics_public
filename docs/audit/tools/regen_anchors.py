@@ -4,7 +4,7 @@
 Reuses the EXACT criteria of scripts/cases/import_park_macro_tga_benchmark.py
 (crossing = linear-interpolated first crossing; peak = max) so the numbers stay
 comparable with the LBM-side analysis scripts.  Only the ofax source changes:
-it now reads the 2026-10-21 upstream-v2606 runs.
+it now reads the 2026-10-21 upstream-OF8 runs.
 
 of3d rows are KEPT AS-IS (2026-09 build) but tagged in the README; see report §8.
 
@@ -36,7 +36,7 @@ ANCHOR_HEADER = [
     "# te_char_090: m_char/m0 达终值 90 %（analyze_park_open te_90 口径）",
     "# *_peak_*   : 全分辨率温度探针（of3d/ofax）或 Park 温度曲线（experiment）的极大值与时刻",
     "# ofax 的广延量（kg）已乘 360/3 = 120 还原完整轴对称体；本表全是归一量与温度，与该缩放无关",
-    "# 2026-10-22: ofax 行由上游原版 a9da3e5 / OpenFOAM-v2606 重跑（endTime 统一 800 s）替换；of3d 行仍是 2026-09 旧构建，见 README 横幅",
+    "# 2026-10-22: ofax 行由上游原版 a9da3e5 / OpenFOAM-8 重跑（endTime 统一 800 s）替换；of3d 行仍是 2026-09 旧构建，见 README 横幅",
     "# 2026-11-01: experiment 行补回 Park 温度曲线峰列（上一步重算漏写；688K 中心峰 722 K @ 720 s 见 README「已知特征」）",
 ]
 
