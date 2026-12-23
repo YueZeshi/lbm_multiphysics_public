@@ -1,0 +1,643 @@
+T_furnace_K,source,metric,value,unit,notes
+633,exp_mass,conversion_at_300s,9.65,pct,
+633,exp_mass,conversion_end_pct,67.9,pct,experiment mass-drop table ends at t=1000 s (m/m0=0.321); not a common-time comparison across levels
+633,exp_mass,m_over_m0_end,0.321,1,t=1000 s
+633,exp_mass,n_rows,26,1,
+633,exp_mass,t_end_s,1000,s,n_rows=26
+633,exp_mass,te_Ys_025,,s,not reached by experiment t_end=1000 s (m/m0_end=0.321)
+633,exp_mass,te_Ys_050,570.4,s,
+633,exp_mass,te_Ys_075,404.057971,s,
+633,exp_mass,te_Ys_090,303.255814,s,
+633,ofax,T_center_at_250s,525.1653,K,
+633,ofax,T_center_at_300s,555.3144,K,
+633,ofax,T_center_at_400s,586.7652,K,
+633,ofax,T_center_at_600s,599.8463,K,
+633,ofax,T_center_end_K,630.1868,K,platform value since t=957 s (frozen probe tail)
+633,ofax,T_center_peak_K,629.9188,K,solid centre probe; peak evaluated on t<957 s (probe tail frozen from there)
+633,ofax,T_center_peak_t_s,956,s,solid centre probe; peak evaluated on t<957 s (probe tail frozen from there)
+633,ofax,T_surface_at_250s,578.2781,K,
+633,ofax,T_surface_at_300s,594.3561,K,
+633,ofax,T_surface_at_400s,611.8757,K,
+633,ofax,T_surface_at_600s,625.3659,K,
+633,ofax,T_surface_end_K,634.2536,K,platform value since t=957 s (frozen probe tail)
+633,ofax,T_surface_peak_K,634.2281,K,solid surface probe; peak evaluated on t<957 s (probe tail frozen from there)
+633,ofax,T_surface_peak_t_s,956,s,solid surface probe; peak evaluated on t<957 s (probe tail frozen from there)
+633,ofax,Tgas_center_at_250s,530.3423,K,
+633,ofax,Tgas_center_at_300s,559.1934,K,
+633,ofax,Tgas_center_at_400s,588.7288,K,
+633,ofax,Tgas_center_at_600s,601.2354,K,
+633,ofax,Tgas_center_end_K,630.8537,K,platform value since t=1498 s (frozen probe tail)
+633,ofax,Tgas_center_peak_K,630.8817,K,gas centre probe; peak evaluated on t<1498 s (probe tail frozen from there)
+633,ofax,Tgas_center_peak_t_s,957,s,gas centre probe; peak evaluated on t<1498 s (probe tail frozen from there)
+633,ofax,Ts_avg_end_K,634.313,K,t=1500 s
+633,ofax,char1_frac_end,0.125812,1,t=1500 s
+633,ofax,char_frac_end,0.181267,1,t=1500 s
+633,ofax,char_mass_end_kg,0.0009682227,kg,t=1500 s
+633,ofax,conversion_at_300s,9.3502,pct,
+633,ofax,conversion_end_pct,69.292,pct,OF endTime t=1500 s
+633,ofax,gas_plus_tar_frac_end,0.69292,1,
+633,ofax,m0_kg,0.00534141,kg,"OF initial biomass mass, m_total_kg[0]"
+633,ofax,probe_plateau_start_s,957,s,solid center frozen from t=957 s; solid surface frozen from t=957 s; gas center frozen from t=1498 s
+633,ofax,t_end_s,1500,s,n_rows=300
+633,ofax,te_Ys_025,,s,not reached by t_end=1500 s
+633,ofax,te_Ys_050,582.7877095,s,
+633,ofax,te_Ys_075,394.8835669,s,
+633,ofax,te_Ys_090,304.8674157,s,
+633,ofax,te_char_090,1351.725854,s,t where m_char/m0 first reaches 0.90 * char_frac_end (0.16314); char_frac_end=0.181267
+633,ofax,te_wood_0001,996.4285714,s,
+633,ofax,te_wood_001,846.9169096,s,
+633,ofax,te_wood_010,646.9146428,s,
+633,ofax,te_wood_050,417.0027811,s,
+633,ofax,y_solid_end,0.30708,1,t=1500 s
+633,of3d,T_center_at_250s,512.9418,K,
+633,of3d,T_center_at_300s,545.4132,K,
+633,of3d,T_center_at_400s,582.2056,K,
+633,of3d,T_center_at_600s,600.0961,K,
+633,of3d,T_center_end_K,621.9956,K,platform value since t=835 s (frozen probe tail)
+633,of3d,T_center_peak_K,621.9255,K,solid centre probe; peak evaluated on t<835 s (probe tail frozen from there)
+633,of3d,T_center_peak_t_s,834,s,solid centre probe; peak evaluated on t<835 s (probe tail frozen from there)
+633,of3d,T_surface_at_250s,583.0766,K,
+633,of3d,T_surface_at_300s,597.379,K,
+633,of3d,T_surface_at_400s,613.9049,K,
+633,of3d,T_surface_at_600s,627.9123,K,
+633,of3d,T_surface_end_K,633.8379,K,platform value since t=835 s (frozen probe tail)
+633,of3d,T_surface_peak_K,633.8302,K,solid surface probe; peak evaluated on t<835 s (probe tail frozen from there)
+633,of3d,T_surface_peak_t_s,834,s,solid surface probe; peak evaluated on t<835 s (probe tail frozen from there)
+633,of3d,Tgas_center_at_250s,518.3499,K,
+633,of3d,Tgas_center_at_300s,549.6973,K,
+633,of3d,Tgas_center_at_400s,584.4626,K,
+633,of3d,Tgas_center_at_600s,601.5466,K,
+633,of3d,Tgas_center_end_K,623.0898,K,
+633,of3d,Tgas_center_peak_K,623.1721,K,gas centre probe
+633,of3d,Tgas_center_peak_t_s,835,s,gas centre probe
+633,of3d,Ts_avg_end_K,631.689,K,t=1500 s
+633,of3d,char1_frac_end,0.140078,1,t=1500 s
+633,of3d,char_frac_end,0.17229,1,t=1500 s
+633,of3d,char_mass_end_kg,0.0009348571,kg,t=1500 s
+633,of3d,conversion_at_300s,5.474,pct,
+633,of3d,conversion_end_pct,68.763,pct,OF endTime t=1500 s
+633,of3d,gas_plus_tar_frac_end,0.68763,1,
+633,of3d,m0_kg,0.00542606,kg,"OF initial biomass mass, m_total_kg[0]"
+633,of3d,probe_plateau_start_s,835,s,solid center frozen from t=835 s; solid surface frozen from t=835 s
+633,of3d,t_end_s,1500,s,n_rows=300
+633,of3d,te_Ys_025,,s,not reached by t_end=1500 s
+633,of3d,te_Ys_050,603.1475054,s,
+633,of3d,te_Ys_075,422.6791461,s,
+633,of3d,te_Ys_090,336.3248801,s,
+633,of3d,te_char_090,1353.078125,s,t where m_char/m0 first reaches 0.90 * char_frac_end (0.155061); char_frac_end=0.17229
+633,of3d,te_wood_0001,1015.142857,s,
+633,of3d,te_wood_001,858.4993447,s,
+633,of3d,te_wood_010,662.5043384,s,
+633,of3d,te_wood_050,442.9734309,s,
+633,of3d,y_solid_end,0.31237,1,t=1500 s
+633,fig3_center,T_center_at_250s,483.3921262,K,
+633,fig3_center,T_center_at_300s,514.1862718,K,
+633,fig3_center,T_center_at_400s,569.5279492,K,
+633,fig3_center,T_center_at_600s,618.084,K,
+633,fig3_center,T_center_peak_K,636.925,K,"digitised Park 2010 Fig. 3; fig3 curve is the Park 2010 furnace-638 K run (README), not a 633 K run"
+633,fig3_center,T_center_peak_t_s,960.04,s,"digitised Fig. 3; fig3 curve is the Park 2010 furnace-638 K run (README), not a 633 K run"
+633,fig3_center,n_rows,999,1,"2 duplicated chunk-boundary timestamps dropped (max |dT| between duplicates 0.00 K, first sample kept)"
+633,fig3_center,t_end_s,1198.98,s,"n_rows=999; digitised curve length; fig3 curve is the Park 2010 furnace-638 K run (README), not a 633 K run"
+633,fig3_surface,T_surface_at_250s,584.7075825,K,
+633,fig3_surface,T_surface_at_300s,595.5003883,K,
+633,fig3_surface,T_surface_at_400s,611.0022881,K,
+633,fig3_surface,T_surface_at_600s,616.364875,K,
+633,fig3_surface,T_surface_peak_K,621.461,K,"digitised Park 2010 Fig. 3; fig3 curve is the Park 2010 furnace-638 K run (README), not a 633 K run"
+633,fig3_surface,T_surface_peak_t_s,956.05,s,"digitised Fig. 3; fig3 curve is the Park 2010 furnace-638 K run (README), not a 633 K run"
+633,fig3_surface,n_rows,1199,1,"1 duplicated chunk-boundary timestamps dropped (max |dT| between duplicates 0.00 K, first sample kept)"
+633,fig3_surface,t_end_s,1198.99,s,"n_rows=1199; digitised curve length; fig3 curve is the Park 2010 furnace-638 K run (README), not a 633 K run"
+688,exp_mass,conversion_at_300s,33.7,pct,
+688,exp_mass,conversion_end_pct,75.8,pct,experiment mass-drop table ends at t=1000 s (m/m0=0.242); not a common-time comparison across levels
+688,exp_mass,m_over_m0_end,0.242,1,t=1000 s
+688,exp_mass,n_rows,26,1,
+688,exp_mass,t_end_s,1000,s,n_rows=26
+688,exp_mass,te_Ys_025,773.3333333,s,
+688,exp_mass,te_Ys_050,366.2650602,s,
+688,exp_mass,te_Ys_075,266.6666667,s,
+688,exp_mass,te_Ys_090,192.9411765,s,
+688,ofax,T_center_at_250s,576.7629,K,
+688,ofax,T_center_at_300s,599.6637,K,
+688,ofax,T_center_at_400s,628.8211,K,
+688,ofax,T_center_at_600s,702.3826,K,"platform value since t=546 s (frozen probe tail, not new data)"
+688,ofax,T_center_end_K,702.3826,K,platform value since t=546 s (frozen probe tail)
+688,ofax,T_center_peak_K,993.9463,K,solid centre probe; peak evaluated on t<546 s (probe tail frozen from there)
+688,ofax,T_center_peak_t_s,447,s,solid centre probe; peak evaluated on t<546 s (probe tail frozen from there)
+688,ofax,T_surface_at_250s,644.0887,K,
+688,ofax,T_surface_at_300s,670.5603,K,
+688,ofax,T_surface_at_400s,691.9222,K,
+688,ofax,T_surface_at_600s,688.7145,K,"platform value since t=546 s (frozen probe tail, not new data)"
+688,ofax,T_surface_end_K,688.7145,K,platform value since t=546 s (frozen probe tail)
+688,ofax,T_surface_peak_K,700.8465,K,solid surface probe; peak evaluated on t<546 s (probe tail frozen from there)
+688,ofax,T_surface_peak_t_s,446,s,solid surface probe; peak evaluated on t<546 s (probe tail frozen from there)
+688,ofax,Tgas_center_at_250s,582.3793,K,
+688,ofax,Tgas_center_at_300s,603.4841,K,
+688,ofax,Tgas_center_at_400s,633.688,K,
+688,ofax,Tgas_center_at_600s,701.4541,K,"platform value since t=546 s (frozen probe tail, not new data)"
+688,ofax,Tgas_center_end_K,701.4541,K,platform value since t=546 s (frozen probe tail)
+688,ofax,Tgas_center_peak_K,911.8688,K,gas centre probe; peak evaluated on t<546 s (probe tail frozen from there)
+688,ofax,Tgas_center_peak_t_s,447,s,gas centre probe; peak evaluated on t<546 s (probe tail frozen from there)
+688,ofax,Ts_avg_end_K,692.87,K,t=1200 s
+688,ofax,char1_frac_end,0,1,t=1200 s
+688,ofax,char_frac_end,0.230092,1,t=1200 s
+688,ofax,char_mass_end_kg,0.001229018,kg,t=1200 s
+688,ofax,conversion_at_300s,47.0456,pct,
+688,ofax,conversion_end_pct,76.9908,pct,OF endTime t=1200 s
+688,ofax,gas_plus_tar_frac_end,0.769908,1,
+688,ofax,m0_kg,0.00534141,kg,"OF initial biomass mass, m_total_kg[0]"
+688,ofax,probe_plateau_start_s,546,s,solid center frozen from t=546 s; solid surface frozen from t=546 s; gas center frozen from t=546 s
+688,ofax,t_end_s,1200,s,n_rows=240
+688,ofax,te_Ys_025,441.7392632,s,
+688,ofax,te_Ys_050,310.6666667,s,
+688,ofax,te_Ys_075,230.3113226,s,
+688,ofax,te_Ys_090,171.4932174,s,
+688,ofax,te_char_090,443.8950818,s,t where m_char/m0 first reaches 0.90 * char_frac_end (0.207083); char_frac_end=0.230092
+688,ofax,te_wood_0001,442.5529341,s,
+688,ofax,te_wood_001,425.4839667,s,
+688,ofax,te_wood_010,361.6564274,s,
+688,ofax,te_wood_050,252.8870821,s,
+688,ofax,y_solid_end,0.230092,1,t=1200 s
+688,of3d,T_center_at_250s,568.7327,K,
+688,of3d,T_center_at_300s,595.6437,K,
+688,of3d,T_center_at_400s,625.966,K,
+688,of3d,T_center_at_600s,702.4358,K,"platform value since t=553 s (frozen probe tail, not new data)"
+688,of3d,T_center_end_K,702.4358,K,platform value since t=553 s (frozen probe tail)
+688,of3d,T_center_peak_K,948.2575,K,solid centre probe; peak evaluated on t<553 s (probe tail frozen from there)
+688,of3d,T_center_peak_t_s,457,s,solid centre probe; peak evaluated on t<553 s (probe tail frozen from there)
+688,of3d,T_surface_at_250s,654.0371,K,
+688,of3d,T_surface_at_300s,677.5421,K,
+688,of3d,T_surface_at_400s,690.2043,K,
+688,of3d,T_surface_at_600s,688.8335,K,"platform value since t=553 s (frozen probe tail, not new data)"
+688,of3d,T_surface_end_K,688.8335,K,platform value since t=553 s (frozen probe tail)
+688,of3d,T_surface_peak_K,697.0707,K,solid surface probe; peak evaluated on t<553 s (probe tail frozen from there)
+688,of3d,T_surface_peak_t_s,456,s,solid surface probe; peak evaluated on t<553 s (probe tail frozen from there)
+688,of3d,Tgas_center_at_250s,574.9404,K,
+688,of3d,Tgas_center_at_300s,599.9663,K,
+688,of3d,Tgas_center_at_400s,630.7188,K,
+688,of3d,Tgas_center_at_600s,701.4757,K,"platform value since t=553 s (frozen probe tail, not new data)"
+688,of3d,Tgas_center_end_K,701.4757,K,platform value since t=553 s (frozen probe tail)
+688,of3d,Tgas_center_peak_K,929.3687,K,gas centre probe; peak evaluated on t<553 s (probe tail frozen from there)
+688,of3d,Tgas_center_peak_t_s,456,s,gas centre probe; peak evaluated on t<553 s (probe tail frozen from there)
+688,of3d,Ts_avg_end_K,692.781,K,t=1200 s
+688,of3d,char1_frac_end,0,1,t=1200 s
+688,of3d,char_frac_end,0.230177,1,t=1200 s
+688,of3d,char_mass_end_kg,0.001248956,kg,t=1200 s
+688,of3d,conversion_at_300s,44.1097,pct,
+688,of3d,conversion_end_pct,76.9823,pct,OF endTime t=1200 s
+688,of3d,gas_plus_tar_frac_end,0.769823,1,
+688,of3d,m0_kg,0.00542606,kg,"OF initial biomass mass, m_total_kg[0]"
+688,of3d,probe_plateau_start_s,553,s,solid center frozen from t=553 s; solid surface frozen from t=553 s; gas center frozen from t=553 s
+688,of3d,t_end_s,1200,s,n_rows=240
+688,of3d,te_Ys_025,450.7486846,s,
+688,of3d,te_Ys_050,319.9837467,s,
+688,of3d,te_Ys_075,244.813937,s,
+688,of3d,te_Ys_090,199.5045567,s,
+688,of3d,te_char_090,453.3034638,s,t where m_char/m0 first reaches 0.90 * char_frac_end (0.207159); char_frac_end=0.230177
+688,of3d,te_wood_0001,451.5485075,s,
+688,of3d,te_wood_001,434.0193672,s,
+688,of3d,te_wood_010,369.6704281,s,
+688,of3d,te_wood_050,262.9169031,s,
+688,of3d,y_solid_end,0.230177,1,t=1200 s
+688,fig3_center,T_center_at_250s,523.938068,K,
+688,fig3_center,T_center_at_300s,565.1312816,K,
+688,fig3_center,T_center_at_400s,623.6608475,K,
+688,fig3_center,T_center_at_600s,669.5870769,K,
+688,fig3_center,T_center_peak_K,722.418,K,digitised Park 2010 Fig. 3
+688,fig3_center,T_center_peak_t_s,719.93,s,digitised Fig. 3
+688,fig3_center,n_rows,1118,1,"3 duplicated chunk-boundary timestamps dropped (max |dT| between duplicates 0.00 K, first sample kept)"
+688,fig3_center,t_end_s,1198.99,s,n_rows=1118; digitised curve length
+688,fig3_surface,T_surface_at_250s,644.9251262,K,
+688,fig3_surface,T_surface_at_300s,655.0432621,K,
+688,fig3_surface,T_surface_at_400s,664.4295593,K,
+688,fig3_surface,T_surface_at_600s,672.4841827,K,
+688,fig3_surface,T_surface_peak_K,678.831,K,digitised Park 2010 Fig. 3
+688,fig3_surface,T_surface_peak_t_s,726,s,digitised Fig. 3
+688,fig3_surface,n_rows,1198,1,"1 duplicated chunk-boundary timestamps dropped (max |dT| between duplicates 0.00 K, first sample kept)"
+688,fig3_surface,t_end_s,1198.99,s,n_rows=1198; digitised curve length
+736,exp_mass,conversion_at_300s,59.4,pct,
+736,exp_mass,conversion_end_pct,78.9,pct,experiment mass-drop table ends at t=600 s (m/m0=0.211); not a common-time comparison across levels
+736,exp_mass,m_over_m0_end,0.211,1,t=600 s
+736,exp_mass,n_rows,16,1,
+736,exp_mass,t_end_s,600,s,n_rows=16
+736,exp_mass,te_Ys_025,411.8518519,s,
+736,exp_mass,te_Ys_050,265.4545455,s,
+736,exp_mass,te_Ys_075,187.7966102,s,
+736,exp_mass,te_Ys_090,131.3684211,s,
+736,ofax,T_center_at_250s,607.8083,K,
+736,ofax,T_center_at_300s,633.5594,K,
+736,ofax,T_center_at_400s,749.8934,K,"platform value since t=384 s (frozen probe tail, not new data)"
+736,ofax,T_center_at_600s,749.8934,K,"platform value since t=384 s (frozen probe tail, not new data)"
+736,ofax,T_center_end_K,749.8934,K,platform value since t=384 s (frozen probe tail)
+736,ofax,T_center_peak_K,958.9138,K,solid centre probe; peak evaluated on t<384 s (probe tail frozen from there)
+736,ofax,T_center_peak_t_s,326,s,solid centre probe; peak evaluated on t<384 s (probe tail frozen from there)
+736,ofax,T_surface_at_250s,737.5042,K,
+736,ofax,T_surface_at_300s,736.1056,K,
+736,ofax,T_surface_at_400s,736.0002,K,"platform value since t=384 s (frozen probe tail, not new data)"
+736,ofax,T_surface_at_600s,736.0002,K,"platform value since t=384 s (frozen probe tail, not new data)"
+736,ofax,T_surface_end_K,736.0002,K,platform value since t=384 s (frozen probe tail)
+736,ofax,T_surface_peak_K,738.8118,K,solid surface probe; peak evaluated on t<384 s (probe tail frozen from there)
+736,ofax,T_surface_peak_t_s,326,s,solid surface probe; peak evaluated on t<384 s (probe tail frozen from there)
+736,ofax,Tgas_center_at_250s,613.9464,K,
+736,ofax,Tgas_center_at_300s,643.7771,K,
+736,ofax,Tgas_center_at_400s,748.8477,K,"platform value since t=384 s (frozen probe tail, not new data)"
+736,ofax,Tgas_center_at_600s,748.8477,K,"platform value since t=384 s (frozen probe tail, not new data)"
+736,ofax,Tgas_center_end_K,748.8477,K,platform value since t=384 s (frozen probe tail)
+736,ofax,Tgas_center_peak_K,886.1022,K,gas centre probe; peak evaluated on t<384 s (probe tail frozen from there)
+736,ofax,Tgas_center_peak_t_s,326,s,gas centre probe; peak evaluated on t<384 s (probe tail frozen from there)
+736,ofax,Ts_avg_end_K,740.303,K,t=800 s
+736,ofax,char1_frac_end,0,1,t=800 s
+736,ofax,char_frac_end,0.212768,1,t=800 s
+736,ofax,char_mass_end_kg,0.001136481,kg,t=800 s
+736,ofax,conversion_at_300s,73.5584,pct,
+736,ofax,conversion_end_pct,78.7232,pct,OF endTime t=800 s
+736,ofax,gas_plus_tar_frac_end,0.787232,1,
+736,ofax,m0_kg,0.00534141,kg,"OF initial biomass mass, m_total_kg[0]"
+736,ofax,probe_plateau_start_s,384,s,solid center frozen from t=384 s; solid surface frozen from t=384 s; gas center frozen from t=384 s
+736,ofax,t_end_s,800,s,n_rows=160
+736,ofax,te_Ys_025,306.152314,s,
+736,ofax,te_Ys_050,221.0582962,s,
+736,ofax,te_Ys_075,158.1174164,s,
+736,ofax,te_Ys_090,107.7769539,s,
+736,ofax,te_char_090,313.6215401,s,t where m_char/m0 first reaches 0.90 * char_frac_end (0.191491); char_frac_end=0.212768
+736,ofax,te_wood_0001,323.380969,s,
+736,ofax,te_wood_001,313.7425242,s,
+736,ofax,te_wood_010,270.7475694,s,
+736,ofax,te_wood_050,182.783324,s,
+736,ofax,y_solid_end,0.212768,1,t=800 s
+736,of3d,T_center_at_250s,606.334,K,
+736,of3d,T_center_at_300s,632.3386,K,
+736,of3d,T_center_at_400s,750.4875,K,"platform value since t=386 s (frozen probe tail, not new data)"
+736,of3d,T_center_at_600s,750.4875,K,"platform value since t=386 s (frozen probe tail, not new data)"
+736,of3d,T_center_end_K,750.4875,K,platform value since t=386 s (frozen probe tail)
+736,of3d,T_center_peak_K,948.9294,K,solid centre probe; peak evaluated on t<386 s (probe tail frozen from there)
+736,of3d,T_center_peak_t_s,331,s,solid centre probe; peak evaluated on t<386 s (probe tail frozen from there)
+736,of3d,T_surface_at_250s,731.8017,K,
+736,of3d,T_surface_at_300s,736.0541,K,
+736,of3d,T_surface_at_400s,736.2513,K,"platform value since t=386 s (frozen probe tail, not new data)"
+736,of3d,T_surface_at_600s,736.2513,K,"platform value since t=386 s (frozen probe tail, not new data)"
+736,of3d,T_surface_end_K,736.2513,K,platform value since t=386 s (frozen probe tail)
+736,of3d,T_surface_peak_K,737.502,K,solid surface probe; peak evaluated on t<386 s (probe tail frozen from there)
+736,of3d,T_surface_peak_t_s,331,s,solid surface probe; peak evaluated on t<386 s (probe tail frozen from there)
+736,of3d,Tgas_center_at_250s,613.0255,K,
+736,of3d,Tgas_center_at_300s,642.2259,K,
+736,of3d,Tgas_center_at_400s,749.3506,K,"platform value since t=386 s (frozen probe tail, not new data)"
+736,of3d,Tgas_center_at_600s,749.3506,K,"platform value since t=386 s (frozen probe tail, not new data)"
+736,of3d,Tgas_center_end_K,749.3506,K,platform value since t=386 s (frozen probe tail)
+736,of3d,Tgas_center_peak_K,900.478,K,gas centre probe; peak evaluated on t<386 s (probe tail frozen from there)
+736,of3d,Tgas_center_peak_t_s,331,s,gas centre probe; peak evaluated on t<386 s (probe tail frozen from there)
+736,of3d,Ts_avg_end_K,740.265,K,t=800 s
+736,of3d,char1_frac_end,0,1,t=800 s
+736,of3d,char_frac_end,0.212382,1,t=800 s
+736,of3d,char_mass_end_kg,0.001152395,kg,t=800 s
+736,of3d,conversion_at_300s,73.0113,pct,
+736,of3d,conversion_end_pct,78.7618,pct,OF endTime t=800 s
+736,of3d,gas_plus_tar_frac_end,0.787618,1,
+736,of3d,m0_kg,0.00542606,kg,"OF initial biomass mass, m_total_kg[0]"
+736,of3d,probe_plateau_start_s,386,s,solid center frozen from t=386 s; solid surface frozen from t=386 s; gas center frozen from t=386 s
+736,of3d,t_end_s,800,s,n_rows=160
+736,of3d,te_Ys_025,309.0026571,s,
+736,of3d,te_Ys_050,221.3203323,s,
+736,of3d,te_Ys_075,164.5826922,s,
+736,of3d,te_Ys_090,132.4371494,s,
+736,of3d,te_char_090,317.1100926,s,t where m_char/m0 first reaches 0.90 * char_frac_end (0.191144); char_frac_end=0.212382
+736,of3d,te_wood_0001,327.8773148,s,
+736,of3d,te_wood_001,317.3527956,s,
+736,of3d,te_wood_010,273.3370787,s,
+736,of3d,te_wood_050,185.331038,s,
+736,of3d,y_solid_end,0.212382,1,t=800 s
+736,fig3_center,T_center_at_250s,568.7794175,K,
+736,fig3_center,T_center_at_300s,632.7157087,K,
+736,fig3_center,T_center_at_400s,664.6005593,K,
+736,fig3_center,T_center_at_600s,732.7986923,K,
+736,fig3_center,T_center_peak_K,794.401,K,digitised Park 2010 Fig. 3
+736,fig3_center,T_center_peak_t_s,434.92,s,digitised Fig. 3
+736,fig3_center,n_rows,943,1,"2 duplicated chunk-boundary timestamps dropped (max |dT| between duplicates 0.00 K, first sample kept)"
+736,fig3_center,t_end_s,1107,s,n_rows=943; digitised curve length
+736,fig3_surface,T_surface_at_250s,694.6184175,K,
+736,fig3_surface,T_surface_at_300s,709.494,K,
+736,fig3_surface,T_surface_at_400s,723.0349661,K,
+736,fig3_surface,T_surface_at_600s,717.9251923,K,
+736,fig3_surface,T_surface_peak_K,729.939,K,digitised Park 2010 Fig. 3
+736,fig3_surface,T_surface_peak_t_s,464.98,s,digitised Fig. 3
+736,fig3_surface,n_rows,1106,1,"1 duplicated chunk-boundary timestamps dropped (max |dT| between duplicates 0.01 K, first sample kept)"
+736,fig3_surface,t_end_s,1107,s,n_rows=1106; digitised curve length
+783,exp_mass,conversion_at_300s,74.4,pct,
+783,exp_mass,conversion_end_pct,77.4,pct,experiment mass-drop table ends at t=320 s (m/m0=0.226); not a common-time comparison across levels
+783,exp_mass,m_over_m0_end,0.226,1,t=320 s
+783,exp_mass,n_rows,9,1,
+783,exp_mass,t_end_s,320,s,n_rows=9
+783,exp_mass,te_Ys_025,304,s,
+783,exp_mass,te_Ys_050,202.0779221,s,
+783,exp_mass,te_Ys_075,134.8965517,s,
+783,exp_mass,te_Ys_090,87.73109244,s,
+783,ofax,T_center_at_250s,641.4418,K,
+783,ofax,T_center_at_300s,814.7335,K,"platform value since t=281 s (frozen probe tail, not new data)"
+783,ofax,T_center_at_400s,814.7335,K,"platform value since t=281 s (frozen probe tail, not new data)"
+783,ofax,T_center_at_600s,814.7335,K,"platform value since t=281 s (frozen probe tail, not new data)"
+783,ofax,T_center_end_K,814.7335,K,platform value since t=281 s (frozen probe tail)
+783,ofax,T_center_peak_K,933.7982,K,solid centre probe; peak evaluated on t<281 s (probe tail frozen from there)
+783,ofax,T_center_peak_t_s,270,s,solid centre probe; peak evaluated on t<281 s (probe tail frozen from there)
+783,ofax,T_surface_at_250s,783.7964,K,
+783,ofax,T_surface_at_300s,782.725,K,"platform value since t=281 s (frozen probe tail, not new data)"
+783,ofax,T_surface_at_400s,782.725,K,"platform value since t=281 s (frozen probe tail, not new data)"
+783,ofax,T_surface_at_600s,782.725,K,"platform value since t=281 s (frozen probe tail, not new data)"
+783,ofax,T_surface_end_K,782.725,K,platform value since t=281 s (frozen probe tail)
+783,ofax,T_surface_peak_K,789.0538,K,solid surface probe; peak evaluated on t<281 s (probe tail frozen from there)
+783,ofax,T_surface_peak_t_s,186,s,solid surface probe; peak evaluated on t<281 s (probe tail frozen from there)
+783,ofax,Tgas_center_at_250s,659.5305,K,
+783,ofax,Tgas_center_at_300s,808.1976,K,"platform value since t=281 s (frozen probe tail, not new data)"
+783,ofax,Tgas_center_at_400s,808.1976,K,"platform value since t=281 s (frozen probe tail, not new data)"
+783,ofax,Tgas_center_at_600s,808.1976,K,"platform value since t=281 s (frozen probe tail, not new data)"
+783,ofax,Tgas_center_end_K,808.1976,K,platform value since t=281 s (frozen probe tail)
+783,ofax,Tgas_center_peak_K,869.7918,K,gas centre probe; peak evaluated on t<281 s (probe tail frozen from there)
+783,ofax,Tgas_center_peak_t_s,269,s,gas centre probe; peak evaluated on t<281 s (probe tail frozen from there)
+783,ofax,Ts_avg_end_K,787.142,K,t=600 s
+783,ofax,char1_frac_end,0,1,t=600 s
+783,ofax,char_frac_end,0.200768,1,t=600 s
+783,ofax,char_mass_end_kg,0.001072385,kg,t=600 s
+783,ofax,conversion_at_300s,79.9232,pct,
+783,ofax,conversion_end_pct,79.9232,pct,OF endTime t=600 s
+783,ofax,gas_plus_tar_frac_end,0.799232,1,
+783,ofax,m0_kg,0.00534141,kg,"OF initial biomass mass, m_total_kg[0]"
+783,ofax,probe_plateau_start_s,281,s,solid center frozen from t=281 s; solid surface frozen from t=281 s; gas center frozen from t=281 s
+783,ofax,t_end_s,600,s,n_rows=120
+783,ofax,te_Ys_025,241.6576755,s,
+783,ofax,te_Ys_050,170.9869957,s,
+783,ofax,te_Ys_075,114.6258315,s,
+783,ofax,te_Ys_090,70.40805713,s,
+783,ofax,te_char_090,253.0115921,s,t where m_char/m0 first reaches 0.90 * char_frac_end (0.180691); char_frac_end=0.200768
+783,ofax,te_wood_0001,266.4412811,s,
+783,ofax,te_wood_001,256.7389961,s,
+783,ofax,te_wood_010,220.2967098,s,
+783,ofax,te_wood_050,140.285399,s,
+783,ofax,y_solid_end,0.200768,1,t=600 s
+783,of3d,T_center_at_250s,643.2094,K,
+783,of3d,T_center_at_300s,815.3241,K,"platform value since t=283 s (frozen probe tail, not new data)"
+783,of3d,T_center_at_400s,815.3241,K,"platform value since t=283 s (frozen probe tail, not new data)"
+783,of3d,T_center_at_600s,815.3241,K,"platform value since t=283 s (frozen probe tail, not new data)"
+783,of3d,T_center_end_K,815.3241,K,platform value since t=283 s (frozen probe tail)
+783,of3d,T_center_peak_K,947.637,K,solid centre probe; peak evaluated on t<283 s (probe tail frozen from there)
+783,of3d,T_center_peak_t_s,271,s,solid centre probe; peak evaluated on t<283 s (probe tail frozen from there)
+783,of3d,T_surface_at_250s,782.8981,K,
+783,of3d,T_surface_at_300s,782.9654,K,"platform value since t=283 s (frozen probe tail, not new data)"
+783,of3d,T_surface_at_400s,782.9654,K,"platform value since t=283 s (frozen probe tail, not new data)"
+783,of3d,T_surface_at_600s,782.9654,K,"platform value since t=283 s (frozen probe tail, not new data)"
+783,of3d,T_surface_end_K,782.9654,K,platform value since t=283 s (frozen probe tail)
+783,of3d,T_surface_peak_K,783.1117,K,solid surface probe; peak evaluated on t<283 s (probe tail frozen from there)
+783,of3d,T_surface_peak_t_s,241,s,solid surface probe; peak evaluated on t<283 s (probe tail frozen from there)
+783,of3d,Tgas_center_at_250s,662.7062,K,
+783,of3d,Tgas_center_at_300s,808.5118,K,"platform value since t=283 s (frozen probe tail, not new data)"
+783,of3d,Tgas_center_at_400s,808.5118,K,"platform value since t=283 s (frozen probe tail, not new data)"
+783,of3d,Tgas_center_at_600s,808.5118,K,"platform value since t=283 s (frozen probe tail, not new data)"
+783,of3d,Tgas_center_end_K,808.5118,K,platform value since t=283 s (frozen probe tail)
+783,of3d,Tgas_center_peak_K,878.5353,K,gas centre probe; peak evaluated on t<283 s (probe tail frozen from there)
+783,of3d,Tgas_center_peak_t_s,271,s,gas centre probe; peak evaluated on t<283 s (probe tail frozen from there)
+783,of3d,Ts_avg_end_K,786.78,K,t=600 s
+783,of3d,char1_frac_end,0,1,t=600 s
+783,of3d,char_frac_end,0.199978,1,t=600 s
+783,of3d,char_mass_end_kg,0.001085092,kg,t=600 s
+783,of3d,conversion_at_300s,80.0022,pct,
+783,of3d,conversion_end_pct,80.0022,pct,OF endTime t=600 s
+783,of3d,gas_plus_tar_frac_end,0.800022,1,
+783,of3d,m0_kg,0.00542606,kg,"OF initial biomass mass, m_total_kg[0]"
+783,of3d,probe_plateau_start_s,283,s,solid center frozen from t=283 s; solid surface frozen from t=283 s; gas center frozen from t=283 s
+783,of3d,t_end_s,600,s,n_rows=120
+783,of3d,te_Ys_025,240.9690512,s,
+783,of3d,te_Ys_050,168.388641,s,
+783,of3d,te_Ys_075,115.0344756,s,
+783,of3d,te_Ys_090,91.03063274,s,
+783,of3d,te_char_090,252.755838,s,t where m_char/m0 first reaches 0.90 * char_frac_end (0.17998); char_frac_end=0.199978
+783,of3d,te_wood_0001,267.5478531,s,
+783,of3d,te_wood_001,257.047504,s,
+783,of3d,te_wood_010,219.9666049,s,
+783,of3d,te_wood_050,138.6598479,s,
+783,of3d,y_solid_end,0.199978,1,t=600 s
+783,fig3_center,T_center_at_250s,618.6310971,K,
+783,fig3_center,T_center_at_300s,639.2078641,K,
+783,fig3_center,T_center_at_400s,783.3245085,K,
+783,fig3_center,T_center_at_600s,,K,fig3 curve ends at t=517 s
+783,fig3_center,T_center_peak_K,808.257,K,digitised Park 2010 Fig. 3
+783,fig3_center,T_center_peak_t_s,368.11,s,digitised Fig. 3
+783,fig3_center,n_rows,497,1,"1 duplicated chunk-boundary timestamps dropped (max |dT| between duplicates 0.00 K, first sample kept)"
+783,fig3_center,t_end_s,516.98,s,n_rows=497; digitised curve length
+783,fig3_surface,T_surface_at_250s,751.7873204,K,
+783,fig3_surface,T_surface_at_300s,758.5525534,K,
+783,fig3_surface,T_surface_at_400s,766.7971525,K,
+783,fig3_surface,T_surface_at_600s,,K,fig3 curve ends at t=517 s
+783,fig3_surface,T_surface_peak_K,770.917,K,digitised Park 2010 Fig. 3
+783,fig3_surface,T_surface_peak_t_s,419.06,s,digitised Fig. 3
+783,fig3_surface,n_rows,517,1,"1 duplicated chunk-boundary timestamps dropped (max |dT| between duplicates 0.00 K, first sample kept)"
+783,fig3_surface,t_end_s,516.98,s,n_rows=517; digitised curve length
+831,exp_mass,conversion_at_300s,79.1,pct,
+831,exp_mass,conversion_end_pct,80.9,pct,experiment mass-drop table ends at t=320 s (m/m0=0.191); not a common-time comparison across levels
+831,exp_mass,m_over_m0_end,0.191,1,t=320 s
+831,exp_mass,n_rows,9,1,
+831,exp_mass,t_end_s,320,s,n_rows=9
+831,exp_mass,te_Ys_025,267.2222222,s,
+831,exp_mass,te_Ys_050,171.7985612,s,
+831,exp_mass,te_Ys_075,107.4074074,s,
+831,exp_mass,te_Ys_090,66.8907563,s,
+831,ofax,T_center_at_250s,824.9278,K,
+831,ofax,T_center_at_300s,824.7754,K,"platform value since t=251 s (frozen probe tail, not new data)"
+831,ofax,T_center_at_400s,824.7754,K,"platform value since t=251 s (frozen probe tail, not new data)"
+831,ofax,T_center_at_600s,824.7754,K,"platform value since t=251 s (frozen probe tail, not new data)"
+831,ofax,T_center_end_K,824.7754,K,platform value since t=251 s (frozen probe tail)
+831,ofax,T_center_peak_K,931.7195,K,solid centre probe; peak evaluated on t<251 s (probe tail frozen from there)
+831,ofax,T_center_peak_t_s,233,s,solid centre probe; peak evaluated on t<251 s (probe tail frozen from there)
+831,ofax,T_surface_at_250s,831.6831,K,
+831,ofax,T_surface_at_300s,831.6602,K,"platform value since t=251 s (frozen probe tail, not new data)"
+831,ofax,T_surface_at_400s,831.6602,K,"platform value since t=251 s (frozen probe tail, not new data)"
+831,ofax,T_surface_at_600s,831.6602,K,"platform value since t=251 s (frozen probe tail, not new data)"
+831,ofax,T_surface_end_K,831.6602,K,platform value since t=251 s (frozen probe tail)
+831,ofax,T_surface_peak_K,849.8508,K,solid surface probe; peak evaluated on t<251 s (probe tail frozen from there)
+831,ofax,T_surface_peak_t_s,140,s,solid surface probe; peak evaluated on t<251 s (probe tail frozen from there)
+831,ofax,Tgas_center_at_250s,824.4423,K,
+831,ofax,Tgas_center_at_300s,824.4039,K,"platform value since t=251 s (frozen probe tail, not new data)"
+831,ofax,Tgas_center_at_400s,824.4039,K,"platform value since t=251 s (frozen probe tail, not new data)"
+831,ofax,Tgas_center_at_600s,824.4039,K,"platform value since t=251 s (frozen probe tail, not new data)"
+831,ofax,Tgas_center_end_K,824.4039,K,platform value since t=251 s (frozen probe tail)
+831,ofax,Tgas_center_peak_K,897.7766,K,gas centre probe; peak evaluated on t<251 s (probe tail frozen from there)
+831,ofax,Tgas_center_peak_t_s,232,s,gas centre probe; peak evaluated on t<251 s (probe tail frozen from there)
+831,ofax,Ts_avg_end_K,827.704,K,t=600 s
+831,ofax,char1_frac_end,0,1,t=600 s
+831,ofax,char_frac_end,0.191303,1,t=600 s
+831,ofax,char_mass_end_kg,0.001021827,kg,t=600 s
+831,ofax,conversion_at_300s,80.8697,pct,
+831,ofax,conversion_end_pct,80.8697,pct,OF endTime t=600 s
+831,ofax,gas_plus_tar_frac_end,0.808697,1,
+831,ofax,m0_kg,0.00534141,kg,"OF initial biomass mass, m_total_kg[0]"
+831,ofax,probe_plateau_start_s,251,s,solid center frozen from t=251 s; solid surface frozen from t=251 s; gas center frozen from t=251 s
+831,ofax,t_end_s,600,s,n_rows=120
+831,ofax,te_Ys_025,200.8906768,s,
+831,ofax,te_Ys_050,137.619537,s,
+831,ofax,te_Ys_075,84.56103233,s,
+831,ofax,te_Ys_090,47.81202163,s,
+831,ofax,te_char_090,213.8007014,s,t where m_char/m0 first reaches 0.90 * char_frac_end (0.172173); char_frac_end=0.191303
+831,ofax,te_wood_0001,229.0406355,s,
+831,ofax,te_wood_001,219.6566103,s,
+831,ofax,te_wood_010,186.8282813,s,
+831,ofax,te_wood_050,111.191972,s,
+831,ofax,y_solid_end,0.191303,1,t=600 s
+831,of3d,T_center_at_250s,827.669,K,"platform value since t=249 s (frozen probe tail, not new data)"
+831,of3d,T_center_at_300s,827.669,K,"platform value since t=249 s (frozen probe tail, not new data)"
+831,of3d,T_center_at_400s,827.669,K,"platform value since t=249 s (frozen probe tail, not new data)"
+831,of3d,T_center_at_600s,827.669,K,"platform value since t=249 s (frozen probe tail, not new data)"
+831,of3d,T_center_end_K,827.669,K,platform value since t=249 s (frozen probe tail)
+831,of3d,T_center_peak_K,938.0463,K,solid centre probe; peak evaluated on t<249 s (probe tail frozen from there)
+831,of3d,T_center_peak_t_s,232,s,solid centre probe; peak evaluated on t<249 s (probe tail frozen from there)
+831,of3d,T_surface_at_250s,831.1838,K,"platform value since t=249 s (frozen probe tail, not new data)"
+831,of3d,T_surface_at_300s,831.1838,K,"platform value since t=249 s (frozen probe tail, not new data)"
+831,of3d,T_surface_at_400s,831.1838,K,"platform value since t=249 s (frozen probe tail, not new data)"
+831,of3d,T_surface_at_600s,831.1838,K,"platform value since t=249 s (frozen probe tail, not new data)"
+831,of3d,T_surface_end_K,831.1838,K,platform value since t=249 s (frozen probe tail)
+831,of3d,T_surface_peak_K,834.9016,K,solid surface probe; peak evaluated on t<249 s (probe tail frozen from there)
+831,of3d,T_surface_peak_t_s,156,s,solid surface probe; peak evaluated on t<249 s (probe tail frozen from there)
+831,of3d,Tgas_center_at_250s,826.6002,K,"platform value since t=249 s (frozen probe tail, not new data)"
+831,of3d,Tgas_center_at_300s,826.6002,K,"platform value since t=249 s (frozen probe tail, not new data)"
+831,of3d,Tgas_center_at_400s,826.6002,K,"platform value since t=249 s (frozen probe tail, not new data)"
+831,of3d,Tgas_center_at_600s,826.6002,K,"platform value since t=249 s (frozen probe tail, not new data)"
+831,of3d,Tgas_center_end_K,826.6002,K,platform value since t=249 s (frozen probe tail)
+831,of3d,Tgas_center_peak_K,878.9269,K,gas centre probe; peak evaluated on t<249 s (probe tail frozen from there)
+831,of3d,Tgas_center_peak_t_s,232,s,gas centre probe; peak evaluated on t<249 s (probe tail frozen from there)
+831,of3d,Ts_avg_end_K,828.09,K,t=600 s
+831,of3d,char1_frac_end,0,1,t=600 s
+831,of3d,char_frac_end,0.189984,1,t=600 s
+831,of3d,char_mass_end_kg,0.001030865,kg,t=600 s
+831,of3d,conversion_at_300s,81.0016,pct,
+831,of3d,conversion_end_pct,81.0016,pct,OF endTime t=600 s
+831,of3d,gas_plus_tar_frac_end,0.810016,1,
+831,of3d,m0_kg,0.00542606,kg,"OF initial biomass mass, m_total_kg[0]"
+831,of3d,probe_plateau_start_s,249,s,solid center frozen from t=249 s; solid surface frozen from t=249 s; gas center frozen from t=249 s
+831,of3d,t_end_s,600,s,n_rows=120
+831,of3d,te_Ys_025,198.148082,s,
+831,of3d,te_Ys_050,132.8291799,s,
+831,of3d,te_Ys_075,82.00611697,s,
+831,of3d,te_Ys_090,63.7229048,s,
+831,of3d,te_char_090,211.1380394,s,t where m_char/m0 first reaches 0.90 * char_frac_end (0.170986); char_frac_end=0.189984
+831,of3d,te_wood_0001,228.3192031,s,
+831,of3d,te_wood_001,218.1991163,s,
+831,of3d,te_wood_010,184.7274522,s,
+831,of3d,te_wood_050,107.337493,s,
+831,of3d,y_solid_end,0.189984,1,t=600 s
+831,fig3_center,T_center_at_250s,635.5612524,K,
+831,fig3_center,T_center_at_300s,650.7868447,K,
+831,fig3_center,T_center_at_400s,815.7710169,K,
+831,fig3_center,T_center_at_600s,,K,fig3 curve ends at t=401 s
+831,fig3_center,T_center_peak_K,825.067,K,digitised Park 2010 Fig. 3
+831,fig3_center,T_center_peak_t_s,327.08,s,digitised Fig. 3
+831,fig3_center,n_rows,387,1,
+831,fig3_center,t_end_s,401.14,s,n_rows=387; digitised curve length
+831,fig3_surface,T_surface_at_250s,802.0562233,K,
+831,fig3_surface,T_surface_at_300s,811.6295728,K,
+831,fig3_surface,T_surface_at_400s,814.8975593,K,
+831,fig3_surface,T_surface_at_600s,,K,fig3 curve ends at t=417 s
+831,fig3_surface,T_surface_peak_K,816.96,K,digitised Park 2010 Fig. 3
+831,fig3_surface,T_surface_peak_t_s,408.99,s,digitised Fig. 3
+831,fig3_surface,n_rows,415,1,
+831,fig3_surface,t_end_s,416.98,s,n_rows=415; digitised curve length
+879,exp_mass,conversion_at_300s,82.4,pct,
+879,exp_mass,conversion_end_pct,82.9,pct,experiment mass-drop table ends at t=360 s (m/m0=0.171); not a common-time comparison across levels
+879,exp_mass,m_over_m0_end,0.171,1,t=360 s
+879,exp_mass,n_rows,10,1,
+879,exp_mass,t_end_s,360,s,n_rows=10
+879,exp_mass,te_Ys_025,223,s,
+879,exp_mass,te_Ys_050,139.869281,s,
+879,exp_mass,te_Ys_075,83.17460317,s,
+879,exp_mass,te_Ys_090,51.42857143,s,
+879,ofax,T_center_at_250s,866.0596,K,"platform value since t=244 s (frozen probe tail, not new data)"
+879,ofax,T_center_at_300s,866.0596,K,"platform value since t=244 s (frozen probe tail, not new data)"
+879,ofax,T_center_at_400s,866.0596,K,"platform value since t=244 s (frozen probe tail, not new data)"
+879,ofax,T_center_at_600s,866.0596,K,probe series ends at t=500 s
+879,ofax,T_center_end_K,866.0596,K,platform value since t=244 s (frozen probe tail)
+879,ofax,T_center_peak_K,961.4006,K,solid centre probe; peak evaluated on t<244 s (probe tail frozen from there)
+879,ofax,T_center_peak_t_s,206,s,solid centre probe; peak evaluated on t<244 s (probe tail frozen from there)
+879,ofax,T_surface_at_250s,879.9803,K,"platform value since t=244 s (frozen probe tail, not new data)"
+879,ofax,T_surface_at_300s,879.9803,K,"platform value since t=244 s (frozen probe tail, not new data)"
+879,ofax,T_surface_at_400s,879.9803,K,"platform value since t=244 s (frozen probe tail, not new data)"
+879,ofax,T_surface_at_600s,879.9803,K,probe series ends at t=500 s
+879,ofax,T_surface_end_K,879.9803,K,platform value since t=244 s (frozen probe tail)
+879,ofax,T_surface_peak_K,919.2234,K,solid surface probe; peak evaluated on t<244 s (probe tail frozen from there)
+879,ofax,T_surface_peak_t_s,109,s,solid surface probe; peak evaluated on t<244 s (probe tail frozen from there)
+879,ofax,Tgas_center_at_250s,867.2834,K,"platform value since t=244 s (frozen probe tail, not new data)"
+879,ofax,Tgas_center_at_300s,867.2834,K,"platform value since t=244 s (frozen probe tail, not new data)"
+879,ofax,Tgas_center_at_400s,867.2834,K,"platform value since t=244 s (frozen probe tail, not new data)"
+879,ofax,Tgas_center_at_600s,867.2834,K,probe series ends at t=500 s
+879,ofax,Tgas_center_end_K,867.2834,K,platform value since t=244 s (frozen probe tail)
+879,ofax,Tgas_center_peak_K,878.7377,K,gas centre probe; peak evaluated on t<244 s (probe tail frozen from there)
+879,ofax,Tgas_center_peak_t_s,206,s,gas centre probe; peak evaluated on t<244 s (probe tail frozen from there)
+879,ofax,Ts_avg_end_K,875.197,K,t=500 s
+879,ofax,char1_frac_end,0,1,t=500 s
+879,ofax,char_frac_end,0.183587,1,t=500 s
+879,ofax,char_mass_end_kg,0.0009806137,kg,t=500 s
+879,ofax,conversion_at_300s,81.6413,pct,
+879,ofax,conversion_end_pct,81.6413,pct,OF endTime t=500 s
+879,ofax,gas_plus_tar_frac_end,0.816413,1,
+879,ofax,m0_kg,0.00534141,kg,"OF initial biomass mass, m_total_kg[0]"
+879,ofax,probe_plateau_start_s,244,s,solid center frozen from t=244 s; solid surface frozen from t=244 s; gas center frozen from t=244 s
+879,ofax,t_end_s,500,s,n_rows=100
+879,ofax,te_Ys_025,172.7937163,s,
+879,ofax,te_Ys_050,114.1386905,s,
+879,ofax,te_Ys_075,63.63945356,s,
+879,ofax,te_Ys_090,33.94260502,s,
+879,ofax,te_char_090,186.1252849,s,t where m_char/m0 first reaches 0.90 * char_frac_end (0.165228); char_frac_end=0.183587
+879,ofax,te_wood_0001,202.9472574,s,
+879,ofax,te_wood_001,193.6953602,s,
+879,ofax,te_wood_010,163.2097696,s,
+879,ofax,te_wood_050,90.79945296,s,
+879,ofax,y_solid_end,0.183587,1,t=500 s
+879,of3d,T_center_at_250s,865.9012,K,"platform value since t=238 s (frozen probe tail, not new data)"
+879,of3d,T_center_at_300s,865.9012,K,"platform value since t=238 s (frozen probe tail, not new data)"
+879,of3d,T_center_at_400s,865.9012,K,"platform value since t=238 s (frozen probe tail, not new data)"
+879,of3d,T_center_at_600s,865.9012,K,probe series ends at t=500 s
+879,of3d,T_center_end_K,865.9012,K,platform value since t=238 s (frozen probe tail)
+879,of3d,T_center_peak_K,940.8552,K,solid centre probe; peak evaluated on t<238 s (probe tail frozen from there)
+879,of3d,T_center_peak_t_s,204,s,solid centre probe; peak evaluated on t<238 s (probe tail frozen from there)
+879,of3d,T_surface_at_250s,879.3976,K,"platform value since t=238 s (frozen probe tail, not new data)"
+879,of3d,T_surface_at_300s,879.3976,K,"platform value since t=238 s (frozen probe tail, not new data)"
+879,of3d,T_surface_at_400s,879.3976,K,"platform value since t=238 s (frozen probe tail, not new data)"
+879,of3d,T_surface_at_600s,879.3976,K,probe series ends at t=500 s
+879,of3d,T_surface_end_K,879.3976,K,platform value since t=238 s (frozen probe tail)
+879,of3d,T_surface_peak_K,890.6931,K,solid surface probe; peak evaluated on t<238 s (probe tail frozen from there)
+879,of3d,T_surface_peak_t_s,124,s,solid surface probe; peak evaluated on t<238 s (probe tail frozen from there)
+879,of3d,Tgas_center_at_250s,867.1409,K,"platform value since t=238 s (frozen probe tail, not new data)"
+879,of3d,Tgas_center_at_300s,867.1409,K,"platform value since t=238 s (frozen probe tail, not new data)"
+879,of3d,Tgas_center_at_400s,867.1409,K,"platform value since t=238 s (frozen probe tail, not new data)"
+879,of3d,Tgas_center_at_600s,867.1409,K,probe series ends at t=500 s
+879,of3d,Tgas_center_end_K,867.1409,K,platform value since t=238 s (frozen probe tail)
+879,of3d,Tgas_center_peak_K,887.6742,K,gas centre probe; peak evaluated on t<238 s (probe tail frozen from there)
+879,of3d,Tgas_center_peak_t_s,204,s,gas centre probe; peak evaluated on t<238 s (probe tail frozen from there)
+879,of3d,Ts_avg_end_K,875.298,K,t=500 s
+879,of3d,char1_frac_end,0,1,t=500 s
+879,of3d,char_frac_end,0.181667,1,t=500 s
+879,of3d,char_mass_end_kg,0.0009857367,kg,t=500 s
+879,of3d,conversion_at_300s,81.8333,pct,
+879,of3d,conversion_end_pct,81.8333,pct,OF endTime t=500 s
+879,of3d,gas_plus_tar_frac_end,0.818333,1,
+879,of3d,m0_kg,0.00542606,kg,"OF initial biomass mass, m_total_kg[0]"
+879,of3d,probe_plateau_start_s,238,s,solid center frozen from t=238 s; solid surface frozen from t=238 s; gas center frozen from t=238 s
+879,of3d,t_end_s,500,s,n_rows=100
+879,of3d,te_Ys_025,168.6948971,s,
+879,of3d,te_Ys_050,107.4243778,s,
+879,of3d,te_Ys_075,60.26623045,s,
+879,of3d,te_Ys_090,45.97001013,s,
+879,of3d,te_char_090,182.3866063,s,t where m_char/m0 first reaches 0.90 * char_frac_end (0.1635); char_frac_end=0.181667
+879,of3d,te_wood_0001,199.8765432,s,
+879,of3d,te_wood_001,190.8843381,s,
+879,of3d,te_wood_010,159.9168026,s,
+879,of3d,te_wood_050,85.42008322,s,
+879,of3d,y_solid_end,0.181667,1,t=500 s
+879,fig3_center,T_center_at_250s,663.6394466,K,
+879,fig3_center,T_center_at_300s,858.3555631,K,
+879,fig3_center,T_center_at_400s,,K,fig3 curve ends at t=357 s
+879,fig3_center,T_center_at_600s,,K,fig3 curve ends at t=357 s
+879,fig3_center,T_center_peak_K,862.581,K,digitised Park 2010 Fig. 3
+879,fig3_center,T_center_peak_t_s,354.03,s,digitised Fig. 3
+879,fig3_center,n_rows,346,1,"1 duplicated chunk-boundary timestamps dropped (max |dT| between duplicates 0.00 K, first sample kept)"
+879,fig3_center,t_end_s,356.99,s,n_rows=346; digitised curve length
+879,fig3_surface,T_surface_at_250s,861.6823981,K,
+879,fig3_surface,T_surface_at_300s,865.2751262,K,
+879,fig3_surface,T_surface_at_400s,,K,fig3 curve ends at t=357 s
+879,fig3_surface,T_surface_at_600s,,K,fig3 curve ends at t=357 s
+879,fig3_surface,T_surface_peak_K,868.92,K,digitised Park 2010 Fig. 3
+879,fig3_surface,T_surface_peak_t_s,346.03,s,digitised Fig. 3
+879,fig3_surface,n_rows,357,1,
+879,fig3_surface,t_end_s,356.99,s,n_rows=357; digitised curve length

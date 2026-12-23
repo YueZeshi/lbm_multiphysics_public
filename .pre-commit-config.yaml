@@ -1,0 +1,34 @@
+# Repo hygiene + local static checks only. Remote linters are deliberately not
+# used here: ruff-pre-commit was removed because its pinned version drifts from
+# the dev dependency in pyproject.toml / uv.lock.
+#
+# Full gate (the authority): `make lint` = check_syntax + ruff + doc-links,
+# then `make test-fast` (or a slower lane). Commit-time gate: `make hooks`
+# installs `.githooks/pre-commit` via `git config core.hooksPath .githooks`.
+#
+# See https://pre-commit.com for more information
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        args: [--markdown-linebreak-ext=md]
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+        args: [--maxkb=500]
+
+  - repo: local
+    hooks:
+      - id: no-future-annotations
+        name: No from __future__ import annotations (CONTRIBUTING.md R17)
+        entry: python scripts/no_future_annotations.py
+        language: system
+        pass_filenames: true
+        types: [python]
+      - id: check-syntax
+        name: Python syntax check (src + tests)
+        entry: python scripts/check_syntax.py
+        language: system
+        pass_filenames: false
+        always_run: true

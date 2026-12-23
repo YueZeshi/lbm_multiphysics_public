@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-12-05T13:18:03+08:00",
+  "gate": "lbm2d_step_sync_bitwise_ab",
+  "commit": "a8d39bd6b",
+  "grid": {
+    "nx": 64,
+    "ny": 32
+  },
+  "steps": 12,
+  "arms": [
+    {
+      "interval": 1,
+      "sha256": "fcdc97a9038e2757f9d728e097710510cd17531738e55ff473ebf94e4011fa78",
+      "peak_u": 0.030426042154431343,
+      "finite": true,
+      "fields": 11
+    },
+    {
+      "interval": 0,
+      "sha256": "fcdc97a9038e2757f9d728e097710510cd17531738e55ff473ebf94e4011fa78",
+      "peak_u": 0.030426042154431343,
+      "finite": true,
+      "fields": 11
+    }
+  ],
+  "bitwise_identical": true,
+  "verdict": "PASS",
+  "note": "CPU backend proves arithmetic invariance only, not a GPU speedup."
+}

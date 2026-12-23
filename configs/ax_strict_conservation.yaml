@@ -1,0 +1,220 @@
+# ax **strict** 多物理场守恒台账夹具（报告 §29 / 任务 #29）
+#
+# 目的：在**同一条**算例上同时打开 流 + 多孔 + 气/固热 + 化学，且几何与边界
+# 选到「每条账都有解析终点」的程度，用来判 ax strict 各物理场的守恒情况：
+#
+#   闭合盒（六面全 wall，`apply_flow_BC` 对 solid>0 的面格跳过盖章 ⇒ 无出流）
+#     ⇒ 总质量 Δ(M_gas + M_solid) 的解析终点 = **0**（反应只是内部相转移）
+#   deltaH = 0 + 无辐射 + 绝热壁
+#     ⇒ TF_dS / TS_dS 里**只剩气固换热**一项 ⇒ 两相源必须能量反对称
+#        Σ(cap_f·TF_dS) + Σ(cap_s·TS_dS) = 0，且总焓 ΔE = 0
+#   T_F0 = 873 K、T_S0 = 300 K 的两相温度差
+#     ⇒ 若固→气传质**不带显焓**（3D 侧已立案 = 台账 A16），差额
+#        = cp_f·Δm·(T_F − T_S) 会直接显形在 ΔE_total 上（符号确定）
+#
+# 全部标量在圆柱通量闭合的显式 CFL 窗内（d_lu ≤ 1/4）：
+#   TF 1e-4·5e-4/(5e-4)² = 0.20、物种 1e-5·… = 0.02、TS 3.4e-7·… = 6.8e-4
+# ⇒ 台账读到的任何非零残差都不是「超窗发散」，而是守恒本身。
+basic:
+  units: si
+  name      : ax_strict_conservation
+  author    : LBM conservation ledger fixture
+  date      : 2026-09-24
+  dimension : 2
+  axisym    : true
+  arch      : cpu
+  type      : configuration
+  collision : bgk
+  streaming : ab
+  pyroMassSourceEnthalpy: true  # same: the birth-enthalpy companion of the mass source
+  dragSeedCompensation: true
+  wallMassProjection: true
+
+module:
+  flow         : true
+  porous_media : true
+  temperature  : true
+  chemistry    : true
+  radiation    : false
+
+spaceControl:
+  geometry : [0.008, 0.008]   # nr = 16、nz = 16（DX = 5e-4）
+  DX       : 5e-4
+
+timeControl:
+  startTime : 0
+  endTime   : 0.3             # 600 步 × DT=5e-4；化学启动且有可账转化
+  DT        : 5e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    # 目的是 ν_lu ≈ 0.05 的稳定工作点（不是材料值）：⇒ τ = 3ν+0.5 = 0.65、
+    # ω = 1.5385 < OMEGA_BGK_MAX = 1.8（不撞钳位，所以 value 就是它自己声明的数）。
+    # 口径史：`8bc846d3` 之前 ax 核用 τ = 3ν/ρ + 0.5，而本夹具气相 ρ0 = 100
+    # （见下方 initialCondition.flow.rho 的注释）⇒ 那时要写 **100 倍** 的 value
+    # （2.5e-3）才落到同一个工作点。口径改成运动粘度之后那 100 倍没有任何东西
+    # 抵消了，所以 value 就是 ν_lu 本身（2.5e-5 · dt/dx² = 0.05，加载器公式
+    # `LBM_ax/_io.py::set_viscosity`）。
+    # 门：tests/core/test_ax_fixture_operating_point.py（改值不改工作点声明即红）。
+    value: 2.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 2000]
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 2000]
+  thermalDiff:
+    type: constant
+    value: 3.4e-7
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    char:
+      type: solid
+      molemass: 100
+  reactions:
+    # 单一反应、质量守恒化学计量、deltaH = 0 —— 让能量账没有反应焓这一项。
+    - name: R1_conservation
+      equation: wood => 0.4 tar + 0.6 char
+      # Ea 沿用 Park R1；A 比 Park 的 1.08e10 小 100× —— 目的是让每步 drho 待
+      # 在内核的 ±1e-4 kg/m³/步 cap **之内**（否则台账被限速器支配，测的是
+      # cap 而不是守恒）。只改动力学幅度，不改结构。
+      rate-constant: {A: 3.2e7, b: 0.0, Ea: 148000.0}
+      deltaH: 0
+      unit: mass-based
+      kinetics: mass-based
+
+geometry:
+  # 盒子必须**严格包含**体素域：nr=17 的最外行行心 r = 16.5·DX = 8.25 mm，
+  # 若边长只给 8 mm，该行就落在盒外 ⇒ solid≈0 的「幻影割行」。第一版就踩了：
+  # 该行的气固换热面积按满额给它、而容量 rhos≈0 ⇒ 归一化温度被单步打到 TF，
+  # 而 Σr·φ 不变量按 r=16.5·dx（域内最大权重）计账 ⇒ 台账 T2 的 13 % 残差
+  # 全部来自这一行，是夹具缺陷而非求解器缺陷（探针已加 solid 均匀性自检）。
+  slab:
+    type: box
+    center: [0.0085, 0.0085, 0.0]
+    size: [0.02, 0.02, 0.01]      # 覆盖 r in [0, 8.5] mm、z in [0, 8] mm 全域
+
+initialCondition:
+  solid:
+    particle:
+      zone: slab
+      type: poro
+      rho: 400
+      porosity: 0.4               # ⇒ solid = 0.6 全域（无界面 ⇒ 无轴鼻病理）
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 100
+      exchangeCoef: 1000
+  flow:
+    # 气相初密度抬到 100 kg/m³（等效于加压炉）：热解把 ~0.05 % 的木料变成气，
+    # 若 ρ0=1 则 Δρ/ρ 达数百 % —— 那不是守恒问题而是可压缩性；抬高载体密度
+    # 让「气相质量的相对变化」回到 1e-4 量级，守恒残差才看得见。
+    rho: 100.0
+    velocity: [0, 0, 0]
+  thermal:
+    TF: 873                       # 两相温差 173 K = A16 项的放大器
+    # TS0=700 K（预热的颗粒）：Park 型 Arrhenius 在 300 K 下 k~1e-16/步，
+    # 40 步内化学完全不启动 ⇒ 台账退化成纯热算子（那已经由 §28/§29 的
+    # 单场门覆盖）。700 K 让木料在窗口内确实消耗，才有相转移可账。
+    TS: 700
+  chemical:
+    wood:
+      zone: slab
+      value: 400
+    char:
+      zone: slab
+      value: 0.0
+    tar:
+      zone: ALL
+      value: 0.0
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:                           # r = 0 对称轴
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:
+    flow:
+      type: wall
+    thermalFluid:
+      type: zeroGradient          # 绝热 ⇒ 边界不进出能量
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  down:
+    flow:
+      type: wall
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  up:
+    flow:
+      type: wall
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 1000000             # 本夹具只跑步内读数，不落场
+    path: runs/vtk_ax_conservation
+    LOD: 1
+    clear: true
+  log:
+    interval: 1000000
+    LOD: 1
+  snapshot:
+    interval: 1000000
+    path: runs/snapshot_ax_conservation.yaml

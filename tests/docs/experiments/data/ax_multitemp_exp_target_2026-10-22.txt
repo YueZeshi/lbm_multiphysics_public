@@ -1,0 +1,162 @@
+======================================================================================================================
+Park macro-TGA scoreboard -- TARGET = Park experiment;  OpenFOAM = reference only
+======================================================================================================================
+
+OF data provenance (2026-10-22):
+  ofax = upstream pjzuk/porousGasificationFoam @ a9da3e5 / OpenFOAM-v2606 six-temperature rerun
+         (endTime 800 s for all six levels; replaces the 2026-09 build with regressions R1/R2).
+  of3d = still the 2026-09 build -> STALE; the dataset README forbids tabulating it next to ofax.
+  ofax m0 = 4.451175e-05 kg (geometric initial solid mass) -> only normalised m/m0 is comparable.
+
+----------------------------------------------------------------------------------------------------------------------
+A) per-temperature: te_Ys_050 / te_Ys_025 and Y_solid(end)
+----------------------------------------------------------------------------------------------------------------------
+ level                    leg    t_end     te50    exp50   LBM/exp   ofax50  LBM/ofax   Ys_end   exp Ys  ofax Ys LBM/expYs
+   633        LBM u0.005 633K      800      n/a    570.4       n/a    697.3       n/a   0.5756   0.3210   0.4486     1.793
+   688        LBM u0.005 688K      800    500.6    366.3     1.367    349.3     1.433   0.3134   0.2420   0.2380     1.295
+   736        LBM u0.005 736K      800    266.9    265.5     1.005    246.3     1.084   0.2041   0.2110   0.2211     0.967
+   736        LBM u0.010 736K      350    331.3    265.5     1.248    246.3     1.345   0.4682   0.2110   0.2211     2.219
+   736          LBM 736K suth      800    335.7    265.5     1.264    246.3     1.363   0.2192   0.2110   0.2211     1.039
+   736      LBM 736K constctl      800    338.6    265.5     1.275    246.3     1.375   0.2197   0.2110   0.2211     1.041
+   736    LBM 736K suth_nasa7      800    344.5    265.5     1.298    246.3     1.399   0.2210   0.2110   0.2211     1.047
+   736 LBM 736K suth_solidderived      800    321.3    265.5     1.210    246.3     1.304   0.2106   0.2110   0.2211     0.998
+   736 LBM 736K suth_darcy6e10      800    317.8    265.5     1.197    246.3     1.290   0.2158   0.2110   0.2211     1.023
+   736 LBM 736K suth_scmschmidt      800    335.7    265.5     1.264    246.3     1.363   0.2192   0.2110   0.2211     1.039
+   783        LBM u0.005 783K      800    248.9    202.1     1.232    190.7     1.305   0.2061   0.2260   0.2094     0.912
+   831        LBM u0.005 831K      800    192.2    171.8     1.118    154.2     1.246   0.1947   0.1910   0.2002     1.019
+   831        LBM u0.010 831K      600    187.5    171.8     1.091    154.2     1.216   0.1934   0.1910   0.2002     1.013
+   879        LBM u0.005 879K      800    154.0    139.9     1.100    128.5     1.198   0.1850   0.1710   0.1923     1.082
+   879        LBM u0.010 879K      500    149.8    139.9     1.071    128.5     1.166   0.1836   0.1710   0.1923     1.073
+
+notes:
+         LBM u0.005 633K : u=0.005 leg, 2026-10-22 03:14-03:54 (spans 31a02eaf 03:33 -> tree uncertain)
+         LBM u0.005 688K : u=0.005 leg, 2026-10-22 03:14-03:54 (spans 31a02eaf 03:33 -> tree uncertain)
+         LBM u0.005 736K : u=0.005 leg, 2026-10-22 03:14-03:54 (spans 31a02eaf 03:33 -> tree uncertain)
+         LBM u0.010 736K : u=0.010 leg, current tree (parallel session, 2026-10-22 14:28-)
+         LBM u0.005 783K : u=0.005 leg, 2026-10-22 03:14-03:54 (spans 31a02eaf 03:33 -> tree uncertain)
+         LBM u0.005 831K : u=0.005 leg, 2026-10-22 03:14-03:54 (spans 31a02eaf 03:33 -> tree uncertain)
+         LBM u0.010 831K : u=0.010 leg, current tree (parallel session, 2026-10-22 14:28-)
+         LBM u0.005 879K : u=0.005 leg, 2026-10-22 03:14-03:54 (spans 31a02eaf 03:33 -> tree uncertain)
+         LBM u0.010 879K : u=0.010 leg, current tree (parallel session, 2026-10-22 14:28-)
+           LBM 736K suth : 736 K current-tree base leg (Sutherland viscosity)
+       LBM 736K constctl : 736 K current-tree constant-viscosity control
+     LBM 736K suth_nasa7 : 736 K current-tree + fluid cp NASA-7
+  LBM 736K suth_solidderived : 736 K current-tree + solid thermalDiff derived
+  LBM 736K suth_darcy6e10 : 736 K current-tree + darcy 6e10
+  LBM 736K suth_scmschmidt : 736 K current-tree + species Schmidt/Sutherland diffusivity
+
+----------------------------------------------------------------------------------------------------------------------
+B) reference block: new ofax (upstream v2606) vs experiment
+----------------------------------------------------------------------------------------------------------------------
+ level source   t_end     te50    te025    te090    Ys_end  TsC_peak      @t
+   633 experiment    1000    570.4      n/a    303.3    0.3210       n/a     n/a
+   633   ofax     800    697.3      n/a    308.1    0.4486     596.7     800
+   688 experiment    1000    366.3    773.3    192.9    0.2420       n/a     n/a
+   688   ofax     800    349.3    563.1    172.4    0.2380     849.8     570
+   736 experiment     600    265.5    411.9    131.4    0.2110       n/a     n/a
+   736   ofax     800    246.3    390.2    108.9    0.2211     847.0     420
+   783 experiment     320    202.1    304.0     87.7    0.2260       n/a     n/a
+   783   ofax     800    190.7    304.7     73.9    0.2094     866.7     345
+   831 experiment     320    171.8    267.2     66.9    0.1910       n/a     n/a
+   831   ofax     800    154.2    251.5     51.5    0.2002     839.8     300
+   879 experiment     360    139.9    223.0     51.4    0.1710       n/a     n/a
+   879   ofax     800    128.5    215.0     36.7    0.1923     865.1     310
+
+  ofax/exp te_Ys_050 ratio per level (OF is a reference, not a target):
+       633 K : ofax/exp = 1.222
+       688 K : ofax/exp = 0.954
+       736 K : ofax/exp = 0.928
+       783 K : ofax/exp = 0.944
+       831 K : ofax/exp = 0.898
+       879 K : ofax/exp = 0.919
+
+STALE reference (2026-09 build; NOT comparable with the new ofax rows above):
+ level     te50    te025    Ys_end  TsC_peak
+   633    603.1      n/a    0.3124     622.0
+   688    320.0    450.7    0.2302     948.3
+   736    221.3    309.0    0.2124     948.9
+   783    168.4    241.0    0.2000     947.6
+   831    132.8    198.1    0.1900     938.0
+   879    107.4    168.7    0.1817     940.9
+
+======================================================================================================================
+Park macro-TGA scoreboard -- TARGET = Park experiment;  OpenFOAM = reference only
+======================================================================================================================
+
+OF data provenance (2026-10-22):
+  ofax = upstream pjzuk/porousGasificationFoam @ a9da3e5 / OpenFOAM-v2606 six-temperature rerun
+         (endTime 800 s for all six levels; replaces the 2026-09 build with regressions R1/R2).
+  of3d = still the 2026-09 build -> STALE; the dataset README forbids tabulating it next to ofax.
+  ofax m0 = 4.451175e-05 kg (geometric initial solid mass) -> only normalised m/m0 is comparable.
+
+----------------------------------------------------------------------------------------------------------------------
+A) per-temperature: te_Ys_050 / te_Ys_025 and Y_solid(end)
+----------------------------------------------------------------------------------------------------------------------
+ level                    leg    t_end     te50    exp50   LBM/exp   ofax50  LBM/ofax   Ys_end   exp Ys  ofax Ys LBM/expYs
+   633        LBM u0.005 633K      800      n/a    570.4       n/a    697.3       n/a   0.5756   0.3210   0.4486     1.793
+   688        LBM u0.005 688K      800    500.6    366.3     1.367    349.3     1.433   0.3134   0.2420   0.2380     1.295
+   736        LBM u0.005 736K      800    266.9    265.5     1.005    246.3     1.084   0.2041   0.2110   0.2211     0.967
+   736        LBM u0.010 736K      350    331.3    265.5     1.248    246.3     1.345   0.4682   0.2110   0.2211     2.219
+   736          LBM 736K suth      800    335.7    265.5     1.264    246.3     1.363   0.2192   0.2110   0.2211     1.039
+   736      LBM 736K constctl      800    338.6    265.5     1.275    246.3     1.375   0.2197   0.2110   0.2211     1.041
+   736    LBM 736K suth_nasa7      800    344.5    265.5     1.298    246.3     1.399   0.2210   0.2110   0.2211     1.047
+   736 LBM 736K suth_solidderived      800    321.3    265.5     1.210    246.3     1.304   0.2106   0.2110   0.2211     0.998
+   736 LBM 736K suth_darcy6e10      800    317.8    265.5     1.197    246.3     1.290   0.2158   0.2110   0.2211     1.023
+   736 LBM 736K suth_scmschmidt      800    335.7    265.5     1.264    246.3     1.363   0.2192   0.2110   0.2211     1.039
+   783        LBM u0.005 783K      800    248.9    202.1     1.232    190.7     1.305   0.2061   0.2260   0.2094     0.912
+   831        LBM u0.005 831K      800    192.2    171.8     1.118    154.2     1.246   0.1947   0.1910   0.2002     1.019
+   831        LBM u0.010 831K      600    187.5    171.8     1.091    154.2     1.216   0.1934   0.1910   0.2002     1.013
+   879        LBM u0.005 879K      800    154.0    139.9     1.100    128.5     1.198   0.1850   0.1710   0.1923     1.082
+   879        LBM u0.010 879K      500    149.8    139.9     1.071    128.5     1.166   0.1836   0.1710   0.1923     1.073
+
+notes:
+         LBM u0.005 633K : u=0.005 leg, 2026-10-22 03:14-03:54 (spans 31a02eaf 03:33 -> tree uncertain)
+         LBM u0.005 688K : u=0.005 leg, 2026-10-22 03:14-03:54 (spans 31a02eaf 03:33 -> tree uncertain)
+         LBM u0.005 736K : u=0.005 leg, 2026-10-22 03:14-03:54 (spans 31a02eaf 03:33 -> tree uncertain)
+         LBM u0.010 736K : u=0.010 leg, current tree (parallel session, 2026-10-22 14:28-)
+         LBM u0.005 783K : u=0.005 leg, 2026-10-22 03:14-03:54 (spans 31a02eaf 03:33 -> tree uncertain)
+         LBM u0.005 831K : u=0.005 leg, 2026-10-22 03:14-03:54 (spans 31a02eaf 03:33 -> tree uncertain)
+         LBM u0.010 831K : u=0.010 leg, current tree (parallel session, 2026-10-22 14:28-)
+         LBM u0.005 879K : u=0.005 leg, 2026-10-22 03:14-03:54 (spans 31a02eaf 03:33 -> tree uncertain)
+         LBM u0.010 879K : u=0.010 leg, current tree (parallel session, 2026-10-22 14:28-)
+           LBM 736K suth : 736 K current-tree base leg (Sutherland viscosity)
+       LBM 736K constctl : 736 K current-tree constant-viscosity control
+     LBM 736K suth_nasa7 : 736 K current-tree + fluid cp NASA-7
+  LBM 736K suth_solidderived : 736 K current-tree + solid thermalDiff derived
+  LBM 736K suth_darcy6e10 : 736 K current-tree + darcy 6e10
+  LBM 736K suth_scmschmidt : 736 K current-tree + species Schmidt/Sutherland diffusivity
+
+----------------------------------------------------------------------------------------------------------------------
+B) reference block: new ofax (upstream v2606) vs experiment
+----------------------------------------------------------------------------------------------------------------------
+ level source   t_end     te50    te025    te090    Ys_end  TsC_peak      @t
+   633 experiment    1000    570.4      n/a    303.3    0.3210       n/a     n/a
+   633   ofax     800    697.3      n/a    308.1    0.4486     596.7     800
+   688 experiment    1000    366.3    773.3    192.9    0.2420       n/a     n/a
+   688   ofax     800    349.3    563.1    172.4    0.2380     849.8     570
+   736 experiment     600    265.5    411.9    131.4    0.2110       n/a     n/a
+   736   ofax     800    246.3    390.2    108.9    0.2211     847.0     420
+   783 experiment     320    202.1    304.0     87.7    0.2260       n/a     n/a
+   783   ofax     800    190.7    304.7     73.9    0.2094     866.7     345
+   831 experiment     320    171.8    267.2     66.9    0.1910       n/a     n/a
+   831   ofax     800    154.2    251.5     51.5    0.2002     839.8     300
+   879 experiment     360    139.9    223.0     51.4    0.1710       n/a     n/a
+   879   ofax     800    128.5    215.0     36.7    0.1923     865.1     310
+
+  ofax/exp te_Ys_050 ratio per level (OF is a reference, not a target):
+       633 K : ofax/exp = 1.222
+       688 K : ofax/exp = 0.954
+       736 K : ofax/exp = 0.928
+       783 K : ofax/exp = 0.944
+       831 K : ofax/exp = 0.898
+       879 K : ofax/exp = 0.919
+
+STALE reference (2026-09 build; NOT comparable with the new ofax rows above):
+ level     te50    te025    Ys_end  TsC_peak
+   633    603.1      n/a    0.3124     622.0
+   688    320.0    450.7    0.2302     948.3
+   736    221.3    309.0    0.2124     948.9
+   783    168.4    241.0    0.2000     947.6
+   831    132.8    198.1    0.1900     938.0
+   879    107.4    168.7    0.1817     940.9
+

@@ -1,0 +1,35 @@
+# CI — lint + gates + unit tests + flow tests (uv)
+# Note: lint uses ruff; Makefile PYTHON resolves .venv (falling back to
+# .venv_wsl, which UV_PROJECT_ENVIRONMENT pins below).
+# Gates (audit R7): check-complexity = no new CC>=30 functions; typecheck = mypy on config/run/util/GEO.
+# `uv sync` installs all default groups (dev + frontend), so no group flags are needed.
+
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      UV_PROJECT_ENVIRONMENT: .venv_wsl   # match Makefile VENV
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+      - name: Install dependencies
+        run: uv sync
+      - name: Lint (syntax + ruff)
+        run: make lint
+      - name: Complexity gate
+        run: make check-complexity
+      - name: Type check gate
+        run: make typecheck
+      - name: Unit tests
+        run: make test-unit
+      - name: Flow tests
+        run: make test-flow

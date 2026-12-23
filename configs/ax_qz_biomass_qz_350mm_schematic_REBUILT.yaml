@@ -1,0 +1,180 @@
+# =============================================================================
+# 350 mm 轴对称石英-生物质示意反应器 —— 【重建版】
+#
+# ⚠ 这是根据 tests/docs/experiments/ax_qz_biomass_qz_350mm_trial_2026-10-30/README.md
+#   重建的配置。**原文件 configs/ax_qz_biomass_qz_350mm_schematic.yaml 已丢失**
+#   （从未 git 提交，仅存于旧树 13d0f7be，工作区已无脚本/证据文件）。
+#   本文件只保证「README 有记载的部分」真实，标注 [需确认] 的几何是重建推断。
+#
+# README 原记载（实测值）：
+#   - 求解器 LBM_ax，BGK/AB，CPU f32
+#   - 网格 nr=49 × nz=700 = 34,300 cells，DX=0.5 mm
+#       radial actual extent = 24.5 mm，axial = 350 mm
+#   - 图示尺寸：L=350 mm，最大半径 24 mm，入口半径 1.5 mm，出口半径 4 mm
+#       【出口圆锥用 5 mm 分段的旋转矩形/阶梯近似】  ← 即用户说的"收口用旋转矩形"
+#   - 材料层（z 向）：quartz wool 182–187 mm、BIO 187–190 mm、quartz wool 190–195 mm
+#   - 材料参数（README 暂用旧案例值，非图中实测）：
+#       quartz wool  ε=0.90, Darcy=5e5, rho=2200
+#       BIO          ε=0.40, Darcy=2.5e6, rho=600（README 明确"暂设600"）
+#       inlet u_z = 0.01 m/s（相关旧案例假设）
+#
+# 关于"收口用旋转矩形"：LBM_ax 的 box 图元支持 rotate（app.py:650 取 rotate 字段、
+# 经 load_stl→box→STL→y=0 体素管线加载）。此前单块旋转矩形在该管线里不可靠
+# （薄板被体素化成小团、厚板被裁成贴外壁竖带），根因是 ax 只保留 1 个 θ 切片、
+# (r,z) 面内旋转必须用 rotate_z，而用户按圆柱/圆锥惯例把"绕轴向"写在 rotate 的 y
+# 分量 → 被裁进 θ 切片。LBM_ax/_io.py::load_stl 已修复：加载时把 rotate 的
+# [y,z]→[z,y] 重映射。现收口恢复为 README「旋转矩形」本意——单块旋转矩形壳层，
+# 见 geometry.outlet_cone（rotate:[0,-63.435,0]）。
+# [需确认]：圆锥 z 起止（这里取 310–350 mm）与本体 24mm / 出口 4mm 半径沿用 README。
+# =============================================================================
+
+basic:
+  units: si
+  name: ax_qz_biomass_qz_350mm_schematic_REBUILT
+  author: Sylvain (REBUILT from trial README; original file lost)
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  pyroMassSourceEnthalpy: false
+  # darcy 中等 (coefDarcy*dx^2 <= 0.625)，远低于显式拖曳上限，无需 strict 隐式车道
+
+module:
+  flow: true
+  porous_media: true          # 三段 box 的 Darcy 阻力
+  temperature: false          # README 的首步烟雾测试为纯流场；热/化学按需开
+  chemistry: false
+  radiation: false
+
+spaceControl:
+  # AX 径向 +1 陷阱：nr = int(R/dx)+1，有效半径 = nr*dx。
+  # nr=49 → 需 geo[0] = 48*dx = 0.024 m（int(0.024/0.0005)=48 → nr=49 → R_eff=24.5 mm）。
+  # nz 无 +1，L=0.350 → nz=700 精确。
+  geometry:                   # 声明 Lr=24 mm → 真管 R=24.5 mm；L=350 mm
+  - 0.024
+  - 0.350
+  DX: 5e-4                    # 0.5 mm -> nr=49, nz=700 (34,300 cells)
+
+timeControl:
+  startTime: 0
+  endTime: 15.0               # 30000 步 × DT=5e-4 s（按同族 qz 案例的时长，[需确认]）
+  DT: 5e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+# -----------------------------------------------------------------------------
+# 几何
+#   主体管：r 全高（封死壁面最后一圈径向格，r 外缘取到 0.0245+dx/2，见下）
+#   三段床层（z 向，README 实测）：
+#     qz_wool_1 : z in [182, 187] mm (5 mm)   ε=0.90, Darcy=5e5
+#     bio_bed   : z in [187, 190] mm (3 mm)   ε=0.40, Darcy=2.5e6
+#     qz_wool_2 : z in [190, 195] mm (5 mm)   ε=0.90, Darcy=5e5
+#   收口（出口圆锥，24 mm → 4 mm）用 5 mm 分段阶梯 box 近似 —— [需确认] 起止 z/写法。
+#     下面示例把出口圆锥放在 z in [310, 350] mm（最后 40 mm，8 个 5 mm 段），
+#     每段用一个 annulus box（外缘固定 24.5 mm，内缘按该段半径）。这只是"一种"
+#     可加载写法，原配置的真实 z 位置/是否用 STL 旋转矩形未知。
+# -----------------------------------------------------------------------------
+geometry:
+  # —— 三段多孔床层（README 实测，真实）——
+  qz_wool_1:
+    type: box
+    center: [0.01225, 0.1845, 0.0]
+    size: [0.0245, 0.005, 0.01]      # r in [0, 24.5] mm, z in [182, 187] mm
+  bio_bed:
+    type: box
+    center: [0.01225, 0.1885, 0.0]
+    size: [0.0245, 0.003, 0.01]      # r in [0, 24.5] mm, z in [187, 190] mm
+  qz_wool_2:
+    type: box
+    center: [0.01225, 0.1925, 0.0]
+    size: [0.0245, 0.005, 0.01]      # r in [0, 24.5] mm, z in [190, 195] mm
+
+  # —— 出口圆锥（收口）：单块大旋转矩形作为掩膜 ——
+  # 原 README「出口圆锥用 5 mm 分段的旋转矩形/阶梯近似」里"旋转矩形"的本意：一块
+  # 大 box 在 (r,z) 面内转 63.435°，就是一块斜墙，正好构成等半角收敛锥。
+  # 【ax geo bug 已修复】LBM_ax 的 box→STL→y=0 体素管线只保留 1 个 θ 切片，故
+  # (r,z) 面内旋转必须是 rotate_z（第 3 分量）。用户按圆柱/圆锥惯例把"绕轴向"写
+  # 在 rotate 的 y 分量，曾被裁进那 1 个 θ 切片 → 竖带/小团（不可靠）。
+  # LBM_ax/_io.py::load_stl 现在把 rotate 的 [y,z]→[z,y] 重映射，使"绕轴向旋转"
+  # 变成真正的 (r,z) 面内旋转。因此此处用 rotate:[0, -63.435, 0]（y 分量），
+  # 加载后等价于 rotate_z=-63.435，可可靠收敛成 24mm@310mm → 4mm@350mm 的壳层。
+  # 参数几何由 scripts/experiments/test_ax_rotrect_rz.py 经真实求解器栅格化验证。
+  # [需确认]：圆锥 z 起止（这里取 310–350 mm）与本体 24mm / 出口 4mm 半径沿用 README。
+  outlet_cone:
+    type: box
+    center: [0.016, 0.331, 0.0]       # 外移半个厚度使内壁贴壁线、壁体朝外壁长(流道 24→4mm 收敛)
+    size: [0.056, 0.004, 0.012]       # 长边 56mm(带余量)、厚 4mm(更可见)、θ 向 12mm
+    rotate: [0, -63.435, 0]          # 绕轴向(y)→经 ax 重映射为 (r,z) 面内旋转(rotate_z=-63.435)
+
+initialCondition:
+  solid:
+    qz1:
+      zone: qz_wool_1
+      type: poro
+      rho: 2200
+      porosity: 0.9
+      porousModel: darcy
+      darcy: 5.0e5
+    bio:
+      zone: bio_bed
+      type: poro
+      rho: 600                    # README 明确"暂设600"
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+    qz2:
+      zone: qz_wool_2
+      type: poro
+      rho: 2200
+      porosity: 0.9
+      porousModel: darcy
+      darcy: 5.0e5
+    # 收口圆锥段按石英壁（不可透）处理 [需确认]：原配置是否给圆锥独立物性未知。
+    # 这里把单块旋转矩形壳层当成实心 wall（porosity 0, Darcy 1e8, 与 ax_jet 孔板同一口径）。
+    cone:
+      zone: outlet_cone
+      type: poro
+      rho: 2200
+      porosity: 0.0
+      porousModel: darcy
+      darcy: 1.0e8
+  flow:
+    rho: 1.0
+    velocity: [0.0, 0.0, 0.0]
+
+boundaryCondition:
+  left:      # r=0 对称轴
+    flow:
+      type: symmetric
+  right:     # r=R 外壁（无滑移）
+    flow:
+      type: wall
+  down:      # z=0 入口（README 暂按 0.01 m/s；入口半径 1.5 mm 对应的收缩段 [需确认]）
+    flow:
+      type: inlet
+      velocity: [0.0, 0.01, 0.0]   # 轴向 (z) 0.01 m/s；[v_r, v_z, v_θ]
+      rho: 1.0
+  up:        # z=L 出口（质量守恒；outlet_convective 在 ax 不守恒质量）
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+
+outputControl:
+  vtk:
+    interval: 5.0
+    path: runs/vtk_qz_350mm_rebuilt
+    LOD: 1
+    clear: true
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 100000
+    path: runs/snapshot_qz_350mm_rebuilt.yaml

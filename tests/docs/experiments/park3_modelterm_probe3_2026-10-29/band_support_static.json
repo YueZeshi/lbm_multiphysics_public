@@ -1,0 +1,53 @@
+{
+  "t0_checkpoint": "runs\\park3_ofaligned_2026-10-28\\ckpt_T879\\step_0000000.npz",
+  "a_s_1_per_m": 180.0,
+  "band_m": 0.0015,
+  "sphere_area_m2": 0.0020268299163899908,
+  "books": {
+    "shell/cell": {
+      "gain": 0.23662050566314685,
+      "cells": 85,
+      "cells_deeper_than_band": 0,
+      "power_share_beyond_band": 0.0,
+      "power_share_core": 0.0,
+      "mass_share_core": 0.0058582794385678,
+      "dTdt_spread": 295.8006095812359,
+      "dTdt_max": 0.026013786923396,
+      "max_step_dT_K": 6.503446730849e-05
+    },
+    "shell/solid": {
+      "gain": 0.23662050566314685,
+      "cells": 85,
+      "cells_deeper_than_band": 0,
+      "power_share_beyond_band": 0.0,
+      "power_share_core": 0.0,
+      "mass_share_core": 0.0058582794385678,
+      "dTdt_spread": 1.2783356137312556,
+      "dTdt_max": 0.00017433963001653566,
+      "max_step_dT_K": 4.3584907504133913e-07
+    },
+    "particle/cell": {
+      "gain": 0.23662050566314685,
+      "cells": 281,
+      "cells_deeper_than_band": 196,
+      "power_share_beyond_band": 0.4325766918645142,
+      "power_share_core": 0.001045240995663681,
+      "mass_share_core": 0.0058582794385678,
+      "dTdt_spread": 2003.893905077729,
+      "dTdt_max": 0.014760829033205,
+      "max_step_dT_K": 3.6902072583012504e-05
+    },
+    "particle/solid": {
+      "gain": 0.23662050566314685,
+      "cells": 281,
+      "cells_deeper_than_band": 196,
+      "power_share_beyond_band": 0.5417535526741193,
+      "power_share_core": 0.0013090465423846506,
+      "mass_share_core": 0.0058582794385678,
+      "dTdt_spread": 8.660052961440412,
+      "dTdt_max": 7.989051608318597e-05,
+      "max_step_dT_K": 1.9972629020796495e-07
+    }
+  },
+  "note": "power shares are of the SAME absorbed total in every row; max_step_dT_K uses 0.0025 s step"
+}

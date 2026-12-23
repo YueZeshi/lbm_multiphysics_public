@@ -1,0 +1,73 @@
+{
+  "kind": "format_macro_bytes",
+  "note": "Loop-expanded LOWER BOUND on macro-field (rho/v/u_slbm/drho) traffic for one hot kernel group per 2D format. NOT a measured bandwidth, NOT a speed ranking, NOT the full step. Population-field traffic, BC/scalar/sync kernels and the loop's non-field arithmetic are excluded. The access counts are source-derived and AST-verified (AGENTS R63/R68).",
+  "census": {
+    "source": "src\\LBM\\LBM2D\\_flow.py",
+    "formats": [
+      {
+        "format": "ab",
+        "kernels": [
+          "ab_step_fluid_bgk",
+          "ab_macro_flow_kernel"
+        ],
+        "macro_accesses_loop_expanded": {
+          "drho:W": 3,
+          "drho:R": 2,
+          "rho:R": 1,
+          "v:R": 1,
+          "v:W": 1,
+          "rho:W": 1
+        },
+        "macro_bytes_per_cell_lower_bound": 52
+      },
+      {
+        "format": "aa",
+        "kernels": [
+          "_fp_read_aa",
+          "_fp_macro_override",
+          "_fp_write_aa"
+        ],
+        "macro_accesses_loop_expanded": {
+          "v:R": 4,
+          "rho:R": 4,
+          "v:W": 1,
+          "rho:W": 1
+        },
+        "macro_bytes_per_cell_lower_bound": 80
+      },
+      {
+        "format": "et",
+        "kernels": [
+          "_fp_read_et",
+          "_fp_macro_override",
+          "_fp_write_et"
+        ],
+        "macro_accesses_loop_expanded": {
+          "v:R": 4,
+          "rho:R": 4,
+          "v:W": 1,
+          "rho:W": 1
+        },
+        "macro_bytes_per_cell_lower_bound": 80
+      },
+      {
+        "format": "slbm",
+        "kernels": [
+          "_slbm_flow_point_BGK",
+          "_slbm_apply_scalar_bc"
+        ],
+        "macro_accesses_loop_expanded": {
+          "rho:R": 10,
+          "v:R": 5,
+          "drho:R": 1,
+          "drho:W": 1,
+          "u_slbm:R": 9,
+          "rho:W": 1,
+          "v:W": 1,
+          "u_slbm:W": 1
+        },
+        "macro_bytes_per_cell_lower_bound": 244
+      }
+    ]
+  }
+}

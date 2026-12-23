@@ -1,0 +1,858 @@
+[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13
+Loading configs\_conv\T783_3d.yaml file
+Preflight: PASS: grid=53x53x300 (842700 cells, 424B/cell), fields=0.33GB, JIT=1.60GB, Available=6.88/15.31GB
+  - projected 1.93GB (fields 0.33GB + JIT 1.60GB) fits available memory 6.88GB
+  - thermal headroom OK (gpu 47¡ãC 0% mem 0MB/8188MB; cpu load 3% temp n/a)
+  - note: CPU temperature not exposed by this platform
+Loading basic...
+dragSeedCompensation : True
+units : si
+name : park6_T783_3d150_judge
+author : LBM vs porousGasificationFoam macro-TGA benchmark ¡ª Park model-3 scheme
+date : 2026-10
+dimension : 3
+arch : gpu
+type : configuration
+collision : bgk
+streaming : ab
+fluidCapacityVolumetric : True
+pyroVolumeProjection : False
+pressureEvolution : True
+pyroMassSourceEnthalpy : True
+[Taichi] Starting on arch=cuda
+Loading spaceControl...
+Loading timeControl.dt...
+Loading module...
+Creating solver...
+LBM created
+Streaming model: AB
+Collision model: BGK
+Loading flowProperties...
+EOS: compressible
+Physical gas state declared: P0 = 100000 Pa, R = 296.802 J/(kg K), T_ref = 305 K => rho_phys = rho_lattice * P0/(R*T); the density anchor T* = P0/R = 336.9 K is where rho = 1 IS the gas density
+Loading MRT config...
+Loading porous media model...
+Loading thermalProperties...
+Fluid capacity density: physical (cp_f*_rho_phys -- gases' real mass, adds the ideal-gas factor)
+Loading radiationProperties...
+  pyrolysis mass-source enthalpy companion (2D/3D): True
+  pyro volume-source projection (3D): OFF (explicit false)
+  gas capacity volume book: pore volume eps = 1 - solid (OF weights the gas capacity by phi (volPyrolysis.C:1305))
+  basic.dragSeedCompensation / wallMassProjection / darcyExactIntegrator are axisymmetric-only keys and have no effect on this solver ¡ª ignored
+Loading chemicalProperties...
+Chemistry module loading...
+  Reaction-heat cap: off (energy-conserving)
+Specie N2 loading...
+Specie wood loading...
+Specie intermediate loading...
+Specie tar loading...
+Specie syngas loading...
+Specie char loading...
+Specie moisture loading...
+Specie H2O loading...
+  solid mixture species capacity [J/kgK]: {'wood': 1800.0, 'intermediate': 1054.0, 'char': 1054.0}
+  solid mixture species conductivity [W/mK]: {'wood': 0.2046, 'intermediate': 0.0936, 'char': 0.0936}
+Loading boundary condition...
+chemical fixedValue on face 4: reactive species ['tar', 'syngas', 'H2O'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products ¡ª the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.
+Loading geometry...
+Unit sphere found.
+Stl D:\yzs\lbm_multiphysics\src\LBM\GEO\stl_repo\sphere.stl loading...
+Stl D:\yzs\lbm_multiphysics\src\LBM\GEO\stl_repo\sphere.stl loaded.
+  analytic volume fraction on wood_particle: target volume=8.580246646e-06 m^3, integrated=8.580246646e-06 m^3, rel residue=+0.00e+00, cut cells=3042, occupancy range=[0.0000, 1.0000]
+Loading time and output control...
+  outputControl.vtk.clear: removing D:\yzs\lbm_multiphysics\runs\park6_conv\T783_3d\vtk
+Checkpoint every 25.00 LU -> runs/park6_conv/T783_3d/ckpt/
+Checking LBM validity...
+Steady-state: disabled
+Loading initialCondition...
+  flow IC: v=(0.0,0.0,0.0) on fluid cells (solid skipped: True, porous skipped: False)
+  porosity evolution ON: rho_matrix = 630.0/(1-0.4) = 1050.0 kg/m^3
+  evolution refresh backend: kernel
+  drag lane (effective after arming): porousModel=darcy-high poro_model=3 seedCompensation=None exactExponential=None darcy=10000000.0
+Sampling directory cleared (14 CSV): runs/park6_conv/T783_3d
+Sampling 'wood_S': type=global_integral, interval=1.0s
+Sampling 'intermediate_S': type=global_integral, interval=1.0s
+Sampling 'char_S': type=global_integral, interval=1.0s
+Sampling 'tar_S': type=global_integral, interval=1.0s
+Sampling 'syngas_S': type=global_integral, interval=1.0s
+Sampling 'tar_outlet': type=outlet_flux, interval=5.0s, face=z+
+Sampling 'syngas_outlet': type=outlet_flux, interval=5.0s, face=z+
+Sampling 'TS_center': type=point, interval=1.0s
+Sampling 'TF_center': type=point, interval=1.0s
+Sampling 'wood_center': type=point, interval=1.0s
+Sampling 'inter_center': type=point, interval=1.0s
+Sampling 'char_center': type=point, interval=1.0s
+Sampling 'TS_surface': type=point, interval=1.0s
+Sampling 'TF_surface': type=point, interval=1.0s
+Simulation initializing...
+Simulation initialized.
+\n------------------------------------------\nBasic information of the LBM simulation:\n name : park6_T783_3d150_judge\n Size : 53 x 53 x 300\n dx : 0.001\n dt : 0.0025\nModules activated :\n -flow field\n -porous medium\n -thermal transfer\n -chemical reaction\n\nFlow properties : \n    viscosity model : sutherland : As=1.67212e-06, Ts=170.672\n    EOS : compressible\n\nPorous media model : DARCY_HIGH\n\nThermal module: \nFluid Temperature Field : 
+  thermal diffusitivity model : calculated based on the capacity and conductivity
+  conductivity model : None
+  capacity model : NASA7 Trange [200.0, 1000.0, 5000.0] coef [[117.75364646919, 0.050270227819544, -0.00014147586512169, 2.0138647932775e-07, -8.7274661412039e-11, -36443.273576217, 141.01715607531], [104.47285941728, 0.053116722711274, -2.0293002634454e-05, 3.604346491322e-09, -2.4107569948667e-13, -32941.306660384, 213.48818779584]]
+Solid Temperature Field : 
+  thermal diffusitivity model : calculated base on the capacity and conductivity
+  conductivity model : mixture
+  capacity model : mixture
+\nChemical module: \n  The species involved are: \n    N2 : 
+        - Molar Mass : 0.0280134 kg/mol
+        - State : FLUID
+        - Viscosity model : not valid
+        - Thermodynamic model : constant : enthalpy 100.0, capacity 100.0
+        - Conductivity model : constant : conductivity 1.0
+    wood : 
+        - Molar Mass : 0.1 kg/mol
+        - State : SOLID
+        - Thermodynamic model : constant : enthalpy 100.0, capacity 1800.0
+        - Conductivity model : constant : conductivity 0.2046
+    intermediate : 
+        - Molar Mass : 0.1 kg/mol
+        - State : SOLID
+        - Thermodynamic model : constant : enthalpy 100.0, capacity 1054.0
+        - Conductivity model : constant : conductivity 0.0936
+    tar : 
+        - Molar Mass : 0.0280134 kg/mol
+        - State : FLUID
+        - Viscosity model : not valid
+        - Thermodynamic model : constant : enthalpy 100.0, capacity 100.0
+        - Conductivity model : constant : conductivity 1.0
+    syngas : 
+        - Molar Mass : 0.0280134 kg/mol
+        - State : FLUID
+        - Viscosity model : not valid
+        - Thermodynamic model : constant : enthalpy 100.0, capacity 100.0
+        - Conductivity model : constant : conductivity 1.0
+    char : 
+        - Molar Mass : 0.1 kg/mol
+        - State : SOLID
+        - Thermodynamic model : constant : enthalpy 100.0, capacity 1054.0
+        - Conductivity model : constant : conductivity 0.0936
+    moisture : 
+        - Molar Mass : 0.018 kg/mol
+        - State : SOLID
+        - Thermodynamic model : constant : enthalpy 100.0, capacity 100.0
+        - Conductivity model : constant : conductivity 1.0
+    H2O : 
+        - Molar Mass : 0.018 kg/mol
+        - State : FLUID
+        - Viscosity model : not valid
+        - Thermodynamic model : constant : enthalpy 100.0, capacity 100.0
+        - Conductivity model : constant : conductivity 1.0
+Reactions:
+ - R1_wood_to_tar
+   Reaction: wood => tar  A=1.080e+10  Ea=1.480e+05  b=0.000, Tmin=0.000  deltaH=8.000e+04  unit=1
+ - R2_wood_to_syngas
+   Reaction: wood => syngas  A=4.380e+09  Ea=1.527e+05  b=0.000, Tmin=0.000  deltaH=8.000e+04  unit=1
+ - R3_wood_to_intermediate
+   Reaction: wood => intermediate  A=3.750e+06  Ea=1.117e+05  b=0.000, Tmin=0.000  deltaH=8.000e+04  unit=1
+ - R4_intermediate_to_char
+   Reaction: intermediate => char  A=1.380e+10  Ea=1.610e+05  b=0.000, Tmin=0.000  deltaH=-3.000e+05  unit=1
+ - R5_tar_to_char
+   Reaction: tar => char  A=1.000e+05  Ea=1.080e+05  b=0.000, Tmin=0.000  deltaH=-4.200e+04  unit=1
+ - R6_tar_to_syngas
+   Reaction: tar => syngas  A=4.280e+06  Ea=1.080e+05  b=0.000, Tmin=0.000  deltaH=-4.200e+04  unit=1
+ - D0_drying
+   Reaction: moisture => H2O  A=1.360e+01  Ea=2.410e+04  b=0.000, Tmin=0.000  deltaH=2.260e+06  unit=1
+7 reaction(s) in total.
+\nBoundary condition model : NEE\nThe boundary conditions of the flow field are set to :\n    left: WALL\n    right: WALL\n    bottom: WALL\n    top: WALL\n    forward: INLET\n    back: OUTLET\n------------------------------------------\n\n
+Simulation running...
+(The first step will take long time because of the compilation time)
+Execution time:0.00s, Total:60.31s
+    t(LU)=0 : Max velocity magnitude (LU) : 0.0000000, Min temperature: 305.0000010 K, Max temperature : 305.0000010
+first window (40000 steps):3683.76s, Total:3744.07s (excluded from MLUPS); startup = loader 60.31s + first step 14.51s
+    t(LU)=40000 : Max velocity magnitude (LU) : 0.0552704, Min temperature: 343.9883787 K, Max temperature : 784.6203968
+__LBM_PROGRESS__ {"step": 40000, "t": 100.0, "total": 48000, "mlups": 9.46, "eta_s": 731.8, "vmax": 0.05527043342590332, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40001, "t": 100.0025, "total": 48000, "mlups": 0.32, "eta_s": 734.2, "vmax": 0.05527044087648392, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40013, "t": 100.0325, "total": 48000, "mlups": 9.39, "eta_s": 733.1, "vmax": 0.055270470678806305, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40025, "t": 100.0625, "total": 48000, "mlups": 9.81, "eta_s": 732.0, "vmax": 0.05527050793170929, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40037, "t": 100.0925, "total": 48000, "mlups": 9.37, "eta_s": 730.9, "vmax": 0.055270563811063766, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40050, "t": 100.125, "total": 48000, "mlups": 10.22, "eta_s": 729.7, "vmax": 0.05527065694332123, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40062, "t": 100.155, "total": 48000, "mlups": 9.5, "eta_s": 728.6, "vmax": 0.05527067556977272, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40074, "t": 100.185, "total": 48000, "mlups": 9.97, "eta_s": 727.5, "vmax": 0.05527069419622421, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40086, "t": 100.215, "total": 48000, "mlups": 9.59, "eta_s": 726.4, "vmax": 0.05527075007557869, "tmax": 784.6204578876495}
+__LBM_PROGRESS__ {"step": 40098, "t": 100.245, "total": 48000, "mlups": 9.47, "eta_s": 725.2, "vmax": 0.05527074635028839, "tmax": 784.6204578876495}
+__LBM_PROGRESS__ {"step": 40110, "t": 100.275, "total": 48000, "mlups": 9.79, "eta_s": 724.1, "vmax": 0.055270783603191376, "tmax": 784.6204578876495}
+__LBM_PROGRESS__ {"step": 40122, "t": 100.305, "total": 48000, "mlups": 9.26, "eta_s": 723.0, "vmax": 0.05527079850435257, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40134, "t": 100.33500000000001, "total": 48000, "mlups": 9.8, "eta_s": 721.9, "vmax": 0.05527081340551376, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40146, "t": 100.36500000000001, "total": 48000, "mlups": 9.44, "eta_s": 720.8, "vmax": 0.05527084320783615, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40157, "t": 100.3925, "total": 48000, "mlups": 8.99, "eta_s": 719.8, "vmax": 0.05527089163661003, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40168, "t": 100.42, "total": 48000, "mlups": 9.22, "eta_s": 718.8, "vmax": 0.05527091026306152, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40180, "t": 100.45, "total": 48000, "mlups": 9.37, "eta_s": 717.7, "vmax": 0.0552709735929966, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40192, "t": 100.48, "total": 48000, "mlups": 9.5, "eta_s": 716.6, "vmax": 0.05527102202177048, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40204, "t": 100.51, "total": 48000, "mlups": 9.27, "eta_s": 715.5, "vmax": 0.05527105927467346, "tmax": 784.6204578876495}
+__LBM_PROGRESS__ {"step": 40216, "t": 100.54, "total": 48000, "mlups": 9.23, "eta_s": 714.4, "vmax": 0.055271074175834656, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40228, "t": 100.57000000000001, "total": 48000, "mlups": 9.18, "eta_s": 713.3, "vmax": 0.055271074175834656, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40240, "t": 100.60000000000001, "total": 48000, "mlups": 9.31, "eta_s": 712.2, "vmax": 0.055271074175834656, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40251, "t": 100.6275, "total": 48000, "mlups": 9.26, "eta_s": 711.2, "vmax": 0.05527108907699585, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40263, "t": 100.6575, "total": 48000, "mlups": 9.32, "eta_s": 710.1, "vmax": 0.05527110770344734, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40274, "t": 100.685, "total": 48000, "mlups": 9.14, "eta_s": 709.0, "vmax": 0.05527111515402794, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40285, "t": 100.7125, "total": 48000, "mlups": 9.17, "eta_s": 708.0, "vmax": 0.05527114123106003, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40297, "t": 100.7425, "total": 48000, "mlups": 9.55, "eta_s": 706.9, "vmax": 0.05527118220925331, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40308, "t": 100.77, "total": 48000, "mlups": 9.28, "eta_s": 705.9, "vmax": 0.05527119338512421, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40320, "t": 100.8, "total": 48000, "mlups": 9.23, "eta_s": 704.8, "vmax": 0.05527123063802719, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40333, "t": 100.8325, "total": 48000, "mlups": 10.1, "eta_s": 703.6, "vmax": 0.05527123063802719, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40340, "t": 100.85000000000001, "total": 48000, "mlups": 6.18, "eta_s": 703.0, "vmax": 0.05527126044034958, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40352, "t": 100.88, "total": 48000, "mlups": 9.6, "eta_s": 701.9, "vmax": 0.055271320044994354, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40364, "t": 100.91, "total": 48000, "mlups": 9.18, "eta_s": 700.8, "vmax": 0.05527134984731674, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40377, "t": 100.9425, "total": 48000, "mlups": 9.94, "eta_s": 699.6, "vmax": 0.055271342396736145, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40389, "t": 100.9725, "total": 48000, "mlups": 10.42, "eta_s": 698.5, "vmax": 0.055271390825510025, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40401, "t": 101.0025, "total": 48000, "mlups": 9.12, "eta_s": 697.4, "vmax": 0.0552714541554451, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40412, "t": 101.03, "total": 48000, "mlups": 9.41, "eta_s": 696.4, "vmax": 0.055271487683057785, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40423, "t": 101.0575, "total": 48000, "mlups": 8.96, "eta_s": 695.4, "vmax": 0.05527154356241226, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40435, "t": 101.0875, "total": 48000, "mlups": 10.09, "eta_s": 694.2, "vmax": 0.05527158081531525, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40447, "t": 101.1175, "total": 48000, "mlups": 9.18, "eta_s": 693.1, "vmax": 0.055271610617637634, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40459, "t": 101.14750000000001, "total": 48000, "mlups": 9.33, "eta_s": 692.0, "vmax": 0.055271632969379425, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40471, "t": 101.17750000000001, "total": 48000, "mlups": 9.31, "eta_s": 690.9, "vmax": 0.055271632969379425, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40482, "t": 101.205, "total": 48000, "mlups": 9.3, "eta_s": 689.9, "vmax": 0.05527166277170181, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40494, "t": 101.235, "total": 48000, "mlups": 9.23, "eta_s": 688.8, "vmax": 0.05527171492576599, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40505, "t": 101.2625, "total": 48000, "mlups": 9.15, "eta_s": 687.8, "vmax": 0.055271781980991364, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40517, "t": 101.2925, "total": 48000, "mlups": 9.22, "eta_s": 686.7, "vmax": 0.055271826684474945, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40528, "t": 101.32000000000001, "total": 48000, "mlups": 9.27, "eta_s": 685.7, "vmax": 0.05527183413505554, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40539, "t": 101.3475, "total": 48000, "mlups": 9.22, "eta_s": 684.7, "vmax": 0.05527184158563614, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40551, "t": 101.3775, "total": 48000, "mlups": 9.23, "eta_s": 683.6, "vmax": 0.05527185648679733, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40562, "t": 101.405, "total": 48000, "mlups": 9.16, "eta_s": 682.6, "vmax": 0.05527187138795853, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40574, "t": 101.435, "total": 48000, "mlups": 9.26, "eta_s": 681.5, "vmax": 0.05527188628911972, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40585, "t": 101.4625, "total": 48000, "mlups": 9.41, "eta_s": 680.5, "vmax": 0.05527188628911972, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40596, "t": 101.49000000000001, "total": 48000, "mlups": 9.21, "eta_s": 679.4, "vmax": 0.055271897464990616, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40608, "t": 101.52, "total": 48000, "mlups": 9.09, "eta_s": 678.3, "vmax": 0.05527190491557121, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40620, "t": 101.55, "total": 48000, "mlups": 9.38, "eta_s": 677.2, "vmax": 0.05527191609144211, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40632, "t": 101.58, "total": 48000, "mlups": 9.33, "eta_s": 676.1, "vmax": 0.055271945893764496, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40643, "t": 101.6075, "total": 48000, "mlups": 9.27, "eta_s": 675.1, "vmax": 0.05527196452021599, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40656, "t": 101.64, "total": 48000, "mlups": 9.53, "eta_s": 673.9, "vmax": 0.05527199059724808, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40664, "t": 101.66, "total": 48000, "mlups": 9.89, "eta_s": 673.2, "vmax": 0.05527205765247345, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40676, "t": 101.69, "total": 48000, "mlups": 6.18, "eta_s": 672.1, "vmax": 0.055272117257118225, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40687, "t": 101.7175, "total": 48000, "mlups": 9.38, "eta_s": 671.1, "vmax": 0.05527215823531151, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40700, "t": 101.75, "total": 48000, "mlups": 9.43, "eta_s": 669.9, "vmax": 0.055272191762924194, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40712, "t": 101.78, "total": 48000, "mlups": 10.85, "eta_s": 668.8, "vmax": 0.05527224391698837, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40724, "t": 101.81, "total": 48000, "mlups": 9.19, "eta_s": 667.7, "vmax": 0.05527229607105255, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40736, "t": 101.84, "total": 48000, "mlups": 9.22, "eta_s": 666.6, "vmax": 0.05527232587337494, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40748, "t": 101.87, "total": 48000, "mlups": 9.83, "eta_s": 665.5, "vmax": 0.05527234449982643, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40760, "t": 101.9, "total": 48000, "mlups": 9.74, "eta_s": 664.4, "vmax": 0.05527237802743912, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40772, "t": 101.93, "total": 48000, "mlups": 9.26, "eta_s": 663.3, "vmax": 0.055272407829761505, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40783, "t": 101.9575, "total": 48000, "mlups": 9.19, "eta_s": 662.2, "vmax": 0.05527245253324509, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40795, "t": 101.9875, "total": 48000, "mlups": 9.06, "eta_s": 661.1, "vmax": 0.05527253448963165, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40806, "t": 102.015, "total": 48000, "mlups": 9.68, "eta_s": 660.1, "vmax": 0.05527253448963165, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40817, "t": 102.0425, "total": 48000, "mlups": 9.0, "eta_s": 659.1, "vmax": 0.05527256429195404, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40828, "t": 102.07000000000001, "total": 48000, "mlups": 9.11, "eta_s": 658.1, "vmax": 0.05527259409427643, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40839, "t": 102.0975, "total": 48000, "mlups": 9.17, "eta_s": 657.1, "vmax": 0.05527260899543762, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40851, "t": 102.1275, "total": 48000, "mlups": 9.33, "eta_s": 656.0, "vmax": 0.05527259036898613, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40862, "t": 102.155, "total": 48000, "mlups": 9.42, "eta_s": 655.0, "vmax": 0.05527261644601822, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40873, "t": 102.1825, "total": 48000, "mlups": 9.18, "eta_s": 654.0, "vmax": 0.05527263134717941, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40884, "t": 102.21000000000001, "total": 48000, "mlups": 9.11, "eta_s": 653.0, "vmax": 0.05527264624834061, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40896, "t": 102.24000000000001, "total": 48000, "mlups": 9.2, "eta_s": 651.9, "vmax": 0.05527264624834061, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40908, "t": 102.27, "total": 48000, "mlups": 9.33, "eta_s": 650.8, "vmax": 0.055272653698921204, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40920, "t": 102.3, "total": 48000, "mlups": 9.47, "eta_s": 649.7, "vmax": 0.05527270585298538, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40931, "t": 102.3275, "total": 48000, "mlups": 9.2, "eta_s": 648.7, "vmax": 0.05527278035879135, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40942, "t": 102.355, "total": 48000, "mlups": 9.08, "eta_s": 647.6, "vmax": 0.055272821336984634, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40954, "t": 102.385, "total": 48000, "mlups": 9.13, "eta_s": 646.5, "vmax": 0.05527285113930702, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40966, "t": 102.415, "total": 48000, "mlups": 9.38, "eta_s": 645.4, "vmax": 0.05527293309569359, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40979, "t": 102.4475, "total": 48000, "mlups": 9.47, "eta_s": 644.2, "vmax": 0.055272966623306274, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 40990, "t": 102.47500000000001, "total": 48000, "mlups": 10.01, "eta_s": 643.2, "vmax": 0.05527302250266075, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 40997, "t": 102.4925, "total": 48000, "mlups": 9.14, "eta_s": 642.6, "vmax": 0.05527302250266075, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41009, "t": 102.52250000000001, "total": 48000, "mlups": 5.75, "eta_s": 641.5, "vmax": 0.05527304857969284, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41022, "t": 102.555, "total": 48000, "mlups": 9.47, "eta_s": 640.3, "vmax": 0.05527307838201523, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41034, "t": 102.58500000000001, "total": 48000, "mlups": 10.48, "eta_s": 639.2, "vmax": 0.0552731454372406, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41045, "t": 102.6125, "total": 48000, "mlups": 9.71, "eta_s": 638.2, "vmax": 0.05527319014072418, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41056, "t": 102.64, "total": 48000, "mlups": 9.03, "eta_s": 637.2, "vmax": 0.055273205041885376, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41068, "t": 102.67, "total": 48000, "mlups": 9.16, "eta_s": 636.1, "vmax": 0.05527324229478836, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41080, "t": 102.7, "total": 48000, "mlups": 9.46, "eta_s": 635.0, "vmax": 0.055273257195949554, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41092, "t": 102.73, "total": 48000, "mlups": 10.06, "eta_s": 633.9, "vmax": 0.05527332052588463, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41103, "t": 102.75750000000001, "total": 48000, "mlups": 9.2, "eta_s": 632.9, "vmax": 0.05527334660291672, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41115, "t": 102.78750000000001, "total": 48000, "mlups": 9.05, "eta_s": 631.7, "vmax": 0.05527334287762642, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41127, "t": 102.8175, "total": 48000, "mlups": 9.31, "eta_s": 630.6, "vmax": 0.055273354053497314, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41139, "t": 102.8475, "total": 48000, "mlups": 9.32, "eta_s": 629.5, "vmax": 0.05527335777878761, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41151, "t": 102.8775, "total": 48000, "mlups": 9.48, "eta_s": 628.4, "vmax": 0.0552733913064003, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41162, "t": 102.905, "total": 48000, "mlups": 9.25, "eta_s": 627.4, "vmax": 0.0552733913064003, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41174, "t": 102.935, "total": 48000, "mlups": 9.11, "eta_s": 626.3, "vmax": 0.05527342110872269, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41186, "t": 102.965, "total": 48000, "mlups": 9.27, "eta_s": 625.2, "vmax": 0.055273473262786865, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41198, "t": 102.995, "total": 48000, "mlups": 9.35, "eta_s": 624.1, "vmax": 0.05527351051568985, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41209, "t": 103.02250000000001, "total": 48000, "mlups": 8.99, "eta_s": 623.1, "vmax": 0.055273547768592834, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41220, "t": 103.05, "total": 48000, "mlups": 9.11, "eta_s": 622.1, "vmax": 0.05527356266975403, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41232, "t": 103.08, "total": 48000, "mlups": 9.41, "eta_s": 621.0, "vmax": 0.05527361109852791, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41243, "t": 103.1075, "total": 48000, "mlups": 9.19, "eta_s": 620.0, "vmax": 0.0552736259996891, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41255, "t": 103.1375, "total": 48000, "mlups": 9.43, "eta_s": 618.9, "vmax": 0.05527368187904358, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41266, "t": 103.165, "total": 48000, "mlups": 9.16, "eta_s": 617.9, "vmax": 0.055273741483688354, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41277, "t": 103.1925, "total": 48000, "mlups": 9.13, "eta_s": 616.9, "vmax": 0.05527377873659134, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41289, "t": 103.2225, "total": 48000, "mlups": 9.39, "eta_s": 615.8, "vmax": 0.05527379363775253, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41302, "t": 103.255, "total": 48000, "mlups": 10.07, "eta_s": 614.6, "vmax": 0.05527384951710701, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41314, "t": 103.285, "total": 48000, "mlups": 9.27, "eta_s": 613.4, "vmax": 0.05527389794588089, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41324, "t": 103.31, "total": 48000, "mlups": 6.79, "eta_s": 612.6, "vmax": 0.05527390539646149, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41336, "t": 103.34, "total": 48000, "mlups": 9.27, "eta_s": 611.5, "vmax": 0.05527395009994507, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41349, "t": 103.3725, "total": 48000, "mlups": 10.67, "eta_s": 610.3, "vmax": 0.05527400225400925, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41361, "t": 103.4025, "total": 48000, "mlups": 9.25, "eta_s": 609.2, "vmax": 0.05527402088046074, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41373, "t": 103.4325, "total": 48000, "mlups": 9.37, "eta_s": 608.1, "vmax": 0.05527403950691223, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41384, "t": 103.46000000000001, "total": 48000, "mlups": 9.14, "eta_s": 607.1, "vmax": 0.055274054408073425, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41396, "t": 103.49000000000001, "total": 48000, "mlups": 9.61, "eta_s": 605.9, "vmax": 0.05527406185865402, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41408, "t": 103.52, "total": 48000, "mlups": 9.36, "eta_s": 604.8, "vmax": 0.05527409166097641, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41419, "t": 103.5475, "total": 48000, "mlups": 9.18, "eta_s": 603.8, "vmax": 0.0552741102874279, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41431, "t": 103.5775, "total": 48000, "mlups": 9.23, "eta_s": 602.7, "vmax": 0.055274128913879395, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41442, "t": 103.605, "total": 48000, "mlups": 9.29, "eta_s": 601.7, "vmax": 0.05527413636445999, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41454, "t": 103.635, "total": 48000, "mlups": 9.36, "eta_s": 600.6, "vmax": 0.05527415871620178, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41465, "t": 103.66250000000001, "total": 48000, "mlups": 9.22, "eta_s": 599.6, "vmax": 0.05527421832084656, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41476, "t": 103.69, "total": 48000, "mlups": 9.15, "eta_s": 598.6, "vmax": 0.05527423322200775, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41488, "t": 103.72, "total": 48000, "mlups": 9.12, "eta_s": 597.5, "vmax": 0.055274248123168945, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41500, "t": 103.75, "total": 48000, "mlups": 9.33, "eta_s": 596.4, "vmax": 0.055274248123168945, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41512, "t": 103.78, "total": 48000, "mlups": 9.42, "eta_s": 595.3, "vmax": 0.05527428165078163, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41524, "t": 103.81, "total": 48000, "mlups": 9.27, "eta_s": 594.2, "vmax": 0.055274300277233124, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41535, "t": 103.8375, "total": 48000, "mlups": 9.12, "eta_s": 593.2, "vmax": 0.0552743598818779, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41547, "t": 103.8675, "total": 48000, "mlups": 9.13, "eta_s": 592.1, "vmax": 0.055274419486522675, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41559, "t": 103.89750000000001, "total": 48000, "mlups": 9.39, "eta_s": 591.0, "vmax": 0.05527444928884506, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41571, "t": 103.92750000000001, "total": 48000, "mlups": 9.36, "eta_s": 589.9, "vmax": 0.05527450889348984, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41582, "t": 103.955, "total": 48000, "mlups": 9.12, "eta_s": 588.9, "vmax": 0.05527452006936073, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41593, "t": 103.9825, "total": 48000, "mlups": 9.06, "eta_s": 587.8, "vmax": 0.05527450516819954, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41604, "t": 104.01, "total": 48000, "mlups": 9.18, "eta_s": 586.8, "vmax": 0.05527454614639282, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41616, "t": 104.04, "total": 48000, "mlups": 9.27, "eta_s": 585.7, "vmax": 0.05527457222342491, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41628, "t": 104.07000000000001, "total": 48000, "mlups": 9.89, "eta_s": 584.6, "vmax": 0.05527465045452118, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41639, "t": 104.0975, "total": 48000, "mlups": 9.12, "eta_s": 583.6, "vmax": 0.05527467280626297, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41650, "t": 104.125, "total": 48000, "mlups": 9.04, "eta_s": 582.6, "vmax": 0.055274732410907745, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41657, "t": 104.1425, "total": 48000, "mlups": 5.6, "eta_s": 582.0, "vmax": 0.055274758487939835, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41669, "t": 104.1725, "total": 48000, "mlups": 9.54, "eta_s": 580.9, "vmax": 0.055274806916713715, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41681, "t": 104.2025, "total": 48000, "mlups": 9.61, "eta_s": 579.8, "vmax": 0.05527482181787491, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41692, "t": 104.23, "total": 48000, "mlups": 9.13, "eta_s": 578.8, "vmax": 0.05527482181787491, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41703, "t": 104.25750000000001, "total": 48000, "mlups": 9.1, "eta_s": 577.8, "vmax": 0.05527482554316521, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 41715, "t": 104.28750000000001, "total": 48000, "mlups": 8.99, "eta_s": 576.7, "vmax": 0.0552748441696167, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41727, "t": 104.3175, "total": 48000, "mlups": 9.85, "eta_s": 575.6, "vmax": 0.05527487397193909, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41738, "t": 104.345, "total": 48000, "mlups": 9.26, "eta_s": 574.6, "vmax": 0.05527490749955177, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41749, "t": 104.3725, "total": 48000, "mlups": 9.12, "eta_s": 573.6, "vmax": 0.05527494475245476, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41760, "t": 104.4, "total": 48000, "mlups": 9.15, "eta_s": 572.6, "vmax": 0.055274978280067444, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41772, "t": 104.43, "total": 48000, "mlups": 9.09, "eta_s": 571.5, "vmax": 0.055275000631809235, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41784, "t": 104.46000000000001, "total": 48000, "mlups": 9.52, "eta_s": 570.4, "vmax": 0.05527506768703461, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41795, "t": 104.4875, "total": 48000, "mlups": 9.21, "eta_s": 569.3, "vmax": 0.0552750825881958, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41807, "t": 104.5175, "total": 48000, "mlups": 9.17, "eta_s": 568.2, "vmax": 0.05527513474225998, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41818, "t": 104.545, "total": 48000, "mlups": 9.22, "eta_s": 567.2, "vmax": 0.05527513474225998, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41830, "t": 104.575, "total": 48000, "mlups": 9.13, "eta_s": 566.1, "vmax": 0.05527517572045326, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41842, "t": 104.605, "total": 48000, "mlups": 9.48, "eta_s": 565.0, "vmax": 0.05527520179748535, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41853, "t": 104.63250000000001, "total": 48000, "mlups": 9.27, "eta_s": 564.0, "vmax": 0.055275216698646545, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41864, "t": 104.66, "total": 48000, "mlups": 9.2, "eta_s": 563.0, "vmax": 0.05527520924806595, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41875, "t": 104.6875, "total": 48000, "mlups": 9.12, "eta_s": 562.0, "vmax": 0.05527529492974281, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41887, "t": 104.7175, "total": 48000, "mlups": 9.11, "eta_s": 560.9, "vmax": 0.055275410413742065, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41899, "t": 104.7475, "total": 48000, "mlups": 9.51, "eta_s": 559.8, "vmax": 0.05527544021606445, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41910, "t": 104.775, "total": 48000, "mlups": 9.35, "eta_s": 558.8, "vmax": 0.055275462567806244, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41921, "t": 104.80250000000001, "total": 48000, "mlups": 9.08, "eta_s": 557.8, "vmax": 0.05527549609541893, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41932, "t": 104.83, "total": 48000, "mlups": 9.09, "eta_s": 556.8, "vmax": 0.055275510996580124, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41944, "t": 104.86, "total": 48000, "mlups": 9.14, "eta_s": 555.7, "vmax": 0.05527552217245102, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41956, "t": 104.89, "total": 48000, "mlups": 9.48, "eta_s": 554.6, "vmax": 0.05527555197477341, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41967, "t": 104.9175, "total": 48000, "mlups": 9.23, "eta_s": 553.5, "vmax": 0.0552755668759346, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41977, "t": 104.9425, "total": 48000, "mlups": 6.02, "eta_s": 552.7, "vmax": 0.05527559667825699, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 41990, "t": 104.97500000000001, "total": 48000, "mlups": 10.39, "eta_s": 551.5, "vmax": 0.055275678634643555, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42001, "t": 105.0025, "total": 48000, "mlups": 9.05, "eta_s": 550.5, "vmax": 0.055275700986385345, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42013, "t": 105.0325, "total": 48000, "mlups": 9.34, "eta_s": 549.4, "vmax": 0.05527571961283684, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42024, "t": 105.06, "total": 48000, "mlups": 9.06, "eta_s": 548.4, "vmax": 0.05527574568986893, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42036, "t": 105.09, "total": 48000, "mlups": 9.72, "eta_s": 547.2, "vmax": 0.05527574568986893, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42048, "t": 105.12, "total": 48000, "mlups": 9.77, "eta_s": 546.1, "vmax": 0.05527576804161072, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42059, "t": 105.14750000000001, "total": 48000, "mlups": 9.24, "eta_s": 545.1, "vmax": 0.05527583509683609, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42071, "t": 105.17750000000001, "total": 48000, "mlups": 9.33, "eta_s": 544.0, "vmax": 0.05527584254741669, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42082, "t": 105.205, "total": 48000, "mlups": 9.17, "eta_s": 543.0, "vmax": 0.05527586489915848, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42094, "t": 105.235, "total": 48000, "mlups": 9.41, "eta_s": 541.9, "vmax": 0.05527588352560997, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42106, "t": 105.265, "total": 48000, "mlups": 9.5, "eta_s": 540.8, "vmax": 0.05527590587735176, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42117, "t": 105.2925, "total": 48000, "mlups": 9.18, "eta_s": 539.8, "vmax": 0.055275969207286835, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42129, "t": 105.3225, "total": 48000, "mlups": 9.35, "eta_s": 538.7, "vmax": 0.05527606979012489, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42141, "t": 105.3525, "total": 48000, "mlups": 9.32, "eta_s": 537.6, "vmax": 0.05527611821889877, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42153, "t": 105.38250000000001, "total": 48000, "mlups": 9.32, "eta_s": 536.5, "vmax": 0.05527613312005997, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42165, "t": 105.41250000000001, "total": 48000, "mlups": 9.43, "eta_s": 535.4, "vmax": 0.05527617037296295, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 42177, "t": 105.4425, "total": 48000, "mlups": 9.19, "eta_s": 534.3, "vmax": 0.055276207625865936, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42189, "t": 105.4725, "total": 48000, "mlups": 9.41, "eta_s": 533.2, "vmax": 0.05527626723051071, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42201, "t": 105.5025, "total": 48000, "mlups": 9.21, "eta_s": 532.1, "vmax": 0.055276334285736084, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42213, "t": 105.5325, "total": 48000, "mlups": 9.37, "eta_s": 531.0, "vmax": 0.05527643859386444, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42224, "t": 105.56, "total": 48000, "mlups": 9.34, "eta_s": 530.0, "vmax": 0.05527644604444504, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42235, "t": 105.5875, "total": 48000, "mlups": 9.03, "eta_s": 528.9, "vmax": 0.055276501923799515, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42247, "t": 105.6175, "total": 48000, "mlups": 9.31, "eta_s": 527.8, "vmax": 0.05527652055025101, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42259, "t": 105.64750000000001, "total": 48000, "mlups": 9.55, "eta_s": 526.7, "vmax": 0.05527649447321892, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42271, "t": 105.67750000000001, "total": 48000, "mlups": 9.76, "eta_s": 525.6, "vmax": 0.055276528000831604, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 42283, "t": 105.7075, "total": 48000, "mlups": 9.69, "eta_s": 524.5, "vmax": 0.05527655780315399, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42295, "t": 105.7375, "total": 48000, "mlups": 9.36, "eta_s": 523.4, "vmax": 0.055276576429605484, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42307, "t": 105.7675, "total": 48000, "mlups": 9.75, "eta_s": 522.3, "vmax": 0.055276595056056976, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42316, "t": 105.79, "total": 48000, "mlups": 6.99, "eta_s": 521.5, "vmax": 0.05527666583657265, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42328, "t": 105.82000000000001, "total": 48000, "mlups": 9.47, "eta_s": 520.4, "vmax": 0.055276691913604736, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42339, "t": 105.8475, "total": 48000, "mlups": 9.13, "eta_s": 519.4, "vmax": 0.05527673661708832, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42350, "t": 105.875, "total": 48000, "mlups": 9.19, "eta_s": 518.4, "vmax": 0.05527682974934578, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42362, "t": 105.905, "total": 48000, "mlups": 9.96, "eta_s": 517.3, "vmax": 0.05527683347463608, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42374, "t": 105.935, "total": 48000, "mlups": 9.24, "eta_s": 516.2, "vmax": 0.05527690052986145, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42386, "t": 105.965, "total": 48000, "mlups": 9.51, "eta_s": 515.1, "vmax": 0.05527694150805473, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42397, "t": 105.9925, "total": 48000, "mlups": 8.97, "eta_s": 514.1, "vmax": 0.055276960134506226, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42409, "t": 106.02250000000001, "total": 48000, "mlups": 9.32, "eta_s": 513.0, "vmax": 0.05527700111269951, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42421, "t": 106.05250000000001, "total": 48000, "mlups": 9.39, "eta_s": 511.9, "vmax": 0.055277056992053986, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42433, "t": 106.0825, "total": 48000, "mlups": 9.3, "eta_s": 510.8, "vmax": 0.05527709424495697, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42444, "t": 106.11, "total": 48000, "mlups": 9.18, "eta_s": 509.7, "vmax": 0.055277131497859955, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42455, "t": 106.1375, "total": 48000, "mlups": 9.13, "eta_s": 508.7, "vmax": 0.05527716875076294, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42466, "t": 106.165, "total": 48000, "mlups": 9.08, "eta_s": 507.7, "vmax": 0.055277206003665924, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42478, "t": 106.19500000000001, "total": 48000, "mlups": 9.35, "eta_s": 506.6, "vmax": 0.05527724325656891, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42490, "t": 106.22500000000001, "total": 48000, "mlups": 9.33, "eta_s": 505.5, "vmax": 0.05527728796005249, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 42502, "t": 106.255, "total": 48000, "mlups": 9.22, "eta_s": 504.4, "vmax": 0.05527731776237488, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42514, "t": 106.285, "total": 48000, "mlups": 9.24, "eta_s": 503.3, "vmax": 0.05527731031179428, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42526, "t": 106.315, "total": 48000, "mlups": 9.2, "eta_s": 502.2, "vmax": 0.05527733266353607, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42538, "t": 106.345, "total": 48000, "mlups": 9.42, "eta_s": 501.1, "vmax": 0.05527741089463234, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42550, "t": 106.375, "total": 48000, "mlups": 9.45, "eta_s": 500.0, "vmax": 0.05527743697166443, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42561, "t": 106.4025, "total": 48000, "mlups": 9.21, "eta_s": 499.0, "vmax": 0.05527748912572861, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42573, "t": 106.4325, "total": 48000, "mlups": 9.18, "eta_s": 497.9, "vmax": 0.05527755618095398, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42586, "t": 106.465, "total": 48000, "mlups": 9.09, "eta_s": 496.7, "vmax": 0.05527763068675995, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42598, "t": 106.495, "total": 48000, "mlups": 10.28, "eta_s": 495.6, "vmax": 0.05527767539024353, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42610, "t": 106.525, "total": 48000, "mlups": 9.48, "eta_s": 494.5, "vmax": 0.055277734994888306, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 42621, "t": 106.55250000000001, "total": 48000, "mlups": 9.05, "eta_s": 493.5, "vmax": 0.0552777424454689, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42634, "t": 106.58500000000001, "total": 48000, "mlups": 9.12, "eta_s": 492.3, "vmax": 0.055277835577726364, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42643, "t": 106.6075, "total": 48000, "mlups": 10.89, "eta_s": 491.5, "vmax": 0.05527788773179054, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42655, "t": 106.6375, "total": 48000, "mlups": 6.42, "eta_s": 490.4, "vmax": 0.055277951061725616, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42666, "t": 106.665, "total": 48000, "mlups": 9.44, "eta_s": 489.4, "vmax": 0.0552779957652092, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42677, "t": 106.6925, "total": 48000, "mlups": 9.14, "eta_s": 488.4, "vmax": 0.05527801439166069, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42689, "t": 106.7225, "total": 48000, "mlups": 9.57, "eta_s": 487.2, "vmax": 0.055278029292821884, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42701, "t": 106.7525, "total": 48000, "mlups": 9.36, "eta_s": 486.1, "vmax": 0.05527808517217636, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42713, "t": 106.7825, "total": 48000, "mlups": 9.67, "eta_s": 485.0, "vmax": 0.055278174579143524, "tmax": 784.6203967928886}
+__LBM_PROGRESS__ {"step": 42724, "t": 106.81, "total": 48000, "mlups": 9.49, "eta_s": 484.0, "vmax": 0.055278245359659195, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42735, "t": 106.8375, "total": 48000, "mlups": 9.08, "eta_s": 483.0, "vmax": 0.05527830123901367, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42746, "t": 106.86500000000001, "total": 48000, "mlups": 9.1, "eta_s": 482.0, "vmax": 0.05527832359075546, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42757, "t": 106.8925, "total": 48000, "mlups": 9.15, "eta_s": 481.0, "vmax": 0.05527836084365845, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42769, "t": 106.9225, "total": 48000, "mlups": 9.35, "eta_s": 479.9, "vmax": 0.05527844280004501, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42780, "t": 106.95, "total": 48000, "mlups": 9.4, "eta_s": 478.9, "vmax": 0.05527850240468979, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42792, "t": 106.98, "total": 48000, "mlups": 9.13, "eta_s": 477.8, "vmax": 0.055278580635786057, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42803, "t": 107.00750000000001, "total": 48000, "mlups": 9.26, "eta_s": 476.8, "vmax": 0.055278606712818146, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42815, "t": 107.03750000000001, "total": 48000, "mlups": 9.1, "eta_s": 475.7, "vmax": 0.05527866259217262, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42827, "t": 107.0675, "total": 48000, "mlups": 9.47, "eta_s": 474.6, "vmax": 0.05527875944972038, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42839, "t": 107.0975, "total": 48000, "mlups": 9.44, "eta_s": 473.5, "vmax": 0.05527877435088158, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42850, "t": 107.125, "total": 48000, "mlups": 9.14, "eta_s": 472.5, "vmax": 0.05527884513139725, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42861, "t": 107.1525, "total": 48000, "mlups": 9.08, "eta_s": 471.4, "vmax": 0.055278878659009933, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42873, "t": 107.1825, "total": 48000, "mlups": 9.16, "eta_s": 470.3, "vmax": 0.055278923362493515, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42885, "t": 107.2125, "total": 48000, "mlups": 9.38, "eta_s": 469.2, "vmax": 0.055278975516557693, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42896, "t": 107.24000000000001, "total": 48000, "mlups": 9.34, "eta_s": 468.2, "vmax": 0.05527898669242859, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42908, "t": 107.27, "total": 48000, "mlups": 9.07, "eta_s": 467.1, "vmax": 0.05527901649475098, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42919, "t": 107.2975, "total": 48000, "mlups": 9.99, "eta_s": 466.1, "vmax": 0.055279068648815155, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42931, "t": 107.3275, "total": 48000, "mlups": 9.11, "eta_s": 465.0, "vmax": 0.05527912825345993, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42943, "t": 107.3575, "total": 48000, "mlups": 9.34, "eta_s": 463.9, "vmax": 0.055279240012168884, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42956, "t": 107.39, "total": 48000, "mlups": 9.38, "eta_s": 462.7, "vmax": 0.05527929589152336, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42969, "t": 107.4225, "total": 48000, "mlups": 10.68, "eta_s": 461.5, "vmax": 0.05527932196855545, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 42976, "t": 107.44, "total": 48000, "mlups": 7.01, "eta_s": 460.9, "vmax": 0.05527935177087784, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 42988, "t": 107.47, "total": 48000, "mlups": 9.31, "eta_s": 459.8, "vmax": 0.05527941882610321, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43000, "t": 107.5, "total": 48000, "mlups": 9.49, "eta_s": 458.7, "vmax": 0.05527949333190918, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43012, "t": 107.53, "total": 48000, "mlups": 9.88, "eta_s": 457.6, "vmax": 0.055279579013586044, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43023, "t": 107.5575, "total": 48000, "mlups": 9.0, "eta_s": 456.6, "vmax": 0.0552796870470047, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43034, "t": 107.58500000000001, "total": 48000, "mlups": 9.1, "eta_s": 455.6, "vmax": 0.05527970939874649, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43046, "t": 107.61500000000001, "total": 48000, "mlups": 9.33, "eta_s": 454.5, "vmax": 0.05527975410223007, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43058, "t": 107.645, "total": 48000, "mlups": 9.36, "eta_s": 453.4, "vmax": 0.05527976155281067, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43070, "t": 107.675, "total": 48000, "mlups": 9.28, "eta_s": 452.3, "vmax": 0.05527978762984276, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 43082, "t": 107.705, "total": 48000, "mlups": 9.38, "eta_s": 451.2, "vmax": 0.05527985095977783, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 43094, "t": 107.735, "total": 48000, "mlups": 9.07, "eta_s": 450.1, "vmax": 0.0552799217402935, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43105, "t": 107.7625, "total": 48000, "mlups": 9.43, "eta_s": 449.0, "vmax": 0.055279940366744995, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43117, "t": 107.7925, "total": 48000, "mlups": 9.09, "eta_s": 447.9, "vmax": 0.05527998134493828, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43128, "t": 107.82000000000001, "total": 48000, "mlups": 9.37, "eta_s": 446.9, "vmax": 0.05528005212545395, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43139, "t": 107.8475, "total": 48000, "mlups": 9.14, "eta_s": 445.9, "vmax": 0.055280134081840515, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43151, "t": 107.8775, "total": 48000, "mlups": 9.23, "eta_s": 444.8, "vmax": 0.0552801750600338, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43162, "t": 107.905, "total": 48000, "mlups": 9.4, "eta_s": 443.8, "vmax": 0.05528021603822708, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43173, "t": 107.9325, "total": 48000, "mlups": 9.11, "eta_s": 442.8, "vmax": 0.05528024584054947, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43185, "t": 107.9625, "total": 48000, "mlups": 9.19, "eta_s": 441.7, "vmax": 0.0552804209291935, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43196, "t": 107.99000000000001, "total": 48000, "mlups": 9.23, "eta_s": 440.7, "vmax": 0.055280424654483795, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43208, "t": 108.02, "total": 48000, "mlups": 9.18, "eta_s": 439.6, "vmax": 0.05528051406145096, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43219, "t": 108.0475, "total": 48000, "mlups": 9.2, "eta_s": 438.6, "vmax": 0.05528056621551514, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43232, "t": 108.08, "total": 48000, "mlups": 9.18, "eta_s": 437.4, "vmax": 0.05528056621551514, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43244, "t": 108.11, "total": 48000, "mlups": 10.07, "eta_s": 436.3, "vmax": 0.05528058111667633, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43255, "t": 108.1375, "total": 48000, "mlups": 9.27, "eta_s": 435.3, "vmax": 0.05528061091899872, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43267, "t": 108.1675, "total": 48000, "mlups": 9.18, "eta_s": 434.2, "vmax": 0.05528070032596588, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43280, "t": 108.2, "total": 48000, "mlups": 9.34, "eta_s": 433.0, "vmax": 0.055280789732933044, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 43293, "t": 108.2325, "total": 48000, "mlups": 10.0, "eta_s": 431.8, "vmax": 0.0552808940410614, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43300, "t": 108.25, "total": 48000, "mlups": 5.8, "eta_s": 431.2, "vmax": 0.05528093874454498, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43312, "t": 108.28, "total": 48000, "mlups": 9.37, "eta_s": 430.1, "vmax": 0.055281005799770355, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43324, "t": 108.31, "total": 48000, "mlups": 9.27, "eta_s": 428.9, "vmax": 0.05528103560209274, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43336, "t": 108.34, "total": 48000, "mlups": 9.74, "eta_s": 427.8, "vmax": 0.05528116598725319, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43348, "t": 108.37, "total": 48000, "mlups": 9.27, "eta_s": 426.7, "vmax": 0.055281247943639755, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43359, "t": 108.39750000000001, "total": 48000, "mlups": 9.07, "eta_s": 425.7, "vmax": 0.05528128147125244, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43371, "t": 108.42750000000001, "total": 48000, "mlups": 9.87, "eta_s": 424.6, "vmax": 0.055281296372413635, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43383, "t": 108.4575, "total": 48000, "mlups": 9.46, "eta_s": 423.5, "vmax": 0.05528131499886513, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43394, "t": 108.485, "total": 48000, "mlups": 9.15, "eta_s": 422.5, "vmax": 0.05528140813112259, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43406, "t": 108.515, "total": 48000, "mlups": 9.3, "eta_s": 421.4, "vmax": 0.05528146028518677, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43417, "t": 108.5425, "total": 48000, "mlups": 9.13, "eta_s": 420.4, "vmax": 0.05528150871396065, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43429, "t": 108.5725, "total": 48000, "mlups": 9.53, "eta_s": 419.3, "vmax": 0.05528155341744423, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43440, "t": 108.60000000000001, "total": 48000, "mlups": 9.13, "eta_s": 418.3, "vmax": 0.0552816316485405, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43451, "t": 108.6275, "total": 48000, "mlups": 9.07, "eta_s": 417.3, "vmax": 0.05528169125318527, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43463, "t": 108.6575, "total": 48000, "mlups": 9.3, "eta_s": 416.2, "vmax": 0.055281709879636765, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43475, "t": 108.6875, "total": 48000, "mlups": 9.19, "eta_s": 415.1, "vmax": 0.05528179556131363, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43487, "t": 108.7175, "total": 48000, "mlups": 9.48, "eta_s": 414.0, "vmax": 0.05528189241886139, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43498, "t": 108.745, "total": 48000, "mlups": 9.07, "eta_s": 413.0, "vmax": 0.055281929671764374, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 43510, "t": 108.775, "total": 48000, "mlups": 9.32, "eta_s": 411.9, "vmax": 0.05528195947408676, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43522, "t": 108.805, "total": 48000, "mlups": 9.19, "eta_s": 410.8, "vmax": 0.05528198927640915, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 43534, "t": 108.83500000000001, "total": 48000, "mlups": 9.42, "eta_s": 409.7, "vmax": 0.05528206750750542, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43546, "t": 108.86500000000001, "total": 48000, "mlups": 9.39, "eta_s": 408.6, "vmax": 0.055282190442085266, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43558, "t": 108.895, "total": 48000, "mlups": 9.96, "eta_s": 407.4, "vmax": 0.055282264947891235, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43569, "t": 108.9225, "total": 48000, "mlups": 9.07, "eta_s": 406.4, "vmax": 0.05528230592608452, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43581, "t": 108.9525, "total": 48000, "mlups": 9.36, "eta_s": 405.3, "vmax": 0.0552823580801487, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43593, "t": 108.9825, "total": 48000, "mlups": 9.24, "eta_s": 404.2, "vmax": 0.05528237298130989, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43606, "t": 109.015, "total": 48000, "mlups": 10.08, "eta_s": 403.0, "vmax": 0.055282361805438995, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43618, "t": 109.045, "total": 48000, "mlups": 10.2, "eta_s": 401.9, "vmax": 0.05528242886066437, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 43629, "t": 109.0725, "total": 48000, "mlups": 9.04, "eta_s": 400.9, "vmax": 0.05528254061937332, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 43641, "t": 109.1025, "total": 48000, "mlups": 6.24, "eta_s": 399.8, "vmax": 0.0552826002240181, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43653, "t": 109.13250000000001, "total": 48000, "mlups": 9.52, "eta_s": 398.7, "vmax": 0.055282678455114365, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43664, "t": 109.16, "total": 48000, "mlups": 9.71, "eta_s": 397.7, "vmax": 0.055282704532146454, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43675, "t": 109.1875, "total": 48000, "mlups": 8.99, "eta_s": 396.7, "vmax": 0.05528279021382332, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43686, "t": 109.215, "total": 48000, "mlups": 9.22, "eta_s": 395.7, "vmax": 0.05528285726904869, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43698, "t": 109.245, "total": 48000, "mlups": 9.18, "eta_s": 394.6, "vmax": 0.05528290942311287, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43710, "t": 109.275, "total": 48000, "mlups": 9.52, "eta_s": 393.5, "vmax": 0.055282995104789734, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43722, "t": 109.305, "total": 48000, "mlups": 9.16, "eta_s": 392.4, "vmax": 0.05528302490711212, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43734, "t": 109.33500000000001, "total": 48000, "mlups": 9.15, "eta_s": 391.3, "vmax": 0.055283062160015106, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 43746, "t": 109.36500000000001, "total": 48000, "mlups": 9.25, "eta_s": 390.2, "vmax": 0.055283114314079285, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43758, "t": 109.395, "total": 48000, "mlups": 9.29, "eta_s": 389.1, "vmax": 0.05528315156698227, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43769, "t": 109.4225, "total": 48000, "mlups": 9.54, "eta_s": 388.1, "vmax": 0.05528319999575615, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43780, "t": 109.45, "total": 48000, "mlups": 9.18, "eta_s": 387.1, "vmax": 0.0552833192050457, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43791, "t": 109.4775, "total": 48000, "mlups": 9.16, "eta_s": 386.1, "vmax": 0.05528344213962555, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43802, "t": 109.505, "total": 48000, "mlups": 9.03, "eta_s": 385.1, "vmax": 0.055283501744270325, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43814, "t": 109.535, "total": 48000, "mlups": 9.22, "eta_s": 384.0, "vmax": 0.05528357997536659, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43825, "t": 109.5625, "total": 48000, "mlups": 9.66, "eta_s": 382.9, "vmax": 0.05528365448117256, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43836, "t": 109.59, "total": 48000, "mlups": 9.1, "eta_s": 381.9, "vmax": 0.05528365448117256, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 43847, "t": 109.6175, "total": 48000, "mlups": 9.12, "eta_s": 380.9, "vmax": 0.05528373271226883, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43858, "t": 109.645, "total": 48000, "mlups": 9.12, "eta_s": 379.9, "vmax": 0.05528378114104271, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43870, "t": 109.675, "total": 48000, "mlups": 9.09, "eta_s": 378.8, "vmax": 0.0552838072180748, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43883, "t": 109.7075, "total": 48000, "mlups": 10.09, "eta_s": 377.6, "vmax": 0.05528385564684868, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43894, "t": 109.735, "total": 48000, "mlups": 9.19, "eta_s": 376.6, "vmax": 0.055283933877944946, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43905, "t": 109.7625, "total": 48000, "mlups": 9.18, "eta_s": 375.6, "vmax": 0.05528397858142853, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43917, "t": 109.7925, "total": 48000, "mlups": 9.27, "eta_s": 374.5, "vmax": 0.05528409034013748, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43930, "t": 109.825, "total": 48000, "mlups": 10.03, "eta_s": 373.3, "vmax": 0.05528412386775017, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43942, "t": 109.855, "total": 48000, "mlups": 9.75, "eta_s": 372.2, "vmax": 0.05528417229652405, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 43954, "t": 109.885, "total": 48000, "mlups": 9.26, "eta_s": 371.1, "vmax": 0.05528436601161957, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43962, "t": 109.905, "total": 48000, "mlups": 6.35, "eta_s": 370.4, "vmax": 0.05528435856103897, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43974, "t": 109.935, "total": 48000, "mlups": 9.51, "eta_s": 369.3, "vmax": 0.055284447968006134, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43986, "t": 109.965, "total": 48000, "mlups": 9.48, "eta_s": 368.2, "vmax": 0.05528447777032852, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 43997, "t": 109.9925, "total": 48000, "mlups": 9.05, "eta_s": 367.2, "vmax": 0.05528450757265091, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 44008, "t": 110.02, "total": 48000, "mlups": 9.22, "eta_s": 366.2, "vmax": 0.055284544825553894, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44019, "t": 110.0475, "total": 48000, "mlups": 8.94, "eta_s": 365.2, "vmax": 0.055284563452005386, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 44031, "t": 110.0775, "total": 48000, "mlups": 9.81, "eta_s": 364.0, "vmax": 0.055284611880779266, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44043, "t": 110.1075, "total": 48000, "mlups": 9.49, "eta_s": 362.9, "vmax": 0.05528464913368225, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44054, "t": 110.135, "total": 48000, "mlups": 9.1, "eta_s": 361.9, "vmax": 0.055284757167100906, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44066, "t": 110.165, "total": 48000, "mlups": 9.31, "eta_s": 360.8, "vmax": 0.055284835398197174, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44077, "t": 110.1925, "total": 48000, "mlups": 9.12, "eta_s": 359.8, "vmax": 0.05528485029935837, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 44089, "t": 110.2225, "total": 48000, "mlups": 9.73, "eta_s": 358.7, "vmax": 0.055284883826971054, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44101, "t": 110.2525, "total": 48000, "mlups": 9.49, "eta_s": 357.6, "vmax": 0.05528494343161583, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44112, "t": 110.28, "total": 48000, "mlups": 9.18, "eta_s": 356.6, "vmax": 0.055285073816776276, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44123, "t": 110.3075, "total": 48000, "mlups": 9.02, "eta_s": 355.6, "vmax": 0.05528511479496956, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44135, "t": 110.3375, "total": 48000, "mlups": 9.18, "eta_s": 354.5, "vmax": 0.05528518930077553, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44147, "t": 110.3675, "total": 48000, "mlups": 9.45, "eta_s": 353.4, "vmax": 0.05528523772954941, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44159, "t": 110.39750000000001, "total": 48000, "mlups": 9.2, "eta_s": 352.3, "vmax": 0.055285319685935974, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44170, "t": 110.425, "total": 48000, "mlups": 9.27, "eta_s": 351.3, "vmax": 0.05528534948825836, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44181, "t": 110.4525, "total": 48000, "mlups": 9.18, "eta_s": 350.3, "vmax": 0.05528539419174194, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44193, "t": 110.4825, "total": 48000, "mlups": 9.17, "eta_s": 349.2, "vmax": 0.0552855022251606, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44205, "t": 110.5125, "total": 48000, "mlups": 9.47, "eta_s": 348.1, "vmax": 0.05528555065393448, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44217, "t": 110.5425, "total": 48000, "mlups": 9.08, "eta_s": 347.0, "vmax": 0.055285606533288956, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44229, "t": 110.5725, "total": 48000, "mlups": 9.4, "eta_s": 345.9, "vmax": 0.05528561398386955, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44240, "t": 110.60000000000001, "total": 48000, "mlups": 9.18, "eta_s": 344.9, "vmax": 0.05528564006090164, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 44252, "t": 110.63, "total": 48000, "mlups": 9.74, "eta_s": 343.8, "vmax": 0.05528575927019119, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44263, "t": 110.6575, "total": 48000, "mlups": 9.43, "eta_s": 342.7, "vmax": 0.05528583377599716, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44275, "t": 110.6875, "total": 48000, "mlups": 9.05, "eta_s": 341.6, "vmax": 0.05528583377599716, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44287, "t": 110.7175, "total": 48000, "mlups": 9.21, "eta_s": 340.6, "vmax": 0.055285874754190445, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44299, "t": 110.7475, "total": 48000, "mlups": 6.25, "eta_s": 339.5, "vmax": 0.055285993963479996, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44311, "t": 110.7775, "total": 48000, "mlups": 10.05, "eta_s": 338.4, "vmax": 0.055286042392253876, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44323, "t": 110.8075, "total": 48000, "mlups": 9.23, "eta_s": 337.3, "vmax": 0.05528610199689865, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44335, "t": 110.8375, "total": 48000, "mlups": 9.28, "eta_s": 336.2, "vmax": 0.05528618395328522, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44346, "t": 110.86500000000001, "total": 48000, "mlups": 9.3, "eta_s": 335.1, "vmax": 0.055286210030317307, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44358, "t": 110.895, "total": 48000, "mlups": 9.09, "eta_s": 334.0, "vmax": 0.05528627336025238, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 44370, "t": 110.925, "total": 48000, "mlups": 9.5, "eta_s": 332.9, "vmax": 0.055286306887865067, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44381, "t": 110.9525, "total": 48000, "mlups": 9.22, "eta_s": 331.9, "vmax": 0.05528637766838074, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44393, "t": 110.9825, "total": 48000, "mlups": 9.19, "eta_s": 330.8, "vmax": 0.05528640374541283, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44404, "t": 111.01, "total": 48000, "mlups": 9.44, "eta_s": 329.8, "vmax": 0.055286433547735214, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44416, "t": 111.04, "total": 48000, "mlups": 9.16, "eta_s": 328.7, "vmax": 0.05528644472360611, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44427, "t": 111.0675, "total": 48000, "mlups": 9.57, "eta_s": 327.7, "vmax": 0.0552864670753479, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44439, "t": 111.0975, "total": 48000, "mlups": 9.11, "eta_s": 326.6, "vmax": 0.05528649687767029, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44451, "t": 111.1275, "total": 48000, "mlups": 9.26, "eta_s": 325.5, "vmax": 0.05528663843870163, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44463, "t": 111.1575, "total": 48000, "mlups": 9.3, "eta_s": 324.4, "vmax": 0.05528668314218521, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 44475, "t": 111.1875, "total": 48000, "mlups": 9.33, "eta_s": 323.3, "vmax": 0.05528677627444267, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44486, "t": 111.215, "total": 48000, "mlups": 9.39, "eta_s": 322.3, "vmax": 0.05528680235147476, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44497, "t": 111.2425, "total": 48000, "mlups": 9.1, "eta_s": 321.3, "vmax": 0.055286865681409836, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44509, "t": 111.27250000000001, "total": 48000, "mlups": 9.07, "eta_s": 320.2, "vmax": 0.0552869476377964, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44521, "t": 111.30250000000001, "total": 48000, "mlups": 9.5, "eta_s": 319.1, "vmax": 0.05528702586889267, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44533, "t": 111.3325, "total": 48000, "mlups": 9.47, "eta_s": 318.0, "vmax": 0.05528703331947327, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44544, "t": 111.36, "total": 48000, "mlups": 9.28, "eta_s": 317.0, "vmax": 0.055287089198827744, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44555, "t": 111.3875, "total": 48000, "mlups": 9.08, "eta_s": 316.0, "vmax": 0.05528714507818222, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44568, "t": 111.42, "total": 48000, "mlups": 9.21, "eta_s": 314.8, "vmax": 0.055287204682826996, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44581, "t": 111.4525, "total": 48000, "mlups": 10.08, "eta_s": 313.6, "vmax": 0.05528727173805237, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44593, "t": 111.4825, "total": 48000, "mlups": 9.26, "eta_s": 312.5, "vmax": 0.05528730899095535, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44604, "t": 111.51, "total": 48000, "mlups": 9.08, "eta_s": 311.5, "vmax": 0.05528733879327774, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44616, "t": 111.54, "total": 48000, "mlups": 9.18, "eta_s": 310.4, "vmax": 0.05528740957379341, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44624, "t": 111.56, "total": 48000, "mlups": 6.2, "eta_s": 309.6, "vmax": 0.05528745800256729, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44636, "t": 111.59, "total": 48000, "mlups": 9.63, "eta_s": 308.5, "vmax": 0.05528750270605087, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44647, "t": 111.6175, "total": 48000, "mlups": 9.2, "eta_s": 307.5, "vmax": 0.05528755858540535, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44659, "t": 111.64750000000001, "total": 48000, "mlups": 9.26, "eta_s": 306.4, "vmax": 0.055287640541791916, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44671, "t": 111.67750000000001, "total": 48000, "mlups": 9.16, "eta_s": 305.3, "vmax": 0.055287718772888184, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44683, "t": 111.7075, "total": 48000, "mlups": 9.54, "eta_s": 304.2, "vmax": 0.05528772622346878, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44695, "t": 111.7375, "total": 48000, "mlups": 9.65, "eta_s": 303.1, "vmax": 0.05528777837753296, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44706, "t": 111.765, "total": 48000, "mlups": 9.18, "eta_s": 302.1, "vmax": 0.05528780072927475, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44717, "t": 111.7925, "total": 48000, "mlups": 9.1, "eta_s": 301.1, "vmax": 0.05528787896037102, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44729, "t": 111.8225, "total": 48000, "mlups": 9.23, "eta_s": 300.0, "vmax": 0.055287957191467285, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44741, "t": 111.8525, "total": 48000, "mlups": 9.32, "eta_s": 298.9, "vmax": 0.05528796464204788, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44753, "t": 111.88250000000001, "total": 48000, "mlups": 9.37, "eta_s": 297.8, "vmax": 0.05528807267546654, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44764, "t": 111.91, "total": 48000, "mlups": 9.12, "eta_s": 296.8, "vmax": 0.055288080126047134, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44775, "t": 111.9375, "total": 48000, "mlups": 9.09, "eta_s": 295.8, "vmax": 0.055288102477788925, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44786, "t": 111.965, "total": 48000, "mlups": 9.22, "eta_s": 294.8, "vmax": 0.055288176983594894, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44798, "t": 111.995, "total": 48000, "mlups": 9.39, "eta_s": 293.7, "vmax": 0.05528824403882027, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44809, "t": 112.02250000000001, "total": 48000, "mlups": 9.24, "eta_s": 292.7, "vmax": 0.05528828501701355, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44820, "t": 112.05, "total": 48000, "mlups": 9.05, "eta_s": 291.7, "vmax": 0.05528827756643295, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44831, "t": 112.0775, "total": 48000, "mlups": 9.12, "eta_s": 290.6, "vmax": 0.055288322269916534, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44844, "t": 112.11, "total": 48000, "mlups": 9.45, "eta_s": 289.4, "vmax": 0.05528838932514191, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44856, "t": 112.14, "total": 48000, "mlups": 10.11, "eta_s": 288.3, "vmax": 0.05528843402862549, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44867, "t": 112.1675, "total": 48000, "mlups": 9.13, "eta_s": 287.3, "vmax": 0.055288441479206085, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44878, "t": 112.19500000000001, "total": 48000, "mlups": 9.06, "eta_s": 286.3, "vmax": 0.055288463830947876, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44891, "t": 112.2275, "total": 48000, "mlups": 9.19, "eta_s": 285.1, "vmax": 0.05528855323791504, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44903, "t": 112.25750000000001, "total": 48000, "mlups": 10.88, "eta_s": 284.0, "vmax": 0.055288635194301605, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44915, "t": 112.28750000000001, "total": 48000, "mlups": 9.46, "eta_s": 282.9, "vmax": 0.05528867244720459, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44926, "t": 112.315, "total": 48000, "mlups": 9.27, "eta_s": 281.9, "vmax": 0.05528869479894638, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44937, "t": 112.3425, "total": 48000, "mlups": 9.09, "eta_s": 280.9, "vmax": 0.05528870224952698, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44947, "t": 112.3675, "total": 48000, "mlups": 9.94, "eta_s": 280.0, "vmax": 0.055288758128881454, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44959, "t": 112.39750000000001, "total": 48000, "mlups": 5.55, "eta_s": 278.9, "vmax": 0.055288758128881454, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 44971, "t": 112.42750000000001, "total": 48000, "mlups": 9.55, "eta_s": 277.8, "vmax": 0.05528879165649414, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44983, "t": 112.4575, "total": 48000, "mlups": 9.34, "eta_s": 276.7, "vmax": 0.05528887361288071, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 44995, "t": 112.4875, "total": 48000, "mlups": 9.43, "eta_s": 275.6, "vmax": 0.055288977921009064, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45006, "t": 112.515, "total": 48000, "mlups": 9.38, "eta_s": 274.6, "vmax": 0.05528901144862175, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45018, "t": 112.545, "total": 48000, "mlups": 9.16, "eta_s": 273.5, "vmax": 0.05528900399804115, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 45030, "t": 112.575, "total": 48000, "mlups": 9.59, "eta_s": 272.4, "vmax": 0.05528904125094414, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45041, "t": 112.6025, "total": 48000, "mlups": 9.3, "eta_s": 271.4, "vmax": 0.055289074778556824, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45053, "t": 112.63250000000001, "total": 48000, "mlups": 9.32, "eta_s": 270.3, "vmax": 0.055289074778556824, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45065, "t": 112.66250000000001, "total": 48000, "mlups": 9.5, "eta_s": 269.2, "vmax": 0.055289171636104584, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45077, "t": 112.6925, "total": 48000, "mlups": 9.43, "eta_s": 268.1, "vmax": 0.05528922751545906, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45089, "t": 112.7225, "total": 48000, "mlups": 9.41, "eta_s": 267.0, "vmax": 0.05528934299945831, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45100, "t": 112.75, "total": 48000, "mlups": 8.95, "eta_s": 266.0, "vmax": 0.05528935790061951, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45112, "t": 112.78, "total": 48000, "mlups": 9.12, "eta_s": 264.9, "vmax": 0.05528939515352249, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45124, "t": 112.81, "total": 48000, "mlups": 9.11, "eta_s": 263.8, "vmax": 0.0552893728017807, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45136, "t": 112.84, "total": 48000, "mlups": 9.42, "eta_s": 262.7, "vmax": 0.05528942123055458, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45148, "t": 112.87, "total": 48000, "mlups": 9.23, "eta_s": 261.6, "vmax": 0.055289462208747864, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45159, "t": 112.89750000000001, "total": 48000, "mlups": 9.18, "eta_s": 260.5, "vmax": 0.05528952553868294, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45172, "t": 112.93, "total": 48000, "mlups": 9.44, "eta_s": 259.3, "vmax": 0.05528957396745682, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45184, "t": 112.96000000000001, "total": 48000, "mlups": 9.83, "eta_s": 258.2, "vmax": 0.05528959631919861, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45195, "t": 112.9875, "total": 48000, "mlups": 9.34, "eta_s": 257.2, "vmax": 0.05528964847326279, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45207, "t": 113.0175, "total": 48000, "mlups": 9.08, "eta_s": 256.1, "vmax": 0.05528968200087547, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45221, "t": 113.05250000000001, "total": 48000, "mlups": 9.49, "eta_s": 254.8, "vmax": 0.05528970807790756, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45232, "t": 113.08, "total": 48000, "mlups": 10.68, "eta_s": 253.8, "vmax": 0.05528978258371353, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45244, "t": 113.11, "total": 48000, "mlups": 9.2, "eta_s": 252.7, "vmax": 0.0552898608148098, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45255, "t": 113.1375, "total": 48000, "mlups": 9.4, "eta_s": 251.7, "vmax": 0.05528987944126129, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45267, "t": 113.1675, "total": 48000, "mlups": 9.0, "eta_s": 250.6, "vmax": 0.055289942771196365, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45277, "t": 113.1925, "total": 48000, "mlups": 6.38, "eta_s": 249.7, "vmax": 0.05529002845287323, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45288, "t": 113.22, "total": 48000, "mlups": 9.17, "eta_s": 248.7, "vmax": 0.05529003217816353, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45300, "t": 113.25, "total": 48000, "mlups": 9.26, "eta_s": 247.6, "vmax": 0.05529011785984039, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45311, "t": 113.2775, "total": 48000, "mlups": 9.09, "eta_s": 246.6, "vmax": 0.05529015511274338, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45323, "t": 113.3075, "total": 48000, "mlups": 9.42, "eta_s": 245.5, "vmax": 0.05529019981622696, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45335, "t": 113.3375, "total": 48000, "mlups": 9.34, "eta_s": 244.4, "vmax": 0.05529019609093666, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45347, "t": 113.3675, "total": 48000, "mlups": 9.61, "eta_s": 243.3, "vmax": 0.05529022961854935, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45359, "t": 113.39750000000001, "total": 48000, "mlups": 9.35, "eta_s": 242.2, "vmax": 0.055290237069129944, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45370, "t": 113.425, "total": 48000, "mlups": 9.03, "eta_s": 241.2, "vmax": 0.05529026314616203, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45382, "t": 113.455, "total": 48000, "mlups": 9.26, "eta_s": 240.1, "vmax": 0.055290307849645615, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45393, "t": 113.4825, "total": 48000, "mlups": 9.16, "eta_s": 239.1, "vmax": 0.05529044568538666, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45405, "t": 113.5125, "total": 48000, "mlups": 9.38, "eta_s": 238.0, "vmax": 0.05529048293828964, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45416, "t": 113.54, "total": 48000, "mlups": 9.18, "eta_s": 237.0, "vmax": 0.055290546268224716, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45427, "t": 113.5675, "total": 48000, "mlups": 9.06, "eta_s": 236.0, "vmax": 0.05529060959815979, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45439, "t": 113.5975, "total": 48000, "mlups": 9.22, "eta_s": 234.9, "vmax": 0.05529063567519188, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45450, "t": 113.625, "total": 48000, "mlups": 9.22, "eta_s": 233.9, "vmax": 0.05529071018099785, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45462, "t": 113.655, "total": 48000, "mlups": 9.29, "eta_s": 232.8, "vmax": 0.05529078468680382, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45473, "t": 113.6825, "total": 48000, "mlups": 9.16, "eta_s": 231.7, "vmax": 0.05529084429144859, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45486, "t": 113.715, "total": 48000, "mlups": 6.53, "eta_s": 230.6, "vmax": 0.055290866643190384, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45498, "t": 113.745, "total": 48000, "mlups": 10.09, "eta_s": 229.5, "vmax": 0.05529090762138367, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45510, "t": 113.775, "total": 48000, "mlups": 9.2, "eta_s": 228.4, "vmax": 0.05529097840189934, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45522, "t": 113.805, "total": 48000, "mlups": 9.37, "eta_s": 227.3, "vmax": 0.055290982127189636, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45535, "t": 113.8375, "total": 48000, "mlups": 9.21, "eta_s": 226.1, "vmax": 0.05529101938009262, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45547, "t": 113.8675, "total": 48000, "mlups": 10.95, "eta_s": 225.0, "vmax": 0.055291108787059784, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45559, "t": 113.89750000000001, "total": 48000, "mlups": 9.32, "eta_s": 223.9, "vmax": 0.055291224271059036, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45571, "t": 113.92750000000001, "total": 48000, "mlups": 9.34, "eta_s": 222.7, "vmax": 0.055291254073381424, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45582, "t": 113.955, "total": 48000, "mlups": 9.18, "eta_s": 221.7, "vmax": 0.055291321128606796, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45594, "t": 113.985, "total": 48000, "mlups": 9.63, "eta_s": 220.6, "vmax": 0.055291399359703064, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45603, "t": 114.00750000000001, "total": 48000, "mlups": 9.15, "eta_s": 219.8, "vmax": 0.05529150739312172, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45615, "t": 114.03750000000001, "total": 48000, "mlups": 5.77, "eta_s": 218.7, "vmax": 0.055291544646024704, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45627, "t": 114.0675, "total": 48000, "mlups": 9.48, "eta_s": 217.6, "vmax": 0.05529160052537918, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45639, "t": 114.0975, "total": 48000, "mlups": 9.91, "eta_s": 216.5, "vmax": 0.05529168248176575, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45651, "t": 114.1275, "total": 48000, "mlups": 9.48, "eta_s": 215.4, "vmax": 0.05529172718524933, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45663, "t": 114.1575, "total": 48000, "mlups": 9.19, "eta_s": 214.3, "vmax": 0.05529174581170082, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45675, "t": 114.1875, "total": 48000, "mlups": 9.42, "eta_s": 213.2, "vmax": 0.055291809141635895, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45687, "t": 114.2175, "total": 48000, "mlups": 9.26, "eta_s": 212.1, "vmax": 0.055291902273893356, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45698, "t": 114.245, "total": 48000, "mlups": 9.03, "eta_s": 211.1, "vmax": 0.05529199168086052, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45710, "t": 114.275, "total": 48000, "mlups": 9.26, "eta_s": 210.0, "vmax": 0.0552920401096344, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45722, "t": 114.305, "total": 48000, "mlups": 9.35, "eta_s": 208.9, "vmax": 0.05529211089015007, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45734, "t": 114.33500000000001, "total": 48000, "mlups": 9.45, "eta_s": 207.8, "vmax": 0.05529218539595604, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45745, "t": 114.3625, "total": 48000, "mlups": 9.12, "eta_s": 206.8, "vmax": 0.055292222648859024, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45756, "t": 114.39, "total": 48000, "mlups": 9.06, "eta_s": 205.8, "vmax": 0.05529225245118141, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45767, "t": 114.4175, "total": 48000, "mlups": 9.06, "eta_s": 204.8, "vmax": 0.055292315781116486, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45779, "t": 114.4475, "total": 48000, "mlups": 9.24, "eta_s": 203.7, "vmax": 0.055292416363954544, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45791, "t": 114.4775, "total": 48000, "mlups": 9.45, "eta_s": 202.6, "vmax": 0.055292509496212006, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45802, "t": 114.505, "total": 48000, "mlups": 9.05, "eta_s": 201.6, "vmax": 0.05529254674911499, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45815, "t": 114.53750000000001, "total": 48000, "mlups": 10.09, "eta_s": 200.4, "vmax": 0.055292610079050064, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45826, "t": 114.565, "total": 48000, "mlups": 9.02, "eta_s": 199.4, "vmax": 0.05529263988137245, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45838, "t": 114.595, "total": 48000, "mlups": 9.15, "eta_s": 198.3, "vmax": 0.05529268458485603, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45850, "t": 114.625, "total": 48000, "mlups": 9.48, "eta_s": 197.2, "vmax": 0.05529279261827469, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45864, "t": 114.66, "total": 48000, "mlups": 10.48, "eta_s": 195.9, "vmax": 0.05529287829995155, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45875, "t": 114.6875, "total": 48000, "mlups": 9.7, "eta_s": 194.9, "vmax": 0.05529291555285454, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 45886, "t": 114.715, "total": 48000, "mlups": 9.18, "eta_s": 193.9, "vmax": 0.055292993783950806, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45898, "t": 114.745, "total": 48000, "mlups": 9.22, "eta_s": 192.8, "vmax": 0.055293019860982895, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 45910, "t": 114.775, "total": 48000, "mlups": 9.59, "eta_s": 191.6, "vmax": 0.05529308691620827, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45921, "t": 114.80250000000001, "total": 48000, "mlups": 9.77, "eta_s": 190.6, "vmax": 0.05529312416911125, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45932, "t": 114.83, "total": 48000, "mlups": 9.08, "eta_s": 189.6, "vmax": 0.055293235927820206, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45939, "t": 114.8475, "total": 48000, "mlups": 5.79, "eta_s": 189.0, "vmax": 0.055293262004852295, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45951, "t": 114.8775, "total": 48000, "mlups": 9.32, "eta_s": 187.9, "vmax": 0.05529331788420677, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45963, "t": 114.9075, "total": 48000, "mlups": 9.47, "eta_s": 186.8, "vmax": 0.05529337003827095, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45974, "t": 114.935, "total": 48000, "mlups": 9.27, "eta_s": 185.8, "vmax": 0.05529343709349632, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45985, "t": 114.9625, "total": 48000, "mlups": 9.09, "eta_s": 184.8, "vmax": 0.055293481796979904, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 45997, "t": 114.9925, "total": 48000, "mlups": 9.42, "eta_s": 183.7, "vmax": 0.05529355630278587, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46009, "t": 115.02250000000001, "total": 48000, "mlups": 9.34, "eta_s": 182.6, "vmax": 0.05529366433620453, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46020, "t": 115.05, "total": 48000, "mlups": 9.37, "eta_s": 181.6, "vmax": 0.05529371649026871, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46031, "t": 115.0775, "total": 48000, "mlups": 9.02, "eta_s": 180.6, "vmax": 0.05529378354549408, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46042, "t": 115.105, "total": 48000, "mlups": 9.03, "eta_s": 179.6, "vmax": 0.05529380217194557, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46054, "t": 115.135, "total": 48000, "mlups": 9.13, "eta_s": 178.5, "vmax": 0.055293869227170944, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46066, "t": 115.165, "total": 48000, "mlups": 9.4, "eta_s": 177.4, "vmax": 0.05529392138123512, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46077, "t": 115.1925, "total": 48000, "mlups": 9.23, "eta_s": 176.3, "vmax": 0.055293988436460495, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46088, "t": 115.22, "total": 48000, "mlups": 9.04, "eta_s": 175.3, "vmax": 0.05529409274458885, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46099, "t": 115.2475, "total": 48000, "mlups": 9.07, "eta_s": 174.3, "vmax": 0.05529416352510452, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46111, "t": 115.2775, "total": 48000, "mlups": 9.07, "eta_s": 173.2, "vmax": 0.055294185876846313, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46123, "t": 115.3075, "total": 48000, "mlups": 9.44, "eta_s": 172.1, "vmax": 0.05529418960213661, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46136, "t": 115.34, "total": 48000, "mlups": 10.14, "eta_s": 170.9, "vmax": 0.055294305086135864, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46147, "t": 115.3675, "total": 48000, "mlups": 9.21, "eta_s": 169.9, "vmax": 0.055294424295425415, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46158, "t": 115.395, "total": 48000, "mlups": 9.1, "eta_s": 168.9, "vmax": 0.0552944578230381, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46170, "t": 115.425, "total": 48000, "mlups": 9.25, "eta_s": 167.8, "vmax": 0.05529451742768288, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 46183, "t": 115.4575, "total": 48000, "mlups": 9.96, "eta_s": 166.6, "vmax": 0.05529452860355377, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 46195, "t": 115.4875, "total": 48000, "mlups": 10.28, "eta_s": 165.5, "vmax": 0.05529458448290825, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46207, "t": 115.5175, "total": 48000, "mlups": 9.14, "eta_s": 164.4, "vmax": 0.05529460683465004, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46218, "t": 115.545, "total": 48000, "mlups": 9.03, "eta_s": 163.4, "vmax": 0.05529467761516571, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46230, "t": 115.575, "total": 48000, "mlups": 9.19, "eta_s": 162.3, "vmax": 0.055294789373874664, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46241, "t": 115.6025, "total": 48000, "mlups": 9.46, "eta_s": 161.3, "vmax": 0.055294837802648544, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46253, "t": 115.63250000000001, "total": 48000, "mlups": 9.34, "eta_s": 160.2, "vmax": 0.05529485642910004, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46261, "t": 115.6525, "total": 48000, "mlups": 9.24, "eta_s": 159.5, "vmax": 0.05529490113258362, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46273, "t": 115.6825, "total": 48000, "mlups": 5.88, "eta_s": 158.4, "vmax": 0.05529499799013138, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46285, "t": 115.7125, "total": 48000, "mlups": 9.35, "eta_s": 157.3, "vmax": 0.05529511719942093, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 46297, "t": 115.7425, "total": 48000, "mlups": 9.17, "eta_s": 156.2, "vmax": 0.055295202881097794, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46308, "t": 115.77, "total": 48000, "mlups": 9.41, "eta_s": 155.2, "vmax": 0.055295221507549286, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46319, "t": 115.7975, "total": 48000, "mlups": 9.0, "eta_s": 154.2, "vmax": 0.05529526248574257, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46331, "t": 115.8275, "total": 48000, "mlups": 9.2, "eta_s": 153.1, "vmax": 0.055295322090387344, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46343, "t": 115.8575, "total": 48000, "mlups": 9.34, "eta_s": 152.0, "vmax": 0.05529538169503212, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46354, "t": 115.885, "total": 48000, "mlups": 9.21, "eta_s": 150.9, "vmax": 0.0552954338490963, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46366, "t": 115.915, "total": 48000, "mlups": 9.3, "eta_s": 149.8, "vmax": 0.05529548227787018, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46378, "t": 115.94500000000001, "total": 48000, "mlups": 9.63, "eta_s": 148.7, "vmax": 0.05529557913541794, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46390, "t": 115.97500000000001, "total": 48000, "mlups": 9.4, "eta_s": 147.6, "vmax": 0.0552956759929657, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 46401, "t": 116.0025, "total": 48000, "mlups": 9.43, "eta_s": 146.6, "vmax": 0.05529571697115898, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46412, "t": 116.03, "total": 48000, "mlups": 9.02, "eta_s": 145.6, "vmax": 0.05529579147696495, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46424, "t": 116.06, "total": 48000, "mlups": 9.17, "eta_s": 144.5, "vmax": 0.05529589205980301, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46435, "t": 116.0875, "total": 48000, "mlups": 9.12, "eta_s": 143.5, "vmax": 0.055295880883932114, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46447, "t": 116.1175, "total": 48000, "mlups": 9.29, "eta_s": 142.4, "vmax": 0.055295947939157486, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46459, "t": 116.14750000000001, "total": 48000, "mlups": 9.88, "eta_s": 141.3, "vmax": 0.05529598891735077, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46470, "t": 116.175, "total": 48000, "mlups": 9.54, "eta_s": 140.3, "vmax": 0.055296048521995544, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46482, "t": 116.205, "total": 48000, "mlups": 9.35, "eta_s": 139.2, "vmax": 0.05529605969786644, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46493, "t": 116.2325, "total": 48000, "mlups": 9.26, "eta_s": 138.2, "vmax": 0.05529608204960823, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46505, "t": 116.2625, "total": 48000, "mlups": 9.23, "eta_s": 137.1, "vmax": 0.05529617890715599, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46517, "t": 116.2925, "total": 48000, "mlups": 9.83, "eta_s": 136.0, "vmax": 0.055296268314123154, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46528, "t": 116.32000000000001, "total": 48000, "mlups": 9.35, "eta_s": 135.0, "vmax": 0.05529632419347763, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46539, "t": 116.3475, "total": 48000, "mlups": 9.02, "eta_s": 134.0, "vmax": 0.055296413600444794, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46551, "t": 116.3775, "total": 48000, "mlups": 9.12, "eta_s": 132.9, "vmax": 0.055296484380960464, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 46563, "t": 116.4075, "total": 48000, "mlups": 9.29, "eta_s": 131.8, "vmax": 0.05529654026031494, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46574, "t": 116.435, "total": 48000, "mlups": 9.25, "eta_s": 130.8, "vmax": 0.05529659986495972, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46585, "t": 116.4625, "total": 48000, "mlups": 9.03, "eta_s": 129.8, "vmax": 0.055296625941991806, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46593, "t": 116.4825, "total": 48000, "mlups": 9.08, "eta_s": 129.0, "vmax": 0.055296640843153, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46605, "t": 116.5125, "total": 48000, "mlups": 5.87, "eta_s": 127.9, "vmax": 0.055296700447797775, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46617, "t": 116.5425, "total": 48000, "mlups": 9.8, "eta_s": 126.8, "vmax": 0.05529673397541046, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 46629, "t": 116.5725, "total": 48000, "mlups": 10.08, "eta_s": 125.7, "vmax": 0.055296771228313446, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46640, "t": 116.60000000000001, "total": 48000, "mlups": 9.21, "eta_s": 124.7, "vmax": 0.05529679358005524, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46652, "t": 116.63, "total": 48000, "mlups": 9.05, "eta_s": 123.6, "vmax": 0.05529680848121643, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46664, "t": 116.66, "total": 48000, "mlups": 9.75, "eta_s": 122.5, "vmax": 0.05529693141579628, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46675, "t": 116.6875, "total": 48000, "mlups": 9.44, "eta_s": 121.5, "vmax": 0.05529696121811867, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46686, "t": 116.715, "total": 48000, "mlups": 9.17, "eta_s": 120.5, "vmax": 0.05529700964689255, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46697, "t": 116.7425, "total": 48000, "mlups": 9.09, "eta_s": 119.5, "vmax": 0.055297110229730606, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46709, "t": 116.77250000000001, "total": 48000, "mlups": 9.07, "eta_s": 118.4, "vmax": 0.05529719218611717, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46721, "t": 116.80250000000001, "total": 48000, "mlups": 9.42, "eta_s": 117.3, "vmax": 0.055297210812568665, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46732, "t": 116.83, "total": 48000, "mlups": 9.58, "eta_s": 116.3, "vmax": 0.05529724806547165, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 46743, "t": 116.8575, "total": 48000, "mlups": 9.24, "eta_s": 115.3, "vmax": 0.05529732629656792, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46754, "t": 116.885, "total": 48000, "mlups": 9.06, "eta_s": 114.3, "vmax": 0.05529738962650299, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46766, "t": 116.915, "total": 48000, "mlups": 9.07, "eta_s": 113.2, "vmax": 0.055297404527664185, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46778, "t": 116.94500000000001, "total": 48000, "mlups": 9.36, "eta_s": 112.1, "vmax": 0.05529743432998657, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46790, "t": 116.97500000000001, "total": 48000, "mlups": 9.29, "eta_s": 111.0, "vmax": 0.05529747158288956, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46801, "t": 117.0025, "total": 48000, "mlups": 9.29, "eta_s": 109.9, "vmax": 0.05529758334159851, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46812, "t": 117.03, "total": 48000, "mlups": 9.07, "eta_s": 108.9, "vmax": 0.05529765784740448, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46824, "t": 117.06, "total": 48000, "mlups": 9.08, "eta_s": 107.8, "vmax": 0.055297717452049255, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46836, "t": 117.09, "total": 48000, "mlups": 9.27, "eta_s": 106.7, "vmax": 0.05529778450727463, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46847, "t": 117.1175, "total": 48000, "mlups": 9.05, "eta_s": 105.7, "vmax": 0.05529781058430672, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46858, "t": 117.145, "total": 48000, "mlups": 9.13, "eta_s": 104.7, "vmax": 0.0552978552877903, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46870, "t": 117.175, "total": 48000, "mlups": 9.44, "eta_s": 103.6, "vmax": 0.05529795587062836, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46882, "t": 117.205, "total": 48000, "mlups": 9.91, "eta_s": 102.5, "vmax": 0.05529803782701492, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46894, "t": 117.235, "total": 48000, "mlups": 9.25, "eta_s": 101.4, "vmax": 0.0552980974316597, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46905, "t": 117.2625, "total": 48000, "mlups": 9.13, "eta_s": 100.4, "vmax": 0.05529814213514328, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46916, "t": 117.29, "total": 48000, "mlups": 9.1, "eta_s": 99.4, "vmax": 0.05529814958572388, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46923, "t": 117.3075, "total": 48000, "mlups": 5.84, "eta_s": 98.8, "vmax": 0.05529817193746567, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46935, "t": 117.3375, "total": 48000, "mlups": 9.71, "eta_s": 97.7, "vmax": 0.05529823899269104, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46947, "t": 117.3675, "total": 48000, "mlups": 9.28, "eta_s": 96.6, "vmax": 0.05529831349849701, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46959, "t": 117.39750000000001, "total": 48000, "mlups": 9.2, "eta_s": 95.5, "vmax": 0.05529843643307686, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 46970, "t": 117.425, "total": 48000, "mlups": 9.11, "eta_s": 94.5, "vmax": 0.05529847741127014, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 46981, "t": 117.4525, "total": 48000, "mlups": 9.05, "eta_s": 93.4, "vmax": 0.055298514664173126, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 46993, "t": 117.4825, "total": 48000, "mlups": 9.55, "eta_s": 92.3, "vmax": 0.0552985854446888, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47004, "t": 117.51, "total": 48000, "mlups": 9.25, "eta_s": 91.3, "vmax": 0.05529872700572014, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47015, "t": 117.53750000000001, "total": 48000, "mlups": 9.02, "eta_s": 90.3, "vmax": 0.05529876425862312, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47026, "t": 117.565, "total": 48000, "mlups": 9.1, "eta_s": 89.3, "vmax": 0.055298786610364914, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47037, "t": 117.5925, "total": 48000, "mlups": 9.13, "eta_s": 88.3, "vmax": 0.0552988238632679, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47049, "t": 117.6225, "total": 48000, "mlups": 9.36, "eta_s": 87.2, "vmax": 0.05529890954494476, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47061, "t": 117.6525, "total": 48000, "mlups": 9.38, "eta_s": 86.1, "vmax": 0.05529898405075073, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47073, "t": 117.6825, "total": 48000, "mlups": 9.22, "eta_s": 85.0, "vmax": 0.055299028754234314, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47084, "t": 117.71000000000001, "total": 48000, "mlups": 9.14, "eta_s": 84.0, "vmax": 0.055299099534749985, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47096, "t": 117.74000000000001, "total": 48000, "mlups": 9.88, "eta_s": 82.9, "vmax": 0.05529915541410446, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47108, "t": 117.77, "total": 48000, "mlups": 9.53, "eta_s": 81.8, "vmax": 0.05529920384287834, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47120, "t": 117.8, "total": 48000, "mlups": 9.54, "eta_s": 80.7, "vmax": 0.05529926344752312, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47132, "t": 117.83, "total": 48000, "mlups": 9.21, "eta_s": 79.6, "vmax": 0.05529933422803879, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47145, "t": 117.8625, "total": 48000, "mlups": 9.72, "eta_s": 78.4, "vmax": 0.05529939383268356, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47157, "t": 117.8925, "total": 48000, "mlups": 10.44, "eta_s": 77.3, "vmax": 0.055299486964941025, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47169, "t": 117.9225, "total": 48000, "mlups": 9.24, "eta_s": 76.2, "vmax": 0.0552995391190052, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47181, "t": 117.9525, "total": 48000, "mlups": 9.62, "eta_s": 75.1, "vmax": 0.05529959499835968, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47193, "t": 117.9825, "total": 48000, "mlups": 9.08, "eta_s": 74.0, "vmax": 0.055299703031778336, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47205, "t": 118.0125, "total": 48000, "mlups": 9.77, "eta_s": 72.9, "vmax": 0.05529974400997162, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47217, "t": 118.0425, "total": 48000, "mlups": 9.35, "eta_s": 71.8, "vmax": 0.05529984459280968, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47229, "t": 118.0725, "total": 48000, "mlups": 9.27, "eta_s": 70.7, "vmax": 0.05529986694455147, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47240, "t": 118.10000000000001, "total": 48000, "mlups": 9.37, "eta_s": 69.7, "vmax": 0.055299919098615646, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47247, "t": 118.1175, "total": 48000, "mlups": 9.12, "eta_s": 69.0, "vmax": 0.05529993399977684, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47258, "t": 118.145, "total": 48000, "mlups": 5.82, "eta_s": 68.0, "vmax": 0.055299993604421616, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47270, "t": 118.175, "total": 48000, "mlups": 9.31, "eta_s": 66.9, "vmax": 0.055300090461969376, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47282, "t": 118.205, "total": 48000, "mlups": 9.21, "eta_s": 65.8, "vmax": 0.05530022084712982, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47293, "t": 118.2325, "total": 48000, "mlups": 9.35, "eta_s": 64.8, "vmax": 0.055300258100032806, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47305, "t": 118.2625, "total": 48000, "mlups": 9.17, "eta_s": 63.7, "vmax": 0.055300336331129074, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47317, "t": 118.2925, "total": 48000, "mlups": 9.61, "eta_s": 62.6, "vmax": 0.05530039221048355, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47329, "t": 118.3225, "total": 48000, "mlups": 9.52, "eta_s": 61.5, "vmax": 0.05530044808983803, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47340, "t": 118.35000000000001, "total": 48000, "mlups": 9.14, "eta_s": 60.5, "vmax": 0.055300530046224594, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47351, "t": 118.3775, "total": 48000, "mlups": 9.29, "eta_s": 59.5, "vmax": 0.05530058220028877, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 47362, "t": 118.405, "total": 48000, "mlups": 9.04, "eta_s": 58.5, "vmax": 0.055300649255514145, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47374, "t": 118.435, "total": 48000, "mlups": 9.15, "eta_s": 57.4, "vmax": 0.05530068650841713, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47386, "t": 118.465, "total": 48000, "mlups": 9.33, "eta_s": 56.3, "vmax": 0.05530070886015892, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 47398, "t": 118.495, "total": 48000, "mlups": 9.23, "eta_s": 55.2, "vmax": 0.05530084669589996, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47409, "t": 118.52250000000001, "total": 48000, "mlups": 9.28, "eta_s": 54.2, "vmax": 0.055300936102867126, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47422, "t": 118.555, "total": 48000, "mlups": 9.78, "eta_s": 53.0, "vmax": 0.055300984531641006, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 47434, "t": 118.58500000000001, "total": 48000, "mlups": 9.59, "eta_s": 51.9, "vmax": 0.055301036685705185, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47445, "t": 118.6125, "total": 48000, "mlups": 9.26, "eta_s": 50.9, "vmax": 0.05530112236738205, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47457, "t": 118.6425, "total": 48000, "mlups": 9.31, "eta_s": 49.8, "vmax": 0.05530116707086563, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47470, "t": 118.675, "total": 48000, "mlups": 9.77, "eta_s": 48.6, "vmax": 0.0553012453019619, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47482, "t": 118.705, "total": 48000, "mlups": 10.67, "eta_s": 47.5, "vmax": 0.05530131980776787, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47494, "t": 118.735, "total": 48000, "mlups": 9.42, "eta_s": 46.4, "vmax": 0.05530136078596115, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 47505, "t": 118.7625, "total": 48000, "mlups": 9.21, "eta_s": 45.4, "vmax": 0.05530141666531563, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47517, "t": 118.7925, "total": 48000, "mlups": 9.18, "eta_s": 44.3, "vmax": 0.055301472544670105, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47529, "t": 118.8225, "total": 48000, "mlups": 9.61, "eta_s": 43.2, "vmax": 0.05530161410570145, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47541, "t": 118.8525, "total": 48000, "mlups": 9.2, "eta_s": 42.1, "vmax": 0.05530167743563652, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47553, "t": 118.88250000000001, "total": 48000, "mlups": 9.39, "eta_s": 41.0, "vmax": 0.0553017295897007, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47564, "t": 118.91, "total": 48000, "mlups": 9.13, "eta_s": 40.0, "vmax": 0.05530179664492607, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47575, "t": 118.9375, "total": 48000, "mlups": 9.1, "eta_s": 39.0, "vmax": 0.055301908403635025, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47582, "t": 118.955, "total": 48000, "mlups": 6.76, "eta_s": 38.3, "vmax": 0.055301934480667114, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 47594, "t": 118.985, "total": 48000, "mlups": 9.25, "eta_s": 37.2, "vmax": 0.055302053689956665, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47605, "t": 119.0125, "total": 48000, "mlups": 9.47, "eta_s": 36.2, "vmax": 0.05530209466814995, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 47616, "t": 119.04, "total": 48000, "mlups": 9.0, "eta_s": 35.2, "vmax": 0.05530213937163353, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47627, "t": 119.0675, "total": 48000, "mlups": 9.24, "eta_s": 34.2, "vmax": 0.05530224367976189, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47639, "t": 119.0975, "total": 48000, "mlups": 9.23, "eta_s": 33.1, "vmax": 0.05530236288905144, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47651, "t": 119.1275, "total": 48000, "mlups": 9.22, "eta_s": 32.0, "vmax": 0.055302392691373825, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47663, "t": 119.1575, "total": 48000, "mlups": 9.37, "eta_s": 30.9, "vmax": 0.0553024597465992, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47674, "t": 119.185, "total": 48000, "mlups": 9.03, "eta_s": 29.9, "vmax": 0.055302541702985764, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47685, "t": 119.2125, "total": 48000, "mlups": 9.08, "eta_s": 28.9, "vmax": 0.05530267581343651, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47697, "t": 119.2425, "total": 48000, "mlups": 9.25, "eta_s": 27.8, "vmax": 0.05530273914337158, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47709, "t": 119.27250000000001, "total": 48000, "mlups": 9.26, "eta_s": 26.7, "vmax": 0.05530280992388725, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47720, "t": 119.3, "total": 48000, "mlups": 9.27, "eta_s": 25.7, "vmax": 0.05530278757214546, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47731, "t": 119.3275, "total": 48000, "mlups": 8.93, "eta_s": 24.7, "vmax": 0.05530291050672531, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47743, "t": 119.3575, "total": 48000, "mlups": 9.25, "eta_s": 23.6, "vmax": 0.055303070694208145, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47755, "t": 119.3875, "total": 48000, "mlups": 9.95, "eta_s": 22.5, "vmax": 0.05530310049653053, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47767, "t": 119.4175, "total": 48000, "mlups": 9.3, "eta_s": 21.4, "vmax": 0.05530316010117531, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47778, "t": 119.44500000000001, "total": 48000, "mlups": 9.24, "eta_s": 20.4, "vmax": 0.05530320480465889, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47791, "t": 119.4775, "total": 48000, "mlups": 9.15, "eta_s": 19.2, "vmax": 0.05530333146452904, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47803, "t": 119.50750000000001, "total": 48000, "mlups": 11.01, "eta_s": 18.1, "vmax": 0.05530349537730217, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47815, "t": 119.53750000000001, "total": 48000, "mlups": 9.19, "eta_s": 17.0, "vmax": 0.05530353635549545, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47827, "t": 119.5675, "total": 48000, "mlups": 9.48, "eta_s": 15.9, "vmax": 0.055303577333688736, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 47839, "t": 119.5975, "total": 48000, "mlups": 9.23, "eta_s": 14.8, "vmax": 0.05530373379588127, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 47851, "t": 119.6275, "total": 48000, "mlups": 9.22, "eta_s": 13.7, "vmax": 0.05530378594994545, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47863, "t": 119.6575, "total": 48000, "mlups": 9.2, "eta_s": 12.6, "vmax": 0.05530384182929993, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 47875, "t": 119.6875, "total": 48000, "mlups": 9.75, "eta_s": 11.5, "vmax": 0.055303905159235, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47886, "t": 119.715, "total": 48000, "mlups": 9.21, "eta_s": 10.5, "vmax": 0.05530398711562157, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 47897, "t": 119.7425, "total": 48000, "mlups": 9.14, "eta_s": 9.4, "vmax": 0.0553041435778141, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47906, "t": 119.765, "total": 48000, "mlups": 6.55, "eta_s": 8.6, "vmax": 0.05530420318245888, "tmax": 784.6202746033669}
+__LBM_PROGRESS__ {"step": 47917, "t": 119.7925, "total": 48000, "mlups": 9.1, "eta_s": 7.6, "vmax": 0.05530424043536186, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47929, "t": 119.8225, "total": 48000, "mlups": 9.61, "eta_s": 6.5, "vmax": 0.055304333567619324, "tmax": 784.6203356981277}
+__LBM_PROGRESS__ {"step": 47940, "t": 119.85000000000001, "total": 48000, "mlups": 9.06, "eta_s": 5.5, "vmax": 0.055304404348134995, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47951, "t": 119.8775, "total": 48000, "mlups": 9.18, "eta_s": 4.5, "vmax": 0.05530448630452156, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47963, "t": 119.9075, "total": 48000, "mlups": 9.23, "eta_s": 3.4, "vmax": 0.05530453473329544, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47975, "t": 119.9375, "total": 48000, "mlups": 9.46, "eta_s": 2.3, "vmax": 0.05530460551381111, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47987, "t": 119.9675, "total": 48000, "mlups": 9.42, "eta_s": 1.2, "vmax": 0.055304717272520065, "tmax": 784.620213508606}
+__LBM_PROGRESS__ {"step": 47998, "t": 119.995, "total": 48000, "mlups": 9.14, "eta_s": 0.2, "vmax": 0.05530474707484245, "tmax": 784.6201524138451}
+__LBM_PROGRESS__ {"step": 48000, "t": 120.0025, "total": 48000, "mlups": 9.14, "vmax": 0.05530478060245514, "tmax": 784.6201524138451}
+LBM finished.

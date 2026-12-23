@@ -1,0 +1,27 @@
+{
+  "kind": "taichi_structfor_launch_count",
+  "date": "2026-12-07",
+  "taichi": "1.7.4",
+  "question": "Can a second struct-for move the ax swap-fold copy without costing a launch?",
+  "arms": [
+    {
+      "arch": "cpu",
+      "exit_code": 0,
+      "two_loops_launches": 2,
+      "one_loop_launches": 1,
+      "stdout": "[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13\n[Taichi] Starting on arch=x64\narch=cpu two_loops_launches=2 one_loop_launches=1",
+      "stderr_tail": []
+    },
+    {
+      "arch": "cuda",
+      "exit_code": 0,
+      "two_loops_launches": 2,
+      "one_loop_launches": 1,
+      "stdout": "[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13\n[Taichi] Starting on arch=cuda\narch=cuda two_loops_launches=2 one_loop_launches=1",
+      "stderr_tail": []
+    }
+  ],
+  "two_structfors_are_two_launches": true,
+  "verdict": "NO_CODEGEN_NEUTRAL_FOLD",
+  "conclusion": "Taichi 1.7.4 lowers each top-level struct-for to its own device kernel on both CPU and CUDA. Folding the ax G_buffer->G_comp copy into a second loop inside ab_macro_from_G therefore keeps two launches = no saving vs the shipped path. The only one-launch fold puts the copy inside the macro loop, which changes fp-contraction and leaves a <=1-ulp rho/v readout diff; that diff is intrinsic, not a codegen reshuffle artifact. The 1.138x swap-fold stays opt-in (R85 behavior change), but the R34 no-amplification evidence already closes the physics concern."
+}

@@ -1,0 +1,155 @@
+basic:
+  units: si
+  name: ax_jet_poro_bed
+  author: real 2 mm nozzle jet impinging on a porous bed (short-verification variant)
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: gpu                     # overridden with --arch cpu for this sandbox
+  type: configuration
+  collision: bgk
+  streaming: ab
+  pyroMassSourceEnthalpy: false
+  dragSeedCompensation: true
+  wallMassProjection: true
+
+# ============================================================================
+# Real 2 mm bore jet (reuses ax_jet_15mm_pipe_2mm_inlet.yaml's orifice plate)
+# driving flow through a DOWNSTREAM porous bed.
+#
+#   * The orifice plate is a solid box covering r in [1.0, 7.55] mm, z in
+#     [0, 1] mm -- so the only open inlet path is the 2 mm bore (r < 1 mm).
+#     Radial extent 7.55 mm (not 7.5) keeps the wall channel closed: a box
+#     clipped to 7.50 mm leaves the last radial cell open and rho runs away
+#     (measured on the standalone jet).  See ax_jet_15mm_pipe_2mm_inlet.yaml.
+#   * The bed is a full-cross-section disc (ax cylinder on the axis) spanning
+#     z = 10..110 mm, leaving a 9 mm open jet region between the bore and the
+#     bed so the free jet actually forms before it hits the packing.
+#
+# LATTICE (same as the standalone jet, CFL-safe):
+#   nu = 1.5e-5, DX = 1.0e-4, DT = 6.6667e-6 -> nu_lu = 0.0100, tau = 0.530
+#   u_jet = 1.200 m/s -> u_lu = 0.0800 (Ma_lu = 0.14)
+#   Re_bore = u_jet * d / nu = 1.200 * 0.002 / 1.5e-5 = 160 (laminar)
+#
+# POROUS: darcy-high (implicit drag lane, unconditionally stable).  Dc chosen
+# so nu*DT*Dc ~ 0.1 (representable): Dc = 0.1 / (nu*DT)
+#   = 0.1 / (1.5e-5 * 6.6667e-6) = 1.0e9 m^-2.
+# This is the PHYSICAL quartz-wool estimate (Blake-Kozeny, eps 0.95,
+# d_fibre 20 um -> k = 9.1e-10, Dc = 1.09e9), so for once the number is both
+# representable AND physically meaningful.  Raising it toward the biomass value
+# (Dc ~ 1e10) pushes nu*DT*Dc -> 1 and is left for the next rung.
+#
+# OUTLET: outlet_pressure, NOT outlet_convective -- the ax_bed sweep measured
+# outlet_convective is NOT mass-conserving on axisym (rho mean climbs without
+# bound while |v|max is frozen).  outlet_pressure holds the pressure reference,
+# makes the bed pressure drop measurable AND conserves mass.
+# ============================================================================
+
+module:
+  flow: true
+  porous_media: true      # carries both the impermeable plate and the bed
+  temperature: false
+  chemistry: false
+  radiation: false
+
+spaceControl:
+  geometry: [0.00755, 0.12]  # radial 7.55 mm (pipe 7.5 + dx/2), axial 120 mm
+  DX: 1.0e-4                 # -> nr = 76, nz = 1200 (91,200 cells)
+
+timeControl:
+  startTime: 0
+  endTime: 0.06              # ~9000 steps; jet (u 1.2 m/s) reaches ~72 mm -> into the bed
+  DT: 6.666666666666667e-6   # = 20/3 us exactly; keeps u_lu = 0.08 exact
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+geometry:
+  zone_plate:
+    type: box
+    # axisymmetric (r,z) rectangle: r in [1.0, 7.55] mm, z in [0, 1.0] mm.
+    # The jet bore is therefore r < 1.0 mm, i.e. d = 2.0 mm exactly.
+    center: [0.004275, 0.0005, 0.0]
+    size: [0.00655, 0.001, 0.01]
+  bed:
+    type: cylinder
+    # full-cross-section disc in ax (centre on the axis); spans z 10..110 mm
+    center: [0, 0.06]
+    radius: 0.016            # overshoot 15.5 mm built radial extent -> full cover
+    height: 0.10
+
+initialCondition:
+  solid:
+    plate:
+      zone: zone_plate
+      type: poro
+      rho: 2200
+      porosity: 0.0           # full solid: hard bounce-back, no flow through it
+      porousModel: darcy
+      darcy: 1.0e8
+      exchangeSurface: 0
+      exchangeCoef: 0
+    bed:
+      zone: bed
+      type: poro
+      rho: 2200               # quartz
+      porosity: 0.95
+      porousModel: darcy-high # implicit drag lane (unconditionally stable)
+      darcy: 1.0e9            # Dc; nu*DT*Dc = 0.1 (representable, physical quartz)
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+
+boundaryCondition:
+  left:      # r = 0 symmetry axis
+    flow:
+      type: symmetric
+  right:     # r = 7.5 mm pipe wall
+    flow:
+      type: wall
+  down:      # z = 0 inlet: the plate blocks r > 1 mm, so only the 2 mm bore flows
+    flow:
+      type: inlet
+      velocity: [0.0, 1.200, 0.0]    # SI m/s, u_lu = 0.08
+      rho: 1.0
+  up:        # z = 120 mm open outlet
+    # outlet_convective, NOT outlet_pressure: this is a HIGH-velocity jet
+    # (u_jet 1.2 m/s through a 2 mm bore).  Measured on the standalone ax_jet
+    # (configs/ax_jet_15mm_pipe_2mm_inlet.yaml): outlet/outlet_pressure "absorb
+    # the jet" -- rho -> 0 and the whole field to rest (max|u| 0.117 -> 0.000)
+    # within 8000 steps, and here it NaN's at the axis-outlet corner at step
+    # 200.  outlet_convective copies rho and u from the inboard cell and imposes
+    # no pressure, so it keeps the jet alive.  Trade-off (documented in CONTRIBUTING.md
+    # jet_bed notes): outlet_convective is NOT mass-conserving on ax (rho mean
+    # climbs), so the bed pressure DROP from this config is not physical -- use
+    # it for the stability/behaviour check, switch to outlet_pressure (with the
+    # mass-conservation fix) for the quantitative dP run.
+    # (2026-10-18) Mechanism now located: outlet_convective has no density anchor
+    # because the missing-population reconstruction in src/LBM/LBM_ax/_flow.py
+    # :2330-2334 gates on inlet/inlet_flow/outlet only. Symptom at low energy
+    # (u_jet=0.068 m/s): Q/Q_in 0.995 -> 0.849 along the axis and the exit
+    # r_half collapses to the bore radius. This config is high-energy, so
+    # convective is still the right choice for jet survival.
+    flow:
+      type: outlet_convective
+      rho: 1.0
+
+outputControl:
+  vtk:
+    interval: 0.02            # frames at 0.02 / 0.04 / 0.06 s
+    path: runs/vtk_ax_jet_poro
+    LOD: 1
+    clear: true
+  snapshot:
+    interval: 100000000
+    path: runs/snapshot_ax_jet_poro.yaml
+  log:
+    interval: 0.005
+    LOD: 1
+  checkpoint:
+    enabled: true
+    interval: 0.03
+    path: runs/ckpt_ax_jet_poro

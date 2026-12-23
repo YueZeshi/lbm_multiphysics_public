@@ -1,0 +1,5 @@
+#,"LBM simulation: park3_T831_depth5e4_e10_narrow, dx=0.0005, dt=0.000625, nx=54, ny=600, nz=600"
+t (s),"syngas_outlet_flux (kg/s, distribution-ledger)",syngas_outlet_cumulative (kg)
+0.000000e+00,0.0000000000e+00,0.0000000000e+00
+5.000000e+00,3.2413768616e-22,1.6206884308e-21
+1.000000e+01,3.0020636580e-19,1.5026525174e-18

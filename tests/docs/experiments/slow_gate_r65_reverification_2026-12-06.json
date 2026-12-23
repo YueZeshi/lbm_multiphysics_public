@@ -1,0 +1,42 @@
+{
+  "kind": "slow_gate_r65_reverification",
+  "tree": "HEAD 666b71851 (develop)",
+  "on_date": "2026-12-06",
+  "method": "serialized runner -m slow -j1 over 4 gates relevant to today's kernel-adjacent changes (NEE fold fix, visco mirror, parity/clock mirrors). The one red module was re-run by the runner and then compared against the pre-change baseline tree aba088116 via PYTHONPATH.",
+  "modules": [
+    {
+      "module": "tests/flow/test_lbm2d_et.py",
+      "status": "PASS",
+      "seconds": 14.8
+    },
+    {
+      "module": "tests/flow/test_s20_aa_nee_corners.py",
+      "status": "PASS",
+      "seconds": 15.3
+    },
+    {
+      "module": "tests/flow/test_lbm3d_bc_model_smoke.py",
+      "status": "PASS",
+      "seconds": 2116.7
+    },
+    {
+      "module": "tests/flow/test_nee_wall_second_order_mrt.py",
+      "status": "FAIL",
+      "seconds": 140.4,
+      "test": "test_mrt_default_quiescent_linear_profile",
+      "reason": "RMSE=0.14418891696543176 > 0.05",
+      "classification": "PRE_EXISTING_RED"
+    }
+  ],
+  "baseline_ab": {
+    "baseline_tree": "aba088116 (pre-NEE-fold, pre-visco/parity/clock mirrors)",
+    "current_tree": "666b71851",
+    "baseline_rmse": 0.14418891696543176,
+    "current_rmse": 0.14418891696543176,
+    "identical": true,
+    "prior_record": "docs/devlog/2026-12/2026-12-05.md:537 already classifies this gate as a pre-existing red (1 failed/2 passed on frozen tree 46126813e and its parent)",
+    "L_context": "L13: 2D MRT wall second-order extrapolation is a known limitation"
+  },
+  "verdict": "3 PASS / 1 PRE_EXISTING_RED (no regression)",
+  "note": "Not a performance claim. GPU on-site speedups still pending the queued A/B job."
+}

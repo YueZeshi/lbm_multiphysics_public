@@ -1,0 +1,18 @@
+# 688 K head-to-head: this run vs OF full3d vs Park 2010 experiment
+# criteria must match per row -- see the note in anchors_688_ofalign_2026-10-12.csv
+# OF values: data/reference/park_macro_tga/anchors.csv, level_K=688, source=of3d
+#            (produced by scripts/cases/of_macro_tga_anchors.py from an OF re-run)
+# Park char: data/reference/park2010_yields.csv, 688 K row (Fig.10+Fig.12 digitised)
+# Park te_Ys90: anchors.csv, level_K=688, source=experiment (Y_solid <= 0.90)
+#   NOTE this is NOT the same criterion as te_wood_010, hence a separate row.
+quantity,criterion,lbm_ax_2026_10_12,of_full3d,park_experiment,lbm_over_of,unit
+te,wood<=0.10*m0,402.25,369.7,,1.088,s
+te,Y_solid<=0.90,,199.5,192.9,1.033,s
+te,wood<=0.01*m0,,434.0,,,s
+te,wood<=1e-3*m0 (OF native),,451.5,,,s
+char,mass fraction of feed,0.215922,0.230177,,0.938,-
+char,mass fraction of feed,,,0.270000,0.799,-
+TS_center,peak over the run [K],696.14,965.80,,0.721,K
+TS_center,peak over the run, ,697.10,,,K
+TS_avg,end of run [K],,692.80,,,K
+TS_surface,peak over the run [K],,932.00,,,K

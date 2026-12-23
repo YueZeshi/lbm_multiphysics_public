@@ -1,0 +1,2871 @@
+{
+  "results": [
+    {
+      "case": "_ax688_asphere_dry_viz.yaml",
+      "rel": "configs/_ax688_asphere_dry_viz.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "_vv_darcy_scan_base.yaml",
+      "rel": "configs/_vv_darcy_scan_base.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": [
+        "vtk interval 10000000000.0 s = 999999999999999 LU steps exceeds the run length (40000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "_vv_sphere_viz_nos.yaml",
+      "rel": "configs/_vv_sphere_viz_nos.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": [
+        "initialCondition.solid not specified (required when module.porous_media=True).",
+        "vtk interval 10000000000.0 s = 999999999999999 LU steps exceeds the run length (1999 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "ax688_diag_analyticSphere.yaml",
+      "rel": "configs/ax688_diag_analyticSphere.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_cleangas.yaml",
+      "rel": "configs/ax688_diag_cleangas.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "case": "ax688_diag_gaspole_t240.yaml",
+      "rel": "configs/ax688_diag_gaspole_t240.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "basic.scalarOutflowIncomingOnly is deprecated: put the key under flowProperties (the basic.* spelling will stay accepted, but flowProperties is the canonical section)"
+      ]
+    },
+    {
+      "case": "ax688_diag_gaspole_t600.yaml",
+      "rel": "configs/ax688_diag_gaspole_t600.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "basic.scalarOutflowIncomingOnly is deprecated: put the key under flowProperties (the basic.* spelling will stay accepted, but flowProperties is the canonical section)"
+      ]
+    },
+    {
+      "case": "ax688_diag_ofvel_legacy.yaml",
+      "rel": "configs/ax688_diag_ofvel_legacy.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_strict_parkdarcy.yaml",
+      "rel": "configs/ax688_diag_strict_parkdarcy.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "basic.pyroMassSource: false on a strict case = the pre-A19 dead store: the flow never reads drho, so the pellet keeps 100 % of its produced gas out of its own continuity (report ��29.3). Reproducing an archived strict leg is the only reason to set this.",
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "chemistry writes a gas-phase mass source (drho) that this path never consumes: the volatiles do not enter the flow's continuity, so the pellet cannot push its own gases. set basic.pyroMassSource: true (strict AB) to inject it."
+      ]
+    },
+    {
+      "case": "ax688_diag_strictzh_ofvel.yaml",
+      "rel": "configs/ax688_diag_strictzh_ofvel.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_darcy.yaml",
+      "rel": "configs/ax688_diag_surf_darcy.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_dtr2p5e4.yaml",
+      "rel": "configs/ax688_diag_surf_dtr2p5e4.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_dtr5e4.yaml",
+      "rel": "configs/ax688_diag_surf_dtr5e4.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_finedt.yaml",
+      "rel": "configs/ax688_diag_surf_finedt.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_finedt2.yaml",
+      "rel": "configs/ax688_diag_surf_finedt2.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_offull.yaml",
+      "rel": "configs/ax688_diag_surf_offull.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_offullgas.yaml",
+      "rel": "configs/ax688_diag_surf_offullgas.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_ofgas.yaml",
+      "rel": "configs/ax688_diag_surf_ofgas.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_ofgasderived.yaml",
+      "rel": "configs/ax688_diag_surf_ofgasderived.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        },
+        {
+          "quantity": "fluid conductivity, scalar (TF_conductivity)",
+          "solver_value": 0.044,
+          "declared": true,
+          "declared_value": 0.044
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_ofgaseps.yaml",
+      "rel": "configs/ax688_diag_surf_ofgaseps.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_ofhx.yaml",
+      "rel": "configs/ax688_diag_surf_ofhx.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_ofsolid.yaml",
+      "rel": "configs/ax688_diag_surf_ofsolid.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_oftransport.yaml",
+      "rel": "configs/ax688_diag_surf_oftransport.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_slowdarcy.yaml",
+      "rel": "configs/ax688_diag_surf_slowdarcy.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_slowflow.yaml",
+      "rel": "configs/ax688_diag_surf_slowflow.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_surf_strictzh.yaml",
+      "rel": "configs/ax688_diag_surf_strictzh.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_diag_volumetricSV.yaml",
+      "rel": "configs/ax688_diag_volumetricSV.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long1200_derivedk.yaml",
+      "rel": "configs/ax688_long1200_derivedk.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        },
+        {
+          "quantity": "solid conductivity, scalar (TS_conductivity)",
+          "solver_value": 0.20487,
+          "declared": true,
+          "declared_value": 0.20487
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long1200_ofEa.yaml",
+      "rel": "configs/ax688_long1200_ofEa.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        },
+        {
+          "quantity": "solid conductivity, scalar (TS_conductivity)",
+          "solver_value": 0.20487,
+          "declared": true,
+          "declared_value": 0.20487
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long1200_ofEa_solidconst.yaml",
+      "rel": "configs/ax688_long1200_ofEa_solidconst.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long1200_oftransport.yaml",
+      "rel": "configs/ax688_long1200_oftransport.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long1200_solidK.yaml",
+      "rel": "configs/ax688_long1200_solidK.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        },
+        {
+          "quantity": "solid conductivity, scalar (TS_conductivity)",
+          "solver_value": 0.20487,
+          "declared": true,
+          "declared_value": 0.20487
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long_analyticSphere.yaml",
+      "rel": "configs/ax688_long_analyticSphere.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long_cleangas.yaml",
+      "rel": "configs/ax688_long_cleangas.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "case": "ax688_long_cleangas_outflow.yaml",
+      "rel": "configs/ax688_long_cleangas_outflow.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "case": "ax688_long_cleanout.yaml",
+      "rel": "configs/ax688_long_cleanout.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "basic.scalarOutflowIncomingOnly is deprecated: put the key under flowProperties (the basic.* spelling will stay accepted, but flowProperties is the canonical section)"
+      ]
+    },
+    {
+      "case": "ax688_long_cleanout_derivedK.yaml",
+      "rel": "configs/ax688_long_cleanout_derivedK.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        },
+        {
+          "quantity": "solid conductivity, scalar (TS_conductivity)",
+          "solver_value": 0.20487,
+          "declared": true,
+          "declared_value": 0.20487
+        }
+      ],
+      "warnings": [
+        "basic.scalarOutflowIncomingOnly is deprecated: put the key under flowProperties (the basic.* spelling will stay accepted, but flowProperties is the canonical section)"
+      ]
+    },
+    {
+      "case": "ax688_long_derivedk.yaml",
+      "rel": "configs/ax688_long_derivedk.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        },
+        {
+          "quantity": "solid conductivity, scalar (TS_conductivity)",
+          "solver_value": 0.20487,
+          "declared": true,
+          "declared_value": 0.20487
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long_offull.yaml",
+      "rel": "configs/ax688_long_offull.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long_offullgas.yaml",
+      "rel": "configs/ax688_long_offullgas.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long_offullzh.yaml",
+      "rel": "configs/ax688_long_offullzh.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long_offullzh_scalaron.yaml",
+      "rel": "configs/ax688_long_offullzh_scalaron.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long_ofsolid.yaml",
+      "rel": "configs/ax688_long_ofsolid.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long_oftransport.yaml",
+      "rel": "configs/ax688_long_oftransport.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long_ofvel.yaml",
+      "rel": "configs/ax688_long_ofvel.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long_solidK.yaml",
+      "rel": "configs/ax688_long_solidK.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        },
+        {
+          "quantity": "solid conductivity, scalar (TS_conductivity)",
+          "solver_value": 0.20487,
+          "declared": true,
+          "declared_value": 0.20487
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long_strictzh.yaml",
+      "rel": "configs/ax688_long_strictzh.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "basic.pyroMassSource: false on a strict case = the pre-A19 dead store: the flow never reads drho, so the pellet keeps 100 % of its produced gas out of its own continuity (report ��29.3). Reproducing an archived strict leg is the only reason to set this.",
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "chemistry writes a gas-phase mass source (drho) that this path never consumes: the volatiles do not enter the flow's continuity, so the pellet cannot push its own gases. set basic.pyroMassSource: true (strict AB) to inject it."
+      ]
+    },
+    {
+      "case": "ax688_long_strictzh_drho.yaml",
+      "rel": "configs/ax688_long_strictzh_drho.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "basic.pyroMassSourceEnthalpy: false injects the pyrolysis gas into the continuity WITHOUT its birth enthalpy: the induced volumetric flushing then cools the pore gas artificially (~5 W on the 688 K macro-TGA leg, report ��26). Reproducing the archived ��22 _drho digits is the only reason to set this.",
+        "basic.pyroMassSourceEnthalpy=False is not a recognized basic-section key (did you mean one of ['advOpt', 'arch', 'author', 'axisym', 'collision', 'date', 'dimension', 'dragSeedCompensation', 'flowFormat', 'ibm', 'name', 'offlineCache', 'precision', 'pyroMassSource', 'pyroMassSourceCap', 'pyroMassSourceTCalib', 'scalarOutflowIncomingOnly', 'scalarStreamMode', 'solver_type', 'streaming', 'type', 'units', 'wallMassProjection'])? It has NO effect �� if this is a typo (e.g. axisym), the solver is NOT running what you think.",
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long_strictzh_drho_cap50.yaml",
+      "rel": "configs/ax688_long_strictzh_drho_cap50.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "basic.pyroMassSourceEnthalpy: false injects the pyrolysis gas into the continuity WITHOUT its birth enthalpy: the induced volumetric flushing then cools the pore gas artificially (~5 W on the 688 K macro-TGA leg, report ��26). Reproducing the archived ��22 _drho digits is the only reason to set this.",
+        "basic.pyroMassSourceEnthalpy=False is not a recognized basic-section key (did you mean one of ['advOpt', 'arch', 'author', 'axisym', 'collision', 'date', 'dimension', 'dragSeedCompensation', 'flowFormat', 'ibm', 'name', 'offlineCache', 'precision', 'pyroMassSource', 'pyroMassSourceCap', 'pyroMassSourceTCalib', 'scalarOutflowIncomingOnly', 'scalarStreamMode', 'solver_type', 'streaming', 'type', 'units', 'wallMassProjection'])? It has NO effect �� if this is a typo (e.g. axisym), the solver is NOT running what you think.",
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long_strictzh_drho_ent.yaml",
+      "rel": "configs/ax688_long_strictzh_drho_ent.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "basic.pyroMassSourceEnthalpy=True is not a recognized basic-section key (did you mean one of ['advOpt', 'arch', 'author', 'axisym', 'collision', 'date', 'dimension', 'dragSeedCompensation', 'flowFormat', 'ibm', 'name', 'offlineCache', 'precision', 'pyroMassSource', 'pyroMassSourceCap', 'pyroMassSourceTCalib', 'scalarOutflowIncomingOnly', 'scalarStreamMode', 'solver_type', 'streaming', 'type', 'units', 'wallMassProjection'])? It has NO effect �� if this is a typo (e.g. axisym), the solver is NOT running what you think.",
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax688_long_strictzh_drho_out.yaml",
+      "rel": "configs/ax688_long_strictzh_drho_out.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1800.0,
+          "declared": true,
+          "declared_value": 1800.0
+        }
+      ],
+      "warnings": [
+        "basic.pyroMassSourceEnthalpy: false injects the pyrolysis gas into the continuity WITHOUT its birth enthalpy: the induced volumetric flushing then cools the pore gas artificially (~5 W on the 688 K macro-TGA leg, report ��26). Reproducing the archived ��22 _drho digits is the only reason to set this.",
+        "basic.pyroMassSourceEnthalpy=False is not a recognized basic-section key (did you mean one of ['advOpt', 'arch', 'author', 'axisym', 'collision', 'date', 'dimension', 'dragSeedCompensation', 'flowFormat', 'ibm', 'name', 'offlineCache', 'precision', 'pyroMassSource', 'pyroMassSourceCap', 'pyroMassSourceTCalib', 'scalarOutflowIncomingOnly', 'scalarStreamMode', 'solver_type', 'streaming', 'type', 'units', 'wallMassProjection'])? It has NO effect �� if this is a typo (e.g. axisym), the solver is NOT running what you think.",
+        "basic.scalarOutflowIncomingOnly is deprecated: put the key under flowProperties (the basic.* spelling will stay accepted, but flowProperties is the canonical section)",
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "ax_poi_comp.yaml",
+      "rel": "configs/ax_poi_comp.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": [
+        "vtk interval 100000000 s = 100000000000 LU steps exceeds the run length (100000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "ax_poi_force.yaml",
+      "rel": "configs/ax_poi_force.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": [
+        "vtk interval 100000000 s = 100000000000 LU steps exceeds the run length (100000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "ax_poi_wrapcheck.yaml",
+      "rel": "configs/ax_poi_wrapcheck.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": [
+        "vtk interval 100000000 s = 100000000000 LU steps exceeds the run length (100000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "ax_strict_conservation.yaml",
+      "rel": "configs/ax_strict_conservation.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "vtk interval 1000000 s = 2000000000 LU steps exceeds the run length (600 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "ax_tf_maxprinciple_688.yaml",
+      "rel": "configs/ax_tf_maxprinciple_688.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": []
+    },
+    {
+      "case": "compare_ax_pyrolysis.yaml",
+      "rel": "configs/compare_ax_pyrolysis.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": [
+        "reaction 'r0': deltaH=255000 declared unit=mole-based, but the active analytical path books deltaH as J/kg regardless �� a J/mol value here errs by ��M. Convert to J/kg or drop deltaH to use the species-enthalpy path (fixDH=False).",
+        "reaction 'r1': deltaH=-300000 declared unit=mole-based, but the active analytical path books deltaH as J/kg regardless �� a J/mol value here errs by ��M. Convert to J/kg or drop deltaH to use the species-enthalpy path (fixDH=False).",
+        "reaction 'r2': deltaH=-300000 declared unit=mole-based, but the active analytical path books deltaH as J/kg regardless �� a J/mol value here errs by ��M. Convert to J/kg or drop deltaH to use the species-enthalpy path (fixDH=False).",
+        "reaction 'r3': deltaH=0 declared unit=mole-based, but the active analytical path books deltaH as J/kg regardless �� a J/mol value here errs by ��M. Convert to J/kg or drop deltaH to use the species-enthalpy path (fixDH=False).",
+        "reaction 'r4': deltaH=0 declared unit=mole-based, but the active analytical path books deltaH as J/kg regardless �� a J/mol value here errs by ��M. Convert to J/kg or drop deltaH to use the species-enthalpy path (fixDH=False).",
+        "reaction 'r5': deltaH=0 declared unit=mole-based, but the active analytical path books deltaH as J/kg regardless �� a J/mol value here errs by ��M. Convert to J/kg or drop deltaH to use the species-enthalpy path (fixDH=False).",
+        "vtk interval 1000 s = 2000000 LU steps exceeds the run length (2000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "dpm_settling_2d.yaml",
+      "rel": "configs/dpm_settling_2d.yaml",
+      "format": "2D",
+      "rows": [],
+      "warnings": [
+        "vtk interval 1000000000.0 s = 1000000000000000 LU steps exceeds the run length (4000000000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_2d_m3.yaml",
+      "rel": "configs/park_macro_2d_m3.yaml",
+      "format": "2D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 0: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "surfaceAreaMode auto -> volumetricSV fallback: S/V acts on EVERY porous cell (radiation over-weights surface exchange). For surface-only radiation enable geometry.<zone>.volumeFraction: true (PLIC strict area, any shape) or set surfaceAreaMode: analyticSphere (spheres)",
+        "vtk interval 200000 s = 200000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_3d.yaml",
+      "rel": "configs/park_macro_3d.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_3d_688.yaml",
+      "rel": "configs/park_macro_3d_688.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_3d_688_parkphys.yaml",
+      "rel": "configs/park_macro_3d_688_parkphys.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (1000000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_3d_688_parkphys2.yaml",
+      "rel": "configs/park_macro_3d_688_parkphys2.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (1000000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_3d_688_sep.yaml",
+      "rel": "configs/park_macro_3d_688_sep.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_3d_688_sep_ext.yaml",
+      "rel": "configs/park_macro_3d_688_sep_ext.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (1000000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_3d_688_zukref.yaml",
+      "rel": "configs/park_macro_3d_688_zukref.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (1000000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_3d_sep.yaml",
+      "rel": "configs/park_macro_3d_sep.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3.yaml",
+      "rel": "configs/park_macro_ax_m3.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "basic.pyroMassSource: false on a strict case = the pre-A19 dead store: the flow never reads drho, so the pellet keeps 100 % of its produced gas out of its own continuity (report ��29.3). Reproducing an archived strict leg is the only reason to set this.",
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "chemistry writes a gas-phase mass source (drho) that this path never consumes: the volatiles do not enter the flow's continuity, so the pellet cannot push its own gases. set basic.pyroMassSource: true (strict AB) to inject it.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_638_asphere_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_638_asphere_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688.yaml",
+      "rel": "configs/park_macro_ax_m3_688.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_asphere_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_688_asphere_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (1200000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_asphere_dry_ab.yaml",
+      "rel": "configs/park_macro_ax_m3_688_asphere_dry_ab.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_asphere_dry_ab_x1200.yaml",
+      "rel": "configs/park_macro_ax_m3_688_asphere_dry_ab_x1200.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_asphere_dry_ofgeom.yaml",
+      "rel": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_asphere_dry_ofgeom_h300.yaml",
+      "rel": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_asphere_dry_ofgeom_h300_nocap_zukprop.yaml",
+      "rel": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300_nocap_zukprop.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, per-phase table (TS_species_cp)",
+          "solver_value": "char=1500, intermediate=1500, moisture=4200, wood=2400",
+          "declared": true,
+          "declared_value": "char=1500, intermediate=1500, wood=2400"
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_asphere_dry_ofgeom_h300_ofalign.yaml",
+      "rel": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300_ofalign.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, per-phase table (TS_species_cp)",
+          "solver_value": "char=1500, intermediate=1500, moisture=4200, wood=2400",
+          "declared": true,
+          "declared_value": "char=1500, intermediate=1500, wood=2400"
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_asphere_dry_ofgeom_h300_ofalign_kt.yaml",
+      "rel": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300_ofalign_kt.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, per-phase table (TS_species_cp)",
+          "solver_value": "char=1500, intermediate=1500, moisture=4200, wood=2400",
+          "declared": true,
+          "declared_value": "char=1500, intermediate=1500, wood=2400"
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_asphere_dry_ofgeom_h300_openz.yaml",
+      "rel": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300_openz.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_asphere_dry_ofgeom_h300_openz_dx0500.yaml",
+      "rel": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300_openz_dx0500.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_asphere_dry_ofgeom_h300_openz_dx2000.yaml",
+      "rel": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300_openz_dx2000.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_asphere_drymix.yaml",
+      "rel": "configs/park_macro_ax_m3_688_asphere_drymix.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, per-phase table (TS_species_cp)",
+          "solver_value": "char=1500, intermediate=1500, moisture=4200, wood=2400",
+          "declared": true,
+          "declared_value": "char=1500, intermediate=1500, moisture=4200, wood=2400"
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (1200000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_asphere_eq15.yaml",
+      "rel": "configs/park_macro_ax_m3_688_asphere_eq15.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (1200000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_asphere_ofrho_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_688_asphere_ofrho_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (800000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_bl_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_688_bl_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (1200000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_bl_e1_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_688_bl_e1_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (1200000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_cool5.yaml",
+      "rel": "configs/park_macro_ax_m3_688_cool5.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_cyl5.yaml",
+      "rel": "configs/park_macro_ax_m3_688_cyl5.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_cyl7.yaml",
+      "rel": "configs/park_macro_ax_m3_688_cyl7.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_plic.yaml",
+      "rel": "configs/park_macro_ax_m3_688_plic.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_plic_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_688_plic_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (1200000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_plic_dry_radoff.yaml",
+      "rel": "configs/park_macro_ax_m3_688_plic_dry_radoff.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (1200000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_plic_drymix.yaml",
+      "rel": "configs/park_macro_ax_m3_688_plic_drymix.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, per-phase table (TS_species_cp)",
+          "solver_value": "char=1500, intermediate=1500, moisture=4200, wood=2400",
+          "declared": true,
+          "declared_value": "char=1500, intermediate=1500, moisture=4200, wood=2400"
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (1200000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_plic_hx1300.yaml",
+      "rel": "configs/park_macro_ax_m3_688_plic_hx1300.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_plic_hx210.yaml",
+      "rel": "configs/park_macro_ax_m3_688_plic_hx210.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_plic_hx210_cp2400.yaml",
+      "rel": "configs/park_macro_ax_m3_688_plic_hx210_cp2400.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_plic_hx6000.yaml",
+      "rel": "configs/park_macro_ax_m3_688_plic_hx6000.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_plic_mixevo.yaml",
+      "rel": "configs/park_macro_ax_m3_688_plic_mixevo.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, per-phase table (TS_species_cp)",
+          "solver_value": "char=1500, intermediate=1500, moisture=4200, wood=2400",
+          "declared": true,
+          "declared_value": "char=1500, intermediate=1500, moisture=4200, wood=2400"
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_plic_mixture.yaml",
+      "rel": "configs/park_macro_ax_m3_688_plic_mixture.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, per-phase table (TS_species_cp)",
+          "solver_value": "char=1500, intermediate=1500, moisture=4200, wood=2400",
+          "declared": true,
+          "declared_value": "char=1500, intermediate=1500, moisture=4200, wood=2400"
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_plic_paper.yaml",
+      "rel": "configs/park_macro_ax_m3_688_plic_paper.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_plic_paperhb.yaml",
+      "rel": "configs/park_macro_ax_m3_688_plic_paperhb.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_plic_u02.yaml",
+      "rel": "configs/park_macro_ax_m3_688_plic_u02.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_plic_zukhx.yaml",
+      "rel": "configs/park_macro_ax_m3_688_plic_zukhx.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_probehot.yaml",
+      "rel": "configs/park_macro_ax_m3_688_probehot.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_radstrict.yaml",
+      "rel": "configs/park_macro_ax_m3_688_radstrict.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_sep.yaml",
+      "rel": "configs/park_macro_ax_m3_688_sep.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_stronghx.yaml",
+      "rel": "configs/park_macro_ax_m3_688_stronghx.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_volref.yaml",
+      "rel": "configs/park_macro_ax_m3_688_volref.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_zukcp.yaml",
+      "rel": "configs/park_macro_ax_m3_688_zukcp.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, per-phase table (TS_species_cp)",
+          "solver_value": "char=1500, intermediate=1500, moisture=4200, wood=2400",
+          "declared": true,
+          "declared_value": "char=1500, intermediate=1500, wood=2400"
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_zukfull.yaml",
+      "rel": "configs/park_macro_ax_m3_688_zukfull.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, per-phase table (TS_species_cp)",
+          "solver_value": "char=1500, intermediate=1500, moisture=4200, wood=2400",
+          "declared": true,
+          "declared_value": "char=1500, intermediate=1500, wood=2400"
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_zuklayer.yaml",
+      "rel": "configs/park_macro_ax_m3_688_zuklayer.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_zukrad.yaml",
+      "rel": "configs/park_macro_ax_m3_688_zukrad.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_zukrad_sep.yaml",
+      "rel": "configs/park_macro_ax_m3_688_zukrad_sep.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_688_zukrad_sep_cyl1.yaml",
+      "rel": "configs/park_macro_ax_m3_688_zukrad_sep_cyl1.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_736_asphere_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_736_asphere_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_736_plic_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_736_plic_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_783_asphere_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_783_asphere_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_783_plic_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_783_plic_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_831_asphere_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_831_asphere_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_831_plic_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_831_plic_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_879_asphere_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_879_asphere_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_879_asphere_ofrho_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_879_asphere_ofrho_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_879_bl_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_879_bl_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_879_bl_e1_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_879_bl_e1_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_879_plic.yaml",
+      "rel": "configs/park_macro_ax_m3_879_plic.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_879_plic_dry.yaml",
+      "rel": "configs/park_macro_ax_m3_879_plic_dry.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_879_plic_drymix.yaml",
+      "rel": "configs/park_macro_ax_m3_879_plic_drymix.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, per-phase table (TS_species_cp)",
+          "solver_value": "char=1500, intermediate=1500, moisture=4200, wood=2400",
+          "declared": true,
+          "declared_value": "char=1500, intermediate=1500, moisture=4200, wood=2400"
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_879_zukrad.yaml",
+      "rel": "configs/park_macro_ax_m3_879_zukrad.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_dx125.yaml",
+      "rel": "configs/park_macro_ax_m3_dx125.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_dx25.yaml",
+      "rel": "configs/park_macro_ax_m3_dx25.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_radfix.yaml",
+      "rel": "configs/park_macro_ax_m3_radfix.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_micro_tga_ax.yaml",
+      "rel": "configs/park_micro_tga_ax.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "basic.pyroMassSource: false on a strict case = the pre-A19 dead store: the flow never reads drho, so the pellet keeps 100 % of its produced gas out of its own continuity (report ��29.3). Reproducing an archived strict leg is the only reason to set this.",
+        "basic.pyroMassSourceEnthalpy=False is not a recognized basic-section key (did you mean one of ['advOpt', 'arch', 'author', 'axisym', 'collision', 'date', 'dimension', 'dragSeedCompensation', 'flowFormat', 'ibm', 'name', 'offlineCache', 'precision', 'pyroMassSource', 'pyroMassSourceCap', 'pyroMassSourceTCalib', 'scalarOutflowIncomingOnly', 'scalarStreamMode', 'solver_type', 'streaming', 'type', 'units', 'wallMassProjection'])? It has NO effect �� if this is a typo (e.g. axisym), the solver is NOT running what you think.",
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "chemistry writes a gas-phase mass source (drho) that this path never consumes: the volatiles do not enter the flow's continuity, so the pellet cannot push its own gases. set basic.pyroMassSource: true (strict AB) to inject it.",
+        "vtk interval 300000 s = 300000000 LU steps exceeds the run length (2500000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_micro_tga_ax_v1leg.yaml",
+      "rel": "configs/park_micro_tga_ax_v1leg.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 300000 s = 300000000 LU steps exceeds the run length (2500000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_micro_tga_ax_v2clamp.yaml",
+      "rel": "configs/park_micro_tga_ax_v2clamp.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 300000 s = 300000000 LU steps exceeds the run length (2500000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_micro_tga_ax_v3pvd.yaml",
+      "rel": "configs/park_micro_tga_ax_v3pvd.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0."
+      ]
+    },
+    {
+      "case": "park_open_2d.yaml",
+      "rel": "configs/park_open_2d.yaml",
+      "format": "2D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 0: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (45000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_open_3d.yaml",
+      "rel": "configs/park_open_3d.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 0: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (45000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_open_3d_fex.yaml",
+      "rel": "configs/park_open_3d_fex.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 0: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (45000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_open_ax.yaml",
+      "rel": "configs/park_open_ax.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (45000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_open_paper_3d.yaml",
+      "rel": "configs/park_open_paper_3d.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 0: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (45000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_open_paper_ax.yaml",
+      "rel": "configs/park_open_paper_ax.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (45000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_open_paper_ax_mrt.yaml",
+      "rel": "configs/park_open_paper_ax_mrt.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (45000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "pine_bed_3d_A_base.yaml",
+      "rel": "configs/pine_bed_3d_A_base.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 4: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "initialCondition.solid not specified (required when module.porous_media=True).",
+        "vtk interval 1000000000.0 s = 200000000000 LU steps exceeds the run length (540000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "pine_bed_3d_B_jet.yaml",
+      "rel": "configs/pine_bed_3d_B_jet.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 4: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "initialCondition.solid not specified (required when module.porous_media=True).",
+        "vtk interval 1000000000.0 s = 200000000000 LU steps exceeds the run length (540000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "pine_bed_3d_C_perm.yaml",
+      "rel": "configs/pine_bed_3d_C_perm.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "chemical fixedValue on face 4: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "initialCondition.solid not specified (required when module.porous_media=True).",
+        "vtk interval 1000000000.0 s = 200000000000 LU steps exceeds the run length (540000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "poi3d_comp.yaml",
+      "rel": "configs/poi3d_comp.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "vtk interval 100000000 s = 100000000000 LU steps exceeds the run length (100000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "poi3d_force.yaml",
+      "rel": "configs/poi3d_force.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "vtk interval 100000000 s = 100000000000 LU steps exceeds the run length (100000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "poi3d_inc.yaml",
+      "rel": "configs/poi3d_inc.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "vtk interval 100000000 s = 100000000000 LU steps exceeds the run length (100000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "dc6e4.yaml",
+      "rel": "configs/studies/ax_micro_dc_sweep/dc6e4.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 300000 s = 300000000 LU steps exceeds the run length (700000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "dc6e6.yaml",
+      "rel": "configs/studies/ax_micro_dc_sweep/dc6e6.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 300000 s = 300000000 LU steps exceeds the run length (700000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_m3_zukic.yaml",
+      "rel": "configs/studies/park_macro_ax_m3_zukic.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "park_macro_ax_park6.yaml",
+      "rel": "configs/studies/park_macro_ax_park6.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 2400.0,
+          "declared": true,
+          "declared_value": 2400.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (600000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_ax_pipe_grid_coarse.yaml",
+      "rel": "configs/studies/thick_particle_ax_pipe_grid_coarse.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "vtk interval 100000 s = 100000000 LU steps exceeds the run length (20000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_ax_pipe_grid_fine.yaml",
+      "rel": "configs/studies/thick_particle_ax_pipe_grid_fine.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "vtk interval 100000 s = 400000000 LU steps exceeds the run length (80000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_ax_pipe_grid_mid.yaml",
+      "rel": "configs/studies/thick_particle_ax_pipe_grid_mid.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "vtk interval 100000 s = 200000000 LU steps exceeds the run length (40000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_ax_pipe_kin_m3.yaml",
+      "rel": "configs/studies/thick_particle_ax_pipe_kin_m3.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "vtk interval 100000 s = 200000000 LU steps exceeds the run length (40000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_ax_pipe_kin_v6.yaml",
+      "rel": "configs/studies/thick_particle_ax_pipe_kin_v6.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "vtk interval 100000 s = 200000000 LU steps exceeds the run length (40000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_ax_pipe_r2mm.yaml",
+      "rel": "configs/studies/thick_particle_ax_pipe_r2mm.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "vtk interval 100000 s = 200000000 LU steps exceeds the run length (40000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_ax_pipe_r4mm.yaml",
+      "rel": "configs/studies/thick_particle_ax_pipe_r4mm.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "vtk interval 100000 s = 200000000 LU steps exceeds the run length (40000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "sv3d_plic_radcheck.yaml",
+      "rel": "configs/sv3d_plic_radcheck.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "vtk interval 100000000 s = 100000000000 LU steps exceeds the run length (10000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_2d.yaml",
+      "rel": "configs/thick_particle_2d.yaml",
+      "format": "2D",
+      "rows": [],
+      "warnings": [
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (45000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_3d.yaml",
+      "rel": "configs/thick_particle_3d.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (45000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_3d_cylinder.yaml",
+      "rel": "configs/thick_particle_3d_cylinder.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (45000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_3d_dt5e4.yaml",
+      "rel": "configs/thick_particle_3d_dt5e4.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "vtk interval 20000 s = 40000000 LU steps exceeds the run length (40000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_3d_r13.yaml",
+      "rel": "configs/thick_particle_3d_r13.yaml",
+      "format": "3D",
+      "rows": [],
+      "warnings": [
+        "vtk interval 20000 s = 40000000 LU steps exceeds the run length (40000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_ax.yaml",
+      "rel": "configs/thick_particle_ax.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "basic.pyroMassSource: false on a strict case = the pre-A19 dead store: the flow never reads drho, so the pellet keeps 100 % of its produced gas out of its own continuity (report ��29.3). Reproducing an archived strict leg is the only reason to set this.",
+        "basic.pyroMassSourceEnthalpy=False is not a recognized basic-section key (did you mean one of ['advOpt', 'arch', 'author', 'axisym', 'collision', 'date', 'dimension', 'dragSeedCompensation', 'flowFormat', 'ibm', 'name', 'offlineCache', 'precision', 'pyroMassSource', 'pyroMassSourceCap', 'pyroMassSourceTCalib', 'scalarOutflowIncomingOnly', 'scalarStreamMode', 'solver_type', 'streaming', 'type', 'units', 'wallMassProjection'])? It has NO effect �� if this is a typo (e.g. axisym), the solver is NOT running what you think.",
+        "chemistry writes a gas-phase mass source (drho) that this path never consumes: the volatiles do not enter the flow's continuity, so the pellet cannot push its own gases. set basic.pyroMassSource: true (strict AB) to inject it.",
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (45000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_ax_dt5e4.yaml",
+      "rel": "configs/thick_particle_ax_dt5e4.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "basic.pyroMassSource: false on a strict case = the pre-A19 dead store: the flow never reads drho, so the pellet keeps 100 % of its produced gas out of its own continuity (report ��29.3). Reproducing an archived strict leg is the only reason to set this.",
+        "basic.pyroMassSourceEnthalpy=False is not a recognized basic-section key (did you mean one of ['advOpt', 'arch', 'author', 'axisym', 'collision', 'date', 'dimension', 'dragSeedCompensation', 'flowFormat', 'ibm', 'name', 'offlineCache', 'precision', 'pyroMassSource', 'pyroMassSourceCap', 'pyroMassSourceTCalib', 'scalarOutflowIncomingOnly', 'scalarStreamMode', 'solver_type', 'streaming', 'type', 'units', 'wallMassProjection'])? It has NO effect �� if this is a typo (e.g. axisym), the solver is NOT running what you think.",
+        "chemistry writes a gas-phase mass source (drho) that this path never consumes: the volatiles do not enter the flow's continuity, so the pellet cannot push its own gases. set basic.pyroMassSource: true (strict AB) to inject it.",
+        "vtk interval 20000 s = 40000000 LU steps exceeds the run length (40000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_ax_pipe.yaml",
+      "rel": "configs/thick_particle_ax_pipe.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "basic.pyroMassSource: false on a strict case = the pre-A19 dead store: the flow never reads drho, so the pellet keeps 100 % of its produced gas out of its own continuity (report ��29.3). Reproducing an archived strict leg is the only reason to set this.",
+        "basic.pyroMassSourceEnthalpy=False is not a recognized basic-section key (did you mean one of ['advOpt', 'arch', 'author', 'axisym', 'collision', 'date', 'dimension', 'dragSeedCompensation', 'flowFormat', 'ibm', 'name', 'offlineCache', 'precision', 'pyroMassSource', 'pyroMassSourceCap', 'pyroMassSourceTCalib', 'scalarOutflowIncomingOnly', 'scalarStreamMode', 'solver_type', 'streaming', 'type', 'units', 'wallMassProjection'])? It has NO effect �� if this is a typo (e.g. axisym), the solver is NOT running what you think.",
+        "chemistry writes a gas-phase mass source (drho) that this path never consumes: the volatiles do not enter the flow's continuity, so the pellet cannot push its own gases. set basic.pyroMassSource: true (strict AB) to inject it.",
+        "vtk interval 20000 s = 40000000 LU steps exceeds the run length (160000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thick_particle_ax_r8.yaml",
+      "rel": "configs/thick_particle_ax_r8.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "vtk interval 20000 s = 20000000 LU steps exceeds the run length (45000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thin_layer_tube_ax.yaml",
+      "rel": "configs/thin_layer_tube_ax.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "surfaceAreaMode auto -> volumetricSV fallback: S/V acts on EVERY porous cell (radiation over-weights surface exchange). For surface-only radiation enable geometry.<zone>.volumeFraction: true (PLIC strict area, any shape) or set surfaceAreaMode: analyticSphere (spheres)",
+        "vtk interval 150000 s = 1500000000 LU steps exceeds the run length (900000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thin_layer_tube_ax_grid_base.yaml",
+      "rel": "configs/thin_layer_tube_ax_grid_base.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "surfaceAreaMode auto -> volumetricSV fallback: S/V acts on EVERY porous cell (radiation over-weights surface exchange). For surface-only radiation enable geometry.<zone>.volumeFraction: true (PLIC strict area, any shape) or set surfaceAreaMode: analyticSphere (spheres)",
+        "vtk interval 150000 s = 1500000000 LU steps exceeds the run length (900000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thin_layer_tube_ax_r15.yaml",
+      "rel": "configs/thin_layer_tube_ax_r15.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "surfaceAreaMode auto -> volumetricSV fallback: S/V acts on EVERY porous cell (radiation over-weights surface exchange). For surface-only radiation enable geometry.<zone>.volumeFraction: true (PLIC strict area, any shape) or set surfaceAreaMode: analyticSphere (spheres)",
+        "vtk interval 150000 s = 1500000000 LU steps exceeds the run length (900000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thin_layer_tube_ax_r15_diag.yaml",
+      "rel": "configs/thin_layer_tube_ax_r15_diag.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "surfaceAreaMode auto -> volumetricSV fallback: S/V acts on EVERY porous cell (radiation over-weights surface exchange). For surface-only radiation enable geometry.<zone>.volumeFraction: true (PLIC strict area, any shape) or set surfaceAreaMode: analyticSphere (spheres)",
+        "vtk interval 150000 s = 1500000000 LU steps exceeds the run length (450000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thin_layer_tube_ax_r15_diag_m20.yaml",
+      "rel": "configs/thin_layer_tube_ax_r15_diag_m20.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "surfaceAreaMode auto -> volumetricSV fallback: S/V acts on EVERY porous cell (radiation over-weights surface exchange). For surface-only radiation enable geometry.<zone>.volumeFraction: true (PLIC strict area, any shape) or set surfaceAreaMode: analyticSphere (spheres)",
+        "vtk interval 150000 s = 1500000000 LU steps exceeds the run length (450000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thin_layer_tube_ax_udf_base.yaml",
+      "rel": "configs/thin_layer_tube_ax_udf_base.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "surfaceAreaMode auto -> volumetricSV fallback: S/V acts on EVERY porous cell (radiation over-weights surface exchange). For surface-only radiation enable geometry.<zone>.volumeFraction: true (PLIC strict area, any shape) or set surfaceAreaMode: analyticSphere (spheres)",
+        "vtk interval 150000 s = 1500000000 LU steps exceeds the run length (900000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thin_layer_tube_ax_udf_darcy.yaml",
+      "rel": "configs/thin_layer_tube_ax_udf_darcy.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "surfaceAreaMode auto -> volumetricSV fallback: S/V acts on EVERY porous cell (radiation over-weights surface exchange). For surface-only radiation enable geometry.<zone>.volumeFraction: true (PLIC strict area, any shape) or set surfaceAreaMode: analyticSphere (spheres)",
+        "vtk interval 150000 s = 1500000000 LU steps exceeds the run length (900000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thin_layer_tube_ax_udf_full.yaml",
+      "rel": "configs/thin_layer_tube_ax_udf_full.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "surfaceAreaMode auto -> volumetricSV fallback: S/V acts on EVERY porous cell (radiation over-weights surface exchange). For surface-only radiation enable geometry.<zone>.volumeFraction: true (PLIC strict area, any shape) or set surfaceAreaMode: analyticSphere (spheres)",
+        "vtk interval 150000 s = 1500000000 LU steps exceeds the run length (900000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "thin_layer_tube_ax_udf_poro.yaml",
+      "rel": "configs/thin_layer_tube_ax_udf_poro.yaml",
+      "format": "ax",
+      "rows": [
+        {
+          "quantity": "solid heat capacity, scalar (TS_capacity)",
+          "solver_value": 1500.0,
+          "declared": true,
+          "declared_value": 1500.0
+        }
+      ],
+      "warnings": [
+        "chemical fixedValue on face 2: reactive species ['tar', 'syngas'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.",
+        "surfaceAreaMode auto -> volumetricSV fallback: S/V acts on EVERY porous cell (radiation over-weights surface exchange). For surface-only radiation enable geometry.<zone>.volumeFraction: true (PLIC strict area, any shape) or set surfaceAreaMode: analyticSphere (spheres)",
+        "vtk interval 150000 s = 1500000000 LU steps exceeds the run length (900000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "vv_creeping_sphere_ax.yaml",
+      "rel": "configs/vv_creeping_sphere_ax.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": [
+        "vtk interval 10000000000.0 s = 999999999999999 LU steps exceeds the run length (59999 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "vv_poiseuille_inout.yaml",
+      "rel": "configs/vv_poiseuille_inout.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": [
+        "initialCondition.solid not specified (required when module.porous_media=True).",
+        "vtk interval 10000000000.0 s = 999999999999999 LU steps exceeds the run length (40000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "vv_sphere_flow_darcy_inlet.yaml",
+      "rel": "configs/vv_sphere_flow_darcy_inlet.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": [
+        "vtk interval 10000000000.0 s = 999999999999999 LU steps exceeds the run length (40000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "vv_sphere_flow_solid.yaml",
+      "rel": "configs/vv_sphere_flow_solid.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": [
+        "vtk interval 10000000000.0 s = 999999999999999 LU steps exceeds the run length (40000 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "vv_sphere_flow_solid_dxref.yaml",
+      "rel": "configs/vv_sphere_flow_solid_dxref.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": [
+        "vtk interval 10000000000.0 s = 999999999999999 LU steps exceeds the run length (29999 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "vv_sphere_flow_solid_fine.yaml",
+      "rel": "configs/vv_sphere_flow_solid_fine.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": [
+        "vtk interval 10000000000.0 s = 999999999999999 LU steps exceeds the run length (29999 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "vv_sphere_flow_solid_periodic.yaml",
+      "rel": "configs/vv_sphere_flow_solid_periodic.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": [
+        "vtk interval 10000000000.0 s = 999999999999999 LU steps exceeds the run length (29999 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    },
+    {
+      "case": "vv_sphere_flow_viz.yaml",
+      "rel": "configs/vv_sphere_flow_viz.yaml",
+      "format": "ax",
+      "rows": [],
+      "warnings": [
+        "vtk interval 10000000000.0 s = 999999999999999 LU steps exceeds the run length (29999 LU): only the step-0 field will be written. Set outputControl.vtk.interval in SECONDS to get a frame series."
+      ]
+    }
+  ],
+  "errors": [
+    [
+      "compare_3d_pyrolysis.yaml",
+      "ValueError: Unknown initialCondition.solid.porousModel: None; use darcy | darcy-high | dar"
+    ],
+    [
+      "my_case.yaml",
+      "ValueError: initialCondition.thermal.TF = 300.0 normalizes to 300 for Trange [0.0, 1.0], i"
+    ],
+    [
+      "biomass_bed_ax.yaml",
+      "ValueError: strict STL measure correction has insufficient cut-cell capacity: delta=-1.448"
+    ]
+  ]
+}

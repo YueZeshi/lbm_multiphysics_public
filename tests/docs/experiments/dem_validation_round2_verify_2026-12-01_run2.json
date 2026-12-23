@@ -1,0 +1,2118 @@
+{
+  "environment": {
+    "branch": "develop",
+    "commit": "c6c5525d5",
+    "date": "2026-12-01T05:26:15",
+    "dirty": true,
+    "executable": "D:\\sylvain\\projets\\lbm_multiphysics\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.12",
+    "taichi": [
+      1,
+      7,
+      4
+    ]
+  },
+  "reports": [
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "oracle_freefall_exact",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "oracle_restitution_pair",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "oracle_solid_measure",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "oracle_bed_porosity",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "metrics_freefall_live",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "metrics_restitution_closure",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "metrics_restitution_rejects",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "metrics_check_kinds",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "metrics_packing_and_settle",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "metrics_coulomb_cap",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "scanner_catches_import",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "scanner_catches_lbm_attr",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "rows",
+          "note": "",
+          "ok": true,
+          "target": 10.0,
+          "tol": 0.0,
+          "unit": "count",
+          "value": 12.0
+        }
+      ],
+      "gate": "harness",
+      "metrics": {
+        "failed": [],
+        "n": 12.0
+      },
+      "n_particles": 12,
+      "ndim": 0,
+      "note": "oracle/metric/static self-tests",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "reference_drop",
+          "note": "",
+          "ok": true,
+          "target": 0.001,
+          "tol": 0.0,
+          "unit": "m",
+          "value": 0.01500000000000139
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "particle_moved",
+          "note": "",
+          "ok": true,
+          "target": 0.007500000000000695,
+          "tol": 0.0,
+          "unit": "m",
+          "value": 0.015169670604530283
+        },
+        {
+          "error": 1.9498291869977504e-13,
+          "kind": "abs",
+          "name": "position_err_over_drop",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.0001,
+          "unit": "1",
+          "value": 1.9498291869977504e-13
+        },
+        {
+          "error": 2.727447897162468e-13,
+          "kind": "abs",
+          "name": "velocity_err_over_speed",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.0001,
+          "unit": "1",
+          "value": 2.727447897162468e-13
+        }
+      ],
+      "gate": "freefall",
+      "metrics": {
+        "disp": 0.01500000000000139,
+        "drop": 0.01500000000000139,
+        "moved": 0.015169670604530283,
+        "n": 1.0,
+        "pos_err": 2.9247437804968968e-15,
+        "speed": 0.3,
+        "t": 0.05000000000000464,
+        "vel_err": 8.182343691487404e-14
+      },
+      "n_particles": 1,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "reference_drop",
+          "note": "",
+          "ok": true,
+          "target": 0.001,
+          "tol": 0.0,
+          "unit": "m",
+          "value": 0.008999999999999682
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "particle_moved",
+          "note": "",
+          "ok": true,
+          "target": 0.004499999999999841,
+          "tol": 0.0,
+          "unit": "m",
+          "value": 0.009138589073264553
+        },
+        {
+          "error": 3.0839528461810995e-14,
+          "kind": "abs",
+          "name": "position_err_over_drop",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.0001,
+          "unit": "1",
+          "value": 3.0839528461810995e-14
+        },
+        {
+          "error": 1.915134717478395e-14,
+          "kind": "abs",
+          "name": "velocity_err_over_speed",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.0001,
+          "unit": "1",
+          "value": 1.915134717478395e-14
+        }
+      ],
+      "gate": "null-coupler",
+      "metrics": {
+        "disp": 0.008999999999999682,
+        "drop": 0.008999999999999682,
+        "moved": 0.009138589073264553,
+        "n": 1.0,
+        "pos_err": 2.7755575615628914e-16,
+        "speed": 0.3,
+        "t": 0.029999999999998948,
+        "vel_err": 5.745404152435185e-15
+      },
+      "n_particles": 1,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 2.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 2.0
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "separated",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 5.011614219541105e-05,
+          "kind": "abs",
+          "name": "e_measured",
+          "note": "",
+          "ok": true,
+          "target": 0.9,
+          "tol": 0.02,
+          "unit": "1",
+          "value": 0.8999498838578046
+        },
+        {
+          "error": 2.505807109772981e-06,
+          "kind": "abs",
+          "name": "v1_post",
+          "note": "",
+          "ok": true,
+          "target": 0.0049999999999999975,
+          "tol": 0.002,
+          "unit": "m/s",
+          "value": 0.0050025058071097705
+        },
+        {
+          "error": 2.505807109767777e-06,
+          "kind": "abs",
+          "name": "v2_post",
+          "note": "",
+          "ok": true,
+          "target": 0.095,
+          "tol": 0.002,
+          "unit": "m/s",
+          "value": 0.09499749419289023
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "momentum_err",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.001,
+          "unit": "1",
+          "value": 0.0
+        },
+        {
+          "error": 4.5103272162005936e-05,
+          "kind": "abs",
+          "name": "energy_ratio",
+          "note": "",
+          "ok": true,
+          "target": 0.905,
+          "tol": 0.02,
+          "unit": "1",
+          "value": 0.904954896727838
+        },
+        {
+          "error": 1.2210019517266838e-06,
+          "kind": "bound",
+          "name": "contact_window",
+          "note": "",
+          "ok": true,
+          "target": 0.0003112789980482733,
+          "tol": 0.006225579960965466,
+          "unit": "s",
+          "value": 0.0003125
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "contact_resolved",
+          "note": "",
+          "ok": true,
+          "target": 7.781974951206833e-05,
+          "tol": 0.0,
+          "unit": "s",
+          "value": 0.0003125
+        }
+      ],
+      "gate": "restitution",
+      "metrics": {
+        "contact_frames": 625.0,
+        "e_meas": 0.8999498838578046,
+        "energy_ratio": 0.904954896727838,
+        "energy_ref": 0.905,
+        "momentum_err": 0.0,
+        "n": 2.0,
+        "steps": 1150.0,
+        "t_contact": 0.0003112789980482733,
+        "v1_post": 0.0050025058071097705,
+        "v1_ref": 0.0049999999999999975,
+        "v2_post": 0.09499749419289023,
+        "v2_ref": 0.095
+      },
+      "n_particles": 2,
+      "ndim": 2,
+      "note": "e=0.9",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 2.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 2.0
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "separated",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0010628780209122057,
+          "kind": "abs",
+          "name": "e_measured",
+          "note": "",
+          "ok": true,
+          "target": 0.5,
+          "tol": 0.02,
+          "unit": "1",
+          "value": 0.4989371219790878
+        },
+        {
+          "error": 5.314390104575392e-05,
+          "kind": "abs",
+          "name": "v1_post",
+          "note": "",
+          "ok": true,
+          "target": 0.025,
+          "tol": 0.002,
+          "unit": "m/s",
+          "value": 0.025053143901045755
+        },
+        {
+          "error": 5.3143901045479836e-05,
+          "kind": "abs",
+          "name": "v2_post",
+          "note": "",
+          "ok": true,
+          "target": 0.07500000000000001,
+          "tol": 0.002,
+          "unit": "m/s",
+          "value": 0.07494685609895453
+        },
+        {
+          "error": 2.7755575615628914e-15,
+          "kind": "abs",
+          "name": "momentum_err",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.001,
+          "unit": "1",
+          "value": 2.7755575615628914e-15
+        },
+        {
+          "error": 0.0005308741556097063,
+          "kind": "abs",
+          "name": "energy_ratio",
+          "note": "",
+          "ok": true,
+          "target": 0.625,
+          "tol": 0.02,
+          "unit": "1",
+          "value": 0.6244691258443903
+        },
+        {
+          "error": 8.72100195172665e-06,
+          "kind": "bound",
+          "name": "contact_window",
+          "note": "",
+          "ok": true,
+          "target": 0.0003112789980482733,
+          "tol": 0.006225579960965466,
+          "unit": "s",
+          "value": 0.00031999999999999997
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "contact_resolved",
+          "note": "",
+          "ok": true,
+          "target": 7.781974951206833e-05,
+          "tol": 0.0,
+          "unit": "s",
+          "value": 0.00031999999999999997
+        }
+      ],
+      "gate": "restitution",
+      "metrics": {
+        "contact_frames": 640.0,
+        "e_meas": 0.4989371219790878,
+        "energy_ratio": 0.6244691258443903,
+        "energy_ref": 0.625,
+        "momentum_err": 2.7755575615628914e-15,
+        "n": 2.0,
+        "steps": 1520.0,
+        "t_contact": 0.0003112789980482733,
+        "v1_post": 0.025053143901045755,
+        "v1_ref": 0.025,
+        "v2_post": 0.07494685609895453,
+        "v2_ref": 0.07500000000000001
+      },
+      "n_particles": 2,
+      "ndim": 2,
+      "note": "e=0.5",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 2.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 2.0
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "compressed",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.001749602172405662,
+          "kind": "abs",
+          "name": "normal_impulse",
+          "note": "",
+          "ok": true,
+          "target": 0.25,
+          "tol": 0.015,
+          "unit": "m/s",
+          "value": 0.24825039782759434
+        },
+        {
+          "error": 0.002528281477963523,
+          "kind": "abs",
+          "name": "friction_ratio",
+          "note": "",
+          "ok": true,
+          "target": 0.4,
+          "tol": 0.032,
+          "unit": "1",
+          "value": 0.40252828147796355
+        },
+        {
+          "error": 7.219398623768691e-05,
+          "kind": "abs",
+          "name": "slip_vs_cap",
+          "note": "",
+          "ok": true,
+          "target": 0.1,
+          "tol": 0.010000000000000002,
+          "unit": "m/s",
+          "value": 0.09992780601376232
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "sliding_reachable",
+          "note": "",
+          "ok": true,
+          "target": 0.1,
+          "tol": 0.0,
+          "unit": "m/s",
+          "value": 0.25
+        }
+      ],
+      "gate": "coulomb",
+      "metrics": {
+        "cap_velocity": 0.1,
+        "frames": 226.0,
+        "j_n": 0.00048743851629119624,
+        "j_t": 0.00019620778828886355,
+        "mu": 0.4,
+        "n": 2.0,
+        "raw_ratio": 0.3769290776076178,
+        "sweep": -0.04445368895053209,
+        "v_n": 0.5,
+        "v_t": 0.5
+      },
+      "n_particles": 2,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 2.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 2.0
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "compressed",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0018684855356375285,
+          "kind": "abs",
+          "name": "slip_abs",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.07781974951206833,
+          "unit": "m/s",
+          "value": 0.0018684855356375285
+        },
+        {
+          "error": 0.00023684021338316041,
+          "kind": "abs",
+          "name": "normal_impulse",
+          "note": "",
+          "ok": true,
+          "target": 0.25,
+          "tol": 0.015,
+          "unit": "m/s",
+          "value": 0.25023684021338316
+        }
+      ],
+      "gate": "coulomb-mu0",
+      "metrics": {
+        "allowance": 0.07781974951206833,
+        "dv_t": 0.0018684855356375285,
+        "frames": 242.0,
+        "n": 2.0,
+        "sweep": -0.06236681713592849,
+        "t_contact": 0.0003112789980482733
+      },
+      "n_particles": 2,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "bound",
+          "name": "rel_penetration",
+          "note": "",
+          "ok": true,
+          "target": 0.05,
+          "tol": 0.0,
+          "unit": "1",
+          "value": -0.0
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "rest_offset",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.05,
+          "unit": "1",
+          "value": 0.0
+        },
+        {
+          "error": 4.905e-06,
+          "kind": "abs",
+          "name": "normal_velocity_after",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.02,
+          "unit": "m/s",
+          "value": 4.905e-06
+        }
+      ],
+      "gate": "wall",
+      "metrics": {
+        "limit": 0.05,
+        "max_penetration": -0.0,
+        "min_clearance": 0.0,
+        "n": 1.0,
+        "rel_penetration": -0.0,
+        "rest_offset": 0.0
+      },
+      "n_particles": 1,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [
+        "checkpoint written via DEMSystem.save()"
+      ],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 3.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 3.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "advance_before_save",
+          "note": "",
+          "ok": true,
+          "target": 1e-06,
+          "tol": 0.0,
+          "unit": "m",
+          "value": 0.00012000000000001593
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "pos_roundtrip",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 1e-09,
+          "unit": "m",
+          "value": 0.0
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "vel_roundtrip",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 1e-09,
+          "unit": "m/s",
+          "value": 0.0
+        }
+      ],
+      "gate": "checkpoint",
+      "metrics": {
+        "n": 3.0,
+        "pos_err": 0.0,
+        "vel_err": 0.0
+      },
+      "n_particles": 3,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 4.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 4.0
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "cells",
+          "note": "",
+          "ok": true,
+          "target": 256.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 256.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "two_way_exchange",
+          "note": "",
+          "ok": true,
+          "target": 1e-10,
+          "tol": 0.0,
+          "unit": "kg*m/s",
+          "value": 1.0521552846970366e-09
+        },
+        {
+          "error": 5.7372665085753935e-11,
+          "kind": "abs",
+          "name": "booked_residual",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 1e-06,
+          "unit": "1",
+          "value": 5.7372665085753935e-11
+        },
+        {
+          "error": 0.0008569321656237744,
+          "kind": "abs",
+          "name": "ledger_residual",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.002,
+          "unit": "1",
+          "value": 0.0008569321656237744
+        }
+      ],
+      "gate": "coupling",
+      "metrics": {
+        "booked_impulse": 1.0521552846366717e-09,
+        "dp_fluid": [
+          1.053057683698455e-09,
+          7.229825937926647e-14
+        ],
+        "dp_particle": [
+          -1.0521552846970366e-09,
+          -1.042686511620969e-17
+        ],
+        "fluid": 1.053057683698455e-09,
+        "n": 4.0,
+        "particle": 1.0521552846970366e-09,
+        "rel": 0.0008569321656237744,
+        "residual": 9.023990014184727e-13,
+        "scale": 1.053057683698455e-09
+      },
+      "n_particles": 4,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "seeded_flow",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.0,
+          "unit": "kg*m/s",
+          "value": 1.9199891388416293e-06
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "momentum_drift",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.001,
+          "unit": "1",
+          "value": 0.0
+        }
+      ],
+      "gate": "coupling-control",
+      "metrics": {
+        "p0": [
+          1.9199891388416293e-06,
+          0.0
+        ],
+        "p1": [
+          1.9199891388416293e-06,
+          0.0
+        ],
+        "rel": 0.0,
+        "settle": 100.0
+      },
+      "n_particles": 0,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 4.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 4.0
+        },
+        {
+          "error": 5.704350498547857e-06,
+          "kind": "abs",
+          "name": "fluid_momentum_drift",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.001,
+          "unit": "1",
+          "value": 5.704350498547857e-06
+        }
+      ],
+      "gate": "one-way",
+      "metrics": {
+        "drift": 5.704350498547857e-06,
+        "moved": 2.2308760741496236e-12,
+        "n": 4.0,
+        "p0": [
+          1.2288000583648683e-06,
+          0.0
+        ]
+      },
+      "n_particles": 4,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "reference_drop",
+          "note": "",
+          "ok": true,
+          "target": 0.001,
+          "tol": 0.0,
+          "unit": "m",
+          "value": 0.01500000000000139
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "particle_moved",
+          "note": "",
+          "ok": true,
+          "target": 0.007500000000000695,
+          "tol": 0.0,
+          "unit": "m",
+          "value": 0.015972442087875682
+        },
+        {
+          "error": 9.071447297040542e-13,
+          "kind": "abs",
+          "name": "position_err_over_drop",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.0001,
+          "unit": "1",
+          "value": 9.071447297040542e-13
+        },
+        {
+          "error": 8.887335312124378e-13,
+          "kind": "abs",
+          "name": "velocity_err_over_speed",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.0001,
+          "unit": "1",
+          "value": 8.887335312124378e-13
+        }
+      ],
+      "gate": "freefall",
+      "metrics": {
+        "disp": 0.01500000000000139,
+        "drop": 0.01500000000000139,
+        "moved": 0.015972442087875682,
+        "n": 1.0,
+        "pos_err": 1.3607170945562075e-14,
+        "speed": 0.3,
+        "t": 0.05000000000000464,
+        "vel_err": 2.6662005936373134e-13
+      },
+      "n_particles": 1,
+      "ndim": 3,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "reference_drop",
+          "note": "",
+          "ok": true,
+          "target": 0.001,
+          "tol": 0.0,
+          "unit": "m",
+          "value": 0.008999999999999682
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "particle_moved",
+          "note": "",
+          "ok": true,
+          "target": 0.004499999999999841,
+          "tol": 0.0,
+          "unit": "m",
+          "value": 0.009618409964758589
+        },
+        {
+          "error": 1.0352444210524177e-12,
+          "kind": "abs",
+          "name": "position_err_over_drop",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.0001,
+          "unit": "1",
+          "value": 1.0352444210524177e-12
+        },
+        {
+          "error": 5.048739204482899e-13,
+          "kind": "abs",
+          "name": "velocity_err_over_speed",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.0001,
+          "unit": "1",
+          "value": 5.048739204482899e-13
+        }
+      ],
+      "gate": "null-coupler",
+      "metrics": {
+        "disp": 0.008999999999999682,
+        "drop": 0.008999999999999682,
+        "moved": 0.009618409964758589,
+        "n": 1.0,
+        "pos_err": 9.317199789471431e-15,
+        "speed": 0.3,
+        "t": 0.029999999999998948,
+        "vel_err": 1.5146217613448698e-13
+      },
+      "n_particles": 1,
+      "ndim": 3,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 2.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 2.0
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "separated",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 5.524476418516944e-05,
+          "kind": "abs",
+          "name": "e_measured",
+          "note": "",
+          "ok": true,
+          "target": 0.9,
+          "tol": 0.02,
+          "unit": "1",
+          "value": 0.8999447552358149
+        },
+        {
+          "error": 2.7622382092491043e-06,
+          "kind": "abs",
+          "name": "v1_post",
+          "note": "",
+          "ok": true,
+          "target": 0.0049999999999999975,
+          "tol": 0.002,
+          "unit": "m/s",
+          "value": 0.005002762238209247
+        },
+        {
+          "error": 2.7622382092612474e-06,
+          "kind": "abs",
+          "name": "v2_post",
+          "note": "",
+          "ok": true,
+          "target": 0.095,
+          "tol": 0.002,
+          "unit": "m/s",
+          "value": 0.09499723776179074
+        },
+        {
+          "error": 1.3877787807814457e-16,
+          "kind": "abs",
+          "name": "momentum_err",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.001,
+          "unit": "1",
+          "value": 1.3877787807814457e-16
+        },
+        {
+          "error": 4.9718761774952824e-05,
+          "kind": "abs",
+          "name": "energy_ratio",
+          "note": "",
+          "ok": true,
+          "target": 0.905,
+          "tol": 0.02,
+          "unit": "1",
+          "value": 0.9049502812382251
+        },
+        {
+          "error": 0.0,
+          "kind": "bound",
+          "name": "contact_window",
+          "note": "",
+          "ok": true,
+          "target": 8.03718916976729e-06,
+          "tol": 0.0001607437833953458,
+          "unit": "s",
+          "value": 8.03718916976729e-06
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "contact_resolved",
+          "note": "",
+          "ok": true,
+          "target": 2.0092972924418224e-06,
+          "tol": 0.0,
+          "unit": "s",
+          "value": 8.03718916976729e-06
+        }
+      ],
+      "gate": "restitution",
+      "metrics": {
+        "contact_frames": 80.0,
+        "e_meas": 0.8999447552358149,
+        "energy_ratio": 0.9049502812382251,
+        "energy_ref": 0.905,
+        "momentum_err": 1.3877787807814457e-16,
+        "n": 2.0,
+        "steps": 2695.0,
+        "t_contact": 8.03718916976729e-06,
+        "v1_post": 0.005002762238209247,
+        "v1_ref": 0.0049999999999999975,
+        "v2_post": 0.09499723776179074,
+        "v2_ref": 0.095
+      },
+      "n_particles": 2,
+      "ndim": 3,
+      "note": "e=0.9",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 2.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 2.0
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "separated",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0036857315803596746,
+          "kind": "abs",
+          "name": "e_measured",
+          "note": "",
+          "ok": true,
+          "target": 0.5,
+          "tol": 0.02,
+          "unit": "1",
+          "value": 0.5036857315803597
+        },
+        {
+          "error": 0.00018428657901797818,
+          "kind": "abs",
+          "name": "v1_post",
+          "note": "",
+          "ok": true,
+          "target": 0.025,
+          "tol": 0.002,
+          "unit": "m/s",
+          "value": 0.024815713420982023
+        },
+        {
+          "error": 0.00018428657901797818,
+          "kind": "abs",
+          "name": "v2_post",
+          "note": "",
+          "ok": true,
+          "target": 0.07500000000000001,
+          "tol": 0.002,
+          "unit": "m/s",
+          "value": 0.07518428657901799
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "momentum_err",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.001,
+          "unit": "1",
+          "value": 0.0
+        },
+        {
+          "error": 0.0018496580988210942,
+          "kind": "abs",
+          "name": "energy_ratio",
+          "note": "",
+          "ok": true,
+          "target": 0.625,
+          "tol": 0.02,
+          "unit": "1",
+          "value": 0.6268496580988211
+        },
+        {
+          "error": 0.0,
+          "kind": "bound",
+          "name": "contact_window",
+          "note": "",
+          "ok": true,
+          "target": 8.03718916976729e-06,
+          "tol": 0.0001607437833953458,
+          "unit": "s",
+          "value": 8.03718916976729e-06
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "contact_resolved",
+          "note": "",
+          "ok": true,
+          "target": 2.0092972924418224e-06,
+          "tol": 0.0,
+          "unit": "s",
+          "value": 8.03718916976729e-06
+        }
+      ],
+      "gate": "restitution",
+      "metrics": {
+        "contact_frames": 80.0,
+        "e_meas": 0.5036857315803597,
+        "energy_ratio": 0.6268496580988211,
+        "energy_ref": 0.625,
+        "momentum_err": 0.0,
+        "n": 2.0,
+        "steps": 4435.0,
+        "t_contact": 8.03718916976729e-06,
+        "v1_post": 0.024815713420982023,
+        "v1_ref": 0.025,
+        "v2_post": 0.07518428657901799,
+        "v2_ref": 0.07500000000000001
+      },
+      "n_particles": 2,
+      "ndim": 3,
+      "note": "e=0.5",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 2.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 2.0
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "compressed",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.003570249486320065,
+          "kind": "abs",
+          "name": "normal_impulse",
+          "note": "",
+          "ok": true,
+          "target": 0.25,
+          "tol": 0.015,
+          "unit": "m/s",
+          "value": 0.25357024948632007
+        },
+        {
+          "error": 0.002201803875196029,
+          "kind": "abs",
+          "name": "friction_ratio",
+          "note": "",
+          "ok": true,
+          "target": 0.4,
+          "tol": 0.032,
+          "unit": "1",
+          "value": 0.397798196124804
+        },
+        {
+          "error": 0.000869787836574612,
+          "kind": "abs",
+          "name": "slip_vs_cap",
+          "note": "",
+          "ok": true,
+          "target": 0.1,
+          "tol": 0.010000000000000002,
+          "unit": "m/s",
+          "value": 0.10086978783657462
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "sliding_reachable",
+          "note": "",
+          "ok": true,
+          "target": 0.1,
+          "tol": 0.0,
+          "unit": "m/s",
+          "value": 0.25
+        }
+      ],
+      "gate": "coulomb",
+      "metrics": {
+        "cap_velocity": 0.1,
+        "frames": 106.0,
+        "j_n": 3.3192268039798087e-07,
+        "j_t": 1.3203824351522663e-07,
+        "mu": 0.4,
+        "n": 2.0,
+        "raw_ratio": 0.39491423079272636,
+        "sweep": -0.0049848325666549875,
+        "v_n": 0.5,
+        "v_t": 0.5
+      },
+      "n_particles": 2,
+      "ndim": 3,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 2.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 2.0
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "compressed",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0004580099444601721,
+          "kind": "abs",
+          "name": "slip_abs",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.0020092972924418222,
+          "unit": "m/s",
+          "value": 0.0004580099444601721
+        },
+        {
+          "error": 0.0032966398721774315,
+          "kind": "abs",
+          "name": "normal_impulse",
+          "note": "",
+          "ok": true,
+          "target": 0.25,
+          "tol": 0.015,
+          "unit": "m/s",
+          "value": 0.25329663987217743
+        }
+      ],
+      "gate": "coulomb-mu0",
+      "metrics": {
+        "allowance": 0.0020092972924418222,
+        "dv_t": 0.0004580099444601721,
+        "frames": 106.0,
+        "n": 2.0,
+        "sweep": -0.005330831712289466,
+        "t_contact": 8.03718916976729e-06
+      },
+      "n_particles": 2,
+      "ndim": 3,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "bound",
+          "name": "rel_penetration",
+          "note": "",
+          "ok": true,
+          "target": 0.05,
+          "tol": 0.0,
+          "unit": "1",
+          "value": -0.0
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "rest_offset",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.05,
+          "unit": "1",
+          "value": 0.0
+        },
+        {
+          "error": 4.905e-06,
+          "kind": "abs",
+          "name": "normal_velocity_after",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.02,
+          "unit": "m/s",
+          "value": 4.905e-06
+        }
+      ],
+      "gate": "wall",
+      "metrics": {
+        "limit": 0.05,
+        "max_penetration": -0.0,
+        "min_clearance": 0.0,
+        "n": 1.0,
+        "rel_penetration": -0.0,
+        "rest_offset": 0.0
+      },
+      "n_particles": 1,
+      "ndim": 3,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [
+        "checkpoint written via DEMSystem.save()"
+      ],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 3.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 3.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "advance_before_save",
+          "note": "",
+          "ok": true,
+          "target": 1e-06,
+          "tol": 0.0,
+          "unit": "m",
+          "value": 0.00011999999999991184
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "pos_roundtrip",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 1e-09,
+          "unit": "m",
+          "value": 0.0
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "vel_roundtrip",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 1e-09,
+          "unit": "m/s",
+          "value": 0.0
+        }
+      ],
+      "gate": "checkpoint",
+      "metrics": {
+        "n": 3.0,
+        "pos_err": 0.0,
+        "vel_err": 0.0
+      },
+      "n_particles": 3,
+      "ndim": 3,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "scanner_teeth",
+          "note": "",
+          "ok": true,
+          "target": 1.0,
+          "tol": 0.0,
+          "unit": "bool",
+          "value": 1.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "files_read",
+          "note": "",
+          "ok": true,
+          "target": 3.0,
+          "tol": 0.0,
+          "unit": "files",
+          "value": 4.0
+        },
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "violations",
+          "note": "",
+          "ok": true,
+          "target": 0.0,
+          "tol": 0.0,
+          "unit": "hits",
+          "value": 0.0
+        }
+      ],
+      "gate": "decoupling",
+      "metrics": {
+        "files_read": 4.0,
+        "n": 4.0,
+        "violations": 0.0
+      },
+      "n_particles": 4,
+      "ndim": 0,
+      "note": "core=['_contact.py', '_core.py', '_io.py', '_neighbor.py'] bridge_refs=0",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 120.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 120.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "settled_legs",
+          "note": "",
+          "ok": true,
+          "target": 2.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 2.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "eps_high_minus_low",
+          "note": "",
+          "ok": true,
+          "target": 0.005,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 0.18102151513194675
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "diff_0",
+          "note": "",
+          "ok": true,
+          "target": -0.003,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 0.1810180050334953
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "diff_1",
+          "note": "",
+          "ok": true,
+          "target": -0.003,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 3.5100984514535583e-06
+        }
+      ],
+      "gate": "packing",
+      "metrics": {
+        "diffs": [
+          0.1810180050334953,
+          3.5100984514535583e-06
+        ],
+        "epsilon": [
+          0.26169147395487624,
+          0.44270947898837154,
+          0.442712989086823
+        ],
+        "mus": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "n": 120.0,
+        "ratios": [
+          0.20315246655037367,
+          0.017273136054072224,
+          0.01706968587554414
+        ],
+        "settled": [
+          false,
+          true,
+          true
+        ],
+        "steps": [
+          12000,
+          8800,
+          8800
+        ],
+        "tops": [
+          0.006841684411858961,
+          0.009063986813585313,
+          0.009064043903532604
+        ]
+      },
+      "n_particles": 120,
+      "ndim": 2,
+      "note": "case=dem_2d_packing max_steps=12000",
+      "status": "PASS"
+    },
+    {
+      "adaptations": [],
+      "checks": [
+        {
+          "error": 0.0,
+          "kind": "abs",
+          "name": "n_particles",
+          "note": "",
+          "ok": true,
+          "target": 400.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 400.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "settled_legs",
+          "note": "",
+          "ok": true,
+          "target": 2.0,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 2.0
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "eps_high_minus_low",
+          "note": "",
+          "ok": true,
+          "target": 0.005,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 0.28466312710148167
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "diff_0",
+          "note": "",
+          "ok": true,
+          "target": -0.003,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 0.2846630766213579
+        },
+        {
+          "error": 0.0,
+          "kind": "min",
+          "name": "diff_1",
+          "note": "",
+          "ok": true,
+          "target": -0.003,
+          "tol": 0.0,
+          "unit": "1",
+          "value": 5.048012374775368e-08
+        }
+      ],
+      "gate": "packing",
+      "metrics": {
+        "diffs": [
+          0.2846630766213579,
+          5.048012374775368e-08
+        ],
+        "epsilon": [
+          0.5149919419589415,
+          0.7996550185802994,
+          0.7996550690604232
+        ],
+        "mus": [
+          0.0,
+          0.25,
+          0.5
+        ],
+        "n": 400.0,
+        "ratios": [
+          0.04976383104188904,
+          0.020492402110324805,
+          0.019254082972978738
+        ],
+        "settled": [
+          false,
+          true,
+          true
+        ],
+        "steps": [
+          14000,
+          5200,
+          5200
+        ],
+        "tops": [
+          0.0020005427097062574,
+          0.004843042874281942,
+          0.004843044094564394
+        ]
+      },
+      "n_particles": 400,
+      "ndim": 3,
+      "note": "case=dem_3d_packing max_steps=14000",
+      "status": "PASS"
+    }
+  ],
+  "rows": [
+    {
+      "checks": "13/13",
+      "gate": "harness",
+      "n_particles": 12,
+      "ndim": 0,
+      "note": "oracle/metric/static self-tests",
+      "status": "PASS"
+    },
+    {
+      "checks": "5/5",
+      "gate": "freefall",
+      "n_particles": 1,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "5/5",
+      "gate": "null-coupler",
+      "n_particles": 1,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "9/9",
+      "gate": "restitution",
+      "n_particles": 2,
+      "ndim": 2,
+      "note": "e=0.9",
+      "status": "PASS"
+    },
+    {
+      "checks": "9/9",
+      "gate": "restitution",
+      "n_particles": 2,
+      "ndim": 2,
+      "note": "e=0.5",
+      "status": "PASS"
+    },
+    {
+      "checks": "6/6",
+      "gate": "coulomb",
+      "n_particles": 2,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "4/4",
+      "gate": "coulomb-mu0",
+      "n_particles": 2,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "4/4",
+      "gate": "wall",
+      "n_particles": 1,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "4/4",
+      "gate": "checkpoint",
+      "n_particles": 3,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "5/5",
+      "gate": "coupling",
+      "n_particles": 4,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "2/2",
+      "gate": "coupling-control",
+      "n_particles": 0,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "2/2",
+      "gate": "one-way",
+      "n_particles": 4,
+      "ndim": 2,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "5/5",
+      "gate": "freefall",
+      "n_particles": 1,
+      "ndim": 3,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "5/5",
+      "gate": "null-coupler",
+      "n_particles": 1,
+      "ndim": 3,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "9/9",
+      "gate": "restitution",
+      "n_particles": 2,
+      "ndim": 3,
+      "note": "e=0.9",
+      "status": "PASS"
+    },
+    {
+      "checks": "9/9",
+      "gate": "restitution",
+      "n_particles": 2,
+      "ndim": 3,
+      "note": "e=0.5",
+      "status": "PASS"
+    },
+    {
+      "checks": "6/6",
+      "gate": "coulomb",
+      "n_particles": 2,
+      "ndim": 3,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "4/4",
+      "gate": "coulomb-mu0",
+      "n_particles": 2,
+      "ndim": 3,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "4/4",
+      "gate": "wall",
+      "n_particles": 1,
+      "ndim": 3,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "4/4",
+      "gate": "checkpoint",
+      "n_particles": 3,
+      "ndim": 3,
+      "note": "",
+      "status": "PASS"
+    },
+    {
+      "checks": "3/3",
+      "gate": "decoupling",
+      "n_particles": 4,
+      "ndim": 0,
+      "note": "core=['_contact.py', '_core.py', '_io.py', '_neighbor.py'] bridge_refs=0",
+      "status": "PASS"
+    },
+    {
+      "checks": "5/5",
+      "gate": "packing",
+      "n_particles": 120,
+      "ndim": 2,
+      "note": "case=dem_2d_packing max_steps=12000",
+      "status": "PASS"
+    },
+    {
+      "checks": "5/5",
+      "gate": "packing",
+      "n_particles": 400,
+      "ndim": 3,
+      "note": "case=dem_3d_packing max_steps=14000",
+      "status": "PASS"
+    }
+  ]
+}

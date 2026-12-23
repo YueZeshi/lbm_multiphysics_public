@@ -1,0 +1,6 @@
+final_u01 legs vs Park experiment and OpenFOAM v2606
+LBM = darcy 6e10, NASA-7 gas cp, solid alpha = k/(cp*rhos_ref), eps 0.70->0.92, inlet 0.010 m/s
+ T [K]  te50 [s]     exp      OF   X_end %     exp      OF  Ts_peak
+   831     135.7   171.8   154.2     82.10   80.90   79.98    830.2
+   879     105.9   139.9   128.5     83.17   82.90   80.77    878.2
+figure tests\docs\experiments\figs\ax_final_u01_latest_2026-10-22.png

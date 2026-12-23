@@ -1,0 +1,181 @@
+basic:
+  units: si
+  name      : pyrolysis_ax_cylinder
+  author    : Sylvain
+  date      : 2026-10
+  dimension : 2
+  axisym    : true
+  arch      : cpu
+  type      : configuration
+  collision : bgk
+  pyroMassSourceEnthalpy: true  # same: the birth-enthalpy companion of the mass source
+  streaming : ab
+
+module:
+  flow        : true
+  porous_media: false
+  temperature : true
+  chemistry   : true
+  radiation   : false
+
+spaceControl:
+  geometry : [0.016, 0.016]    # nr=32, nz=32 (matches 3D's 16mm domain)
+  DX       : 5e-4
+
+timeControl:
+  startTime : 0
+  endTime   : 1.0
+  DT        : 5e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 2300]
+  thermalDiff:
+    type: constant
+    value: 2e-5
+  conductivity:
+    type: constant
+    value: 0.01
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 2300]
+  thermalDiff:
+    type: constant
+    value: 2e-5
+  conductivity:
+    type: constant
+    value: 0.3
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  species:
+    Wood:
+      type: solid
+      molemass: 100
+    Interm:
+      type: solid
+      molemass: 100
+    Char:
+      type: solid
+      molemass: 100
+    N2:
+      type: fluid
+      molemass: 28
+    Tar:
+      type: fluid
+      molemass: 100
+    Syngas:
+      type: fluid
+      molemass: 100
+  reactions:
+    - equation: Wood => 0.80 Interm + 0.20 Syngas
+      rate-constant: {A: 1.0e5, b: 1.0, Ea: 108000}
+      deltaH: 255000
+      name: r0
+    - equation: Interm => 0.10 Char + 0.90 Tar
+      rate-constant: {A: 1.38e10, b: 1.0, Ea: 161000}
+      deltaH: -300000
+      name: r1
+    - equation: Interm => 0.77 Char + 0.23 Syngas
+      rate-constant: {A: 1.0e7, b: 0.5, Ea: 152000}
+      deltaH: -300000
+      name: r2
+    - equation: Tar => 0.35 Char + 0.65 Syngas
+      rate-constant: {A: 1.0e4, b: 0.5, Ea: 105000}
+      deltaH: 0
+      name: r3
+    - equation: Tar => Syngas
+      rate-constant: {A: 1.0e4, b: 0.5, Ea: 100000}
+      deltaH: 0
+      name: r4
+    - equation: Interm => 0.40 Char + 0.20 Tar + 0.40 Syngas
+      rate-constant: {A: 1.0e5, b: 1.0, Ea: 125000}
+      deltaH: 0
+      name: r5
+
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 873
+    TF: 873
+    TS: 873
+  chemical:
+    Wood:
+      zone: ALL         # placed later via geometry in runner
+      value: 0.0
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:      # r=0 (axis)
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:     # r=R (wall)
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: fixedValue
+      value: 873
+    chemical:
+      type: zeroGradient
+  down:      # z=0
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: fixedValue
+      value: 873
+    chemical:
+      type: zeroGradient
+  up:        # z=L
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: fixedValue
+      value: 873
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 0.1
+    path: runs/vtk_ax
+    LOD: 1
+    clear: true
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 10000
+    path: runs/snapshot_ax.yaml

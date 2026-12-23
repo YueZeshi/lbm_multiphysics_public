@@ -1,0 +1,209 @@
+# Packed Bed Biomass Pyrolysis - Phase 3: Full Chemistry (Final Stage)
+# Multi-zone reactor with Park3 simplified kinetics + porosity evolution
+# Key metric: Mass/energy conservation, product yields vs literature
+
+basic:
+  units: si
+  name: packed_bed_full_pyrolysis
+  author: Biomass Pyrolysis Sim
+  date: 2026-10
+
+  dimension: 2
+  axisym: true
+  arch: cpu
+  streaming: ab
+  collision: bgk
+  # pyroMassSourceTCalib: REMOVED - deprecated per 2026-10-05 calibration
+  pyroVolumeProjectionMobility: true
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true         # Enable full pyrolysis chemistry
+  radiation: true
+
+spaceControl:
+  geometry:
+  - 0.015
+  - 0.850
+  DX: 0.0002
+  DT: 0.005
+
+timeControl:
+  startTime: 0
+  endTime: 4000.0          # Hold at 800K for conversion (~800k steps)
+  DT: 0.005
+  exportInterval: 50.0
+
+flowProperties:
+  eos: ideal_gas
+  gasState:
+    referencePressure: 101325.0
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+porousMedia:
+  model: darcy
+  # Zone-specific via solidVolumeFraction mask
+
+initialCondition:
+  solid:
+    particle:
+      zone: ALL
+      rho: 630
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 305.0
+    TF: 305.0
+    TS: 305.0
+
+  chemical:
+    wood:
+      zone: ALL
+      value: 630
+    N2:
+      zone: ALL
+      value: 1.0
+    tar:
+      zone: ALL
+      value: 0.0
+    syngas:
+      zone: ALL
+      value: 0.0
+    char:
+      zone: ALL
+      value: 0.0
+
+boundaryCondition:
+  left:
+    flow: {type: symmetric}
+    thermalFluid: {type: zeroGradient}
+    thermalSolid: {type: zeroGradient}
+    chemical: {type: zeroGradient}
+  right:
+    flow: {type: wall}
+    thermalFluid: {type: fixedValue, value: 800.0}  # Final heated boundary temp
+    thermalSolid: {type: none}
+    chemical: {type: zeroGradient}
+  down:
+    flow: {type: inlet, velocity: [-0.0, -0.01]}
+    thermalFluid: {type: fixedValue, value: 300.0}
+    thermalSolid: {type: none}
+    chemical: {type: fixedValue, N2: 1.0}
+  up:
+    flow: {type: outlet_pressure, rho: 1.0}
+    thermalFluid: {type: zeroGradient}
+    thermalSolid: {type: none}
+    chemical: {type: zeroGradient}
+
+geometry:
+  cylinder_zone:
+    type: cylinder
+    axis: [0, 0, 1]
+    center: [0, 0, 0.425]
+    radius: 0.015
+    solidVolumeFraction: 0.6
+
+thermalPropertiesFluid:
+  normalize:
+    Trange:
+    - 300.0
+    - 1000.0
+  thermalDiff:
+    type: derived
+  conductivity:
+    type: polynomial
+    data:
+    - -5.169808e-03
+    - 3.701805e-05
+    - 2.364851e-07
+    - -5.761062e-11
+    - 0.0
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange:
+    - 300.0
+    - 1000.0
+  thermalDiff:
+    type: constant
+    value: 3.0070546737213404e-07
+  conductivity:
+    type: mixture
+  capacity:
+    type: mixture
+
+radiationProperties:
+  active: true
+  surfaceAreaMode: volumetricSV
+  meanTemp: 688.0
+  surfaceSV: 100.0
+  emissivityUdf: "0.6 + 0.32*min(max((T-450)/100,0),1)"
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 162
+      thermal:
+        capacity: 1800.0
+        conductivity: 0.341
+    tar:
+      type: fluid
+      molemass: 50
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 12
+      thermal:
+        capacity: 1054.0
+        conductivity: 0.156
+    H2O:
+      type: fluid
+      molemass: 18
+      diffusitivity:
+        type: constant
+        value: 1.15e-4
+
+  reactions:
+  - name: M1_wood_to_tar_syngas_char
+    equation: wood => 0.35 tar + 0.30 syngas + 0.20 char + 0.15 H2O
+    rate-constant: {A: 2.0e10, b: 0.0, Ea: 150000}
+    deltaH: 110000
+    unit: mass-based
+    kinetics: mass-based
+
+  - name: M2_tar_cracking
+    equation: tar => 0.5 syngas + 0.5 char
+    rate-constant: {A: 5.0e9, b: 0.0, Ea: 120000}
+    deltaH: 0
+    unit: mass-based
+    kinetics: mass-based

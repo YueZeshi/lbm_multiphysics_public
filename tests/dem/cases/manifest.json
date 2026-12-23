@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "note": "DEM validation cases. runtime.command is the only CLI contract ({python} and {case} are substituted); a runner that cannot start the CLI reports SKIP, never PASS.",
+  "runtime": {
+    "command": ["{python}", "-m", "DEM", "-c", "{case}"],
+    "cwd": "repo_root",
+    "timeout_s": 1800
+  },
+  "cases": {
+    "dem_2d_packing": {
+      "case": "dem_2d_packing.yaml",
+      "ndim": 2,
+      "gate": "packing",
+      "maxSteps": 12000,
+      "mus": [0.0, 0.25, 0.5],
+      "expect": {"epsilon_increase_min": 0.005}
+    },
+    "dem_3d_packing": {
+      "case": "dem_3d_packing.yaml",
+      "ndim": 3,
+      "gate": "packing",
+      "maxSteps": 14000,
+      "mus": [0.0, 0.25, 0.5],
+      "expect": {"epsilon_increase_min": 0.005}
+    }
+  }
+}

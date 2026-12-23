@@ -1,0 +1,11 @@
+solvers
+{
+    T
+    {
+        solver          PBiCGStab;
+        preconditioner  DILU;
+        tolerance       1e-9;
+        relTol          0;
+    }
+}
+SIMPLE { nNonOrthogonalCorrectors 2; }

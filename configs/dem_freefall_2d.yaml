@@ -1,0 +1,112 @@
+basic:
+  units: si
+  name: dem_freefall_2d
+  author: DEM validation set
+  date: '2026-11-30'
+  dimension: 2
+  axisym: false
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+module:
+  flow: true
+  porous_media: false
+  temperature: false
+  chemistry: false
+  radiation: false
+spaceControl:
+  geometry:
+  - 0.008
+  - 0.012
+  DX: 2.0e-04
+timeControl:
+  startTime: 0
+  endTime: 0.01
+  DT: 1.0e-05
+geometry: {}
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.8e-05
+  bodyForce:
+    x: 0.0
+    y: 0.0
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity:
+    - 0
+    - 0
+    - 0
+boundaryCondition:
+  left:
+    flow:
+      type: wall
+  right:
+    flow:
+      type: wall
+  down:
+    flow:
+      type: wall
+  up:
+    flow:
+      type: wall
+outputControl:
+  log:
+    interval: 0.01
+  vtk:
+    interval: 10000000000.0
+    path: runs/dem_freefall_2d
+  snapshot:
+    interval: 10000000000.0
+demModel:
+  maxParticles: 8
+  seed: 20261130
+  material:
+    density: 2500.0
+    restitution: 0.6
+    friction: 0.3
+    rollingFriction: 0.0
+    normalStiffness: 2.0e+05
+    tangentialStiffness: 8.0e+04
+  gravity:
+  - 0.0
+  - -9.81
+  timeStep:
+    dt: 1.0e-05
+    substeps: auto
+  domain:
+    min:
+    - 0.0
+    - 0.0
+    max:
+    - 0.008
+    - 0.012
+  walls:
+    bc: project
+    boundary: auto
+  injection:
+  - count: 4
+    radius:
+      min: 3.0e-04
+      max: 4.0e-04
+    region:
+      min:
+      - 1.0e-03
+      - 8.0e-03
+      max:
+      - 7.0e-03
+      - 1.1e-02
+    velocity:
+    - 0.0
+    - 0.0
+    packing: lattice
+  coupling:
+    mode: off
+    fluidDensity: 1.2
+    fluidViscosity: 1.8e-05
+    sampleEvery: 1
+  output:
+    checkpoint: null

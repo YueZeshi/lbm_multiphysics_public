@@ -1,0 +1,5 @@
+#,"LBM simulation: park3_T831_depth5e4_e10_narrow, dx=0.0005, dt=0.000625, nx=54, ny=600, nz=600"
+t (s),"tar_outlet_flux (kg/s, distribution-ledger)",tar_outlet_cumulative (kg)
+0.000000e+00,0.0000000000e+00,0.0000000000e+00
+5.000000e+00,5.0513379783e-21,2.5256689891e-20
+1.000000e+01,2.3670676182e-18,1.1860594781e-17

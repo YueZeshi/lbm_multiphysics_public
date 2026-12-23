@@ -1,0 +1,6 @@
+### alpha inversion (tmax=600)
+反演窗口 t<= 600 s，Dirichlet 边界 r=12.2 mm，初值 305 K
+序列                                      α_best [m2/s]    ±%      RMS    RMS_c  RMS_mid  备注
+OF of3d                                     2.172e-07   2.3    53.86    44.00    31.06  参考：源码合并 α=(0.2046+0.044)/1.134e6=2.20e-7
+OF ofax                                     2.661e-07   2.3    54.51    44.16    31.97  OF 轴对称腿（同物性）
+sampling_ax688_long_strictzh_drho_ent       3.116e-07   2.3    70.88    54.56    45.25  配置算术值见报告 §5(d)

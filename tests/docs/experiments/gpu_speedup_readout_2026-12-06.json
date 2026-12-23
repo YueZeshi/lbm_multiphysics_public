@@ -1,0 +1,19 @@
+{
+  "kind": "gpu_speedup_readout",
+  "items": {
+    "nee_sync_merge": {
+      "status": "PENDING",
+      "reason": "evidence file not written yet"
+    },
+    "slbm_sync_fold": {
+      "status": "PENDING",
+      "reason": "evidence file not written yet"
+    },
+    "ax_swap_fold": {
+      "status": "PENDING",
+      "reason": "evidence file not written yet"
+    }
+  },
+  "overall": "PENDING",
+  "note": "A reading is credited only when its harness verdict is GPU_ONSITE_EVIDENCE, its speedup is a finite positive number, and a git-ref A/B's two trees differ on a function the probe actually executes (ab_path_difference_validator)."
+}

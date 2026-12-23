@@ -1,0 +1,381 @@
+{
+  "schema": "lbm-design-assets/1",
+  "updated": "2026-09-21",
+  "notes": [
+    "docs/design/ 下的设计资产清单；由 scripts/design/gen_stencils.py 生成的 SVG 可逐字节复现（md5 一致），改动脚本后请重跑并核对本文件。",
+    "位图（PNG）是设计稿导出，不参与代码构建。",
+    "论文配图是另一套：见 docs/figures/（AI 生成示意图 + QC 记录，脚本 scripts/figures/）。"
+  ],
+  "source": {
+    "tool": "Ardot",
+    "console_home": {
+      "file": "LBM Console · 首页模板 v2",
+      "file_id": "727989201412612"
+    },
+    "hero_art": "AI 生成（原始模型未记录；后续待替换）"
+  },
+  "lattices": {
+    "d2q9": {
+      "dim": 2,
+      "role": "flow",
+      "cs2": "1/3",
+      "weights": "4/9；1/9 × 4；1/36 × 4",
+      "used_by": "LBM2D / LBM_ax 流场",
+      "files": [
+        "velocity-sets/d2q9-dark-with-legend.svg",
+        "velocity-sets/d2q9-dark.svg",
+        "velocity-sets/d2q9-light-with-legend.svg",
+        "velocity-sets/d2q9-light.svg"
+      ],
+      "cs2_verified": "LBM2D/_initialize.py e9/w9, e5/w5; LBM3D/_initialize.py e19/w19, e7/w7"
+    },
+    "d2q5": {
+      "dim": 2,
+      "role": "scalar",
+      "cs2": "1/3",
+      "weights": "1/3；1/6 × 4",
+      "used_by": "LBM2D / LBM_ax 温度、组分、浓度标量场",
+      "files": [
+        "velocity-sets/d2q5-dark-with-legend.svg",
+        "velocity-sets/d2q5-dark.svg",
+        "velocity-sets/d2q5-light-with-legend.svg",
+        "velocity-sets/d2q5-light.svg"
+      ],
+      "cs2_verified": "LBM2D/_initialize.py e9/w9, e5/w5; LBM3D/_initialize.py e19/w19, e7/w7"
+    },
+    "d3q19": {
+      "dim": 3,
+      "role": "flow",
+      "cs2": "1/3",
+      "weights": "1/3；1/18 × 6；1/36 × 12",
+      "used_by": "LBM3D 流场",
+      "files": [
+        "velocity-sets/d3q19-dark-with-legend.svg",
+        "velocity-sets/d3q19-dark.svg",
+        "velocity-sets/d3q19-light-with-legend.svg",
+        "velocity-sets/d3q19-light.svg"
+      ],
+      "cs2_verified": "LBM2D/_initialize.py e9/w9, e5/w5; LBM3D/_initialize.py e19/w19, e7/w7"
+    },
+    "d3q7": {
+      "dim": 3,
+      "role": "scalar",
+      "cs2": "1/4",
+      "weights": "1/4；1/8 × 6",
+      "used_by": "LBM3D 温度、组分标量场",
+      "files": [
+        "velocity-sets/d3q7-dark-with-legend.svg",
+        "velocity-sets/d3q7-dark.svg",
+        "velocity-sets/d3q7-light-with-legend.svg",
+        "velocity-sets/d3q7-light.svg"
+      ],
+      "cs2_verified": "LBM2D/_initialize.py e9/w9, e5/w5; LBM3D/_initialize.py e19/w19, e7/w7"
+    }
+  },
+  "assets": {
+    "console/console-hero-art.png": {
+      "title_zh": "Hero 底图（AI 生成，待替换）",
+      "bytes": 816341,
+      "md5": "4fc2065ba6be88c737332ae32d0ae933",
+      "kind": "bitmap",
+      "format": "png",
+      "size": [
+        1536,
+        1024
+      ],
+      "theme": null
+    },
+    "console/console-home-v1-dark.png": {
+      "title_zh": "首页模板 v1（首稿，保留对照）",
+      "bytes": 582814,
+      "md5": "035b21a871bca340f3a0f7fdd3ae235f",
+      "kind": "bitmap",
+      "format": "png",
+      "size": [
+        2880,
+        2200
+      ],
+      "theme": "dark"
+    },
+    "console/console-home-v2-dark.png": {
+      "title_zh": "首页模板 v2（当前稿）",
+      "bytes": 554562,
+      "md5": "795610d843783fced9cef70f20446eed",
+      "kind": "bitmap",
+      "format": "png",
+      "size": [
+        2880,
+        2200
+      ],
+      "theme": "dark"
+    },
+    "console/console-icons.png": {
+      "title_zh": "图标系统（导航六站 + 状态图标）",
+      "bytes": 34495,
+      "md5": "1f45eb40dffc9dfdf278654cbae011d4",
+      "kind": "bitmap",
+      "format": "png",
+      "size": [
+        2000,
+        816
+      ],
+      "theme": null
+    },
+    "console/console-patterns.png": {
+      "title_zh": "底纹：晶格点阵 + 极光渐变",
+      "bytes": 215309,
+      "md5": "51a8fb5d356965994ee6bd6505c57f12",
+      "kind": "bitmap",
+      "format": "png",
+      "size": [
+        2000,
+        1830
+      ],
+      "theme": null
+    },
+    "console/console-theme-light.png": {
+      "title_zh": "浅色主题取样板",
+      "bytes": 37171,
+      "md5": "2f80bbe0d6e89b3aa68b3edc2ad58cec",
+      "kind": "bitmap",
+      "format": "png",
+      "size": [
+        2000,
+        920
+      ],
+      "theme": "light"
+    },
+    "velocity-sets/d2q5-dark-with-legend.svg": {
+      "title_zh": "D2Q5 速度集（深色），含图例",
+      "bytes": 1223,
+      "md5": "db360bd2f859c668d1e1ec00db57e9f6",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d2q5",
+      "theme": "dark",
+      "with_legend": true,
+      "viewBox": "0 0 240 364",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d2q5-dark.svg": {
+      "title_zh": "D2Q5 速度集（深色）",
+      "bytes": 1091,
+      "md5": "49f030bb21b5bddb16026c1ec9c42ff0",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d2q5",
+      "theme": "dark",
+      "with_legend": false,
+      "viewBox": "0 0 240 281",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d2q5-light-with-legend.svg": {
+      "title_zh": "D2Q5 速度集（浅色），含图例",
+      "bytes": 1223,
+      "md5": "386676316654d5cda10f145fa59df99c",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d2q5",
+      "theme": "light",
+      "with_legend": true,
+      "viewBox": "0 0 240 364",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d2q5-light.svg": {
+      "title_zh": "D2Q5 速度集（浅色）",
+      "bytes": 1091,
+      "md5": "b49e54877a5ea63309c5cb244664d096",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d2q5",
+      "theme": "light",
+      "with_legend": false,
+      "viewBox": "0 0 240 281",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d2q9-dark-with-legend.svg": {
+      "title_zh": "D2Q9 速度集（深色），含图例",
+      "bytes": 1602,
+      "md5": "99cc8d5a94cbb8cd6a09ac3ed3a5f747",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d2q9",
+      "theme": "dark",
+      "with_legend": true,
+      "viewBox": "0 0 240 364",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d2q9-dark.svg": {
+      "title_zh": "D2Q9 速度集（深色）",
+      "bytes": 1404,
+      "md5": "caaea3e2dcd182362efe9a2c5fb71394",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d2q9",
+      "theme": "dark",
+      "with_legend": false,
+      "viewBox": "0 0 240 281",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d2q9-light-with-legend.svg": {
+      "title_zh": "D2Q9 速度集（浅色），含图例",
+      "bytes": 1602,
+      "md5": "035cdd21fae627b1e454541cb030eb73",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d2q9",
+      "theme": "light",
+      "with_legend": true,
+      "viewBox": "0 0 240 364",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d2q9-light.svg": {
+      "title_zh": "D2Q9 速度集（浅色）",
+      "bytes": 1404,
+      "md5": "1ebf8f25fd5400375cc4a2df9e58fd5a",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d2q9",
+      "theme": "light",
+      "with_legend": false,
+      "viewBox": "0 0 240 281",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d3q19-dark-with-legend.svg": {
+      "title_zh": "D3Q19 速度集（深色），含图例",
+      "bytes": 3261,
+      "md5": "15db1dd15851760a027dc01e39c443be",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d3q19",
+      "theme": "dark",
+      "with_legend": true,
+      "viewBox": "0 0 240 364",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d3q19-dark.svg": {
+      "title_zh": "D3Q19 速度集（深色）",
+      "bytes": 3063,
+      "md5": "58d4b0be31779fc8b2c81c0eeb8915a4",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d3q19",
+      "theme": "dark",
+      "with_legend": false,
+      "viewBox": "0 0 240 281",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d3q19-light-with-legend.svg": {
+      "title_zh": "D3Q19 速度集（浅色），含图例",
+      "bytes": 3261,
+      "md5": "8dc0bf6b0b851ef8349a5841b1678990",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d3q19",
+      "theme": "light",
+      "with_legend": true,
+      "viewBox": "0 0 240 364",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d3q19-light.svg": {
+      "title_zh": "D3Q19 速度集（浅色）",
+      "bytes": 3063,
+      "md5": "04c51b397eb62cc5c7deb9bc5c883e5e",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d3q19",
+      "theme": "light",
+      "with_legend": false,
+      "viewBox": "0 0 240 281",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d3q7-dark-with-legend.svg": {
+      "title_zh": "D3Q7 速度集（深色），含图例",
+      "bytes": 1401,
+      "md5": "e941947544b218d6391788788aebb23c",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d3q7",
+      "theme": "dark",
+      "with_legend": true,
+      "viewBox": "0 0 240 364",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d3q7-dark.svg": {
+      "title_zh": "D3Q7 速度集（深色）",
+      "bytes": 1269,
+      "md5": "d9f89016759114fd65570f05d0551e75",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d3q7",
+      "theme": "dark",
+      "with_legend": false,
+      "viewBox": "0 0 240 281",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d3q7-light-with-legend.svg": {
+      "title_zh": "D3Q7 速度集（浅色），含图例",
+      "bytes": 1401,
+      "md5": "eb368d4f9d20eacd0e735229169d097e",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d3q7",
+      "theme": "light",
+      "with_legend": true,
+      "viewBox": "0 0 240 364",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/d3q7-light.svg": {
+      "title_zh": "D3Q7 速度集（浅色）",
+      "bytes": 1269,
+      "md5": "c86b7a742d786c6ebc533ac78ab808e3",
+      "kind": "vector",
+      "format": "svg",
+      "lattice": "d3q7",
+      "theme": "light",
+      "with_legend": false,
+      "viewBox": "0 0 240 281",
+      "palette_source": "frontend/web/src/styles/index.css",
+      "generated_by": "scripts/design/gen_stencils.py"
+    },
+    "velocity-sets/overview-dark.png": {
+      "title_zh": "四套速度集总览板（深色）",
+      "bytes": 91067,
+      "md5": "1ebb2d9bafe43ee9389a63f69578c316",
+      "kind": "bitmap",
+      "format": "png",
+      "size": [
+        1992,
+        1482
+      ],
+      "theme": "dark"
+    },
+    "velocity-sets/overview-light.png": {
+      "title_zh": "四套速度集总览板（浅色）",
+      "bytes": 90387,
+      "md5": "08699fa75de5c23e11a520adea1dd4ca",
+      "kind": "bitmap",
+      "format": "png",
+      "size": [
+        1992,
+        1482
+      ],
+      "theme": "light"
+    }
+  }
+}

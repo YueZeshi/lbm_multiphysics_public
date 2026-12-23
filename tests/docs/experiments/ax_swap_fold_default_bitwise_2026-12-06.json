@@ -1,0 +1,52 @@
+{
+  "kind": "ax_swap_fold_default_path_bitwise",
+  "date": "2026-12-06",
+  "clean_tree": "worktree _tmp/wt-ax-swap @ 9f8878f15 (pre-change HEAD)",
+  "current_tree_flag": "LBM_AX_SWAP_FOLD=0",
+  "grid": [
+    16,
+    16
+  ],
+  "steps": 30,
+  "fp": "f64",
+  "streaming": "AB",
+  "arms": [
+    {
+      "src": "D:\\yzs\\lbm_multiphysics\\_tmp\\wt-ax-swap\\src",
+      "flag": "0"
+    },
+    {
+      "src": "D:\\yzs\\lbm_multiphysics\\src",
+      "flag": "0"
+    }
+  ],
+  "all_fields_bitwise_identical": true,
+  "per_field": {
+    "G_comp": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0
+    },
+    "G_buffer": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0
+    },
+    "rho": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0
+    },
+    "v": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0
+    },
+    "v_raw": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0
+    },
+    "drho": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0
+    }
+  },
+  "verdict": "SHIPPED_PATH_BITWISE_IDENTICAL",
+  "note": "ti.static(False) rollover-fold branches compile out; default path unchanged."
+}

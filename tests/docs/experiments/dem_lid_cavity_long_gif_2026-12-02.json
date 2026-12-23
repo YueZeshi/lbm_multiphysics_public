@@ -1,0 +1,1154 @@
+{
+  "kind": "dem-lid-cavity-zero-g-gif",
+  "date": "2026-12-02",
+  "commit": "3d134018d",
+  "config": "configs/dem_lid_cavity_2d_long.yaml",
+  "config_sha256": "302804cb11660705fac9a390fef7fc49447ce6a7210a91936fb9ef9a771f4930",
+  "coupling_mode": "one-way",
+  "two_way": false,
+  "gravity_si": [
+    0.0,
+    0.0
+  ],
+  "lid_speed_si": 1.0,
+  "u_lid_lu": 0.1,
+  "nu_si": 6.4e-05,
+  "tau_lbm": 0.6920000000000001,
+  "particle_response_time_s": 0.43402777777777785,
+  "run_time_over_tau": 4.608,
+  "dem_dt_s": 1e-05,
+  "lbm_dt_s": 1e-05,
+  "dx_m": 0.0001,
+  "grid": [
+    64,
+    64
+  ],
+  "steps": 200000,
+  "frame_every": 5000,
+  "frames": 41,
+  "fps": 8.0,
+  "colour_scale_si": [
+    0.0,
+    1.6
+  ],
+  "colormap": "viridis",
+  "gif": "docs/figures/dem_lid_cavity_2d_long.gif",
+  "gif_sha256": "72667045779948d7d07b266018d4e006b5f1ff00bdcad04a660c82801fa2ce46",
+  "gif_bytes": 1075688,
+  "field_source": "lb.v.to_numpy() [LU->SI via dx/dt], one readback per saved frame",
+  "particle_source": "DEMSystem.pos/vel.to_numpy()[:n_active], one readback per saved frame",
+  "step_order": "lb.step(); dem.step() (same as SimulationRunner._run_production)",
+  "exchange_impulse_si": 0.0,
+  "impulse_floor_si": 1.4305114746093752e-15,
+  "wall_seconds": 1237.9507875442505,
+  "frame_table": [
+    {
+      "frame": 0,
+      "step": 0,
+      "time_s": 0.0,
+      "dem_time_s": 0.0,
+      "n_active": 60,
+      "u_max_lu": 0.10000000149011612,
+      "u_max_si": 1.0000000149011612,
+      "rho_min": 1.0,
+      "rho_max": 1.0,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000149011612,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0000.png",
+      "particle_mean_xy_m": [
+        0.00312336,
+        0.0027154
+      ],
+      "particle_mean_vxy_si": [
+        0.0,
+        0.0
+      ],
+      "particle_max_disp_m": 0.0,
+      "align_cos_mean": null,
+      "align_frac_positive": null,
+      "align_pairs": 0
+    },
+    {
+      "frame": 1,
+      "step": 5000,
+      "time_s": 0.05,
+      "dem_time_s": 0.05000000000000464,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.963053286075592,
+      "rho_max": 1.047568440437317,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0001.png",
+      "particle_mean_xy_m": [
+        0.00284,
+        0.00277165
+      ],
+      "particle_mean_vxy_si": [
+        -0.01297298,
+        0.0031593
+      ],
+      "particle_max_disp_m": 0.00039322,
+      "align_cos_mean": 0.988418,
+      "align_frac_positive": 1.0,
+      "align_pairs": 60
+    },
+    {
+      "frame": 2,
+      "step": 10000,
+      "time_s": 0.1,
+      "dem_time_s": 0.09999999999999393,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9608633518218994,
+      "rho_max": 1.045263409614563,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0002.png",
+      "particle_mean_xy_m": [
+        0.00187439,
+        0.0031383
+      ],
+      "particle_mean_vxy_si": [
+        -0.02440374,
+        0.01276554
+      ],
+      "particle_max_disp_m": 0.00165263,
+      "align_cos_mean": 0.888828,
+      "align_frac_positive": 1.0,
+      "align_pairs": 60
+    },
+    {
+      "frame": 3,
+      "step": 15000,
+      "time_s": 0.15000000000000002,
+      "dem_time_s": 0.15000000000000924,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9590548872947693,
+      "rho_max": 1.0434569120407104,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0003.png",
+      "particle_mean_xy_m": [
+        0.00065296,
+        0.00412064
+      ],
+      "particle_mean_vxy_si": [
+        -0.01562745,
+        0.02522339
+      ],
+      "particle_max_disp_m": 0.00366798,
+      "align_cos_mean": 0.768377,
+      "align_frac_positive": 0.983333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 4,
+      "step": 20000,
+      "time_s": 0.2,
+      "dem_time_s": 0.20000000000005924,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9576073288917542,
+      "rho_max": 1.0420106649398804,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0004.png",
+      "particle_mean_xy_m": [
+        0.00060539,
+        0.00490726
+      ],
+      "particle_mean_vxy_si": [
+        0.01092827,
+        0.00855045
+      ],
+      "particle_max_disp_m": 0.00407281,
+      "align_cos_mean": 0.883822,
+      "align_frac_positive": 0.983333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 5,
+      "step": 25000,
+      "time_s": 0.25,
+      "dem_time_s": 0.25000000000010925,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9564520120620728,
+      "rho_max": 1.0408562421798706,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0005.png",
+      "particle_mean_xy_m": [
+        0.00155387,
+        0.0052722
+      ],
+      "particle_mean_vxy_si": [
+        0.02166878,
+        0.00226261
+      ],
+      "particle_max_disp_m": 0.00482969,
+      "align_cos_mean": 0.818306,
+      "align_frac_positive": 0.95,
+      "align_pairs": 60
+    },
+    {
+      "frame": 6,
+      "step": 30000,
+      "time_s": 0.30000000000000004,
+      "dem_time_s": 0.30000000000015925,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.95552659034729,
+      "rho_max": 1.0399311780929565,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0006.png",
+      "particle_mean_xy_m": [
+        0.00258736,
+        0.00528095
+      ],
+      "particle_mean_vxy_si": [
+        0.01936584,
+        -0.00473856
+      ],
+      "particle_max_disp_m": 0.00488186,
+      "align_cos_mean": 0.705059,
+      "align_frac_positive": 0.9,
+      "align_pairs": 60
+    },
+    {
+      "frame": 7,
+      "step": 35000,
+      "time_s": 0.35000000000000003,
+      "dem_time_s": 0.35000000000020925,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9547848105430603,
+      "rho_max": 1.0391899347305298,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0007.png",
+      "particle_mean_xy_m": [
+        0.00339349,
+        0.00480605
+      ],
+      "particle_mean_vxy_si": [
+        0.01104213,
+        -0.01128422
+      ],
+      "particle_max_disp_m": 0.00514678,
+      "align_cos_mean": 0.690086,
+      "align_frac_positive": 0.866667,
+      "align_pairs": 60
+    },
+    {
+      "frame": 8,
+      "step": 40000,
+      "time_s": 0.4,
+      "dem_time_s": 0.40000000000025926,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9541887044906616,
+      "rho_max": 1.0385942459106445,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0008.png",
+      "particle_mean_xy_m": [
+        0.00389501,
+        0.00416682
+      ],
+      "particle_mean_vxy_si": [
+        0.01095122,
+        -0.01111768
+      ],
+      "particle_max_disp_m": 0.0051527,
+      "align_cos_mean": 0.678614,
+      "align_frac_positive": 0.916667,
+      "align_pairs": 60
+    },
+    {
+      "frame": 9,
+      "step": 45000,
+      "time_s": 0.45,
+      "dem_time_s": 0.45000000000030926,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.953711211681366,
+      "rho_max": 1.0381171703338623,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0009.png",
+      "particle_mean_xy_m": [
+        0.00424729,
+        0.00354098
+      ],
+      "particle_mean_vxy_si": [
+        0.00236477,
+        -0.01253555
+      ],
+      "particle_max_disp_m": 0.00541011,
+      "align_cos_mean": 0.615511,
+      "align_frac_positive": 0.85,
+      "align_pairs": 60
+    },
+    {
+      "frame": 10,
+      "step": 50000,
+      "time_s": 0.5,
+      "dem_time_s": 0.5000000000003593,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9533286690711975,
+      "rho_max": 1.037734866142273,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0010.png",
+      "particle_mean_xy_m": [
+        0.00437713,
+        0.0029457
+      ],
+      "particle_mean_vxy_si": [
+        -0.00176901,
+        -0.01000921
+      ],
+      "particle_max_disp_m": 0.00553905,
+      "align_cos_mean": 0.633112,
+      "align_frac_positive": 0.866667,
+      "align_pairs": 60
+    },
+    {
+      "frame": 11,
+      "step": 55000,
+      "time_s": 0.55,
+      "dem_time_s": 0.5500000000001317,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9530218243598938,
+      "rho_max": 1.0374282598495483,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0011.png",
+      "particle_mean_xy_m": [
+        0.00441517,
+        0.00258321
+      ],
+      "particle_mean_vxy_si": [
+        -0.00073642,
+        -0.0053181
+      ],
+      "particle_max_disp_m": 0.00557685,
+      "align_cos_mean": 0.668568,
+      "align_frac_positive": 0.866667,
+      "align_pairs": 60
+    },
+    {
+      "frame": 12,
+      "step": 60000,
+      "time_s": 0.6000000000000001,
+      "dem_time_s": 0.5999999999999042,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9527746438980103,
+      "rho_max": 1.03718101978302,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0012.png",
+      "particle_mean_xy_m": [
+        0.00433727,
+        0.00231184
+      ],
+      "particle_mean_vxy_si": [
+        -0.0005794,
+        -0.00600326
+      ],
+      "particle_max_disp_m": 0.00547551,
+      "align_cos_mean": 0.774703,
+      "align_frac_positive": 0.898305,
+      "align_pairs": 59
+    },
+    {
+      "frame": 13,
+      "step": 65000,
+      "time_s": 0.65,
+      "dem_time_s": 0.6499999999996766,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9525763988494873,
+      "rho_max": 1.0369831323623657,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0013.png",
+      "particle_mean_xy_m": [
+        0.00434159,
+        0.00199871
+      ],
+      "particle_mean_vxy_si": [
+        -0.00316705,
+        -0.00648725
+      ],
+      "particle_max_disp_m": 0.00541479,
+      "align_cos_mean": 0.582005,
+      "align_frac_positive": 0.866667,
+      "align_pairs": 60
+    },
+    {
+      "frame": 14,
+      "step": 70000,
+      "time_s": 0.7000000000000001,
+      "dem_time_s": 0.6999999999994491,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9524146914482117,
+      "rho_max": 1.0368212461471558,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0014.png",
+      "particle_mean_xy_m": [
+        0.00437019,
+        0.00166912
+      ],
+      "particle_mean_vxy_si": [
+        -0.00036538,
+        -0.00795105
+      ],
+      "particle_max_disp_m": 0.00477897,
+      "align_cos_mean": 0.549454,
+      "align_frac_positive": 0.79661,
+      "align_pairs": 59
+    },
+    {
+      "frame": 15,
+      "step": 75000,
+      "time_s": 0.7500000000000001,
+      "dem_time_s": 0.7499999999992215,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9522826075553894,
+      "rho_max": 1.036689281463623,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0015.png",
+      "particle_mean_xy_m": [
+        0.00430546,
+        0.00130132
+      ],
+      "particle_mean_vxy_si": [
+        -0.00639838,
+        -0.00641139
+      ],
+      "particle_max_disp_m": 0.00474814,
+      "align_cos_mean": 0.538049,
+      "align_frac_positive": 0.833333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 16,
+      "step": 80000,
+      "time_s": 0.8,
+      "dem_time_s": 0.799999999998994,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9521751999855042,
+      "rho_max": 1.0365818738937378,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0016.png",
+      "particle_mean_xy_m": [
+        0.00397071,
+        0.00098471
+      ],
+      "particle_mean_vxy_si": [
+        -0.00757787,
+        -0.00501928
+      ],
+      "particle_max_disp_m": 0.00478046,
+      "align_cos_mean": 0.665829,
+      "align_frac_positive": 0.866667,
+      "align_pairs": 60
+    },
+    {
+      "frame": 17,
+      "step": 85000,
+      "time_s": 0.8500000000000001,
+      "dem_time_s": 0.8499999999987664,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9520879983901978,
+      "rho_max": 1.0364949703216553,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0017.png",
+      "particle_mean_xy_m": [
+        0.00360177,
+        0.00080911
+      ],
+      "particle_mean_vxy_si": [
+        -0.00721914,
+        -0.00228551
+      ],
+      "particle_max_disp_m": 0.00477509,
+      "align_cos_mean": 0.674595,
+      "align_frac_positive": 0.883333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 18,
+      "step": 90000,
+      "time_s": 0.9,
+      "dem_time_s": 0.8999999999985389,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9520168304443359,
+      "rho_max": 1.0364233255386353,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0018.png",
+      "particle_mean_xy_m": [
+        0.00329542,
+        0.00069023
+      ],
+      "particle_mean_vxy_si": [
+        -0.00504252,
+        -0.00036527
+      ],
+      "particle_max_disp_m": 0.0047829,
+      "align_cos_mean": 0.695818,
+      "align_frac_positive": 0.883333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 19,
+      "step": 95000,
+      "time_s": 0.9500000000000001,
+      "dem_time_s": 0.9499999999983113,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.951958179473877,
+      "rho_max": 1.0363651514053345,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0019.png",
+      "particle_mean_xy_m": [
+        0.00314526,
+        0.00070482
+      ],
+      "particle_mean_vxy_si": [
+        -0.00242185,
+        0.00071373
+      ],
+      "particle_max_disp_m": 0.00481717,
+      "align_cos_mean": 0.38498,
+      "align_frac_positive": 0.7,
+      "align_pairs": 60
+    },
+    {
+      "frame": 20,
+      "step": 100000,
+      "time_s": 1.0,
+      "dem_time_s": 0.9999999999980838,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9519091248512268,
+      "rho_max": 1.0363162755966187,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0020.png",
+      "particle_mean_xy_m": [
+        0.00303918,
+        0.00073198
+      ],
+      "particle_mean_vxy_si": [
+        -0.00171166,
+        0.00049295
+      ],
+      "particle_max_disp_m": 0.00481307,
+      "align_cos_mean": 0.588826,
+      "align_frac_positive": 0.766667,
+      "align_pairs": 60
+    },
+    {
+      "frame": 21,
+      "step": 105000,
+      "time_s": 1.05,
+      "dem_time_s": 1.0499999999984113,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9518687725067139,
+      "rho_max": 1.0362757444381714,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0021.png",
+      "particle_mean_xy_m": [
+        0.00293486,
+        0.00072169
+      ],
+      "particle_mean_vxy_si": [
+        -0.00150228,
+        -0.00073974
+      ],
+      "particle_max_disp_m": 0.00480546,
+      "align_cos_mean": 0.469217,
+      "align_frac_positive": 0.733333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 22,
+      "step": 110000,
+      "time_s": 1.1,
+      "dem_time_s": 1.0999999999987389,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9518345594406128,
+      "rho_max": 1.0362414121627808,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0022.png",
+      "particle_mean_xy_m": [
+        0.00285401,
+        0.00073066
+      ],
+      "particle_mean_vxy_si": [
+        -0.00166127,
+        0.00026161
+      ],
+      "particle_max_disp_m": 0.00478141,
+      "align_cos_mean": 0.493133,
+      "align_frac_positive": 0.783333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 23,
+      "step": 115000,
+      "time_s": 1.1500000000000001,
+      "dem_time_s": 1.1499999999990664,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9518064260482788,
+      "rho_max": 1.036213755607605,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0023.png",
+      "particle_mean_xy_m": [
+        0.0027812,
+        0.00075926
+      ],
+      "particle_mean_vxy_si": [
+        -0.00307425,
+        0.00110422
+      ],
+      "particle_max_disp_m": 0.00475877,
+      "align_cos_mean": 0.787131,
+      "align_frac_positive": 0.933333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 24,
+      "step": 120000,
+      "time_s": 1.2000000000000002,
+      "dem_time_s": 1.199999999999394,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9517825841903687,
+      "rho_max": 1.0361896753311157,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0024.png",
+      "particle_mean_xy_m": [
+        0.00263458,
+        0.00080897
+      ],
+      "particle_mean_vxy_si": [
+        -0.00273256,
+        0.00099817
+      ],
+      "particle_max_disp_m": 0.0048212,
+      "align_cos_mean": 0.810876,
+      "align_frac_positive": 0.933333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 25,
+      "step": 125000,
+      "time_s": 1.25,
+      "dem_time_s": 1.2499999999997216,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9517627358436584,
+      "rho_max": 1.036169409751892,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0025.png",
+      "particle_mean_xy_m": [
+        0.0024818,
+        0.00086459
+      ],
+      "particle_mean_vxy_si": [
+        -0.00337562,
+        0.00129535
+      ],
+      "particle_max_disp_m": 0.00488813,
+      "align_cos_mean": 0.883222,
+      "align_frac_positive": 0.966667,
+      "align_pairs": 60
+    },
+    {
+      "frame": 26,
+      "step": 130000,
+      "time_s": 1.3,
+      "dem_time_s": 1.3000000000000491,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.951745331287384,
+      "rho_max": 1.036152720451355,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0026.png",
+      "particle_mean_xy_m": [
+        0.0023004,
+        0.00094625
+      ],
+      "particle_mean_vxy_si": [
+        -0.00383417,
+        0.00190009
+      ],
+      "particle_max_disp_m": 0.00499315,
+      "align_cos_mean": 0.7953,
+      "align_frac_positive": 0.933333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 27,
+      "step": 135000,
+      "time_s": 1.35,
+      "dem_time_s": 1.3500000000003767,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9517310857772827,
+      "rho_max": 1.0361378192901611,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0027.png",
+      "particle_mean_xy_m": [
+        0.002139,
+        0.00108917
+      ],
+      "particle_mean_vxy_si": [
+        -0.00197029,
+        0.00328565
+      ],
+      "particle_max_disp_m": 0.00509613,
+      "align_cos_mean": 0.500101,
+      "align_frac_positive": 0.8,
+      "align_pairs": 60
+    },
+    {
+      "frame": 28,
+      "step": 140000,
+      "time_s": 1.4000000000000001,
+      "dem_time_s": 1.4000000000007042,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9517191648483276,
+      "rho_max": 1.0361262559890747,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0028.png",
+      "particle_mean_xy_m": [
+        0.00205795,
+        0.00124849
+      ],
+      "particle_mean_vxy_si": [
+        -0.00105816,
+        0.00306844
+      ],
+      "particle_max_disp_m": 0.00505807,
+      "align_cos_mean": 0.748402,
+      "align_frac_positive": 0.9,
+      "align_pairs": 60
+    },
+    {
+      "frame": 29,
+      "step": 145000,
+      "time_s": 1.4500000000000002,
+      "dem_time_s": 1.4500000000010318,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9517092704772949,
+      "rho_max": 1.036116361618042,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0029.png",
+      "particle_mean_xy_m": [
+        0.00207892,
+        0.00139124
+      ],
+      "particle_mean_vxy_si": [
+        0.00246588,
+        0.003147
+      ],
+      "particle_max_disp_m": 0.00502209,
+      "align_cos_mean": 0.840659,
+      "align_frac_positive": 0.983333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 30,
+      "step": 150000,
+      "time_s": 1.5000000000000002,
+      "dem_time_s": 1.5000000000013594,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9517006278038025,
+      "rho_max": 1.0361076593399048,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0030.png",
+      "particle_mean_xy_m": [
+        0.00215513,
+        0.00152845
+      ],
+      "particle_mean_vxy_si": [
+        0.00072903,
+        0.00158842
+      ],
+      "particle_max_disp_m": 0.00560698,
+      "align_cos_mean": 0.757147,
+      "align_frac_positive": 0.933333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 31,
+      "step": 155000,
+      "time_s": 1.55,
+      "dem_time_s": 1.550000000001687,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9516934156417847,
+      "rho_max": 1.0361005067825317,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0031.png",
+      "particle_mean_xy_m": [
+        0.00221781,
+        0.00155868
+      ],
+      "particle_mean_vxy_si": [
+        0.00280233,
+        -0.00026235
+      ],
+      "particle_max_disp_m": 0.00498709,
+      "align_cos_mean": 0.851506,
+      "align_frac_positive": 0.983333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 32,
+      "step": 160000,
+      "time_s": 1.6,
+      "dem_time_s": 1.6000000000020145,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9516882300376892,
+      "rho_max": 1.036095380783081,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0032.png",
+      "particle_mean_xy_m": [
+        0.00232916,
+        0.00153019
+      ],
+      "particle_mean_vxy_si": [
+        -0.0001692,
+        4.919e-05
+      ],
+      "particle_max_disp_m": 0.00536365,
+      "align_cos_mean": 0.821414,
+      "align_frac_positive": 0.966667,
+      "align_pairs": 60
+    },
+    {
+      "frame": 33,
+      "step": 165000,
+      "time_s": 1.6500000000000001,
+      "dem_time_s": 1.650000000002342,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9516838192939758,
+      "rho_max": 1.0360909700393677,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0033.png",
+      "particle_mean_xy_m": [
+        0.00222181,
+        0.00155795
+      ],
+      "particle_mean_vxy_si": [
+        -0.00243732,
+        0.00094714
+      ],
+      "particle_max_disp_m": 0.00497038,
+      "align_cos_mean": 0.891048,
+      "align_frac_positive": 0.983333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 34,
+      "step": 170000,
+      "time_s": 1.7000000000000002,
+      "dem_time_s": 1.7000000000026696,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9516802430152893,
+      "rho_max": 1.0360873937606812,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0034.png",
+      "particle_mean_xy_m": [
+        0.00213848,
+        0.001605
+      ],
+      "particle_mean_vxy_si": [
+        -0.00050401,
+        0.00211421
+      ],
+      "particle_max_disp_m": 0.00495254,
+      "align_cos_mean": 0.912063,
+      "align_frac_positive": 1.0,
+      "align_pairs": 60
+    },
+    {
+      "frame": 35,
+      "step": 175000,
+      "time_s": 1.7500000000000002,
+      "dem_time_s": 1.7500000000029972,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9516772031784058,
+      "rho_max": 1.0360841751098633,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0035.png",
+      "particle_mean_xy_m": [
+        0.0020574,
+        0.00168303
+      ],
+      "particle_mean_vxy_si": [
+        -0.00278662,
+        0.00139559
+      ],
+      "particle_max_disp_m": 0.00531127,
+      "align_cos_mean": 0.76758,
+      "align_frac_positive": 0.916667,
+      "align_pairs": 60
+    },
+    {
+      "frame": 36,
+      "step": 180000,
+      "time_s": 1.8,
+      "dem_time_s": 1.8000000000033247,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9516748785972595,
+      "rho_max": 1.0360820293426514,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0036.png",
+      "particle_mean_xy_m": [
+        0.00206778,
+        0.00179803
+      ],
+      "particle_mean_vxy_si": [
+        0.00319105,
+        0.0022841
+      ],
+      "particle_max_disp_m": 0.00493926,
+      "align_cos_mean": 0.744945,
+      "align_frac_positive": 0.866667,
+      "align_pairs": 60
+    },
+    {
+      "frame": 37,
+      "step": 185000,
+      "time_s": 1.85,
+      "dem_time_s": 1.8500000000036523,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9516727924346924,
+      "rho_max": 1.036080002784729,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0037.png",
+      "particle_mean_xy_m": [
+        0.00216422,
+        0.00188322
+      ],
+      "particle_mean_vxy_si": [
+        -0.00080311,
+        0.00074028
+      ],
+      "particle_max_disp_m": 0.00531053,
+      "align_cos_mean": 0.588821,
+      "align_frac_positive": 0.816667,
+      "align_pairs": 60
+    },
+    {
+      "frame": 38,
+      "step": 190000,
+      "time_s": 1.9000000000000001,
+      "dem_time_s": 1.9000000000039798,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9516717195510864,
+      "rho_max": 1.036078691482544,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0038.png",
+      "particle_mean_xy_m": [
+        0.00215,
+        0.0018707
+      ],
+      "particle_mean_vxy_si": [
+        0.00036433,
+        -0.00086366
+      ],
+      "particle_max_disp_m": 0.00503613,
+      "align_cos_mean": 0.670223,
+      "align_frac_positive": 0.933333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 39,
+      "step": 195000,
+      "time_s": 1.9500000000000002,
+      "dem_time_s": 1.9500000000043074,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9516701102256775,
+      "rho_max": 1.036077618598938,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0039.png",
+      "particle_mean_xy_m": [
+        0.00225995,
+        0.00183041
+      ],
+      "particle_mean_vxy_si": [
+        0.00571837,
+        -0.00076874
+      ],
+      "particle_max_disp_m": 0.0049492,
+      "align_cos_mean": 0.717313,
+      "align_frac_positive": 0.883333,
+      "align_pairs": 60
+    },
+    {
+      "frame": 40,
+      "step": 200000,
+      "time_s": 2.0,
+      "dem_time_s": 2.000000000004635,
+      "n_active": 60,
+      "u_max_lu": 0.10000000894069672,
+      "u_max_si": 1.0000000894069672,
+      "rho_min": 0.9516693353652954,
+      "rho_max": 1.036076545715332,
+      "speed_field_min_si": 0.0,
+      "speed_field_max_si": 1.0000000894069672,
+      "finite": true,
+      "image": "runs/dem_lid_cavity_2d_long_frames/frame_0040.png",
+      "particle_mean_xy_m": [
+        0.0024541,
+        0.00175723
+      ],
+      "particle_mean_vxy_si": [
+        0.00185462,
+        -0.00249093
+      ],
+      "particle_max_disp_m": 0.00497961,
+      "align_cos_mean": 0.780659,
+      "align_frac_positive": 0.966667,
+      "align_pairs": 60
+    }
+  ],
+  "all_frames_finite": true
+}

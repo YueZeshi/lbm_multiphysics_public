@@ -1,0 +1,23 @@
+{
+  "re": 20,
+  "method": "solid",
+  "collision": "mrt",
+  "steps": 15000,
+  "nu": 0.1,
+  "tau": 0.8,
+  "D_norm": 20.0585,
+  "force_weight": 1.0,
+  "umax": 0.12032970041036606,
+  "slip_ratio": 0.06712572649121284,
+  "wall_s": 141.7,
+  "cd_mean": 2.2262204813333333,
+  "cd_std": 0.001796219261760164,
+  "cd_drift_rel": 4.510484661093446e-06,
+  "cl_rms_late": 6.411879792936695e-06,
+  "literature_cd": [
+    2.0,
+    2.2
+  ],
+  "pass": true,
+  "vorticity_png": "cyl_solid_re20_vorticity.png"
+}

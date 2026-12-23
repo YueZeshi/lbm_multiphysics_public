@@ -1,0 +1,3 @@
+lam_r,nr,lane,steps,double_steps,max_rel_drift
+1.0,16,default,5660,11320,0.0
+1.0,16,darcy-high,5660,11320,0.0

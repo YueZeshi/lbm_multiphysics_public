@@ -1,0 +1,45 @@
+{
+  "kind": "format_pass_census",
+  "note": "Source-derived population-field pass count per 2D streaming format. This is a CURRENT-TREE structural claim. MLUPS readings are NOT restated here: archived values come from mixed trees/dates and are not a controlled speed ranking (AGENTS G1/R72).",
+  "census": {
+    "source": "src\\LBM\\LBM2D\\_flow.py",
+    "evolution_source": "src\\LBM\\LBM2D\\_evolution.py",
+    "formats": [
+      {
+        "format": "ab",
+        "population_passes": 2,
+        "verified_kernels": [
+          "ab_step_fluid_bgk",
+          "ab_macro_flow_kernel"
+        ],
+        "note": "collide+stream writes F_comp; macro copies F_comp->f_comp"
+      },
+      {
+        "format": "aa",
+        "population_passes": 1,
+        "verified_helpers": [
+          "_fp_read_aa",
+          "_fp_write_aa"
+        ],
+        "note": "one in-place f_comp sweep (pull neighbours + write back)"
+      },
+      {
+        "format": "et",
+        "population_passes": 1,
+        "verified_helpers": [
+          "_fp_read_et",
+          "_fp_write_et"
+        ],
+        "note": "one in-place f_comp sweep (pull neighbours + write back); plus boundary strip snapshots"
+      },
+      {
+        "format": "slbm",
+        "population_passes": 0,
+        "verified_func": "_slbm_flow_point_BGK",
+        "note": "no population field; reconstructs from rho/v/u_slbm macro fields INSIDE the 9-dir loop (rho[nb]/u_slbm[nb] pulls) -- zero pop passes is NOT zero traffic",
+        "macro_reconstruction_in_loop": true
+      }
+    ],
+    "caveat": "Population-pass count is a structural descriptor, NOT a traffic or speed ranking. SLBM has 0 population passes but pulls rho and u_slbm from 9 neighbours per cell; archived MLUPS are mixed-tree and are deliberately not restated (AGENTS G1/R72)."
+  }
+}

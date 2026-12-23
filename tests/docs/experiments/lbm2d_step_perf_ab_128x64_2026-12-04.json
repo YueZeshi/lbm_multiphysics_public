@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-12-04T19:57:17+08:00",
+  "arch_requested": "cpu",
+  "arch_resolved": "Arch.x64",
+  "gpu_available": false,
+  "taichi_version": [
+    1,
+    7,
+    4
+  ],
+  "streaming": "ab",
+  "grid": {
+    "nx": 128,
+    "ny": 64,
+    "cells": 8192
+  },
+  "steps_per_repeat": 30,
+  "warmup_steps": 8,
+  "repeats": 3,
+  "thermal": {
+    "summary": "gpu n/a n/a mem n/a/n/a; cpu load 46% temp n/a",
+    "gpu_temp_c": null,
+    "cpu_temp_c": null,
+    "gpu_util_pct": null,
+    "exit_code": 1,
+    "verdict": "WARN",
+    "reasons": [
+      "GPU temperature could not be read: not proven cool",
+      "note: nvidia-smi not found: GPU temperature unknown",
+      "note: CPU temperature not exposed by this platform"
+    ],
+    "suggestions": []
+  },
+  "measurements": [
+    {
+      "elapsed_s": 0.940666,
+      "ms_per_step": 31.3555,
+      "mlups": 0.26
+    },
+    {
+      "elapsed_s": 0.21259,
+      "ms_per_step": 7.0863,
+      "mlups": 1.16
+    },
+    {
+      "elapsed_s": 0.893994,
+      "ms_per_step": 29.7998,
+      "mlups": 0.27
+    }
+  ],
+  "mlups_median": 0.27,
+  "mlups_min": 0.26,
+  "mlups_max": 1.16,
+  "note": "CPU baseline only; do NOT interpret as GPU performance. For GPU numbers rerun --arch cuda on a real card and keep this JSON."
+}

@@ -1,0 +1,203 @@
+{
+  "source_dir": "configs/park3_ofaligned_2026-10-28",
+  "legs": [
+    {
+      "T": 879,
+      "config": "configs/park3_ax3r_2026-10-28/T879.yaml",
+      "species": [
+        "N2",
+        "wood",
+        "intermediate",
+        "tar",
+        "syngas",
+        "char"
+      ],
+      "reactions": [
+        "M1_wood_to_tar",
+        "M2_wood_to_intermediate",
+        "M3_intermediate_to_char_gas"
+      ],
+      "molemass": {
+        "N2": 28.0134,
+        "tar": 28.0134,
+        "syngas": 28.0134
+      },
+      "porosityEvolution": true,
+      "radiation": {
+        "deposition": "band",
+        "bandThickness": 0.0015,
+        "bandEnergyBook": "continuous",
+        "bandAbsorption": 180.0,
+        "type": "mean_temp",
+        "Tambient": 879.0
+      },
+      "endTime": 500.0
+    },
+    {
+      "T": 831,
+      "config": "configs/park3_ax3r_2026-10-28/T831.yaml",
+      "species": [
+        "N2",
+        "wood",
+        "intermediate",
+        "tar",
+        "syngas",
+        "char"
+      ],
+      "reactions": [
+        "M1_wood_to_tar",
+        "M2_wood_to_intermediate",
+        "M3_intermediate_to_char_gas"
+      ],
+      "molemass": {
+        "N2": 28.0134,
+        "tar": 28.0134,
+        "syngas": 28.0134
+      },
+      "porosityEvolution": true,
+      "radiation": {
+        "deposition": "band",
+        "bandThickness": 0.0015,
+        "bandEnergyBook": "continuous",
+        "bandAbsorption": 180.0,
+        "type": "mean_temp",
+        "Tambient": 831.0
+      },
+      "endTime": 600.0
+    },
+    {
+      "T": 783,
+      "config": "configs/park3_ax3r_2026-10-28/T783.yaml",
+      "species": [
+        "N2",
+        "wood",
+        "intermediate",
+        "tar",
+        "syngas",
+        "char"
+      ],
+      "reactions": [
+        "M1_wood_to_tar",
+        "M2_wood_to_intermediate",
+        "M3_intermediate_to_char_gas"
+      ],
+      "molemass": {
+        "N2": 28.0134,
+        "tar": 28.0134,
+        "syngas": 28.0134
+      },
+      "porosityEvolution": true,
+      "radiation": {
+        "deposition": "band",
+        "bandThickness": 0.0015,
+        "bandEnergyBook": "continuous",
+        "bandAbsorption": 180.0,
+        "type": "mean_temp",
+        "Tambient": 783.0
+      },
+      "endTime": 800.0
+    },
+    {
+      "T": 736,
+      "config": "configs/park3_ax3r_2026-10-28/T736.yaml",
+      "species": [
+        "N2",
+        "wood",
+        "intermediate",
+        "tar",
+        "syngas",
+        "char"
+      ],
+      "reactions": [
+        "M1_wood_to_tar",
+        "M2_wood_to_intermediate",
+        "M3_intermediate_to_char_gas"
+      ],
+      "molemass": {
+        "N2": 28.0134,
+        "tar": 28.0134,
+        "syngas": 28.0134
+      },
+      "porosityEvolution": true,
+      "radiation": {
+        "deposition": "band",
+        "bandThickness": 0.0015,
+        "bandEnergyBook": "continuous",
+        "bandAbsorption": 180.0,
+        "type": "mean_temp",
+        "Tambient": 736.0
+      },
+      "endTime": 800.0
+    },
+    {
+      "T": 688,
+      "config": "configs/park3_ax3r_2026-10-28/T688.yaml",
+      "species": [
+        "N2",
+        "wood",
+        "intermediate",
+        "tar",
+        "syngas",
+        "char"
+      ],
+      "reactions": [
+        "M1_wood_to_tar",
+        "M2_wood_to_intermediate",
+        "M3_intermediate_to_char_gas"
+      ],
+      "molemass": {
+        "N2": 28.0134,
+        "tar": 28.0134,
+        "syngas": 28.0134
+      },
+      "porosityEvolution": true,
+      "radiation": {
+        "deposition": "band",
+        "bandThickness": 0.0015,
+        "bandEnergyBook": "continuous",
+        "bandAbsorption": 180.0,
+        "type": "mean_temp",
+        "Tambient": 688.0
+      },
+      "endTime": 1200.0
+    },
+    {
+      "T": 633,
+      "config": "configs/park3_ax3r_2026-10-28/T633.yaml",
+      "species": [
+        "N2",
+        "wood",
+        "intermediate",
+        "tar",
+        "syngas",
+        "char"
+      ],
+      "reactions": [
+        "M1_wood_to_tar",
+        "M2_wood_to_intermediate",
+        "M3_intermediate_to_char_gas"
+      ],
+      "molemass": {
+        "N2": 28.0134,
+        "tar": 28.0134,
+        "syngas": 28.0134
+      },
+      "porosityEvolution": true,
+      "radiation": {
+        "deposition": "band",
+        "bandThickness": 0.0015,
+        "bandEnergyBook": "continuous",
+        "bandAbsorption": 180.0,
+        "type": "mean_temp",
+        "Tambient": 633.0
+      },
+      "endTime": 1500.0
+    }
+  ],
+  "removed": [
+    "chemicalProperties.species.H2O",
+    "chemicalProperties.species.moisture",
+    "chemicalProperties.reactions[D0_drying]",
+    "initialCondition.chemical.moisture"
+  ]
+}

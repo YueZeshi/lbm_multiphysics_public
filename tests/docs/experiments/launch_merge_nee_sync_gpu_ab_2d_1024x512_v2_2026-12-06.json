@@ -1,0 +1,41 @@
+{
+  "kind": "merge_gpu_ab",
+  "before_ref": "29237b229^",
+  "after_ref": "3a82d199a",
+  "format": "2d",
+  "arch": "cuda",
+  "grid": [
+    1024,
+    512
+  ],
+  "streaming": "ab",
+  "bc": "nee-box",
+  "steps": 200,
+  "warmup": 50,
+  "repeats": 3,
+  "arms": {
+    "before": {
+      "mlups_median": 391.14,
+      "ms_per_step_median": 1.3404,
+      "thermal": "PASS",
+      "arch": "Arch.cuda",
+      "post_arm_idle": true,
+      "foreign_pids_during_arm": [
+        "14112"
+      ]
+    },
+    "after": {
+      "mlups_median": 383.53,
+      "ms_per_step_median": 1.367,
+      "thermal": "PASS",
+      "arch": "Arch.cuda",
+      "post_arm_idle": true,
+      "foreign_pids_during_arm": [
+        "20080"
+      ]
+    }
+  },
+  "speedup": 0.980544050723526,
+  "verdict": "CONTENDED_OR_INVALID",
+  "note": "Both arms wait for an idle GPU; a contended or WARN/BLOCK arm invalidates the reading. A live foreign PID seen during either arm (GpuWatch) also invalidates it. 'before' is a detached worktree, 'after' is the live tree."
+}

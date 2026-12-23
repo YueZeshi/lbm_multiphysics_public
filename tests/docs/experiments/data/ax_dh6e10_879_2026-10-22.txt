@@ -1,0 +1,18 @@
+879 K, darcy 6e10 baseline + one knob at a time (window 0-300 s)
+anchor reference: Park macro-TGA at 879 K
+missing legs: none
+
+leg                           te75    te50    te25   Y_end  X_end%    Ts_pk  Ts_end
+$D_c$ = 6e10 (new baseline)    87.7   136.7   208.7  0.1771   82.29    856.5   856.5
++ solid alpha_s derived (k derived)    75.0   108.1   159.2  0.1589   84.11    878.2   878.2
++ gas cp NASA-7               89.4   141.2   219.0  0.1791   82.09    829.1   829.1
++ both                        76.5   111.5   166.2  0.1609   83.91    878.0   878.0
+$D_c$ = 2.5e6 (old baseline)    89.8   149.8   256.8  0.2048   79.52    628.3   628.3
+
+anchor (exp)                  83.2   139.9   223.0  0.1710
+
+relative to the 6e10 baseline:
+  + solid alpha_s derived (k derived) dte50  -28.6 s  dY_end -0.0181  dTs_peak +21.6 K  dTs_end +21.6 K
+  + gas cp NASA-7          dte50   +4.5 s  dY_end +0.0020  dTs_peak -27.4 K  dTs_end -27.4 K
+  + both                   dte50  -25.1 s  dY_end -0.0162  dTs_peak +21.4 K  dTs_end +21.4 K
+  $D_c$ = 2.5e6 (old baseline) dte50  +13.1 s  dY_end +0.0278  dTs_peak -228.2 K  dTs_end -228.2 K

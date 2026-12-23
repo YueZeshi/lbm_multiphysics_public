@@ -1,0 +1,31 @@
+{
+  "legs": [
+    {
+      "temp": 879,
+      "config": "configs\\park6_3d_2026-11-01\\variants\\T879_park6_3d_end50_dar1e07_w50poly.yaml",
+      "end": 50.0,
+      "threads": 1,
+      "arch": "cuda",
+      "darcy": 10000000.0,
+      "returncode": 0,
+      "wall_seconds": 1784.3,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\T879_park6_3dw50poly.log",
+      "finished_at": "2026-11-03T01:40:37+0800"
+    },
+    {
+      "temp": 831,
+      "config": "configs\\park6_3d_2026-11-01\\variants\\T831_park6_3d_end50_dar1e07_w50poly.yaml",
+      "end": 50.0,
+      "threads": 1,
+      "arch": "cuda",
+      "darcy": 10000000.0,
+      "returncode": 0,
+      "wall_seconds": 1974.2,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\T831_park6_3dw50poly.log",
+      "finished_at": "2026-11-03T02:13:31+0800"
+    }
+  ],
+  "end": 50.0,
+  "tag": "w50poly",
+  "threads": 1
+}

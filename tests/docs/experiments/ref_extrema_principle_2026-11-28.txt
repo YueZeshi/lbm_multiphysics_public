@@ -1,0 +1,42 @@
+REFERENCE EXTREMUM-PRINCIPLE AUDIT  (source: data/reference/park_macro_tga)
+criterion: no probe may exceed the only wall temperature in the case
+
+783K  of3d  wall 783.0 K   rows 601   t_end 600.0 s
+  Tg_c    min   305.00  max   878.54  at t= 271.0 s   VIOLATES   +95.54 K
+  Tg_mid  min   305.00  max   792.51  at t= 276.0 s   VIOLATES    +9.51 K
+  Tg_surf min   305.00  max   783.51  at t= 287.0 s   VIOLATES    +0.51 K
+  Ts_c    min   305.00  max   947.64  at t= 271.0 s   VIOLATES  +164.64 K
+  Ts_mid  min   305.00  max   826.14  at t= 252.0 s   VIOLATES   +43.14 K
+  Ts_surf min   305.00  max   783.11  at t= 241.0 s   VIOLATES    +0.11 K
+  frozen tail rows: 314 (starts t = 287.0 s)
+
+783K  ofax  wall 783.0 K   rows 801   t_end 800.0 s
+  Tg_c    min   305.00  max   829.86  at t= 345.0 s   VIOLATES   +46.86 K
+  Tg_mid  min   305.00  max   793.10  at t= 345.0 s   VIOLATES   +10.10 K
+  Tg_surf min   305.00  max   782.71  at t= 360.0 s   ok          -0.29 K
+  Ts_c    min   305.00  max   866.74  at t= 345.0 s   VIOLATES   +83.74 K
+  Ts_mid  min   305.00  max   794.35  at t= 345.0 s   VIOLATES   +11.35 K
+  Ts_surf min   305.00  max   782.28  at t= 360.0 s   ok          -0.72 K
+  frozen tail rows: 441 (starts t = 360.0 s)
+
+879K  of3d  wall 879.0 K   rows 501   t_end 500.0 s
+  Tg_c    min   305.00  max   887.67  at t= 204.0 s   VIOLATES    +8.67 K
+  Tg_mid  min   305.00  max   871.40  at t= 241.0 s   ok          -7.60 K
+  Tg_surf min   305.00  max   878.39  at t= 240.0 s   ok          -0.61 K
+  Ts_c    min   305.00  max   940.86  at t= 204.0 s   VIOLATES   +61.86 K
+  Ts_mid  min   305.00  max   870.51  at t= 238.0 s   ok          -8.49 K
+  Ts_surf min   305.00  max   890.69  at t= 124.0 s   VIOLATES   +11.69 K
+  frozen tail rows: 260 (starts t = 241.0 s)
+
+879K  ofax  wall 879.0 K   rows 801   t_end 800.0 s
+  Tg_c    min   305.00  max   866.48  at t= 310.0 s   ok         -12.52 K
+  Tg_mid  min   305.00  max   869.12  at t= 310.0 s   ok          -9.88 K
+  Tg_surf min   305.00  max   874.81  at t= 310.0 s   ok          -4.19 K
+  Ts_c    min   305.00  max   865.11  at t= 310.0 s   ok         -13.89 K
+  Ts_mid  min   305.00  max   868.01  at t= 310.0 s   ok         -10.99 K
+  Ts_surf min   305.00  max   874.35  at t= 310.0 s   ok          -4.65 K
+  frozen tail rows: 491 (starts t = 310.0 s)
+
+READ: core overshoot appears in BOTH formats (so it is not an of3d-only artefact);
+      the rim overshoot appears only in of3d at 879 K, which makes ofax the admissible
+      side at that temperature (design 8.77.6).

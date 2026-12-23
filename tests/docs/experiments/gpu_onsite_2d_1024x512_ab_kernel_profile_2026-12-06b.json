@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-12-06T00:49:56+08:00",
+  "arch_requested": "cuda",
+  "arch_resolved": "Arch.cuda",
+  "taichi_version": [
+    1,
+    7,
+    4
+  ],
+  "format": "2d",
+  "streaming": "ab",
+  "grid": {
+    "nx": 1024,
+    "ny": 512,
+    "nz": 1,
+    "cells": 524288
+  },
+  "steps_profiled": 100,
+  "warmup_steps": 20,
+  "instrumented": true,
+  "thermal": {
+    "summary": "gpu 43°C 0% mem 129MB/8188MB; cpu load 17% temp n/a",
+    "gpu_temp_c": 43.0,
+    "cpu_temp_c": null,
+    "gpu_util_pct": 0.0,
+    "exit_code": 0,
+    "verdict": "PASS",
+    "reasons": [
+      "thermal headroom OK (gpu 43°C 0% mem 129MB/8188MB; cpu load 17% temp n/a)",
+      "note: CPU temperature not exposed by this platform"
+    ],
+    "suggestions": []
+  },
+  "kernels": [
+    {
+      "name": "ab_step_fluid_bgk_c136_0_kernel_0_range_for",
+      "count": 100,
+      "avg_ms": 0.793,
+      "total_time_ms": 79.3,
+      "share_pct": 68.77
+    },
+    {
+      "name": "ab_macro_flow_kernel_c142_0_kernel_0_range_for",
+      "count": 100,
+      "avg_ms": 0.36,
+      "total_time_ms": 36.0,
+      "share_pct": 31.23
+    }
+  ],
+  "kernels_total_time_ms": 115.3,
+  "ms_per_step_instrumented": 1.153,
+  "mlups_instrumented": 454.72,
+  "raw_table": "============================================================================\nKernel Profiler(count, default) @ CUDA on NVIDIA GeForce RTX 4060 Laptop GPU\n============================================================================\n[      %     total   count |      min       avg       max   ] Kernel name\n----------------------------------------------------------------------------\n[ 68.77%   0.079 s    100x |    0.781     0.793     0.846 ms] ab_step_fluid_bgk_c136_0_kernel_0_range_for\n[ 31.23%   0.036 s    100x |    0.349     0.360     0.387 ms] ab_macro_flow_kernel_c142_0_kernel_0_range_for\n----------------------------------------------------------------------------\n[100.00%] Total execution time:   0.115 s   number of results: 2\n============================================================================\n",
+  "raw_trace": "",
+  "note": "kernel_profiler adds CUDA-event overhead per kernel; use share_pct for relative weight only, never as an absolute GPU speed number (R59/R34)."
+}

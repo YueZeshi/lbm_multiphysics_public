@@ -1,0 +1,13 @@
+level_K,probe,file,n,t0_s,t1_s,peak_K,t_peak_s,hot_spot_K
+633,center,park_fig3_T633_center.csv,1001,1.02,1198.98,636.925,960.04,+3.925
+633,surface,park_fig3_T633_surface.csv,1200,1.02,1198.99,621.461,956.05,-11.539
+688,center,park_fig3_T688_center.csv,1121,1.02,1198.99,722.418,719.93,+34.418
+688,surface,park_fig3_T688_surface.csv,1199,1.02,1198.99,678.831,726.00,-9.169
+736,center,park_fig3_T736_center.csv,945,1.02,1107.00,794.401,434.92,+58.401
+736,surface,park_fig3_T736_surface.csv,1107,1.02,1107.00,729.939,464.98,-6.061
+783,center,park_fig3_T783_center.csv,498,1.02,516.98,808.257,368.11,+25.257
+783,surface,park_fig3_T783_surface.csv,518,1.02,516.98,770.917,419.06,-12.083
+831,center,park_fig3_T831_center.csv,387,1.02,401.14,825.067,327.08,-5.933
+831,surface,park_fig3_T831_surface.csv,415,1.02,416.98,816.960,408.99,-14.040
+879,center,park_fig3_T879_center.csv,347,1.02,356.99,862.581,354.03,-16.419
+879,surface,park_fig3_T879_surface.csv,357,1.02,356.99,868.920,346.03,-10.080

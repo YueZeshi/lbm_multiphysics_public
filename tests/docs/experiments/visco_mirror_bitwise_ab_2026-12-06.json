@@ -1,0 +1,18 @@
+{
+  "verdict": "BITWISE_IDENTICAL",
+  "before_ref": "56e6b35da",
+  "fields": {
+    "rho": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0
+    },
+    "v": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0
+    }
+  },
+  "nu_used_before": 1e-05,
+  "nu_used_after": 1e-05,
+  "liveness": true,
+  "note": "rho/v bitwise equal between before/after tree; constant-viscosity SLBM probe with a real (nonzero) gradient seed; no GPU timing."
+}

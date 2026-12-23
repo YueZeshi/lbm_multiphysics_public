@@ -1,0 +1,11 @@
+879 K solid k/Cp parameter test (everything else = final_u01)
+quantity                      Zuk k/Cp   OF k/Cp     OF ax       exp
+te75 [s]                         62.61     54.45       nan     83.20
+te50 [s]                        105.93    107.20    128.50    139.90
+te25 [s]                        173.47    182.70       nan    223.00
+X_end [%]                        83.17     82.69     80.77     82.90
+Ts_peak [K]                     878.19    878.00    865.10    862.60
+Ts_c @100 s [K]                 450.51    498.25    471.80    443.57
+Ts_c @150 s [K]                 586.30    596.37    574.33    529.25
+Ts_c @200 s [K]                 631.76    622.39    609.75    622.09
+figure tests\docs\experiments\figs\ax_T879_ofprops_vs_baseline_2026-10-23.png

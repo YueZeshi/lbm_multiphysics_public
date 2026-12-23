@@ -1,0 +1,61 @@
+{
+  "sampled_at_local": "2026-10-28T18:54:47+0800",
+  "source_commit": "28a670f3",
+  "source_files_verified": 120,
+  "legs": [
+    {
+      "T": 879,
+      "target_s": 500.0,
+      "state": "complete",
+      "last_sample_s": 500.0,
+      "centre_K": 878.90604734,
+      "mass_loss_pct": 81.49591474828316,
+      "samples": 51
+    },
+    {
+      "T": 831,
+      "target_s": 600.0,
+      "state": "complete",
+      "last_sample_s": 600.0,
+      "centre_K": 831.0160026,
+      "mass_loss_pct": 80.43862766983365,
+      "samples": 61
+    },
+    {
+      "T": 783,
+      "target_s": 800.0,
+      "state": "complete",
+      "last_sample_s": 800.0,
+      "centre_K": 783.06694031,
+      "mass_loss_pct": 79.19822658509771,
+      "samples": 81
+    },
+    {
+      "T": 736,
+      "target_s": 800.0,
+      "state": "complete",
+      "last_sample_s": 800.0,
+      "centre_K": 736.40340343,
+      "mass_loss_pct": 77.73701662057265,
+      "samples": 81
+    },
+    {
+      "T": 688,
+      "target_s": 1200.0,
+      "state": "complete",
+      "last_sample_s": 1200.0,
+      "centre_K": 688.50676045,
+      "mass_loss_pct": 75.87958335382456,
+      "samples": 121
+    },
+    {
+      "T": 633,
+      "target_s": 1500.0,
+      "state": "complete",
+      "last_sample_s": 1500.0,
+      "centre_K": 642.22573787,
+      "mass_loss_pct": 67.49008906098285,
+      "samples": 151
+    }
+  ]
+}

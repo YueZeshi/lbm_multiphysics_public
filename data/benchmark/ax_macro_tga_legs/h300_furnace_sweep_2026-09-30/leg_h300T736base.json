@@ -1,0 +1,24 @@
+{
+  "tag": "h300T736base",
+  "tree": "D:\\yzs\\lbm\\src\\LBM\\__init__.py",
+  "config": "park_macro_ax_m3_688_asphere_dry_ofgeom_h300_ofalign.yaml",
+  "overrides": [
+    "boundaryCondition.right.thermalFluid.value=736.0",
+    "boundaryCondition.down.thermalFluid.value=736.0",
+    "radiationProperties.Tambient=736.0"
+  ],
+  "seconds": 1200.0,
+  "sampling_dir": "D:\\yzs\\lbm\\_tmp\\sampling_matrix_h300T736base",
+  "anchors": {
+    "wood_m0_kg": 0.0054055554792,
+    "te10_s": 300.24427956292635,
+    "te50_s": 206.82759766544376,
+    "te90_s": 107.92837733434527,
+    "char_final_kg": 0.001116028172,
+    "intermediate_final_kg": 0.001165327034,
+    "tar_final_kg": 0.00029115413781,
+    "TS_center_peak_K": 736.84188053,
+    "tar_outlet_cum_kg": 0.003641215778439183,
+    "syngas_outlet_cum_kg": 0.0005950331340294892
+  }
+}

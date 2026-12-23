@@ -1,0 +1,232 @@
+# ============================================================================
+# pine_bed_3d_B_jet.yaml — 3D 圆柱反应器: 松木堆积层 + 多孔石棉固定层 + 底部射流
+# 程序升温 10 K/min 热解 (Park model-3 松木机理, Zuk 2022 macro-TGA 标定参数)
+#
+# 案例 B (强射流): 射流表观气速 0.10 m/s (5x A), 石棉层致密 (eps=0.3, Darcy=1e8)
+#   运行: python scripts/run_pine_bed_3d_pyrolysis.py \
+#             --config configs/pine_bed_3d_B_jet.yaml --out output_pine_bed_B \
+#             --asb-darcy 1.0e8 --asb-porosity 0.3
+#
+# 几何 (驱动脚本 numpy mask 直构, 半径/层高见脚本 CLI 默认值):
+#   - 容器圆柱壁 R=22mm (纯固体导热), 域 50x50x90 cells @ DX=1mm
+#   - 石棉固定层 z ∈ [2, 14) mm (惰性多孔, 无 wood 初始量)
+#   - 松木堆积层 z ∈ [14, 40) mm (eps=0.45, Darcy=2.5e6, wood 630 kg/m3 表观)
+#   - 侧面四壁 TF 程序升温 300K 起 10 K/min (CONSTANT_RATE, 脚本设置)
+#   - 底面 z- N2 射流 inlet 300K 冷气; 顶面 z+ outlet_pressure
+# ============================================================================
+
+basic:
+  units: si
+  name: pine_bed_3d_B_jet
+  author: pine wood packed bed + porous asbestos fixed layer + bottom jet, 10 K/min
+  date: 2026-09
+  dimension: 3
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: false
+
+spaceControl:
+  geometry: [0.05, 0.05, 0.09]   # 50 x 50 x 90 = 225k cells
+  DX: 1.0e-3
+
+timeControl:
+  startTime: 0
+  endTime: 2700.0               # 45 min @ 10 K/min -> wall reaches 750 K
+  DT: 5.0e-3                    # 540000 steps
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+porousMedia:
+  model: darcy                  # coefDarcy field composed per-zone by driver script
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 1.0e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2.17e-7             # k/(rho_s*cp) = 0.20487/(630*1500), Zuk Table 6 折中
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1.0e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1.0e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1.0e-5
+    char:
+      type: solid
+      molemass: 100
+    asbestos:
+      type: solid
+      molemass: 100
+    wall_solid:
+      type: solid
+      molemass: 100
+  reactions:
+    - name: M1_wood_to_tar
+      equation: wood => tar
+      rate-constant: {A: 2.0e10, b: 0.0, Ea: 148000.0}
+      deltaH: 110000
+      unit: mass-based
+      kinetics: mass-based
+    - name: M2_wood_to_intermediate
+      equation: wood => intermediate
+      rate-constant: {A: 2.51e7, b: 0.0, Ea: 117000.0}
+      deltaH: 0
+      unit: mass-based
+      kinetics: mass-based
+    - name: M3_intermediate_to_char_gas
+      equation: intermediate => 0.65 char + 0.35 syngas
+      rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+      deltaH: -210000
+      unit: mass-based
+      kinetics: mass-based
+
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+  chemical:
+    N2:
+      zone: ALL
+      value: 1.0
+  # solid 段留给驱动脚本: 圆柱容器壁 / 石棉层 / 松木层三个 numpy mask 分区设置
+  # (多 zone Darcy 系数需组合写入场, 绕开 set_poro_Darcy 的整体覆盖语义)
+
+boundaryCondition:
+  # 3D 面键映射: left(x-) right(x+) down(y-) up(y+) forward(z-) back(z+)
+  left:      # x- 容器侧壁 (炉壁加热面)
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 300.0
+    thermalSolid:
+      type: fixedValue
+      value: 300.0
+    chemical:
+      type: zeroGradient
+  right:     # x+
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 300.0
+    thermalSolid:
+      type: fixedValue
+      value: 300.0
+    chemical:
+      type: zeroGradient
+  down:      # y- 容器侧壁 (炉壁加热面)
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 300.0
+    thermalSolid:
+      type: fixedValue
+      value: 300.0
+    chemical:
+      type: zeroGradient
+  up:        # y+ 容器侧壁 (炉壁加热面)
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 300.0
+    thermalSolid:
+      type: fixedValue
+      value: 300.0
+    chemical:
+      type: zeroGradient
+  forward:   # z- 底面: N2 射流入口 (300K 冷气, 不参与程序升温)
+    flow:
+      type: inlet
+      velocity: [0, 0, 0.020000000000000004]
+    thermalFluid:
+      type: fixedValue
+      value: 300.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  back:      # z+ 顶面: 出口
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 1.0e9           # 快照由驱动脚本 npz 接管
+    path: runs/vtk_pine_bed_B
+    LOD: 1
+    clear: true
+  log:
+    interval: 10
+    LOD: 1
+  snapshot:
+    interval: 1.0e9
+    path: runs/snapshot_pine_bed_B.yaml

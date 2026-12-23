@@ -1,0 +1,46 @@
+{
+  "role": "verify-development-results",
+  "agent": "agent-96",
+  "consumer": "judge-acceptance / lead",
+  "date": "2026-12-02",
+  "commit": "35779c276",
+  "branch": "develop",
+  "machine": "Windows, Python 3.12.12, Taichi 1.7.4 (llvm 15.0.1), 16 CPU, no NVIDIA GPU",
+  "overall_verdict": "partial-delivery-blocked-B",
+  "gates": {
+    "G0": {"verdict": "PASS", "nvidia_smi": null, "ti_arch_requested": "cuda", "ti_arch_resolved": "Arch.x64", "gpu_available": false, "reason": "nvidia-smi not present; no NVIDIA GPU", "evidence": "dem_gpu_backend_probe_2026-12-02.json"},
+    "G1": {"verdict": "PASS", "readout": "pytest tests/dem/test_dem_arch.py tests/dem/test_dem_config.py -q = 19 passed", "closed_set": ["cpu", "cuda", "gpu", "vulkan"], "single_source": "basic.arch"},
+    "G2": {"verdict": "PASS-on-CPU-host", "readout": "silent cuda fallback blocked; cpu request accepted and step(1) ran"},
+    "G3": {"verdict": "partial", "make_lint": 0, "make_annotations": 0, "module_role_inventory": 0, "module_role_header_audit": 1, "header_audit_note": "6 pre-existing ghosts in LBM3D/_pressure.py, LBM3D/_solid_fv.py, LBM_ax/_solid_fv_ax.py; none in DEM", "extract_shapes": 0, "no_shadowed_definitions": "2 passed", "ast_gate": "PASS (files=11, kernels=2, mutation self-test FAIL as required)", "core_lines": 497, "config_lines": 496, "not_run": ["full default lane", "23-gate suite"]},
+    "G4": {"verdict": "partial", "tests_dem_default_lane": "66 passed / 28 skipped / 4 deselected", "dem_gates_lane": "started, aborted after 20min by job_kill (no verdict)", "redline_git_diff": 0, "not_run": ["full make test-fast", "180-metric bitwise A/B"]},
+    "G5": {"verdict": "SKIP", "reason": "GPU unavailable on this machine", "gpu_ms_per_frame": null, "evidence": "dem_gpu_capacity_2026-12-02_cuda_skip.json"},
+    "G6": {"verdict": "partial", "cpu_control": "complete", "gpu_ceiling": "unavailable", "protocol": "N=2^10..2^18, sparse+contacting, WARMUP=20, TIMED=100, 5-pass median", "evidence": ["dem_gpu_capacity_2026-12-02_cpu.json", "dem_gpu_capacity_2026-12-02_cpu_high.json"]},
+    "G7": {"verdict": "partial", "finite_all_rows": true, "nan_any_row": false, "thermal_verdict": "WARN(temperature unknown; nvidia-smi not found)", "not_run": ["NaN injection guard"]}
+  },
+  "capacity_cpu_control_ms_per_frame": {
+    "sparse": {"1024": 1.206436000065878, "4096": 1.4005249994806945, "16384": 3.8533630000893027, "65536": 14.402372000040486, "262144": 62.74465200025588},
+    "contacting": {"1024": 1.4765219995751977, "4096": 2.1357959997840226, "16384": 6.880068000173196, "65536": 27.269336000317708, "262144": 108.49850700004026}
+  },
+  "capacity_brackets": {
+    "stable_stepping": {"last_pass": 262144, "first_fail": "not-tested (2^20 aborted by budget); do not claim ceiling"},
+    "fps_30": {"sparse": {"last_pass": 65536, "first_fail": 262144}, "contacting": {"last_pass": 65536, "first_fail": 262144}},
+    "fps_60": {"sparse": {"last_pass": 65536, "first_fail": 262144}, "contacting": {"last_pass": 16384, "first_fail": 65536}}
+  },
+  "new_artifacts": [
+    "scripts/experiments/dem_gpu_backend_probe_2026-12-02.py",
+    "scripts/experiments/dem_gpu_capacity_probe_2026-12-02.py",
+    "scripts/experiments/dem_arch_ast_gate.py",
+    "tests/docs/experiments/dem_gpu_backend_verification_2026-12-02.md",
+    "tests/docs/experiments/dem_gpu_backend_probe_2026-12-02.json",
+    "tests/docs/experiments/dem_gpu_capacity_2026-12-02_cpu.json",
+    "tests/docs/experiments/dem_gpu_capacity_2026-12-02_cpu_high.json",
+    "tests/docs/experiments/dem_gpu_capacity_2026-12-02_cuda_skip.json",
+    "tests/docs/experiments/dem_arch_ast_gate_2026-12-02.json"
+  ],
+  "blockers": [
+    "No NVIDIA GPU on this host: G5 SKIP, GPU capacity/fps/VRAM/temperature ceilings unmeasurable; no fake GPU numbers.",
+    "DEM_GATES=1 lane aborted (no verdict); full default lane, 180-metric bitwise A/B and 23-gate suite not run.",
+    "module_role_header_audit exits 1 due to 6 pre-existing ghosts outside DEM.",
+    "Commit decision left to Lead; git add only explicit paths to avoid pre-existing dirty files."
+  ]
+}

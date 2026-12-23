@@ -1,0 +1,49 @@
+arm,t_s,TS_surface,TS_center,X_pct
+ax_wide,5,322.938,305,nan
+ax_wide,10,349.277,305,nan
+ax_wide,15,377.649,305.002,nan
+ax_wide,20,402.903,305.021,nan
+ax_wide,25,425.549,305.119,nan
+ax_wide,30,446.191,305.414,nan
+ax_narrow,5,336.494,305.001,nan
+ax_narrow,10,369.362,305,nan
+ax_narrow,15,397.899,305.003,nan
+ax_narrow,20,423.265,305.03,nan
+ax_narrow,25,446.186,305.169,nan
+ax_narrow,30,467.127,305.58,nan
+ax_refined,5,331.256,305,nan
+ax_refined,10,355.832,305,nan
+ax_refined,15,377.539,305,nan
+ax_refined,20,397.129,305.012,nan
+ax_refined,25,415.152,305.094,nan
+ax_refined,30,431.966,305.402,nan
+ax_area67,5,322.208,305,nan
+ax_area67,10,341.922,305,nan
+ax_area67,15,369.955,305.001,nan
+ax_area67,20,396.324,305.02,nan
+ax_area67,25,419.804,305.114,nan
+ax_area67,30,441.037,305.389,nan
+d3_box53,5,350.214,305.022,nan
+d3_box53,10,396.769,305.025,nan
+d3_box53,15,436.057,305.025,nan
+d3_box53,20,469.306,305.038,nan
+d3_box53,25,498.032,305.155,nan
+d3_box53,30,523.269,305.62,nan
+d3_box106,5,339.8,305,nan
+d3_box106,10,371.785,305,nan
+d3_box106,15,406.53,305,nan
+d3_box106,20,439.947,305.01,nan
+d3_box106,25,470.175,305.095,nan
+d3_box106,30,496.986,305.406,nan
+
+mesh,t_s,TS_d115
+coarse 1.0 mm,4,329.398
+coarse 1.0 mm,5,336.494
+coarse 1.0 mm,10,369.362
+coarse 1.0 mm,20,423.265
+refined 0.5 mm,4,320.22
+refined 0.5 mm,5,324.495
+refined 0.5 mm,10,345.879
+refined 0.5 mm,20,384.656
+refined 0.25 mm,4,320.323
+refined 0.25 mm,5,324.506

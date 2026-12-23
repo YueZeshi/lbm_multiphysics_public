@@ -1,0 +1,23 @@
+{
+  "verdict": "PASS",
+  "commit": "a8d39bd6b",
+  "interval": 2,
+  "ticker_a": [
+    true,
+    false,
+    true,
+    false
+  ],
+  "ticker_b": [
+    true,
+    false,
+    true,
+    false
+  ],
+  "wiring": {
+    "src\\LBM\\LBM2D\\_evolution.py": 1,
+    "src\\LBM\\LBM3D\\_evolution.py": 1
+  },
+  "checks": 4,
+  "note": "CPU-only wiring gate; no GPU benefit claim (R59)."
+}

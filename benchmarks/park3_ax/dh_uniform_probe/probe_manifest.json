@@ -1,0 +1,252 @@
+[
+ {
+  "tag": "dh_2e7_dt5m3",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_dh_2e7_dt5m3.yaml",
+  "darcy_m-2": 20000000.0,
+  "DT_s": 0.005,
+  "endTime_s": 250.0,
+  "geometry": "sphere",
+  "changes": [
+   "darcy",
+   "endTime",
+   "DT",
+   "name",
+   "output paths"
+  ]
+ },
+ {
+  "tag": "dh_5e7_dt5m3",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_dh_5e7_dt5m3.yaml",
+  "darcy_m-2": 50000000.0,
+  "DT_s": 0.005,
+  "endTime_s": 250.0,
+  "geometry": "sphere",
+  "changes": [
+   "darcy",
+   "endTime",
+   "DT",
+   "name",
+   "output paths"
+  ]
+ },
+ {
+  "tag": "dh_2e7_dt1m3",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_dh_2e7_dt1m3.yaml",
+  "darcy_m-2": 20000000.0,
+  "DT_s": 0.001,
+  "endTime_s": 250.0,
+  "geometry": "sphere",
+  "changes": [
+   "darcy",
+   "endTime",
+   "DT",
+   "name",
+   "output paths"
+  ]
+ },
+ {
+  "tag": "bed1mm_dt5m3",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_bed1mm_dt5m3.yaml",
+  "darcy_m-2": 1012500000.0,
+  "DT_s": 0.005,
+  "endTime_s": 250.0,
+  "geometry": "bed",
+  "changes": [
+   "darcy",
+   "endTime",
+   "DT",
+   "name",
+   "output paths",
+   "geometry: sphere -> box bed",
+   "module.radiation: false",
+   "exchangeSurface"
+  ]
+ },
+ {
+  "tag": "bed1mm_dt1m4",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_bed1mm_dt1m4.yaml",
+  "darcy_m-2": 1012500000.0,
+  "DT_s": 0.0001,
+  "endTime_s": 150.0,
+  "geometry": "bed",
+  "changes": [
+   "darcy",
+   "endTime",
+   "DT",
+   "name",
+   "output paths",
+   "geometry: sphere -> box bed",
+   "module.radiation: false",
+   "exchangeSurface"
+  ]
+ },
+ {
+  "tag": "bed1mm_dt5m5",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_bed1mm_dt5m5.yaml",
+  "darcy_m-2": 1012500000.0,
+  "DT_s": 5e-05,
+  "endTime_s": 150.0,
+  "geometry": "bed",
+  "changes": [
+   "darcy",
+   "endTime",
+   "DT",
+   "name",
+   "output paths",
+   "geometry: sphere -> box bed",
+   "module.radiation: false",
+   "exchangeSurface"
+  ]
+ },
+ {
+  "tag": "lane_only_dc1e12",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_lane_only_dc1e12.yaml",
+  "darcy_m-2": 1000000000000.0,
+  "DT_s": 0.005,
+  "endTime_s": 20.0,
+  "geometry": "bed",
+  "changes": [
+   "darcy",
+   "endTime",
+   "DT",
+   "name",
+   "output paths",
+   "geometry: sphere -> box bed",
+   "module.radiation: false"
+  ]
+ },
+ {
+  "tag": "nogas_dc1e9_dt5m3",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_nogas_dc1e9_dt5m3.yaml",
+  "darcy_m-2": 1012500000.0,
+  "DT_s": 0.005,
+  "endTime_s": 60.0,
+  "geometry": "box",
+  "inlet_u_m_s": 0.01,
+  "chemistry": "A=0",
+  "changes": [
+   "rate constants -> 0",
+   "endTime",
+   "name",
+   "output paths"
+  ]
+ },
+ {
+  "tag": "nogas_dc1e12_dt5m3",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_nogas_dc1e12_dt5m3.yaml",
+  "darcy_m-2": 1000000000000.0,
+  "DT_s": 0.005,
+  "endTime_s": 60.0,
+  "geometry": "box",
+  "inlet_u_m_s": 0.01,
+  "chemistry": "A=0",
+  "changes": [
+   "rate constants -> 0",
+   "darcy",
+   "endTime",
+   "name",
+   "output paths"
+  ]
+ },
+ {
+  "tag": "nogas_dc2e7_dt5m3",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_nogas_dc2e7_dt5m3.yaml",
+  "darcy_m-2": 20000000.0,
+  "DT_s": 0.005,
+  "endTime_s": 60.0,
+  "geometry": "box",
+  "inlet_u_m_s": 0.01,
+  "chemistry": "A=0",
+  "changes": [
+   "rate constants -> 0",
+   "darcy",
+   "endTime",
+   "name",
+   "output paths"
+  ]
+ },
+ {
+  "tag": "nogas_dc2e6_dt5m3",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_nogas_dc2e6_dt5m3.yaml",
+  "darcy_m-2": 2000000.0,
+  "DT_s": 0.005,
+  "endTime_s": 60.0,
+  "geometry": "box",
+  "inlet_u_m_s": 0.01,
+  "chemistry": "A=0",
+  "changes": [
+   "rate constants -> 0",
+   "darcy",
+   "endTime",
+   "name",
+   "output paths"
+  ]
+ },
+ {
+  "tag": "nogas_dc1e9_u0",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_nogas_dc1e9_u0.yaml",
+  "darcy_m-2": 1012500000.0,
+  "DT_s": 0.005,
+  "endTime_s": 60.0,
+  "geometry": "box",
+  "inlet_u_m_s": 0.0,
+  "chemistry": "A=0",
+  "changes": [
+   "rate constants -> 0",
+   "inlet -> 0",
+   "endTime",
+   "name",
+   "output paths"
+  ]
+ },
+ {
+  "tag": "nogas_dc1e9_u1m3",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_nogas_dc1e9_u1m3.yaml",
+  "darcy_m-2": 1012500000.0,
+  "DT_s": 0.005,
+  "endTime_s": 60.0,
+  "geometry": "box",
+  "inlet_u_m_s": 0.001,
+  "chemistry": "A=0",
+  "changes": [
+   "rate constants -> 0",
+   "inlet -> 0.001",
+   "endTime",
+   "name",
+   "output paths"
+  ]
+ },
+ {
+  "tag": "armed_nochem_dc1e9",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_armed_nochem_dc1e9.yaml",
+  "darcy_m-2": 1012500000.0,
+  "DT_s": 0.005,
+  "endTime_s": 60.0,
+  "geometry": "box",
+  "inlet_u_m_s": 0.01,
+  "chemistry": "A=0 + basic flags true",
+  "changes": [
+   "rate constants -> 0",
+   "dragSeedCompensation/darcyExactIntegrator true",
+   "endTime",
+   "name",
+   "output paths"
+  ]
+ },
+ {
+  "tag": "armed_chem_dc1e9",
+  "config": "benchmarks/park3_ax/dh_uniform_probe/ax_armed_chem_dc1e9.yaml",
+  "darcy_m-2": 1012500000.0,
+  "DT_s": 0.005,
+  "endTime_s": 250.0,
+  "geometry": "box",
+  "inlet_u_m_s": 0.01,
+  "chemistry": "on + basic flags true",
+  "changes": [
+   "dragSeedCompensation/darcyExactIntegrator true",
+   "endTime",
+   "name",
+   "output paths"
+  ]
+ }
+]

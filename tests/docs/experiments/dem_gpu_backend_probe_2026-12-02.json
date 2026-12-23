@@ -1,0 +1,12 @@
+{
+  "nvidia_smi": null,
+  "ti_arch_requested": "cuda",
+  "ti_arch_resolved": "Arch.x64",
+  "gpu_available": false,
+  "reason": "nvidia-smi not present; no NVIDIA GPU",
+  "probe_detail": {
+    "returncode": 0,
+    "resolved": "Arch.x64",
+    "stderr": "[W 12/02/26 18:58:42.459 17876] [cuda_driver.cpp:taichi::lang::CUDADriverBase::load_lib@36] nvcuda.dll lib not found.\n[W 12/02/26 18:58:42.462 17876] [misc.py:adaptive_arch_select@758] Arch=[<Arch.cuda: 3>] is not supported, falling back to CPU"
+  }
+}

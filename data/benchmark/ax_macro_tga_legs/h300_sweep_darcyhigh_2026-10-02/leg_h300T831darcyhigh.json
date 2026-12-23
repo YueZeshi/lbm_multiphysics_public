@@ -1,0 +1,26 @@
+{
+  "tag": "h300T831darcyhigh",
+  "tree": "D:\\yzs\\lbm\\src\\LBM\\__init__.py",
+  "config": "park_macro_ax_m3_688_asphere_dry_ofgeom_h300_ofalign.yaml",
+  "overrides": [
+    "boundaryCondition.right.thermalFluid.value=831.0",
+    "boundaryCondition.down.thermalFluid.value=831.0",
+    "radiationProperties.Tambient=831.0",
+    "initialCondition.solid.particle.porousModel=darcy-high",
+    "initialCondition.solid.particle.darcy=6.0e10"
+  ],
+  "seconds": 1200.0,
+  "sampling_dir": "D:\\yzs\\lbm\\_tmp\\sampling_matrix_h300T831darcyhigh",
+  "anchors": {
+    "wood_m0_kg": 0.0054055554792,
+    "te10_s": 194.38719757297315,
+    "te50_s": 116.40862973966084,
+    "te90_s": 52.34611353758252,
+    "char_final_kg": 0.0010321261361,
+    "intermediate_final_kg": 0.00094388617435,
+    "tar_final_kg": 0.00023451136076,
+    "TS_center_peak_K": 831.14839494,
+    "tar_outlet_cum_kg": 0.0037414405715965934,
+    "syngas_outlet_cum_kg": 0.0005451936168281225
+  }
+}

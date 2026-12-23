@@ -1,0 +1,25 @@
+{
+  "format": "3d",
+  "streaming": "ab",
+  "flow_format": "legacy",
+  "scalar_mode": null,
+  "steps": 100000,
+  "wall_seconds": 4902.08,
+  "initial_wood_kg": 4.523893221630715e-05,
+  "final_masses_kg": {
+    "wood": 0.0,
+    "intermediate": 6.277156811638292e-22,
+    "char": 6.746782219124725e-06,
+    "tar": 1.2927994785805197e-10,
+    "syngas": 3.849829226965085e-05
+  },
+  "escaped_masses_kg": {
+    "tar": 0.0,
+    "syngas": 0.0
+  },
+  "conversion": 1.0,
+  "char_mf": 0.1491366371528268,
+  "TS_center_K": 880.7498425245285,
+  "TS_surface_K": 881.3408881425858,
+  "u_max": 1.7250346218133927e-07
+}

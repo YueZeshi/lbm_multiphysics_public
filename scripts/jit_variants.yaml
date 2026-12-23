@@ -1,0 +1,30 @@
+# jit_variants.yaml — 生产求解器编译变体注册表(显式管理)。
+#
+# 每条 = 一个独立的 Taichi 编译变体(编译期分支:UDF flag 组合 / streaming /
+# collision / 物种数 / 分区数 / BC 类型 / arch)。同变体重跑永远命中离线缓存;
+# 不同变体首次 ~1-3 min 冷 JIT——本清单供 scripts/prewarm_jit.py 一次性预热,
+# 之后所有跑批/扫描/续算秒级启动。
+#
+# 维护约定:生产配置新增/改编译期 flag 后,在此登记并跑一次预热。
+
+variants:
+  - name: thin-layer-base
+    config: configs/thin_layer_tube_ax_udf_base.yaml
+    arch: cpu
+    note: ax 管内薄层基线(无 UDF)
+  - name: thin-layer-poro
+    config: configs/thin_layer_tube_ax_udf_poro.yaml
+    arch: cpu
+    note: ax 薄层 + porosityEvolution
+  - name: thin-layer-darcy
+    config: configs/thin_layer_tube_ax_udf_darcy.yaml
+    arch: cpu
+    note: ax 薄层 + darcyUdf
+  - name: thin-layer-full
+    config: configs/thin_layer_tube_ax_udf_full.yaml
+    arch: cpu
+    note: ax 薄层 + porosityEvolution + darcyUdf
+  - name: park-ax-udf-sep
+    config: configs/park_macro_ax_m3_688_zukrad_sep.yaml
+    arch: cpu
+    note: Park 25.4mm 球 ax UDF 全开(ε(T)/ε演化/Dc(X))

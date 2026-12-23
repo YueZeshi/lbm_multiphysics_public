@@ -1,0 +1,93 @@
+#
+# Legacy 3-D configs whose inlet sits on a face whose normal is not the flow direction.
+# New configs MUST NOT be added: `tests/misc/test_bc_throughflow.py` fails on any 3-D config with a
+# Why: the archived six-temperature twins put `boundaryCondition.down` = inlet with velocity
+# [0, 0, 0.01]; `down` is the y-normal face, so the normal inflow is exactly 0 and the domain is a
+# closed furnace (README §7.22).  Fixing them means moving the inlet/outlet to `forward`/`back`,
+# when the config is repaired or deleted (the gate also fails on stale entries).
+# which changes the archived physics -- so they are frozen here instead.
+# zero-normal inlet that is not listed below, and `--check-config` rejects it too.  Remove an entry
+# 2026-11-19: the six 3-D base configs `configs/park6_3d_2026-11-01/T{633,688,736,783,831,879}_park6_3d.yaml`
+# were repaired (inlet -> `forward`, outlet -> `back`, `down`/`up` -> 783 K wall, i.e. the same port as the
+# archived `parity/*_judge` legs) and removed from this list.  The frozen `depth/`, `mesh/`, `variants/` and
+# `_bench_*` entries below stay closed: their archived readings came from closed-furnace runs.
+configs/park6_3d_2026-11-01/_bench_plic_cpu_all.yaml
+configs/park6_3d_2026-11-01/_bench_plic_cuda.yaml
+configs/park6_3d_2026-11-01/depth/T879_park6_3d_box106_depth.yaml
+configs/park6_3d_2026-11-01/depth/T879_park6_3d_dx0p66mm_depth.yaml
+configs/park6_3d_2026-11-01/depth/T879_park6_3d_dx0p66mm_depth_outer.yaml
+configs/park6_3d_2026-11-01/depth/T879_park6_3d_dx1mm_depth.yaml
+configs/park6_3d_2026-11-01/depth/T879_park6_3d_dx2mm_depth.yaml
+configs/park6_3d_2026-11-01/mesh/T831_park6_3d_dx0p66mm.yaml
+configs/park6_3d_2026-11-01/mesh/T831_park6_3d_dx0p66mm_e20.yaml
+configs/park6_3d_2026-11-01/mesh/T831_park6_3d_dx2mm.yaml
+configs/park6_3d_2026-11-01/mesh/T879_park6_3d_dt1p1e3.yaml
+configs/park6_3d_2026-11-01/mesh/T879_park6_3d_dx0p5mm.yaml
+configs/park6_3d_2026-11-01/mesh/T879_park6_3d_dx0p66mm.yaml
+configs/park6_3d_2026-11-01/mesh/T879_park6_3d_dx0p66mm_e20.yaml
+configs/park6_3d_2026-11-01/mesh/T879_park6_3d_dx0p66mm_e60.yaml
+configs/park6_3d_2026-11-01/mesh/T879_park6_3d_dx2mm.yaml
+configs/park6_3d_2026-11-01/mesh/T879_park6_3d_dx2mm_e60.yaml
+configs/park6_3d_2026-11-01/mesh/T879_park6_3d_dx4mm_e60.yaml
+configs/park6_3d_2026-11-01/mesh/T879_park6_3d_rade0_30s.yaml
+configs/park6_3d_2026-11-01/variants/T633_park6_3d_end100_w100.yaml
+configs/park6_3d_2026-11-01/variants/T633_park6_3d_end150_dar1e07_w150poly.yaml
+configs/park6_3d_2026-11-01/variants/T633_park6_3d_end200_w200.yaml
+configs/park6_3d_2026-11-01/variants/T633_park6_3d_end50_dar1e07_w50d7b.yaml
+configs/park6_3d_2026-11-01/variants/T633_park6_3d_end50_w50c.yaml
+configs/park6_3d_2026-11-01/variants/T688_park6_3d_end100_w100.yaml
+configs/park6_3d_2026-11-01/variants/T688_park6_3d_end150_dar1e07_w150poly.yaml
+configs/park6_3d_2026-11-01/variants/T688_park6_3d_end50_dar1e07_w50d7b.yaml
+configs/park6_3d_2026-11-01/variants/T736_park6_3d_end100_w100.yaml
+configs/park6_3d_2026-11-01/variants/T736_park6_3d_end150_dar1e07_w150poly.yaml
+configs/park6_3d_2026-11-01/variants/T736_park6_3d_end50_dar1e07_w50d7b.yaml
+configs/park6_3d_2026-11-01/variants/T783_park6_3d_end100_w100.yaml
+configs/park6_3d_2026-11-01/variants/T783_park6_3d_end150_dar1e07_w150poly.yaml
+configs/park6_3d_2026-11-01/variants/T783_park6_3d_end50_dar1e07_w50d7b.yaml
+configs/park6_3d_2026-11-01/variants/T783_park6_3d_end50_dar1e07_w50poly.yaml
+configs/park6_3d_2026-11-01/variants/T831_park6_3d_end100_w100.yaml
+configs/park6_3d_2026-11-01/variants/T831_park6_3d_end150_dar1e07_w150poly.yaml
+configs/park6_3d_2026-11-01/variants/T831_park6_3d_end50_dar1e07_w50d7b.yaml
+configs/park6_3d_2026-11-01/variants/T831_park6_3d_end50_dar1e07_w50poly.yaml
+configs/park6_3d_2026-11-01/variants/T831_park6_3d_end50_w50.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end100_w100.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end10_dar1e07_g2sfix_r1only_drho.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end150_dar1e07_g2sfix_ledger6.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end150_dar1e07_g2sfix_ledger8.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end150_dar1e07_g2sfix_porooff.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end150_dar1e07_g2sfix_s2s.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end150_dar1e07_w150.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end150_dar1e07_w150poly.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end150_dar1e07_w150poly_g2sfix.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end200_w200.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end26_dar1e07_g2sfix_r1only_dsrc26_closed.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end26_dar1e07_g2sfix_r1only_dsrc26_open.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end300_dar1e07_w300.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end30_dar1e07_g2sfix_ledger.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end30_dar1e07_g2sfix_ledger6.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end40_dar1e07_g2sfix_r1only_closed40.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end40_dar1e07_g2sfix_r1only_drho_src.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end40_dar1e07_g2sfix_r1only_dsrc40.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end50_dar1e+07_w50d7.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end50_dar1e07_w50d7b.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end50_dar1e07_w50ent.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end50_dar1e07_w50poly.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end50_w50.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end60_dar1e07_g2sfix_r1only.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end60_dar1e07_g2sfix_r1only_drho.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end60_dar1e07_g2sfix_r1only_noev.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end60_dar1e07_g2sfix_r1only_novel.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_end60_dar1e07_g2sfix_r1only_zg.yaml
+configs/park6_3d_2026-11-01/variants/T879_park6_3d_transport_ledger.yaml
+configs/park6_3d_2026-11-01/wide/T879_park6_3d_box106.yaml
+configs/park_macro_3d.yaml
+configs/park_macro_3d_688.yaml
+configs/park_macro_3d_688_p7cal.yaml
+configs/park_macro_3d_688_parkphys.yaml
+configs/park_macro_3d_688_parkphys2.yaml
+configs/park_macro_3d_688_sep.yaml
+configs/park_macro_3d_688_sep_ext.yaml
+configs/park_macro_3d_688_zukref.yaml
+configs/park_macro_3d_sep.yaml
+configs/poi3d_comp.yaml
+configs/poi3d_inc.yaml

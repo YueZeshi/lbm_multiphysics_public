@@ -1,0 +1,90 @@
+{
+  "timestamp": "2026-12-05T14:26:07+08:00",
+  "arch_requested": "cuda",
+  "arch_resolved": "Arch.cuda",
+  "taichi_version": [
+    1,
+    7,
+    4
+  ],
+  "format": "2d",
+  "streaming": "aa",
+  "grid": {
+    "nx": 1024,
+    "ny": 512,
+    "nz": 1,
+    "cells": 524288
+  },
+  "steps_profiled": 100,
+  "warmup_steps": 20,
+  "instrumented": true,
+  "thermal": {
+    "summary": "gpu 45°C 0% mem 129MB/8188MB; cpu load 6% temp n/a",
+    "gpu_temp_c": 45.0,
+    "cpu_temp_c": null,
+    "gpu_util_pct": 0.0,
+    "exit_code": 0,
+    "verdict": "PASS",
+    "reasons": [
+      "thermal headroom OK (gpu 45°C 0% mem 129MB/8188MB; cpu load 6% temp n/a)",
+      "note: CPU temperature not exposed by this platform"
+    ],
+    "suggestions": []
+  },
+  "kernels": [
+    {
+      "name": "aa_step_bgk_c104_0_kernel_1_range_for",
+      "count": 100,
+      "avg_ms": 0.73,
+      "total_time_ms": 73.0,
+      "share_pct": 70.64
+    },
+    {
+      "name": "_apply_boundary_NEE_AA_c128_0_kernel_0_range_for",
+      "count": 100,
+      "avg_ms": 0.061,
+      "total_time_ms": 6.1,
+      "share_pct": 5.94
+    },
+    {
+      "name": "snode_reader_10_kernel_0_serial",
+      "count": 100,
+      "avg_ms": 0.056,
+      "total_time_ms": 5.6000000000000005,
+      "share_pct": 5.43
+    },
+    {
+      "name": "aa_step_bgk_c104_0_kernel_0_serial",
+      "count": 100,
+      "avg_ms": 0.05,
+      "total_time_ms": 5.0,
+      "share_pct": 4.85
+    },
+    {
+      "name": "snode_reader_187_kernel_0_serial",
+      "count": 100,
+      "avg_ms": 0.048,
+      "total_time_ms": 4.8,
+      "share_pct": 4.68
+    },
+    {
+      "name": "snode_writer_10_kernel_0_serial",
+      "count": 100,
+      "avg_ms": 0.045,
+      "total_time_ms": 4.5,
+      "share_pct": 4.38
+    },
+    {
+      "name": "snode_writer_187_kernel_0_serial",
+      "count": 100,
+      "avg_ms": 0.042,
+      "total_time_ms": 4.2,
+      "share_pct": 4.07
+    }
+  ],
+  "kernels_total_time_ms": 103.2,
+  "ms_per_step_instrumented": 1.032,
+  "mlups_instrumented": 508.03,
+  "raw_table": "============================================================================\nKernel Profiler(count, default) @ CUDA on NVIDIA GeForce RTX 4060 Laptop GPU\n============================================================================\n[      %     total   count |      min       avg       max   ] Kernel name\n----------------------------------------------------------------------------\n[ 70.64%   0.073 s    100x |    0.643     0.730     0.926 ms] aa_step_bgk_c104_0_kernel_1_range_for\n[  5.94%   0.006 s    100x |    0.015     0.061     0.187 ms] _apply_boundary_NEE_AA_c128_0_kernel_0_range_for\n[  5.43%   0.006 s    100x |    0.012     0.056     0.600 ms] snode_reader_10_kernel_0_serial\n[  4.85%   0.005 s    100x |    0.012     0.050     0.118 ms] aa_step_bgk_c104_0_kernel_0_serial\n[  4.68%   0.005 s    100x |    0.013     0.048     0.155 ms] snode_reader_187_kernel_0_serial\n[  4.38%   0.005 s    100x |    0.015     0.045     0.135 ms] snode_writer_10_kernel_0_serial\n[  4.07%   0.004 s    100x |    0.014     0.042     0.083 ms] snode_writer_187_kernel_0_serial\n----------------------------------------------------------------------------\n[100.00%] Total execution time:   0.103 s   number of results: 7\n============================================================================\n",
+  "note": "kernel_profiler adds CUDA-event overhead per kernel; use share_pct for relative weight only, never as an absolute GPU speed number (R59/R34)."
+}

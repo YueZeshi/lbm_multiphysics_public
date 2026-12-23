@@ -1,0 +1,9 @@
+{
+  "leg": "park6",
+  "temp": "783",
+  "config": "configs/park6_lead_2026-10-30/T783_park6.yaml",
+  "source": "current checkout src (no pin); isolated runs root",
+  "started_local": "2026-10-30T12:50:40+0800",
+  "returncode": 0,
+  "wall_seconds": 7890.762
+}

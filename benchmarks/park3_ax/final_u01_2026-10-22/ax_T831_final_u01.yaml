@@ -1,0 +1,546 @@
+# 2026-10-22 气相热容改 NASA-7 腿（用户裁定「保留 NASA7」）：在 Sutherland 腿之上
+#   只换 `thermalPropertiesFluid.capacity`（常数 1000 -> OF janaf 的 NASA-7 两段多项式，
+#   质量基换算见该键下的注释）；`basic.name` 与四个输出目录加 `_nasa7` 后缀 ——
+#   **不是物理改动**：Sutherland 基线（cp=1000）的采样在 runs/sampling_axT736_ngs_dh_nb_suth/，
+#   沿用同名目录会被 `clear: true` 抹掉，且两根腿 leg 名相同 ⇒ 采样 CSV 的 provenance
+#   注释无法区分二者（AGENTS R64）。其它一切逐字未动。
+# 2026-10-22 Sutherland-viscosity 腿（在本文件的「恒黏度」版本上只换黏度模型）：
+#   * `flowProperties.viscosity`: constant 1.5e-5 m2/s -> Sutherland
+#     (As=1.672120e-06, Ts=170.672 K = OF `sutherlandTransport` 的常数)；
+#   * `basic.name` 与四个 outputControl/sampling 目录加 `_suth` 后缀 ——
+#     **不是物理改动**：恒黏度基线的采样在 runs/sampling_axT736_ngs_dh_nb/，
+#     若沿用同名目录，新腿的 `clear: true` 会把它抹掉，且两根腿的 leg 名相同
+#     ⇒ 采样 CSV 的 provenance 注释无法区分二者（AGENTS R64「对照腿显式钉位」）。
+#   * 其它一切（几何/化学/BC/阻力道 darcy-high/压强台账/采样探针）逐字未动。
+#   * 单位口径（ax 惯例，见 LBM_ax/_flow.py::_mu_lu 的 SUTHERLAND 分支）：
+#     独立的 `flowProperties.viscosity.type: sutherland` 走**运动学**口径
+#     nu_lu = As*T^1.5/(T+Ts)*dt/dx^2，As 按 m2/s 原样用，**不是** OF 的动力学
+#     mu[Pa s]。故 736 K 处 nu = 3.682e-5 m2/s（恒黏度 1.5e-5 的 2.457 倍），
+#     而 OF 动力学口径换算后应为 7.94e-5 m2/s（5.29 倍）—— 两者**不是**同一个
+#     物理口径，引用时必须带这句 caveat（与 configs/ax_ofcp_T*_suth.yaml 同源
+#     的 As/Ts，保持两族可互比）。
+# 2026-10-22 darcy-high × 无生焓腿（在 `..._kt_ngs_dh.yaml` 上只关一件事）：
+#   1. basic.pyroMassSourceEnthalpy: true -> false —— 关掉局地 32 K/步 的
+#      产气温升源，把「产气质量源」与「生焓放热正反馈」两条因果分开：
+#      关掉后本腿跑满 endTime 800 s（161 个采样点，有限）。
+#   2. 其余与 `..._kt_ngs_dh.yaml` 逐字相同（阻力道、压强格式、几何、BC 全部不动）。
+# 本腿读数（可脚本复算，不是手抄数）：
+#   tests/docs/experiments/ax_ngs_dh_nb_tscan_2026-10-22.md
+#   scripts/experiments/ax_ngs_dh_nb_tscan_readings.py
+# 已知边界（2026-10-22 实测，勿当结论抄）：
+#   * 「开着生焓则在 t ≈ 185 s NaN」这条读数绑定的是 **31a02eaf 之前**的密度簿
+#     （archived p = P0*rho 口径）：当时炸的是密度簿不一致，不是生焓正反馈本身；
+#     「生焓 ON」那一侧在当前树尚未重测，本腿读数只覆盖「生焓 OFF」这一侧。
+#   * 收簿之后（**当前树**）本族 633–879 K 六条腿全部跑满 800 s 且有限；但
+#     633/688 K 两条在 t_end 时木头还没烧完 ⇒ 对这两条 800 s 是**时间截断**，不是收敛。
+#   2. 其余与 `..._kt_ngs_dh.yaml` 逐字相同（阻力道、压强格式、几何、BC 全部不动）。
+# 2026-10-21 新格式完整热解腿（m03158）：在 `..._mbal.yaml` 上只开三件事——
+#   1. `basic.pressureEvolution: true`（显式绝对压力/真实气体密度台账，投影仍 OFF）；
+#   2. `flowProperties.gasState.referenceTemperature: 305.0`（可选参考态声明）；
+#   3. `arch: cuda`（同一物理，只为跑完 800 s/160k 步）；vtk 只留末帧。
+# 其余物理/化学/BC/几何/时间步与 mbal 腿逐字相同，可一对一 A/B。
+# 2026-10-21 现代格式复现腿：本文件 = `..._kt.yaml` 的**同参数**迁移副本，只做两件事：
+#   1. 固相物性从已删除的 `thermalPropertiesSolid.solidCp/solidCond` 搬到
+#      `chemicalProperties.species.<name>.thermal`（1:1 搬值，loader 的迁移提示即此映射）；
+#   2. 头部加这段说明。物理/化学/BC/几何/时间步一个数没动。
+# 用途：`scripts/experiments/ax_projection_off_gas_mass_balance.py` 的「新格式从 305 K 起跑 736 K」实验腿。
+#       （本 ngs 副本已把 gasState.referenceTemperature 与 pressureEvolution 写进文件本体。）
+# 读数与结论：`tests/docs/experiments/ax_projection_off_gas_2026-10-21.md` §5。
+# OF 对齐腿（2026-09-29）：nocap_zukprop + 源 T 标定。Darcy 维持 2.5e6。
+# 相对 openz 腿的一个物理改动 + 一条已证不可行的对齐项：
+#   1. pyroMassSourceTCalib: 305 = 注入按 T_local/T_ref 放大流动-体积响应
+#      （OF 的 div u = ṁ/ρ_g(T) 口径；炉温 688K 时 ×2.26）。质量账不动。
+#   2. darcy 6e10（Zuk Table 的 D_c）**不可用，已回退 2.5e6**（2026-09-29
+#      --verify step 5000 NaN + 探针矩阵 `_tmp/ofalign_nan_probe.py`）：
+#      该值下孔隙对流冻结（δ=1/√(ε·D_lu)=0.0065 格），热解气只能靠 ρ 梯度
+#      （格子压强载体 cs²·δρ）挤出，稳态所需 Δρ ∝ D_lu ~1e3-1e4，而弱可压
+#      格子 Ma 约束只容 δρ~1e-2 —— 压强载体饱和 ⇒ ρ 增长 → NaN。OF 能跑
+#      6e10 是因为它的压强基准是绝对压强 101 kPa（Δp~kPa 量级=1% 满量程），
+#      我们的格子声速 c_phys=0.115 m/s（真实 ~440）⇒ 压强容量差 ~1.5e7 倍。
+#      可用上限 ≈ δ≥0.5 格 ⇒ D_lu ≤ 10 ⇒ D_c ≤ 1e7 m⁻² @DX=1e-3。
+#      突破该上限需要体积源/不可压投影（即挂账的 incompressible EOS 开发）。
+#   3. 固相物性 = Zuk Table 3/5/6 组分加权（OF 同款 k_s=ΣY·k、cp_s=ΣY·cp）。
+#      pyroMassSourceCap 键已删：2026-09-28 该钳位整体退役（loader 见键 raise）。
+# 基 = ..._h300（2026-09-28 归档腿，knob-OFF，出口冷带缺陷），唯一差别 =
+# openZScalarBC: true 已在该基配置钉死，本腿只是独立输出目录的重跑——
+# 对比目的：出口冷带清除后，产气出口账与温度场是否更贴 OF。
+# 归档腿锚点（knob-OFF）：te10=352.8 / te50=261.1 / char=0.2135 / TS_c 峰 695 K。
+# 基 = park_macro_ax_m3_688_asphere_dry_ofgeom（178 mm 腿），仅改：
+#   - 轴向 178 mm -> 300 mm：与 OF 炉管 hf=300 mm **逐字相同**（ofax/of3d meta），
+#     球心 z=0.150 = 域正中 ⇒ 两侧净气隙 150−12.7 = 137.3 mm = 10.8 R（178 mm 腿是
+#     6.0 R，按「>=5R」判据取的余量；本腿不再有余量口径，直接对齐基准几何）
+#   - 径向 53 mm、颗粒 R=12.7 mm、DX=1e-3、DT=5e-3、物性/化学/辐射/BC **全部不动**
+#     （178 mm 腿的稳定性论证与分辨率有关、与域长无关：nu_lu=0.075 / omega=1.38 离开
+#     OMEGA_BGK_MAX 钳制，TF d_lu=0.5 超窗由 radial-FV 子步自动接管（实测 m=ceil(4·0.5000000000000001)=3，安全侧））
+#   - 表面积探针改为**满固格**（见下方 sampling 注释）——178 mm 腿那对落在 α=0.68 的
+#     割格上，按 25.7.2 的规矩只能用于腿间同探针对的 Δ，不能进绝对陈述
+#   - 加 checkpoint（15900 格；178 mm 腿 22:42 实测 21.7 步/s（eta 与剩余步数自洽），
+#     本格数 1.685 倍 ⇒ ~12.9 步/s ⇒ 240k 步 ≈ 5.2 h）
+# 178 mm 腿已给出生效性证据（跑到 t=580 s 的中值）：te(wood<=10 %·m0) = 375 s 对 OF
+# full3D 锚点 369.7 s = 1.014×，而 34 mm 短域归档腿是 590 s = 1.60× ——延长域这一改变
+# 把该家族 te 的口径缺口基本消掉，本腿验证它在**与基准同几何**下是否保持。
+basic:
+  # 2026-10-06 explicit pin (was: inherited from the constructor default).
+  # 2026-10-22 corrected for the darcy-high lane: the pin must equal the
+  # convention the leg actually RUNS.  `initialCondition.solid.porousModel:
+  # darcy-high` goes through arm_darcy_high_lane(), which sets the derived
+  # drag-velocity convention ON as part of arming the lane — so this leg
+  # pins TRUE (the bare `false` pin was inert AND misleading: the effective
+  # lane was derived all along, and the escape-hatch warning it triggered
+  # described a lane this leg never ran).  Rule + gate:
+  # tests/core/test_ax_unwired_knob_seals.py
+  # (test_every_campaign_leg_pins_the_drag_convention_it_ran).
+  dragSeedCompensation: true
+  units: si
+  name: park_macro_ax_m3_T831_asphere_dry_ofgeom_h300_final_u01_T831
+  author: LBM vs porousGasificationFoam macro-TGA benchmark — Park model-3 scheme
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cuda
+  type: configuration
+  collision: bgk
+  pyroMassSourceEnthalpy: false   # A/B: birth-enthalpy companion OFF (the local 32 K/step gas-T source)
+  streaming: ab
+  # Axis scalar closure: MUST be mode 20 on this family. Default 16 lost the
+  # axis-row solid-gas exchange in the 2026-09-14 mode-19/20/21 refactor
+  # (in-cell went to 19/20, mirror stayed on 21, 16 fell through) -> the axis
+  # column was adiabatic and the R4/R5 exotherm drove it unboundedly hot --
+  # Trange is an affine map with no ceiling, so nothing limited it (measured:
+  # TF (0,4) -> 1300 K by t=6 s). mode 20 = the accepted thick_particle
+  # production recipe (radial-FV substep auto-arms at this DT).
+
+  # 2026-09-29 用户裁决：关闭产气源的 drho 钳位。审计：缺省 1e-4 对本算例
+  # 峰值 1.69e-2 kg/m3/步 = 169× 钳制（仅 0.6% 通过）。1e9 = 实际无钳位
+  # （质量与伴生焓同簿全强度）。密度口径（#22）未结案，解读带 caveat。
+  # 2026-10-21 new-format leg (m03158): explicit absolute-pressure /
+  # real-gas-density ledger armed (affine p = P0 + k(T)(rho-1), rho_g = p/(R T)).
+  # 2026-10-22: the projection choice is now PINNED, not implied.  Explicit
+  #   false == the constructor default (_pyro_projection=False) => the leg runs
+  #   exactly as the archived run did; the pin only states the choice (the two
+  #   formats are mutually exclusive -- see LBM_ax/_pressure.py::set_pressure_evolution).
+  pyroVolumeProjection: false
+  pressureEvolution: true
+  # 2026-10-03：pyroMassSourceTCalib 退役（见 LBM_ax._io.set_pyro_mass_tcalib
+  # 的双审计记要：T 依赖性是推导的，自由参数只剩锚点）。体积响应现由
+  # flowProperties.gasState 推导，锚点 T* = P0/R = 341.25 K。
+
+# ============================================================================
+# OF 对标配置 (Zuk 2022 porousGasificationFoam §5.5 macro-TGA):
+#   - 颗粒: Park 2010 的 25.4 mm 干木球 (db=25.4mm), 管式炉 df=106mm/hf=300mm.
+#   - 机理: Park model-3 三反应 (Zuk Table 5, 与 Park Table 9 一致):
+#       k1 wood -> tar            A=2.0e10  Ea=148000  dH=+110 kJ/kg
+#       k2 wood -> char1(inter.)  A=2.51e7  Ea=117000  dH=0
+#       k3 char1 -> 0.65char+0.35gas A=1.38e10 Ea=161000 dH=-210 kJ/kg, γ=0.65
+#     注: Zuk 用 Park model-3 (不是 proposed model 六反应); LBM 的
+#     park_open_{2d,ax,3d}.yaml 是 proposed model, 两者机理不同, 勿混用.
+#   - 初始: T=305K (Zuk Table 10), wood 表观密度 630 kg/m3 (Zuk Table 6,
+#     eps=0.4 -> 固态基质 1050), 炉温壁 879K 或 688K (本文件默认 688 (879K 版: park_macro_ax_m3.yaml)).
+#   - 目标 (Zuk Fig.9/10): te=280s@879K / 591s@688K (首个 Y_char=1 时刻),
+#     char 终态 0.17@879K / 0.27@688K (Park Fig.2 实验).
+#   - 固相物性口径: 单一 wood 常数 = Zuk Table 6 的 wood 行 k=0.25, cp=2400,
+#     rho_s=630 -> thermalDiff = 0.25/(630*2400) = 1.6534e-7 m2/s.
+#     （此前此行误写为「折中 k=0.20487/cp=1500」——那是 paper 腿更早年代的注释，
+#     与 §17.1 统一后的实际值不符; 组分加权腿见 *_drymix。）
+# ============================================================================
+
+# ============================================================================
+# 忠实腿（干木）= paper 腿去掉误搬的 10 % 含水，其余逐字段相同.
+# Zuk Table 9 的 macro-TGA 初值 = porosity 0.40 / **moisture 0** / wood 1.0，
+# §5.5 亦称 "dry wood sphere"；10 % 含水是 micro-TGA 口径，此前被搬进 macro 腿，
+# 使固相总质量 693 而非论文的 630，且开头 ~50 s 被干燥吸热占住.
+# 与 _plic_drymix 的差 = 炭化阶段的组分加权（cp 2400→1500、k 0.25→0.20）.
+# ============================================================================
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: true
+
+spaceControl:
+  geometry:                   # radial 53 mm (pipe r, OF df=106mm), axial 300 mm (OF hf)
+  - 0.053
+  - 0.300
+  DX: 0.001                   # 53 x 300 = 15900 cells (preflight 口径)
+
+timeControl:
+  startTime: 0
+  endTime: 600
+                              # 即 char1(intermediate) 耗尽，比 wood-te90 晚一个 char1 寿命
+                              # （688K 下 ~120 s）；600 s 窗口截不到该点（报告 §18）
+  DT: 5.0e-3
+
+flowProperties:
+  # 2026-10-03 声明物理气体状态：rho_phys = rho_lattice * P0/(R*T)，
+  # R 由 chemicalProperties 的惰性组分导出；温度由此回到流场。
+  gasState:
+    referencePressure: 101325.0   # 1 atm，声明量；密度锚点 T* = P0/R
+    referenceTemperature: 305.0   # 可选参考态声明；映射斜率跟局地 T
+  eos: compressible               # 2026-09-29 改声明：本族物理=弱可压理想气体
+                               # （源注入→ρ 演化→p=c_s²ρ→压差排出），已在位。
+                               # ⚠ eos 旗标在 AB-strict 全链路惰性（grep 无分支；
+                               # 只 SLBM 流送消费）；400 步 A/B（INCOMPRESSIBLE vs
+                               # COMPRESSIBLE）rho/vmax/TF 逐位一致——本改动不改任何
+                               # 已归档轨迹。incompressible 语义开发=挂账未来项。
+  # 2026-09-29 出口冷带缺陷的修复开关：directed-open z 面（本配置 up=outlet_pressure）
+  # 上的 TF zeroGradient 面在 knob-OFF 时入流槽（q4）无写入者 ⇒ 出口列恒定冷汇，
+  # 冻结低温带（实测出口面 350 K vs 688 K，t=60→400 s 剖面逐位不动；checkpoint 实测
+  # TF_g_4[出口列] 精确 0.0）。true = 透明 missing-population 闭合
+  # （_open_z_scalar_missing），同时修复物种出口通量账（#18）。
+  # ⚠ 本腿 2026-09-28 的首轮归档（t≤1200 s）跑的是 knob-OFF —— te/char/TS 锚点
+  #   不受影响（冷带在颗粒下游 ~110 mm，单向解耦），但出口面 TF 与 tar/syngas
+  #   outlet_flux 列不可引用；引用出口量须用本开关重跑的腿。
+  viscosity:
+    # 2026-10-22: constant 1.5e-5 m2/s -> Sutherland.  As/Ts are OpenFOAM's
+    # `sutherlandTransport` constants (the OF benchmark's own gas model), used
+    # the same way the sibling `configs/ax_ofcp_T*_suth.yaml` legs use them.
+    # ax convention: the standalone sutherland branch is KINEMATIC
+    # (LBM_ax/_flow.py::_mu_lu) -- As is taken as-is in m2/s, NOT as OF's
+    # dynamic mu [Pa s].  nu(T) = As*T^1.5/(T+Ts):
+    #   T=305 K -> 1.872e-5 m2/s (nu_lu=0.0936, omega=1.281)
+    #   T=736 K -> 3.682e-5 m2/s (nu_lu=0.1841, omega=0.950)
+    #   T=2300 K (Trange 上端) -> 7.464e-5 m2/s (nu_lu=0.3732, omega=0.618)
+    # => omega stays below the BGK ceiling at every temperature, so the
+    # relaxation rate is NOT clamped (the constant-viscosity leg ran omega=1.38).
+    type: sutherland
+    As: 1.672120e-06
+    Ts: 170.672
+
+# T736K 腿（2026-09-30）：kt 家族单旋钮=炉温（三设定点 wall/inlet/Tambient），几何同 h300（300mm 管、球心居中、两侧气隙 10.8R 避免出入口干扰）。OF ofax 锚点见 data/reference/park_macro_tga/anchors.csv，窗口对齐 OF 800s。
+# κ(T) 腿（2026-09-29）：ofalign + 气相导热/热扩散率温度口径（剩余物理 #1）。
+# 唯一差别 = thermalPropertiesFluid 两行（κ polynomial + thermalDiff derived）。
+# 物理：恒 α=1e-4 → N2 表 κ(T)（250-1200K 二次拟合）×理想气体稀释 T/305
+#（ρ_g(T)=ρ_ref·Tref/T ⇒ 物理 α=κ(T)/(ρ_g·cp)；内核 DERIVED 除以 ρ_field≈ρ_ref=1、
+# cp=1000 常数 ⇒ 存 k_eff=κ(T)·T/305，多项式拟合 ≤1.6%）。
+#   α_fit(300K)=2.57e-5（恒 α 归档锚 0.0258/1000=2.58e-5 ✓）；α_fit(688K)=1.14e-4
+#   （恒 1e-4 的 +13.5%）；α_fit(950K)=1.94e-4。
+# 判据：te10/char vs ofalign（403.0/0.2205）——§22 首选嫌疑「7.3mm 气隙阻力」：
+# 冷端 α×0.26、热端 ×1.14，看烧失窗口往哪边动。
+# 子循环：runtime dlu 取归一化带 2300K 端最坏（α≈7.2e-4，d_lu≈3.6）⇒ TF m=15
+#（带端外推保守；实际气相 <950K，m=4 即够——为保单旋钮 A/B 不改 Trange）。
+thermalPropertiesFluid:
+  normalize:
+    Trange:
+    - 250.0
+    - 2300.0
+  thermalDiff:
+    type: derived               # α(T) = κ_eff(T)/(ρ·cp)，runtime 求值 + 子循环自动武装
+  conductivity:
+    type: polynomial
+    data:
+    - -5.169808e-03             # κ_eff(T) = c0 + T·(c1+T·(c2+T·(c3+T·c4)))，T [K]
+    - 3.701805e-05              # = κ_N2(T)·T/305（N2 表 250-1200K 二次拟合 ×稀释因子）
+    - 2.364851e-07
+    - -5.761062e-11
+    - 0.0
+  capacity:
+    # 2026-10-22（用户裁定「保留 NASA7」）：气相热容由常数 1000 改为 OpenFOAM janaf 的
+    # NASA-7 两段多项式。
+    #   出处：docs/of/of_reference_case_parameters.yaml L285-286 的
+    #         thermo.compressibleGas.gas.lowCpCoeffs / highCpCoeffs
+    #         （Cp/Ru 摩尔基，Tlow/Tcommon/Thigh = 200/1000/5000 K）
+    #   换基：ax 的 NASA-7 是**质量基**（cp = Horner(a0..a4)·R，R=8.314441，不除摩尔质量，
+    #         见 LBM_ax/_io.py:3609-3625）⇒ 系数先除 M = molWeight/1000 = 0.0280134 kg/mol
+    #         （换基由 LBM_ax/_eucken.py::mass_basis_from_molar 给出）。
+    #   核对：换基后 cp(305 K)=1038.34、cp(736 K)=1104.130 J/(kg·K)，与
+    #         tests/docs/experiments/ax_transport_align_2026-10-20.md §2 的 OF 复算值一致。
+    #   ⚠ 连带效应（已量化，见 tests/docs/experiments/ax_parity_legs_2026-10-22.md §5.3）：
+    #     α_f = κ_eff(T)/(ρ·cp) 会按 cp 比值缩小（736 K 处 1000→1104.130 ⇒ ×0.906），
+    #     因为上面那条 κ_eff 多项式是在 cp=1000 的假设下拟合的。实测后果：te_Ys_050
+    #     335.7→344.5 s（离 exp 更远），Y_solid 终值 0.2192→0.2210（1.047×exp）。
+    #     要 κ 与 cp 同时忠实，需要重拟合 κ_eff 或改走 eucken 通道
+    #     （该通道在 2026-10-20 树上 step 700 NaN、根因未定位 ⇒ 暂不启用）。
+    type: NASA7
+    Trange:
+    - 200.0
+    - 1000.0
+    - 5000.0
+    data:
+    - - 117.75365
+      - 0.050270228
+      - -0.00014147587
+      - 2.0138648e-07
+      - -8.7274661e-11
+      - -36443.274
+      - 141.01716
+    - - 104.47286
+      - 0.053116723
+      - -2.0293003e-05
+      - 3.6043465e-09
+      - -2.410757e-13
+      - -32941.307
+      - 213.48819
+
+thermalPropertiesSolid:
+  normalize:
+    Trange:
+    - 250.0
+    - 2300.0
+  thermalDiff:
+    type: derived # alpha = k/(cp*rhos_ref)，rhos_ref 冻结在 t=0 表观密度（Zuk Table 6 配对；2026-10-22 二次改）
+  conductivity:
+    type: mixture
+  capacity:
+    type: mixture
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+      thermal: {capacity: 1800, conductivity: 0.2046}   # OF v2606: 0.341*0.6 / Cp 1800（体相基准）
+    intermediate:
+      type: solid
+      molemass: 100
+      thermal: {capacity: 1054, conductivity: 0.0936}   # OF v2606: 0.156*0.6 / Cp 1054（体相基准）
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+      thermal: {capacity: 1054, conductivity: 0.0936}   # OF v2606: 0.156*0.6 / Cp 1054（体相基准）
+    moisture:
+      molemass: 18.0
+      state: solid
+    H2O:                        # 2026-10-09: 干燥产物 = 水汽自己的组分（不再倒进 N2/syngas）.
+      type: fluid
+      molemass: 18              # 与固相 moisture 同为 18 ⇒ 质量 1:1，潜热仍由 D0 的 deltaH 承担.
+      diffusitivity:
+        type: constant
+        value: 1.15e-4          # Fuller-Schettler-Giddings, H2O-N2 @688 K/1 atm.
+  reactions:
+  - name: M1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 2.0e10, b: 0.0, Ea: 148000.0}
+    deltaH: 110000
+    unit: mass-based
+    kinetics: mass-based
+  - name: M2_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 2.51e7, b: 0.0, Ea: 117000.0}
+    deltaH: 0
+    unit: mass-based
+    kinetics: mass-based
+  - name: M3_intermediate_to_char_gas
+    equation: intermediate => 0.65 char + 0.35 syngas
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+    deltaH: -210000
+    unit: mass-based
+    kinetics: mass-based
+
+  - name: D0_drying
+    equation: moisture => H2O
+    rate-constant:
+      A: 13.6
+      b: 0.0
+      Ea: 24100.0
+    deltaH: 2260000.0
+    unit: mass-based
+    kinetics: mass-based
+geometry:
+  wood_particle:
+    type: sphere            # Park 25.4mm sphere centered ON the r=0 axis
+    center:                 # ax sphere cross-section, z centered (OF hf/2)
+    - 0
+    - 0.15
+    - 0
+    radius: 0.0127          # R = 12.7 mm (unchanged; 12.7 cells at DX=1e-3)
+
+    volumeFraction: true
+initialCondition:
+  solid:
+    particle:
+      zone: wood_particle
+      type: poro
+      rho: 630              # Zuk Table 6 wood 表观密度 (eps=0.4 -> 固态 1050)
+      porosity: 0.4
+      porousModel: darcy-high   # A/B: darcy -> darcy-high (arms the derived drag-seed lane + exact drag integrator)
+      darcy: 6.0e10
+      exchangeSurface: 100000.0
+      exchangeCoef: 2.0
+      emissivityUdf: "0.7 + 0.22*min(max((T-450)/100,0),1)" # 实验口径：eps 0.70 -> 0.92（Park Table 7 + Eq.15）
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 305                  # Zuk Table 10: 颗粒初始 305K
+    TF: 305
+    TS: 305
+  chemical:
+    wood:
+      zone: wood_particle
+      value: 630            # 表观密度 (含孔隙), 与 rho 一致
+    N2:
+      zone: ALL
+      value: 1.0
+
+    # Zuk Table 9 macro-TGA：porosity 0.40、**moisture 0**、wood 1.0（干木球）.
+    # 置 0 后干燥反应 D0 无底物、自然失活；固相总质量回到论文的 630
+    # （paper 腿的 wood 630 + moisture 63 = 693 是 micro-TGA 口径误搬）.
+    moisture:
+      zone: wood_particle
+      value: 0.0
+boundaryCondition:
+  left:      # r=0 symmetry axis
+    flow:
+      type: symmetric       # mapped to the solver's axis BC (u_r=0, fold-back)
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:     # r=R outer wall
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 831.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:      # z=0 inlet
+    flow:
+      type: inlet
+      # units: si ⇒ 本腿入口物理速度 0.010 m/s（DX=0.001, DT=0.005 ⇒ loader 换算 u_lu = u·dt/dx = 0.050）.
+      # 0.010 m/s = 实测入口风速（Zuk 2022 Table 10）：本族按 P7 忠实化落地，父腿只有它的一半 0.005 m/s。
+      velocity:
+      - 0.0
+      - 0.010
+    thermalFluid:
+      type: fixedValue
+      value: 831.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  up:        # z=0.300 outlet
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 800.0
+    path: runs/vtk_axT831_final_u01
+    LOD: 1
+    clear: true
+  checkpoint:
+    # >30 min 的腿必须留 checkpoint：178 mm 腿 21:07 那一轮无 checkpoint 被中断，4.3 h
+    # 进度（到 t=911 s）全丢、21:10 只能从零重跑。
+    # interval is PHYSICAL SECONDS on BOTH entry paths: they share one loader
+    # (`load_time_and_output_control`), and app.py:2189 / run/runner.py:432
+    # both divide by dt. A value above endTime therefore never writes a frame
+    # -- that is how c2a17acc's 10000.0 left checkpoint_ofgeom/ with only
+    # step_0000000.npz.
+    enabled: true
+    interval: 50.0
+    path: runs/ckpt_axT831_final_u01
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 100000
+    path: runs/snap_axT831_final_u01.yaml
+
+sampling:
+  output_dir: runs/sampling_axT831_final_u01
+  interval: 5.0
+  clear: true
+  items:
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: intermediate.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  - type: outlet_flux
+    field: tar.S
+    name: tar_outlet
+    interval: 5.0
+  - type: outlet_flux
+    field: syngas.S
+    name: syngas_outlet
+    interval: 5.0
+  - type: point
+    field: TS.S
+    name: TS_center
+    location: [0.0, 0.15]
+  - type: point
+    field: TF.S
+    name: TF_center
+    location: [0.0, 0.15]
+  # 论文的 te =「颗粒中心固相 Y_char 首次达到 1」(Zuk 2022 §5.5 / Fig.10 用 t'=t/te 归一)，
+  # 是中心点的局部量；global_integral 只有全域存量，取不到它 -> 加中心组分探针.
+  - type: point
+    field: wood.S
+    name: wood_center
+    location: [0.0, 0.15]
+  - type: point
+    field: intermediate.S
+    name: inter_center
+    location: [0.0, 0.15]
+  - type: point
+    field: char.S
+    name: char_center
+    location: [0.0, 0.15]
+  # 表面探针对：TS 与 TF **同格**（§31 的判据：跨格对只能进腿间 Δ，不能进绝对陈述）.
+  # 格质量按 25.7.2 的规矩实测过（analytic_sphere_occupancy，球顶 z=0.1627）：
+  #   j=162 (z=0.162) alpha=1.0000 -> solid=0.600 = 满固格，满足 >=0.9x0.6=0.54
+  #   j=163 (z=0.163) alpha=0.1803 -> solid=0.108 = 重割格（假热点风险，不用）
+  # 178 mm 腿那对 loc 0.1015/0.1025 经 int(round(loc/dx)) 也落在同一格，但那一格
+  # alpha=0.6803（solid 0.408 < 0.54）⇒ 本腿 *_surface 与它的逐位对比带格质量差，
+  # 只能读「同判据趋势」，不能当同口径样本.
+  - type: point
+    field: TS.S
+    name: TS_surface
+    location: [0.0, 0.162]
+  - type: point
+    field: TF.S
+    name: TF_surface
+    location: [0.0, 0.162]
+
+radiationProperties:
+  # analyticSphere: exact 4*pi*R^2 spread over WHOLE border cells.  Chosen over
+  # strictGeometry because the PLIC cut cells carry a 106x heat-capacity contrast
+  # (rhos 6..630 kg/m3), and the D2Q5 source is shared with the neighbours in the
+  # same step -- so the temperature anomaly of a near-empty sliver is re-weighted
+  # by full-cell capacity and the measured solid energy runs 1.30x (step 1) to
+  # 2.22x (step 300) above the radiated power.  analyticSphere measures 0.91-1.00.
+  # Attribution: tests/docs/experiments/of_macro_tga_benchmark_2026-10.md Sec.21.
+  surfaceAreaMode: analyticSphere
+  type: mean_temp
+  Tambient: 831.0

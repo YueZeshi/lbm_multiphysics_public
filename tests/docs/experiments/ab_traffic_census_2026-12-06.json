@@ -1,0 +1,81 @@
+{
+  "kind": "ab_traffic_census",
+  "format": "2d",
+  "note": "population bytes/cell are source-derived (AST-verified); aux is an upper-bound estimate. Fused bound assumes collision+stream+macro in one pull-based kernel, each population read once and written once. 3D has three population passes (in-place collide, f->F stream, F->f macro), 2D has two (fused collide+stream, F->f macro).",
+  "mlups": 389.92,
+  "population_passes_per_step": 2,
+  "directions_per_cell": 9,
+  "population_bytes_per_cell": 144,
+  "aux_bytes_per_cell_upper_bound": 60,
+  "total_bytes_per_cell": 204,
+  "achieved_bandwidth_gbs": 79.5,
+  "achieved_population_only_gbs": 56.1,
+  "measured_copy_bandwidth_gbs": 216.2,
+  "fraction_of_measured_copy": 0.368,
+  "fraction_population_only": 0.26,
+  "fused_lower_bound_bytes_per_cell": 132,
+  "fused_achieved_bandwidth_gbs_at_same_mlups": 51.5,
+  "fused_fraction_of_measured_copy": 0.238,
+  "fused_traffic_reduction_vs_current": 2.0,
+  "roofline_source": "tests/docs/experiments/gpu_roofline_2026-12-05.json",
+  "census": {
+    "source": "src\\LBM\\LBM2D\\_flow.py",
+    "kernels": [
+      {
+        "kernel": "ab_step_fluid_bgk",
+        "directions": 9,
+        "loads_per_direction": 1,
+        "stores_per_direction": 1,
+        "load_field": "f_in",
+        "store_field": "f_out",
+        "observed_load_nodes": 2,
+        "observed_store_nodes": 2,
+        "observed_aux_fields": [
+          "drho",
+          "rho",
+          "solid",
+          "v",
+          "wall_mask"
+        ]
+      },
+      {
+        "kernel": "ab_step_fluid_mrt",
+        "directions": 9,
+        "loads_per_direction": 1,
+        "stores_per_direction": 1,
+        "load_field": "f_in",
+        "store_field": "f_out",
+        "observed_load_nodes": 2,
+        "observed_store_nodes": 2,
+        "observed_aux_fields": [
+          "drho",
+          "mrt_reset_counter",
+          "mrt_reset_interval",
+          "rho",
+          "s_mrt",
+          "solid",
+          "v",
+          "wall_mask"
+        ]
+      },
+      {
+        "kernel": "ab_macro_flow_kernel",
+        "directions": 9,
+        "loads_per_direction": 1,
+        "stores_per_direction": 1,
+        "load_field": "f_stream",
+        "store_field": "f_next",
+        "observed_load_nodes": 2,
+        "observed_store_nodes": 1,
+        "observed_aux_fields": [
+          "poro",
+          "rho",
+          "solid",
+          "temperature",
+          "v",
+          "wall_mask"
+        ]
+      }
+    ]
+  }
+}

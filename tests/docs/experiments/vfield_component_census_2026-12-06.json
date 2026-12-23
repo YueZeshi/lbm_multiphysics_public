@@ -1,0 +1,52 @@
+{
+  "kind": "vfield_component_census",
+  "src": "src/LBM/LBM2D",
+  "total_v_subscript_sites": 79,
+  "by_file": {
+    "_boundary.py": 3,
+    "_chemical.py": 1,
+    "_core.py": 1,
+    "_evolution.py": 5,
+    "_flow.py": 41,
+    "_initialize.py": 16,
+    "_io_output.py": 1,
+    "_pressure.py": 4,
+    "_scalarField.py": 2,
+    "_step_sources.py": 4,
+    "_thermal.py": 1
+  },
+  "explicit_component_2_sites": 1,
+  "component_2_sites": [
+    "src/LBM/LBM2D/_step_sources.py:160"
+  ],
+  "explicit_component_01_sites": 9,
+  "component_01_sites": [
+    "src/LBM/LBM2D/_boundary.py:714",
+    "src/LBM/LBM2D/_flow.py:1723",
+    "src/LBM/LBM2D/_flow.py:1723",
+    "src/LBM/LBM2D/_flow.py:1670",
+    "src/LBM/LBM2D/_flow.py:1673",
+    "src/LBM/LBM2D/_pressure.py:143",
+    "src/LBM/LBM2D/_pressure.py:143",
+    "src/LBM/LBM2D/_pressure.py:144",
+    "src/LBM/LBM2D/_pressure.py:144"
+  ],
+  "dynamic_component_sites": 2,
+  "dynamic_component_sites_list": [
+    "src/LBM/LBM2D/_step_sources.py:158",
+    "src/LBM/LBM2D/_step_sources.py:158"
+  ],
+  "three_vector_writes": 8,
+  "three_vector_write_sites": [
+    "src/LBM/LBM2D/_flow.py:1530",
+    "src/LBM/LBM2D/_flow.py:1606",
+    "src/LBM/LBM2D/_initialize.py:45",
+    "src/LBM/LBM2D/_initialize.py:130",
+    "src/LBM/LBM2D/_initialize.py:388",
+    "src/LBM/LBM2D/_initialize.py:485",
+    "src/LBM/LBM2D/_initialize.py:614",
+    "src/LBM/LBM2D/_initialize.py:615"
+  ],
+  "verdict": "CENSUS_OK",
+  "note": "Vector3 is load-bearing: explicit component-2 reads (incl. the species corruption-net check), dynamic range(3) component loops, and 3-vector writes all assume the third component; 3D/ax are genuinely 3-D. A Vector(2) field is a cross-cutting refactor needing GPU timing + bitwise A/B; not attempted during GPU contention. Spatial-index literals (nx-2, i[2]) are excluded."
+}

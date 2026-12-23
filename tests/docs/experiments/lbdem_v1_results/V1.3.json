@@ -1,0 +1,32 @@
+{
+  "case_id": "V1.3",
+  "created_utc": "2026-11-30T08:40:07+00:00",
+  "floor": {},
+  "legs": [
+    {
+      "metrics": {
+        "Bi_effective": 0.009980680160302702,
+        "theta_rel_err": 5.796119877729233e-05
+      },
+      "name": "bi0p01",
+      "params": {
+        "Bi": 0.01,
+        "Fo": 1.0,
+        "dt_s": 0.5,
+        "n_cells": 40
+      }
+    }
+  ],
+  "metrics": {
+    "Bi_effective": 0.009980680160302702,
+    "theta_rel_err": 5.796119877729233e-05
+  },
+  "reference": {
+    "lumped_theta_Bi0p01_Fo1p0": 0.9704455335485082
+  },
+  "registry_version": "lbdem-2026-11-30-r4",
+  "runner": "scripts/experiments/lbdem_reference.py",
+  "schema": 1,
+  "tree": "develop@ab930d0ad+dirty",
+  "wall_s": 9.0
+}

@@ -1,0 +1,308 @@
+basic:
+  units: si
+  name: ax_pyro_tga_ramp60
+  author: ax (LBM_ax) pyrolysis TGA demonstration run -- Zuk 2022 micro-TGA recipe,
+           furnace ramp accelerated 10 -> 60 K/min so the whole drying / wood /
+           intermediate / char sequence fits one interactive session.
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cpu                   # no dGPU on this machine; small grid -> CPU wins
+  type: configuration
+  collision: bgk
+  streaming: ab
+  # Archival pins kept OFF (as in configs/park_micro_tga_ax.yaml) so this leg stays
+  # on the validated micro-TGA path.  Consequence: the pellet does NOT push its
+  # own volatiles into the flow (the strict AB path drops drho), so the visible
+  # gas motion is the N2 purge + Darcy through-bed filtration, not pyro-gas.
+  pyroMassSourceEnthalpy: false
+  dragSeedCompensation: true
+  wallMassProjection: true
+
+# ============================================================================
+# Zuk et al. 2022 (CPC 278:108407) porousGasificationFoam 5.x micro-TGA recipe,
+# identical to configs/park_micro_tga_ax.yaml except the ramp rate and window
+# (see header).  Everything physical below is the archived benchmark input.
+#
+# GRID / dr == dz:  the axisymmetric loader takes ONE `spaceControl.DX` for both
+# directions and builds
+#       nr = int(Lr/dx) + 1 = int(0.008/2.5e-4) + 1 = 33
+#       nz = round(Lz/dx)    = round(0.024/2.5e-4) = 96
+# with cell centres r_i = (i+0.5)dx (axis on the LEFT FACE of row 0) and
+# z_j = (j+0.5)dx.  So every cell is dx wide in BOTH directions --
+#       dr = dz = 2.5e-4 m exactly, by construction, not by coincidence.
+# The one asymmetry to keep in mind when reading axis limits: the radial extent
+# actually built is nr*dx = 8.25 mm, half a cell more than the nominal 8 mm
+# reactor radius, precisely because the axis is a face and not a cell centre.
+# ============================================================================
+
+module:
+  flow         : true
+  porous_media : true
+  temperature  : true
+  chemistry    : true
+  radiation    : true
+
+spaceControl:
+  geometry : [0.008, 0.024]   # radial 8 mm (reactor af/2), axial 24 mm
+  DX       : 2.5e-4           # -> dr = dz = 0.25 mm; nr = 33, nz = 96 (3168 cells)
+
+timeControl:
+  startTime : 0
+  endTime   : 480.0           # 4.8e5 steps x DT = 1e-3 s
+  DT        : 1e-3
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+                              # without it the outlet column is a permanent cold
+                              # sink and a frozen low-T band grows upstream of z=L
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2.89e-7           # 0.20487/(472.5*1500)
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+# Furnace program.  60 K/min (not the archived 10 K/min) => the whole 4-step
+# sequence lands inside 480 s:  drying peak ~380 K @ ~80 s, wood peak ~620 K @
+# ~320 s, intermediate -> char ~680 K @ ~380 s.  Ramp and wall BC must carry the
+# SAME number; the loader has no single place to bind it.
+radiationProperties:
+  type: ramp
+  start: 300
+  rate: 60
+  unit: K/min
+  end: 1300
+  surfaceAreaMode: strictGeometry   # radiating S/V from the PLIC interface
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    moisture:
+      type: solid
+      molemass: 18
+    H2O:                        # 2026-10-09: 干燥产物 = 水汽自己的组分（不再倒进 N2/syngas）.
+      type: fluid
+      molemass: 18              # 与固相 moisture 同为 18 ⇒ 质量 1:1，潜热仍由 D0 的 deltaH 承担.
+      diffusitivity:
+        type: constant
+        value: 1.15e-4          # Fuller-Schettler-Giddings, H2O-N2 @688 K/1 atm.
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    char:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:                   # vapor + gas products share the inert-gas slot
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+  reactions:
+  - name: R0_drying
+    equation: moisture => H2O
+    rate-constant: {A: 1.36e1, b: 0.0, Ea: 24100.0}
+    deltaH: 2260000
+    unit: mass-based
+    kinetics: mass-based
+  - name: M1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 2.0e10, b: 0.0, Ea: 148000.0}
+    deltaH: 110000
+    unit: mass-based
+    kinetics: mass-based
+  - name: M2_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 2.51e7, b: 0.0, Ea: 117000.0}
+    deltaH: 0
+    unit: mass-based
+    kinetics: mass-based
+  - name: M3_intermediate_to_char_gas
+    equation: intermediate => 0.65 char + 0.35 syngas
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+    deltaH: -210000
+    unit: mass-based
+    kinetics: mass-based
+
+geometry:
+  wood_sample:
+    type: sphere
+    center: [0, 0.012, 0]     # on-axis, reactor mid-height
+    radius: 0.002             # 4 mm diameter
+    volumeFraction: true      # strict cut-cell: PLIC interface area for radiation
+
+initialCondition:
+  solid:
+    sample:
+      zone: wood_sample
+      type: poro
+      rho: 472.5              # (1-0.55)*1050 apparent solid matrix
+      porosity: 0.55
+      porousModel: darcy
+      darcy: 6.0e10           # Zuk Table 9 micro-TGA Dc [1/m2] (dx^2-scaled in loader)
+      exchangeSurface: 1.0e5  # Zuk Table 6 Sigma_conv [1/m]
+      exchangeCoef: 2         # Zuk Table 6 h_conv [W/m2K]
+      emissivity: 0.7         # Park wood emissivity
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+  chemical:
+    wood:
+      zone: wood_sample
+      value: 434.7            # 0.92 * 472.5 apparent
+    moisture:
+      zone: wood_sample
+      value: 37.8             # 0.08 * 472.5 apparent
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:      # r=0 symmetry axis
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:     # r=R reactor wall -- program ramp (same rate as radiationProperties)
+    flow:
+      type: wall
+    thermalFluid:
+      type: ramp
+      start: 300
+      rate: 60
+      unit: K/min
+      end: 1300
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:      # z=0 inlet -- N2 purge at 300 K (constant per Table 8)
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.01                  # 0.01 m/s -> 0.04 LU at DT=1e-3/DX=2.5e-4
+    thermalFluid:
+      type: fixedValue
+      value: 300
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  up:        # z=L outlet
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 160             # seconds -> 3 frames at 160 / 320 / 480 s
+    path: runs/vtk_ax_pyro_ramp60
+    LOD: 1
+    clear: true
+  log:
+    interval: 10
+    LOD: 1
+  checkpoint:                 # npz state every 48 s -> the field-strip source
+    enabled: true
+    interval: 48
+    path: runs/ckpt_ax_pyro_ramp60
+  snapshot:
+    interval: 100000000
+    path: runs/snapshot_ax_pyro_ramp60.yaml
+
+sampling:
+  output_dir: runs/sampling_ax_pyro_ramp60
+  interval: 4.0
+  clear: true
+  items:
+  - type: global_integral
+    field: moisture.S
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: intermediate.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  - type: global_integral
+    field: N2.S
+  - type: point
+    field: TS.S
+    name: TS_center
+    location: [0.0, 0.012]
+  - type: point
+    field: TS.S
+    name: TS_surface
+    location: [0.0, 0.010]
+  - type: point
+    field: TF.S
+    name: TF_center
+    location: [0.0, 0.012]
+  - type: point
+    field: TS.S
+    name: TS_r6mm
+    location: [0.0, 0.006]
+  - type: point
+    field: TF.S
+    name: TF_r6mm
+    location: [0.0, 0.006]

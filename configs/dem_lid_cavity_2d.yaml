@@ -1,0 +1,111 @@
+# 2-D lid-driven cavity, zero gravity, one-way DEM-LBM coupling.
+# The moving lid is the `up` face (inlet with a tangential velocity); the other
+# three faces are walls. Gravity is explicitly zero so any particle motion comes
+# from the fluid drag alone. Every frame of the companion GIF is read back from
+# lb.v / lb.rho and DEMSystem.pos of THIS case, not from a drawn picture.
+basic:
+  units: si
+  name: dem_lid_cavity_2d
+  author: lbm_multiphysics
+  date: 2026-12-02
+  dimension: 2
+  axisym: false
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+module:
+  flow: true
+  porous_media: false
+  temperature: false
+  chemistry: false
+  radiation: false
+spaceControl:
+  geometry: [0.0064, 0.0064]
+  DX: 1.0e-4
+timeControl:
+  startTime: 0.0
+  endTime: 0.2
+  DT: 1.0e-5
+geometry: {}
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    # nu_lu = nu*dt/dx^2 = 0.064 -> tau = 0.692 at u_lid_lu = 0.1, nx = 64
+    # (Re = u_lid_lu*nx/nu_lu = 100). Higher viscosity than the through-flow
+    # case keeps the corner vortices of the closed cavity stable on BGK.
+    value: 6.4e-5
+  bodyForce:
+    x: 0.0
+    y: 0.0
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0.0, 0.0, 0.0]
+boundaryCondition:
+  left:
+    flow:
+      type: wall
+  right:
+    flow:
+      type: wall
+  down:
+    flow:
+      type: wall
+  # Face order in the solver is left=0, right=1, down=2, up=3.  The lid is the
+  # up face; a tangential inlet is legal in 2-D (the through-flow guard only
+  # applies to dim==3).
+  up:
+    flow:
+      type: inlet
+      velocity: [1.0, 0.0, 0.0]
+      rho: 1.0
+outputControl:
+  log:
+    interval: 0.01
+  vtk:
+    interval: 10000000000.0
+    path: runs/dem_lid_cavity_2d
+  snapshot:
+    interval: 10000000000.0
+demModel:
+  maxParticles: 32
+  seed: 20261202
+  material:
+    # Near-neutral density: tau_v = rho_p*r/(6*mu_f) ~= 0.43 s, shorter than the
+    # 0.2 s run so particles visibly respond to drag instead of just drifting.
+    density: 2.0
+    restitution: 0.3
+    friction: 0.3
+    rollingFriction: 0.0
+    normalStiffness: 5.0e4
+    tangentialStiffness: 2.0e4
+  gravity: [0.0, 0.0]
+  timeStep:
+    dt: 1.0e-5
+    substeps: auto
+  domain:
+    min: [0.0, 0.0]
+    max: [0.0064, 0.0064]
+  walls:
+    bc: project
+    boundary: auto
+  injection:
+    - count: 12
+      radius:
+        min: 1.0e-4
+        max: 1.0e-4
+      region:
+        min: [2.4e-3, 2.8e-3]
+        max: [4.0e-3, 3.6e-3]
+      # Zero injection velocity: motion must come from the lid-driven vortex.
+      velocity: [0.0, 0.0]
+      packing: lattice
+  coupling:
+    mode: one-way
+    fluidDensity: 1.2
+    fluidViscosity: 6.4e-5
+    sampleEvery: 1
+  output:
+    checkpoint: null

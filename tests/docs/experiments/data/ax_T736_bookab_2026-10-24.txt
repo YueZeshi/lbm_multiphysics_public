@@ -1,0 +1,15 @@
+leg                                       te75    te50    te25  X_end%   Ts pk  Ts@100  Ts@200  Ts@300
+------------------------------------------------------------------------------------------------------
+baseline (rho_ref alpha, lattice C_f)    206.7   306.0   506.1   78.66  734.91   344.0   508.8   583.1
+P1 alpha: instantaneous rhos             196.6   275.5   437.1   78.76  734.94   395.5   563.3   599.6
+P2 C_f: physical rho_g                   189.8   268.1   441.3   78.97  783.31   390.6   555.4   598.1
+P1+P2                                    186.1   245.8   351.1   79.64  773.16   390.6   558.5   615.2
+D: seepage momentum book                 200.9   301.4   538.5   78.20  734.66   395.5   560.8   590.3
+experiment (Park Fig.3)                      -   265.5       -   78.90
+OpenFOAM v2606 ax                            -   246.3       -   77.89
+
+deltas vs baseline (te50 s / X_end pp / Ts@100 K):
+  P1 alpha: instantaneous rhos          -30.57 s   +0.10 pp  +51.49 K
+  P2 C_f: physical rho_g                -37.95 s   +0.31 pp  +46.65 K
+  P1+P2                                 -60.26 s   +0.99 pp  +46.65 K
+  D: seepage momentum book               -4.61 s   -0.45 pp  +51.49 K

@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-12-05T13:18:32+08:00",
+  "gate": "lbm3d_slbm_step_sync_bitwise_ab",
+  "commit": "a8d39bd6b",
+  "streaming": "slbm",
+  "grid": {
+    "n": 12
+  },
+  "steps": 6,
+  "arms": [
+    {
+      "sync_interval": 1,
+      "sha256": "71e042fb7e60383d491ee7412855e031e1a4744df51d162363ca0f0393b7bdc0",
+      "peak_u": 0.013558638282120228,
+      "rho_dev": 0.0,
+      "finite": true,
+      "fields": 4
+    },
+    {
+      "sync_interval": 0,
+      "sha256": "71e042fb7e60383d491ee7412855e031e1a4744df51d162363ca0f0393b7bdc0",
+      "peak_u": 0.013558638282120228,
+      "rho_dev": 0.0,
+      "finite": true,
+      "fields": 4
+    }
+  ],
+  "bitwise_identical": true,
+  "verdict": "PASS"
+}

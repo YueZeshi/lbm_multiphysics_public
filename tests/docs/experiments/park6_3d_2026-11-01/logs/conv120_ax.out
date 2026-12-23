@@ -1,0 +1,170 @@
+[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13
+Loading configs\_conv\T783_ax.yaml file
+Preflight: PASS: grid=26x300x1 (7800 cells, 256B/cell), fields=0.00GB, JIT=0.60GB, Available=5.60/15.31GB
+  - projected 0.60GB (fields 0.00GB + JIT 0.60GB) fits available memory 5.60GB
+  - thermal headroom OK (gpu 37¡ãC 0% mem 0MB/8188MB; cpu load 9% temp n/a)
+  - note: CPU temperature not exposed by this platform
+Loading basic...
+dragSeedCompensation : True
+units : si
+name : park3_T783_ax150_judge
+author : LBM vs porousGasificationFoam macro-TGA benchmark ¡ª Park model-3 scheme
+date : 2026-10
+dimension : 2
+axisym : True
+arch : cpu
+type : configuration
+collision : bgk
+pyroMassSourceEnthalpy : True
+streaming : ab
+fluidCapacityVolumetric : True
+pyroMassSource : True
+pyroVolumeProjection : False
+pressureEvolution : True
+Axisymmetric LBM solver selected
+[Taichi] Starting on arch=x64
+Loading spaceControl...
+Loading timeControl.dt...
+Loading module...
+Creating solver...
+Axisymmetric grid: nr=27, nz=300
+LBM created
+Streaming model: AB
+Collision model: BGK
+Flow format: strict axisymmetric (transformed Guo 2009)
+Loading flowProperties...
+Inert EOS declaration: flowProperties.eos: 'compressible' is not a switch on this path -- LBM2DAxialSolver runs the strict/plain population format, whose kernels never read eos (only the ax SLBM path does; setting it is measured to be bit-identical). The flow carries the weakly-compressible lattice pressure p = cs^2 * rho_lattice, and the physical gas density comes from flowProperties.gasState where declared. Arm 'streaming: slbm' to make eos live, or treat this key as documentation.
+EOS: compressible
+Physical gas state declared: P0 = 100000 Pa, R = 296.802 J/(kg K), T_ref = 305 K => rho_phys = rho_lattice * P0/(R*T); the density anchor T* = P0/R = 336.9 K is where rho = 1 IS the gas density
+Loading MRT config...
+Loading porous media model...
+Loading thermalProperties...
+Fluid capacity density: physical (cp_f*_rho_phys -- gases' real mass, adds the ideal-gas factor)
+Loading radiationProperties...
+  outlet_convective mass-conserving closure: False (basic.outletConvectiveMassConserving unset = default)
+  strict pyrolysis mass source: True
+  pyrolysis mass-source enthalpy companion: True
+  gas density: physical ideal-gas state is active for the pyrolysis mass-source conversion
+  pyro volume-source projection: OFF (explicit false)
+  pressure evolution: ON (explicit low-Mach p / rho_g ledger; no Poisson projection, source carries the local velocity)
+  drag seed compensation: True
+  exact-exponential Darcy integrator: False (basic.darcyExactIntegrator unset = the algebraic implicit drag solve, the archived map; opt-in `true` composes with dragSeedCompensation at radial rate beta*f)
+  gas capacity volume book: pore volume eps = 1 - solid (OF weights the gas capacity by phi (volPyrolysis.C:1305))
+Loading chemicalProperties...
+Chemistry module loading...
+  Reaction-heat cap: off (energy-conserving)
+Specie N2 loading...
+Specie wood loading...
+Specie intermediate loading...
+Specie tar loading...
+Specie syngas loading...
+Specie char loading...
+Specie moisture loading...
+Specie H2O loading...
+  solid mixture species capacity [J/kgK]: {'wood': 1800.0, 'intermediate': 1054.0, 'char': 1054.0}
+  solid mixture species conductivity [W/mK]: {'wood': 0.2046, 'intermediate': 0.0936, 'char': 0.0936}
+Loading boundary condition...
+chemical fixedValue on face 2: reactive species ['tar', 'syngas', 'H2O'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products ¡ª the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.
+Loading geometry...
+Unit sphere found.
+Stl D:\yzs\lbm_multiphysics\src\LBM\GEO\stl_repo\sphere.stl loading...
+Stl D:\yzs\lbm_multiphysics\src\LBM\GEO\stl_repo\sphere.stl loaded.
+  analytic volume fraction on wood_particle: target volume=8.580246646e-06 m^3, integrated=8.580246646e-06 m^3, rel residue=+0.00e+00, cut cells=50, occupancy range=[0.0000, 1.0000]
+Loading time and output control...
+  outputControl.vtk.clear: removing D:\yzs\lbm_multiphysics\runs\park6_conv\T783_ax\vtk
+Checkpoint every 1000000000.00 LU -> runs/park6_conv/T783_ax/ckpt/
+Checking LBM validity...
+Steady-state: disabled
+Loading initialCondition...
+  flow IC: v=(0.0,0.0,0.0) on fluid cells (solid skipped: True, porous skipped: False)
+  porosity evolution ON: rho_matrix = 630.0/(1-0.4) = 1050.0 kg/m^3
+  drag lane (effective after arming): porousModel=darcy-high poro_model=3 seedCompensation=True exactExponential=True darcy=10000000.0
+Sampling directory cleared (14 CSV): runs/park6_conv/T783_ax
+Sampling 'wood_S': type=global_integral, interval=1.0s
+Sampling 'intermediate_S': type=global_integral, interval=1.0s
+Sampling 'char_S': type=global_integral, interval=1.0s
+Sampling 'tar_S': type=global_integral, interval=1.0s
+Sampling 'syngas_S': type=global_integral, interval=1.0s
+Sampling 'tar_outlet': type=outlet_flux, interval=5.0s, face=z+
+Sampling 'syngas_outlet': type=outlet_flux, interval=5.0s, face=z+
+Sampling 'TS_center': type=point, interval=1.0s
+Sampling 'TF_center': type=point, interval=1.0s
+Sampling 'wood_center': type=point, interval=1.0s
+Sampling 'inter_center': type=point, interval=1.0s
+Sampling 'char_center': type=point, interval=1.0s
+Sampling 'TS_surface': type=point, interval=1.0s
+Sampling 'TF_surface': type=point, interval=1.0s
+Simulation initializing...
+Simulation initialized.
+
+------------------------------------------
+Axisymmetric LBM solver
+Grid: nr=27, nz=300, dx=0.001000
+  r=[0, 0.0265], z=[0, 0.3000]
+Streaming: AB
+Collision: BGK
+BC: left(r=0)=axis, right(r=R)=wall, bottom(z=0)=inlet, top(z=L)=outlet
+¦Í_LU = 0.166667, ¦Ó = 1.0000
+
+Boundary conditions:
+  left (r=0):   axis
+  right (r=R):  wall
+  bottom (z=0): inlet
+  top (z=L):    outlet
+
+------------------------------------------
+
+
+Simulation running...
+(The first step will take long time because of the compilation time)
+Execution time:0.00s, Total:4.13s
+    t(LU)=0 : Max velocity magnitude (LU) : 0.0000000, Max temperature: 305.0000010 K
+first window (40000 steps):268.06s, Total:272.19s (excluded from MLUPS); startup = loader 4.13s + first step 5.39s
+    t(LU)=40000 : Max velocity magnitude (LU) : 0.0487386, Max temperature: 783.3803564 K
+__LBM_PROGRESS__ {"step": 40000, "t": 100.0, "total": 48000, "mlups": 451.68, "eta_s": 51.5, "vmax": 0.04873855784535408, "tmax": 783.3803564310074}
+__LBM_PROGRESS__ {"step": 40183, "t": 100.4575, "total": 48000, "mlups": 446.14, "eta_s": 50.3, "vmax": 0.04873901978135109, "tmax": 783.3804175257683}
+__LBM_PROGRESS__ {"step": 40369, "t": 100.9225, "total": 48000, "mlups": 422.43, "eta_s": 49.1, "vmax": 0.04873914271593094, "tmax": 783.3803564310074}
+__LBM_PROGRESS__ {"step": 40546, "t": 101.36500000000001, "total": 48000, "mlups": 452.7, "eta_s": 47.9, "vmax": 0.048739783465862274, "tmax": 783.3806619048119}
+__LBM_PROGRESS__ {"step": 40729, "t": 101.8225, "total": 48000, "mlups": 376.32, "eta_s": 46.7, "vmax": 0.048739977180957794, "tmax": 783.3809673786163}
+__LBM_PROGRESS__ {"step": 40917, "t": 102.2925, "total": 48000, "mlups": 446.16, "eta_s": 45.5, "vmax": 0.04874065890908241, "tmax": 783.3812117576599}
+__LBM_PROGRESS__ {"step": 41105, "t": 102.7625, "total": 48000, "mlups": 451.62, "eta_s": 44.3, "vmax": 0.04874100163578987, "tmax": 783.3813950419426}
+__LBM_PROGRESS__ {"step": 41291, "t": 103.2275, "total": 48000, "mlups": 381.41, "eta_s": 43.1, "vmax": 0.048741407692432404, "tmax": 783.381761610508}
+__LBM_PROGRESS__ {"step": 41464, "t": 103.66, "total": 48000, "mlups": 356.05, "eta_s": 42.0, "vmax": 0.04874207451939583, "tmax": 783.3819448947906}
+__LBM_PROGRESS__ {"step": 41650, "t": 104.125, "total": 48000, "mlups": 368.82, "eta_s": 40.8, "vmax": 0.048742495477199554, "tmax": 783.3820059895515}
+__LBM_PROGRESS__ {"step": 41723, "t": 104.3075, "total": 48000, "mlups": 70.35, "eta_s": 40.6, "vmax": 0.04874205216765404, "tmax": 783.3821892738342}
+__LBM_PROGRESS__ {"step": 41900, "t": 104.75, "total": 48000, "mlups": 428.45, "eta_s": 39.5, "vmax": 0.04874269291758537, "tmax": 783.3824336528778}
+__LBM_PROGRESS__ {"step": 42080, "t": 105.2, "total": 48000, "mlups": 432.07, "eta_s": 38.3, "vmax": 0.0487431064248085, "tmax": 783.3826780319214}
+__LBM_PROGRESS__ {"step": 42267, "t": 105.6675, "total": 48000, "mlups": 452.72, "eta_s": 37.0, "vmax": 0.04874338582158089, "tmax": 783.3828613162041}
+__LBM_PROGRESS__ {"step": 42456, "t": 106.14, "total": 48000, "mlups": 456.58, "eta_s": 35.8, "vmax": 0.04874390736222267, "tmax": 783.3831056952477}
+__LBM_PROGRESS__ {"step": 42643, "t": 106.6075, "total": 48000, "mlups": 453.46, "eta_s": 34.5, "vmax": 0.0487443283200264, "tmax": 783.3832889795303}
+__LBM_PROGRESS__ {"step": 42823, "t": 107.0575, "total": 48000, "mlups": 432.4, "eta_s": 33.4, "vmax": 0.048744577914476395, "tmax": 783.383472263813}
+__LBM_PROGRESS__ {"step": 43001, "t": 107.5025, "total": 48000, "mlups": 426.92, "eta_s": 32.2, "vmax": 0.048744991421699524, "tmax": 783.3835333585739}
+__LBM_PROGRESS__ {"step": 43189, "t": 107.9725, "total": 48000, "mlups": 453.1, "eta_s": 31.0, "vmax": 0.048745304346084595, "tmax": 783.3837166428566}
+__LBM_PROGRESS__ {"step": 43381, "t": 108.4525, "total": 48000, "mlups": 465.52, "eta_s": 29.7, "vmax": 0.04874560236930847, "tmax": 783.3837777376175}
+__LBM_PROGRESS__ {"step": 43566, "t": 108.915, "total": 48000, "mlups": 444.01, "eta_s": 28.5, "vmax": 0.04874653369188309, "tmax": 783.384083211422}
+__LBM_PROGRESS__ {"step": 43744, "t": 109.36, "total": 48000, "mlups": 430.63, "eta_s": 27.3, "vmax": 0.04874664545059204, "tmax": 783.3843275904655}
+__LBM_PROGRESS__ {"step": 43921, "t": 109.80250000000001, "total": 48000, "mlups": 426.74, "eta_s": 26.2, "vmax": 0.04874705150723457, "tmax": 783.3844497799873}
+__LBM_PROGRESS__ {"step": 44110, "t": 110.275, "total": 48000, "mlups": 454.28, "eta_s": 25.0, "vmax": 0.04874790459871292, "tmax": 783.3846941590309}
+__LBM_PROGRESS__ {"step": 44298, "t": 110.745, "total": 48000, "mlups": 452.47, "eta_s": 23.7, "vmax": 0.04874816909432411, "tmax": 783.3848774433136}
+__LBM_PROGRESS__ {"step": 44484, "t": 111.21000000000001, "total": 48000, "mlups": 447.46, "eta_s": 22.5, "vmax": 0.04874856770038605, "tmax": 783.3854272961617}
+__LBM_PROGRESS__ {"step": 44656, "t": 111.64, "total": 48000, "mlups": 415.86, "eta_s": 21.4, "vmax": 0.04874923452734947, "tmax": 783.3855494856834}
+__LBM_PROGRESS__ {"step": 44839, "t": 112.0975, "total": 48000, "mlups": 442.29, "eta_s": 20.2, "vmax": 0.0487494096159935, "tmax": 783.3856105804443}
+__LBM_PROGRESS__ {"step": 45020, "t": 112.55, "total": 48000, "mlups": 433.65, "eta_s": 19.1, "vmax": 0.04875008389353752, "tmax": 783.3860382437706}
+__LBM_PROGRESS__ {"step": 45207, "t": 113.0175, "total": 48000, "mlups": 452.83, "eta_s": 17.9, "vmax": 0.04875010624527931, "tmax": 783.3862215280533}
+__LBM_PROGRESS__ {"step": 45392, "t": 113.48, "total": 48000, "mlups": 444.84, "eta_s": 16.7, "vmax": 0.04875101521611214, "tmax": 783.3861604332924}
+__LBM_PROGRESS__ {"step": 45572, "t": 113.93, "total": 48000, "mlups": 434.08, "eta_s": 15.5, "vmax": 0.04875165969133377, "tmax": 783.386404812336}
+__LBM_PROGRESS__ {"step": 45749, "t": 114.3725, "total": 48000, "mlups": 430.31, "eta_s": 14.4, "vmax": 0.04875167831778526, "tmax": 783.3867713809013}
+__LBM_PROGRESS__ {"step": 45914, "t": 114.785, "total": 48000, "mlups": 394.89, "eta_s": 13.3, "vmax": 0.04875240847468376, "tmax": 783.3868324756622}
+__LBM_PROGRESS__ {"step": 46100, "t": 115.25, "total": 48000, "mlups": 449.12, "eta_s": 12.1, "vmax": 0.04875298961997032, "tmax": 783.3871990442276}
+__LBM_PROGRESS__ {"step": 46285, "t": 115.7125, "total": 48000, "mlups": 445.52, "eta_s": 10.9, "vmax": 0.04875314608216286, "tmax": 783.3871990442276}
+__LBM_PROGRESS__ {"step": 46463, "t": 116.1575, "total": 48000, "mlups": 429.37, "eta_s": 9.8, "vmax": 0.04875374585390091, "tmax": 783.3872601389885}
+__LBM_PROGRESS__ {"step": 46650, "t": 116.625, "total": 48000, "mlups": 449.86, "eta_s": 8.6, "vmax": 0.04875445365905762, "tmax": 783.3873823285103}
+__LBM_PROGRESS__ {"step": 46772, "t": 116.93, "total": 48000, "mlups": 118.92, "eta_s": 7.9, "vmax": 0.04875499755144119, "tmax": 783.3875045180321}
+__LBM_PROGRESS__ {"step": 46952, "t": 117.38, "total": 48000, "mlups": 432.39, "eta_s": 6.7, "vmax": 0.04875529929995537, "tmax": 783.3876878023148}
+__LBM_PROGRESS__ {"step": 47136, "t": 117.84, "total": 48000, "mlups": 446.19, "eta_s": 5.5, "vmax": 0.04875558987259865, "tmax": 783.3879932761192}
+__LBM_PROGRESS__ {"step": 47318, "t": 118.295, "total": 48000, "mlups": 437.04, "eta_s": 4.4, "vmax": 0.04875604435801506, "tmax": 783.3882376551628}
+__LBM_PROGRESS__ {"step": 47505, "t": 118.7625, "total": 48000, "mlups": 449.49, "eta_s": 3.2, "vmax": 0.0487564280629158, "tmax": 783.3886653184891}
+__LBM_PROGRESS__ {"step": 47691, "t": 119.2275, "total": 48000, "mlups": 449.67, "eta_s": 2.0, "vmax": 0.04875729978084564, "tmax": 783.3886653184891}
+__LBM_PROGRESS__ {"step": 47870, "t": 119.675, "total": 48000, "mlups": 430.12, "eta_s": 0.8, "vmax": 0.04875802993774414, "tmax": 783.3888486027718}
+__LBM_PROGRESS__ {"step": 48000, "t": 120.0025, "total": 48000, "mlups": 430.12, "vmax": 0.04875794053077698, "tmax": 783.3889707922935}
+LBM finished.

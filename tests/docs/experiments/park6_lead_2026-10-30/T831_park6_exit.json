@@ -1,0 +1,9 @@
+{
+  "leg": "park6",
+  "temp": "831",
+  "config": "configs/park6_lead_2026-10-30/T831_park6.yaml",
+  "source": "current checkout src (no pin); isolated runs root",
+  "started_local": "2026-10-30T12:23:53+0800",
+  "returncode": 0,
+  "wall_seconds": 6060.701
+}

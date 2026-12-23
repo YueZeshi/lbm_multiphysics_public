@@ -1,0 +1,91 @@
+### §22.1-1  source-on vs control (must diverge)
+series                                  frames    max|A-B|   max|A-B|/|A|  identical
+TF_center_point.csv                        121  1.7597e+02     2.2694e-01
+TF_surface_point.csv                       121  2.8508e+01     4.4310e-02
+TS_center_point.csv                        121  1.7636e+02     2.2701e-01
+TS_surface_point.csv                       121  4.1872e+01     6.1393e-02
+Tg_r11mm_point.csv                         121  3.3677e+01     4.7838e-02
+Tg_r12_2mm_point.csv                       121  2.5787e+01     3.8883e-02
+Tg_r2mm_point.csv                          121  1.6892e+02     2.1919e-01
+Tg_r4mm_point.csv                          121  1.5189e+02     1.9976e-01
+Tg_r6_25mm_point.csv                       121  1.2553e+02     1.6841e-01
+Tg_r9mm_point.csv                          121  6.9701e+01     9.6754e-02
+Ts_r11mm_point.csv                         121  3.3203e+01     4.7160e-02
+Ts_r12_2mm_point.csv                       121  2.1275e+01     3.1859e-02
+Ts_r2mm_point.csv                          121  1.6944e+02     2.1943e-01
+Ts_r4mm_point.csv                          121  1.5191e+02     1.9949e-01
+Ts_r6_25mm_point.csv                       121  1.2523e+02     1.6781e-01
+Ts_r9mm_point.csv                          121  6.9656e+01     9.6633e-02
+char_S_global_integral.csv                 121  6.8656e-04     7.0694e-01
+intermediate_S_global_integral.csv         121  1.1053e-03     1.3793e+01
+syngas_S_global_integral.csv               121  7.9507e-06     4.1801e+00
+syngas_outlet_outlet_flux.csv              121  6.7768e-07     5.5473e+00
+tar_S_global_integral.csv                  121  4.6675e-05     1.8155e+08
+tar_outlet_outlet_flux.csv                 121  2.0844e-06     7.6602e+07
+wood_S_global_integral.csv                 121  1.1435e-03     2.2805e+08
+
+A = sampling_ax688_long_strictzh
+B = sampling_ax688_long_strictzh_drho
+row-identical: 0/23
+largest drift: TS_center_point.csv max|Δ|=1.7636e+02 at t=495 s
+
+### §22.1-4  #27 falsifier: cap 0.5 vs 0.05 (must be IDENTICAL)
+series                                  frames    max|A-B|   max|A-B|/|A|  identical
+TF_center_point.csv                          -           -              -  IDENTICAL
+TF_surface_point.csv                         -           -              -  IDENTICAL
+TS_center_point.csv                          -           -              -  IDENTICAL
+TS_surface_point.csv                         -           -              -  IDENTICAL
+Tg_r11mm_point.csv                           -           -              -  IDENTICAL
+Tg_r12_2mm_point.csv                         -           -              -  IDENTICAL
+Tg_r2mm_point.csv                            -           -              -  IDENTICAL
+Tg_r4mm_point.csv                            -           -              -  IDENTICAL
+Tg_r6_25mm_point.csv                         -           -              -  IDENTICAL
+Tg_r9mm_point.csv                            -           -              -  IDENTICAL
+Ts_r11mm_point.csv                           -           -              -  IDENTICAL
+Ts_r12_2mm_point.csv                         -           -              -  IDENTICAL
+Ts_r2mm_point.csv                            -           -              -  IDENTICAL
+Ts_r4mm_point.csv                            -           -              -  IDENTICAL
+Ts_r6_25mm_point.csv                         -           -              -  IDENTICAL
+Ts_r9mm_point.csv                            -           -              -  IDENTICAL
+char_S_global_integral.csv                   -           -              -  IDENTICAL
+intermediate_S_global_integral.csv           -           -              -  IDENTICAL
+syngas_S_global_integral.csv                 -           -              -  IDENTICAL
+syngas_outlet_outlet_flux.csv                -           -              -  IDENTICAL
+tar_S_global_integral.csv                    -           -              -  IDENTICAL
+tar_outlet_outlet_flux.csv                   -           -              -  IDENTICAL
+wood_S_global_integral.csv                   -           -              -  IDENTICAL
+
+A = sampling_ax688_long_strictzh_drho
+B = sampling_ax688_long_strictzh_drho_cap50
+row-identical: 23/23  -> TF_center_point.csv, TF_surface_point.csv, TS_center_point.csv, TS_surface_point.csv, Tg_r11mm_point.csv, Tg_r12_2mm_point.csv, Tg_r2mm_point.csv, Tg_r4mm_point.csv, Tg_r6_25mm_point.csv, Tg_r9mm_point.csv, Ts_r11mm_point.csv, Ts_r12_2mm_point.csv, Ts_r2mm_point.csv, Ts_r4mm_point.csv, Ts_r6_25mm_point.csv, Ts_r9mm_point.csv, char_S_global_integral.csv, intermediate_S_global_integral.csv, syngas_S_global_integral.csv, syngas_outlet_outlet_flux.csv, tar_S_global_integral.csv, tar_outlet_outlet_flux.csv, wood_S_global_integral.csv
+
+### §22.1-5  #20 pairing: transparent vs isotropic open scalar face
+series                                  frames    max|A-B|   max|A-B|/|A|  identical
+TF_center_point.csv                          -           -              -  IDENTICAL
+TF_surface_point.csv                         -           -              -  IDENTICAL
+TS_center_point.csv                          -           -              -  IDENTICAL
+TS_surface_point.csv                         -           -              -  IDENTICAL
+Tg_r11mm_point.csv                           -           -              -  IDENTICAL
+Tg_r12_2mm_point.csv                         -           -              -  IDENTICAL
+Tg_r2mm_point.csv                            -           -              -  IDENTICAL
+Tg_r4mm_point.csv                            -           -              -  IDENTICAL
+Tg_r6_25mm_point.csv                         -           -              -  IDENTICAL
+Tg_r9mm_point.csv                            -           -              -  IDENTICAL
+Ts_r11mm_point.csv                           -           -              -  IDENTICAL
+Ts_r12_2mm_point.csv                         -           -              -  IDENTICAL
+Ts_r2mm_point.csv                            -           -              -  IDENTICAL
+Ts_r4mm_point.csv                            -           -              -  IDENTICAL
+Ts_r6_25mm_point.csv                         -           -              -  IDENTICAL
+Ts_r9mm_point.csv                            -           -              -  IDENTICAL
+char_S_global_integral.csv                   -           -              -  IDENTICAL
+intermediate_S_global_integral.csv           -           -              -  IDENTICAL
+syngas_S_global_integral.csv               121  2.4446e-07     8.9091e-02
+syngas_outlet_outlet_flux.csv              121  9.0912e-07     3.1583e+00
+tar_S_global_integral.csv                  121  1.1519e-06     1.1647e-01
+tar_outlet_outlet_flux.csv                 121  7.7982e-06     3.2026e+00
+wood_S_global_integral.csv                   -           -              -  IDENTICAL
+
+A = sampling_ax688_long_strictzh_drho
+B = sampling_ax688_long_strictzh_drho_out
+row-identical: 19/23  -> TF_center_point.csv, TF_surface_point.csv, TS_center_point.csv, TS_surface_point.csv, Tg_r11mm_point.csv, Tg_r12_2mm_point.csv, Tg_r2mm_point.csv, Tg_r4mm_point.csv, Tg_r6_25mm_point.csv, Tg_r9mm_point.csv, Ts_r11mm_point.csv, Ts_r12_2mm_point.csv, Ts_r2mm_point.csv, Ts_r4mm_point.csv, Ts_r6_25mm_point.csv, Ts_r9mm_point.csv, char_S_global_integral.csv, intermediate_S_global_integral.csv, wood_S_global_integral.csv
+largest drift: tar_outlet_outlet_flux.csv max|Δ|=7.7982e-06 at t=255 s

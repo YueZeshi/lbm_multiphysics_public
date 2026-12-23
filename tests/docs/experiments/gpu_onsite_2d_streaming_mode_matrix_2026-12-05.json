@@ -1,0 +1,81 @@
+{
+  "timestamp_utc": "2026-12-05T10:00:00Z",
+  "kind": "streaming_mode_matrix",
+  "format": "2d",
+  "arch": "cuda",
+  "grid": {
+    "nx": 256,
+    "ny": 64,
+    "cells": 16384
+  },
+  "steps": 400,
+  "warmup": 100,
+  "repeats": 3,
+  "seed_gradient": true,
+  "note": "Same probe, same machine, one arm at a time. 1024x512 numbers are the already-recorded sweeps (gpu_onsite_2d_1024x512_*). The 256x64 row is host-overhead bound: kernel profiler sums 0.155 ms/step while wall is ~1.0 ms/step.",
+  "small_grid": [
+    {
+      "mode": "ab",
+      "mlups_median": 16.38,
+      "ms_per_step_median": 0.9756,
+      "thermal": "PASS",
+      "arch": "Arch.cuda"
+    },
+    {
+      "mode": "aa",
+      "mlups_median": 13.12,
+      "ms_per_step_median": 1.3047,
+      "thermal": "PASS",
+      "arch": "Arch.cuda"
+    },
+    {
+      "mode": "et",
+      "mlups_median": 13.82,
+      "ms_per_step_median": 1.2768,
+      "thermal": "PASS",
+      "arch": "Arch.cuda"
+    },
+    {
+      "mode": "slbm",
+      "mlups_median": 11.31,
+      "ms_per_step_median": 1.4481,
+      "thermal": "PASS",
+      "arch": "Arch.cuda"
+    }
+  ],
+  "small_grid_vs_ab": {
+    "ab": 1.0,
+    "aa": 0.801,
+    "et": 0.8437,
+    "slbm": 0.6905
+  },
+  "large_grid_1024x512": {
+    "ab": {
+      "mlups": 337.44,
+      "evidence": "gpu_onsite_2d_1024x512_ab_block_dim_sweep_2026-12-05.json"
+    },
+    "aa": {
+      "mlups": 377.18,
+      "evidence": "gpu_onsite_2d_1024x512_aa_block_dim_sweep_2026-12-05.json"
+    },
+    "et": {
+      "mlups": 307.72,
+      "evidence": "gpu_onsite_2d_1024x512_et_block_dim_sweep_2026-12-05.json"
+    },
+    "slbm": {
+      "mlups": 440.88,
+      "evidence": "gpu_onsite_2d_1024x512_slbm_block_dim_sweep_2026-12-05.json"
+    }
+  },
+  "host_overhead": {
+    "kernel_launch_us": [
+      83.9,
+      91.0
+    ],
+    "host_0d_read_us": 149.8,
+    "host_0d_write_sync_us": 676.2,
+    "source": "_tmp/launch_overhead.py (trivial noop kernel, 16384-cell field, cuda)",
+    "implication": "one 0-D field write + sync costs ~7 kernel launches; a step with 4 kernels and 2 host 0-D ops lands near 1 ms regardless of cell count"
+  },
+  "verdict": "GPU_ONSITE_EVIDENCE"
+}

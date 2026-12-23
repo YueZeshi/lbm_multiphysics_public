@@ -1,0 +1,291 @@
+basic:
+  units: si
+  name      : thick_particle_3d_axmatch_dt5e4
+  author    : LBM cross-format comparison - 3D leg matched to thick_particle_ax_dt5e4
+  date      : 2026-10-01
+  dimension : 3
+  arch      : gpu
+  type      : configuration
+  collision : bgk
+  streaming : ab
+  # 刻意**不**带 basic.dragSeedCompensation / basic.wallMassProjection：它们是
+  # ax-only 键（LBM_ax/_io.py 独占消费），在 3D 上 loader 只发一条
+  # "axisymmetric-only ... ignored" 告警后丢弃（_config_loader.py:1424）。
+  # 带上它们只会让每次加载都发一条误导性告警，而行为一字不变。
+
+# ============================================================================
+# ax 对齐腿（2026-10-01）。基准 = configs/thick_particle_ax_dt5e4.yaml。
+#
+# 匹配契约（逐条都有读数，不是"大概一样"）：
+#   DX = DT = 5e-4        —— 与 ax 逐位相同 ⇒ 流体 d_lu = 0.2、固体 d_lu = 6.8e-4
+#                             两格式相同，球半径同为 6 格（每半径格数一致）
+#   球 R = 3 mm / volumeFraction / ρ_s 400 / ε 0.4 / darcy 2.5e6
+#   exchangeSurface 100 / exchangeCoef 1000 —— 与 ax 逐项相同
+#   壁距：横向 16−3 = 13 mm、轴向 8−3 = 5 mm —— 与 ax 的 13 mm / 5 mm 相同
+#   六面热浴 873 K（ax 为 3 面受热 + r=0 对称轴，几何等价的表述）
+#   Trange [300, 2000]  —— **本文件相对 r13 的唯一实质修改**：r13 用 [300, 1300]，
+#                             ax 用 [300, 2000]。带不同 ⇒ 两格式的归一化映射与
+#                             宏量恢复不同轴，不是可比的量（3D 的 Trange 同时还是
+#                             一道硬轨，见报告 ax_3d_pyrolysis_parity_2026-10-01）。
+#
+# 域为何仍是 64×64×32 而非 ax 的 33×32×32：球外流体垫在 x/y 两向都要 13 mm，
+# 单是几何要求，不是分辨率选择；球本身的每半径格数与 ax 相同。
+#
+# ⚠ 未对齐项（不可假装已对齐，登记为既有 task #22）：
+#   ax 腿钉 `pyroMassSource: false`（气体质量源不进连续性方程），3D 侧**无此开关**
+#   —— `basic.pyroMassSource` 对 3D 是只记 warning 的空操作，3D 的 `rho[i] += drho`
+#   在碰撞核无条件消费。本腿 t≤20 s 内 wood 转化率 <1%，drho 量级可忽略，
+#   故不构成对本次对比的干扰；但一旦比较转化率/产气，必须先解决这个不对称。
+# ============================================================================
+
+module:
+  flow         : true
+  porous_media : true
+  temperature  : true
+  chemistry    : true
+  radiation    : false
+
+spaceControl:
+  geometry : [0.032, 0.032, 0.016]   # 32x32x16 mm box -> 64x64x32 cells
+  DX       : 5e-4
+
+timeControl:
+  startTime : 0
+  endTime   : 20.0            # 40000 steps x DT=5e-4 s (DT-matched to the ax run)
+  DT        : 5e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 2000]       # ax 对齐（r13 原为 [300, 1300]）
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 2000]       # ax 对齐（r13 原为 [300, 1300]）
+  thermalDiff:
+    type: constant
+    value: 3.4e-7           # k/(rho_s*cp) = 0.20487/(400*1500)
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+  reactions:
+    - name: R1_wood_to_tar
+      equation: wood => tar
+      rate-constant: {A: 1.08e10, b: 0.0, Ea: 148000.0}
+      deltaH: 80000
+      unit: mass-based
+      kinetics: mass-based
+    - name: R2_wood_to_syngas
+      equation: wood => syngas
+      rate-constant: {A: 4.38e9, b: 0.0, Ea: 152700.0}
+      deltaH: 80000
+      unit: mass-based
+      kinetics: mass-based
+    - name: R3_wood_to_intermediate
+      equation: wood => intermediate
+      rate-constant: {A: 3.75e6, b: 0.0, Ea: 111700.0}
+      deltaH: 80000
+      unit: mass-based
+      kinetics: mass-based
+    - name: R4_intermediate_to_char
+      equation: intermediate => char
+      rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+      deltaH: -300000
+      unit: mass-based
+      kinetics: mass-based
+    - name: R5_tar_to_char
+      equation: tar => char
+      rate-constant: {A: 1.0e5, b: 0.0, Ea: 108000.0}
+      deltaH: -42000
+      unit: mass-based
+      kinetics: mass-based
+    - name: R6_tar_to_syngas
+      equation: tar => syngas
+      rate-constant: {A: 4.28e6, b: 0.0, Ea: 108000.0}
+      deltaH: -42000
+      unit: mass-based
+      kinetics: mass-based
+
+geometry:
+  wood_particle:
+    type: sphere            # full 3D sphere = the Park 2010 geometry
+    center: [0.016, 0.016, 0.008]
+    radius: 0.003           # R = 3 mm (6 cells)
+    volumeFraction: true    # exact sphere volume, matching the ax cut-cell geometry
+
+initialCondition:
+  solid:
+    particle:
+      zone: wood_particle
+      type: poro
+      rho: 400
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 100
+      exchangeCoef: 1000
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+  chemical:
+    wood:
+      zone: wood_particle
+      value: 400
+    N2:
+      zone: ALL
+      value: 1.0
+
+# All six outer walls are held at the same 873 K bath as the ax case.
+# The domain is enlarged laterally so the sphere-to-wall distances match ax:
+# 13 mm radial/lateral and 5 mm axial.
+boundaryCondition:
+  left:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  right:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  up:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  forward:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  back:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 2
+    path: runs/vtk_3d_r13
+    LOD: 1
+    clear: true
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 100000
+    path: runs/snapshot_3d_r13.yaml
+
+sampling:
+  output_dir: runs/sampling_3d_r13
+  interval: 0.5
+  clear: true
+  items:
+    - type: global_integral
+      field: wood.S
+    - type: global_integral
+      field: intermediate.S
+    - type: global_integral
+      field: char.S
+    - type: global_integral
+      field: tar.S
+    - type: global_integral
+      field: syngas.S
+    - type: point
+      field: TS.S
+      name: TS_center
+      location: [0.016, 0.016, 0.008]
+    - type: point
+      field: TF.S
+      name: TF_center
+      location: [0.016, 0.016, 0.008]

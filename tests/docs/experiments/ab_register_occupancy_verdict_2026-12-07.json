@@ -1,0 +1,70 @@
+{
+  "kernels": [
+    {
+      "name": "ab_macro_flow_kernel_c148_0_kernel_0_range_for",
+      "regs": 48,
+      "shared_bytes": 0,
+      "grid": 1024,
+      "block": 128,
+      "blocks_per_sm": 10
+    },
+    {
+      "name": "ab_step_fluid_bgk_c138_0_kernel_0_range_for",
+      "regs": 44,
+      "shared_bytes": 0,
+      "grid": 1024,
+      "block": 128,
+      "blocks_per_sm": 10
+    },
+    {
+      "name": "snode_writer_10_kernel_0_serial",
+      "regs": 8,
+      "shared_bytes": 0,
+      "grid": 1,
+      "block": 1,
+      "blocks_per_sm": 24
+    }
+  ],
+  "core_kernels": [
+    {
+      "name": "ab_macro_flow_kernel_c148_0_kernel_0_range_for",
+      "regs": 48,
+      "shared_bytes": 0,
+      "grid": 1024,
+      "block": 128,
+      "blocks_per_sm": 10
+    },
+    {
+      "name": "ab_step_fluid_bgk_c138_0_kernel_0_range_for",
+      "regs": 44,
+      "shared_bytes": 0,
+      "grid": 1024,
+      "block": 128,
+      "blocks_per_sm": 10
+    }
+  ],
+  "max_regs_core": 48,
+  "all_zero_shared_core": true,
+  "block_threads": 128,
+  "occupancy_ceiling_from_regs": 10.7,
+  "verdict": "REGS_NOT_LIMITER",
+  "tree": "58f2d6506",
+  "source_profile": "tests/docs/experiments/gpu_onsite_2d_ab_register_occupancy_2026-12-07.json",
+  "arch": "Arch.cuda",
+  "taichi_version": [
+    1,
+    7,
+    4
+  ],
+  "grid": {
+    "nx": 512,
+    "ny": 256,
+    "nz": 1,
+    "cells": 131072
+  },
+  "streaming": "ab",
+  "steps_profiled": 20,
+  "thermal": "PASS",
+  "note": "kernel_profiler wraps launches with CUDA events; register/shared columns are compiler output, unaffected. Timing columns are RELATIVE only (R34/R59), never a wall-clock speed number.",
+  "conclusion": "2D AB hot kernels use 48 regs (max) with zero shared memory; register pressure is far below the sm_89 ceiling, so register reuse is NOT the limiter. The bandwidth census (37% of measured copy ceiling, ~1.7 FLOP/B) remains binding."
+}

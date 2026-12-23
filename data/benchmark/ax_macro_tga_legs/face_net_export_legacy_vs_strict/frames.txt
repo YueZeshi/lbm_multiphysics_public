@@ -1,0 +1,78 @@
+# ax 600 s 长腿部：轴向两面的物种净出流（探针 scripts/experiments/ax_face_net_export.py，只读 VTK）
+# 口径 = §13.a/§13.b：flux = sum_i c_i*(n.u_z)*2*pi*r_i*dx  [kg/s]，u_z = velocity 第 1 列 x dx/dt，浓度即导出数组原值
+# 约定：inlet->in 为正 = 进口带入；outlet->out 为正 = 出口带出；NET = out - in = 域真正失去的速率
+# closure 行 = (m0 - wood) - Σ(char,intermediate,tar,syngas) = 截至该时刻**实际离开域**的反应族质量 [kg]
+
+==================== 单旋钮对：同一物理配置，只差 flowFormat（§14.f 的 600 s 腿）
+-------------------- t=510 s  legacy (analyticSphere)
+# vtk_ax688_long_analyticSphere  step=510000  t=510.0 s  grid=41x68  dx=0.0005  dt=0.001
+   species    inlet->in  outlet->out   NET export  c_in mean  c_out mean  mirror gap in        out
+       tar   5.3039e-04   4.9851e-04  -3.1880e-05    90.7321     82.8469      0.000e+00  0.000e+00
+    syngas   7.0064e-05   6.5887e-05  -4.1778e-06    11.9955     10.9552      0.000e+00  0.000e+00
+     TOTAL                            -3.6058e-05
+#-----------------------------------------------------------------------------
+# closuresampling_ax688_long_analyticSphere   | m0=5.2711e-03  produced-minus-exported=-5.0770e-06 kg  (-0.096 % of m0)
+-------------------- t=510 s  strict + Zou-He (long_strictzh)
+# D:/YZS/lbm-wt-axzh/vtk_ax688_long_strictzh  step=510000  t=510.0 s  grid=41x68  dx=0.0005  dt=0.001
+   species    inlet->in  outlet->out   NET export  c_in mean  c_out mean  mirror gap in        out
+       tar   5.5054e-04   5.6916e-04   1.8628e-05   100.3332     89.6488      0.000e+00  0.000e+00
+    syngas   7.5634e-05   7.8221e-05   2.5873e-06    13.7918     12.3246      0.000e+00  0.000e+00
+     TOTAL                             2.1215e-05
+#-----------------------------------------------------------------------------
+# closureD:/YZS/lbm-wt-axzh/sampling_ax688_long_strictzh   | m0=5.2711e-03  produced-minus-exported=-3.3692e-06 kg  (-0.064 % of m0)
+
+==================== 判别腿：清洁入口（tar/syngas 在进口逐格钉 0）⇒ 进口带入 = 0，NET 就是出口带出
+-------------------- t=600 s  legacy + 清洁入口 (long_cleangas)
+# vtk_ax688_long_cleangas  step=600000  t=600.0 s  grid=41x68  dx=0.0005  dt=0.001
+   species    inlet->in  outlet->out   NET export  c_in mean  c_out mean  mirror gap in        out
+       tar  -0.0000e+00   4.5520e-04   4.5520e-04     0.0000     81.3456      1.078e+02  0.000e+00
+    syngas  -0.0000e+00   7.3542e-05   7.3542e-05     0.0000     13.1473      1.744e+01  0.000e+00
+     TOTAL                             5.2875e-04
+#-----------------------------------------------------------------------------
+# closuresampling_ax688_long_cleangas   | m0=5.2711e-03  produced-minus-exported=5.3060e-05 kg  (+1.007 % of m0)
+  ↑ mirror gap(in) = 1.078e+02（盖章生效、非镜像）；outlet->out = 4.5520e-4 kg/s 与
+    采样器 tar_outlet_outlet_flux.csv 末行 4.5520e-4 逐位一致 ⇒ 探针口径 = 采样器口径；
+    而同一时刻的**实际**失去量（closure）= 5.306e-5 kg / 600 s = 8.8e-8 kg/s ⇒ 差 5.2e3 倍。
+
+==================== OF 真值入口（0.02 LU）+ strict：legacy 在 t≈194.8 s 引爆的同载荷腿
+-------------------- t=480 s  strict + ZH + OF 传输口径 (long_offullzh, 在跑)
+# D:/YZS/lbm-wt-axzh/vtk_ax688_long_offullzh  step=480000  t=480.0 s  grid=41x68  dx=0.0005  dt=0.001
+   species    inlet->in  outlet->out   NET export  c_in mean  c_out mean  mirror gap in        out
+       tar   1.1412e-03   1.1537e-03   1.2435e-05   117.0701     94.2826      0.000e+00  0.000e+00
+    syngas   1.6749e-04   1.6935e-04   1.8592e-06    17.1884     13.8431      0.000e+00  0.000e+00
+     TOTAL                             1.4295e-05
+#-----------------------------------------------------------------------------
+# closureD:/YZS/lbm-wt-axzh/sampling_ax688_long_offullzh   | m0=5.2711e-03  produced-minus-exported=-2.5718e-06 kg  (-0.049 % of m0)
+
+==================== strict + ZH 腿终帧（t=600 s，step=600000，腿已跑完）
+# D:/YZS/lbm-wt-axzh/vtk_ax688_long_strictzh  step=600000  t=600.0 s  grid=41x68  dx=0.0005  dt=0.001
+   species    inlet->in  outlet->out   NET export  c_in mean  c_out mean  mirror gap in        out
+       tar   5.5063e-04   5.6912e-04   1.8498e-05   100.3208     89.6434      0.000e+00  0.000e+00
+    syngas   7.8714e-05   8.1377e-05   2.6627e-06    14.3466     12.8205      0.000e+00  0.000e+00
+     TOTAL                             2.1161e-05
+#-----------------------------------------------------------------------------
+# closureD:/YZS/lbm-wt-axzh/sampling_ax688_long_strictzh   | m0=5.2711e-03  produced-minus-exported=-4.1322e-06 kg  (-0.078 % of m0)
+  ↑ 与 510 s 帧同结构（进口带入 = 出口带出的 96.7 %）；NET 2.1e-5 kg/s 若维持 600 s 会带走
+    1.3e-2 kg = 2.4 m0，而闭账显示 600 s 内**实际**净失去 = −4.1e-6 kg（即气相库存反而多了
+    0.078 % m0）⇒ 面通量口径与实得库存再次互斥，见 §18.3 与 inlet_mirror_signature.txt。
+
+-------------------- t=510 s  strict + ZH + OF 真值入口速度 (long_offullzh，在跑)
+# D:/YZS/lbm-wt-axzh/vtk_ax688_long_offullzh  step=510000  t=510.0 s  grid=41x68  dx=0.0005  dt=0.001
+   species    inlet->in  outlet->out   NET export  c_in mean  c_out mean  mirror gap in        out
+       tar   1.1412e-03   1.1536e-03   1.2395e-05   117.0361     94.2653      0.000e+00  0.000e+00
+    syngas   1.6991e-04   1.7179e-04   1.8708e-06    17.4304     14.0394      0.000e+00  0.000e+00
+     TOTAL                             1.4266e-05
+#-----------------------------------------------------------------------------
+# closureD:/YZS/lbm-wt-axzh/sampling_ax688_long_offullzh   | m0=5.2711e-03  produced-minus-exported=-2.7348e-06 kg  (-0.052 % of m0)
+  ↑ 与 480 s 帧同结构；报告 §18.3/§18.4 用的是这条 510 s 读数（与 strict+ZH 的 510 s 同刻）。
+
+-------------------- t=600 s  strict + ZH + OF 真值入口速度 (long_offullzh，已跑满)
+# D:/YZS/lbm-wt-axzh/vtk_ax688_long_offullzh  step=600000  t=600.0 s  grid=41x68  dx=0.0005  dt=0.001
+   species    inlet->in  outlet->out   NET export  c_in mean  c_out mean  mirror gap in        out
+       tar   1.1413e-03   1.1533e-03   1.1968e-05   116.9717     94.2346      0.000e+00  0.000e+00
+    syngas   1.7447e-04   1.7631e-04   1.8441e-06    17.8842     14.4080      0.000e+00  0.000e+00
+     TOTAL                             1.3813e-05
+#-----------------------------------------------------------------------------
+# closureD:/YZS/lbm-wt-axzh/sampling_ax688_long_offullzh   | m0=5.2711e-03  produced-minus-exported=-3.0200e-06 kg  (-0.057 % of m0)
+  ↑ 2× 入口载荷下毛流量恰好翻倍（tar 出口 5.69e-4→1.153e-3），进口/出口 = 98.96 %（strictzh 96.7 %）
+    ——入口载荷越大回流份额越高，因为镜像入口的浓度也随域内一起抬。两面 mirror gap 仍恒 0。

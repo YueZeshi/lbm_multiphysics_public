@@ -1,0 +1,28 @@
+### §28.4 钉位承重复验  09-24 23:50  tree=feat/ax-drho-mass-source（四夹具钉 OFF 之后）
+### pinned = configs/thick_particle_ax_dt5e4.yaml 就地取配置（仅改 name/vtk/sampling 目录），t=20 s / 40000 步 CPU
+
+--- pinned vs 显式 OFF 探针（期望 bit-identical）
+A = sampling_tpa_pinned
+B = sampling_tpa_off
+
+char_S_global_integral.csv                   rows=   41  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=～
+intermediate_S_global_integral.csv           rows=   41  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=～
+syngas_S_global_integral.csv                 rows=   41  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=～
+tar_S_global_integral.csv                    rows=   41  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=～
+TF_center_point.csv                          rows=   41  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=～
+TS_center_point.csv                          rows=   41  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=～
+wood_S_global_integral.csv                   rows=   41  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=～
+exit=0
+
+--- pinned vs 纯默认探针（期望 DRIFTED）
+A = sampling_tpa_pinned
+B = sampling_tpa_on
+
+char_S_global_integral.csv                   rows=   41  DRIFTED        worst rel=1.254e-02 (abs 2.591e-11) col=char_S
+intermediate_S_global_integral.csv           rows=   41  DRIFTED        worst rel=5.877e-03 (abs 6.444e-10) col=intermediate_S
+syngas_S_global_integral.csv                 rows=   41  DRIFTED        worst rel=1.161e-02 (abs 1.369e-09) col=syngas_S (rho-weighted)
+tar_S_global_integral.csv                    rows=   41  DRIFTED        worst rel=5.470e-03 (abs 5.798e-10) col=tar_S (rho-weighted)
+TF_center_point.csv                          rows=   41  DRIFTED        worst rel=1.641e-03 (abs 1.058e+00) col=TF_center (K)
+TS_center_point.csv                          rows=   41  DRIFTED        worst rel=5.728e-04 (abs 3.465e-01) col=TS_center (K)
+wood_S_global_integral.csv                   rows=   41  DRIFTED        worst rel=5.774e-05 (abs 2.612e-09) col=wood_S
+exit=1

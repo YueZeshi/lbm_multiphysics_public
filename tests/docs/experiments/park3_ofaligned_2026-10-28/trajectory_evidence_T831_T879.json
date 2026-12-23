@@ -1,0 +1,16 @@
+[
+  {
+    "T": 831,
+    "file": "T831_aligned_trajectory.csv",
+    "sha256": "5f2d3837f50cd4e34ec12f12a3d1027fd66100e6d4bd672a51b35a400866391f",
+    "samples": 61,
+    "last_time_s": 600.0
+  },
+  {
+    "T": 879,
+    "file": "T879_aligned_trajectory.csv",
+    "sha256": "0053b59591de58780690e3a1c9a1fda2d79495a7c902219f6e8af43b91959983",
+    "samples": 51,
+    "last_time_s": 500.0
+  }
+]

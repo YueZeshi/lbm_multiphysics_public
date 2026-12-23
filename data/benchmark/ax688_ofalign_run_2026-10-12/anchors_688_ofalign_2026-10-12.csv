@@ -1,0 +1,32 @@
+# ax 688 K biomass pyrolysis -- anchors from the 2026-10-12 production run
+# leg: configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300_ofalign.yaml
+# run: 240000 LU steps / 1200 s, DT=5e-3 s, grid 54 x 300, arch=x64 CPU
+# source CSVs: sampling_ax688_ofgeom_h300_ofalign/ (written by that run)
+# anchor extractor: scripts/experiments/ax_thermochem_leg_matrix.py::anchors_from
+#                  plus _tmp/ax688_prod_readout.py for the normalised columns
+# NOTE on criteria: te10 here is "wood fallen to <= 0.10 * m0", which is the
+#   SAME criterion as the OF column below (of3d te_wood_010). The often-quoted
+#   591 s is a different criterion (centre Y_char = 1) and the benchmark report
+#   marks it 作废 for te comparisons; do not mix the two.
+quantity,value,unit,source
+m0_wood_initial,5.405555e-03,kg,sampling wood_S_global_integral[0]
+te90_s,140.80,s,anchors_from
+te50_s,273.21,s,anchors_from
+te10_s,402.25,s,anchors_from
+char_final_kg,1.167180e-03,kg,sampling char_S_global_integral[-1]
+intermediate_final_kg,2.865647e-06,kg,sampling intermediate_S_global_integral[-1]
+tar_final_kg,0.000000e+00,kg,sampling tar_S_global_integral[-1]
+syngas_final_kg,1.304009e-07,kg,sampling syngas_S_global_integral[-1]
+wood_final_kg,9.926589e-18,kg,sampling wood_S_global_integral[-1]
+char_over_m0,0.215922,-,char_final / m0
+char_plus_inter_over_m0,0.216452,-,(char+intermediate) / m0
+TS_center_peak_K,696.14,K,sampling TS_center max
+tmax_K,697.53,K,run log (max over whole field)
+vmax_lu,0.08598,lu,run log (final)
+tar_outlet_cum_kg,3.536272e-03,kg,integral of tar_outlet_flux
+syngas_outlet_cum_kg,6.167105e-04,kg,integral of syngas_outlet_flux
+mass_residual_kg,-8.2397e-05,kg,m0 - (in-domain + exported)
+mass_residual_pct,-1.5243,percent of m0,-,-,-
+intermediate_peak_kg,1.301415e-03,kg,sampling intermediate max
+intermediate_peak_t_s,405,s,sampling intermediate argmax
+intermediate_over_peak_final,0.00220,-,final / peak

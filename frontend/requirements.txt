@@ -1,0 +1,27 @@
+# LBM Console backend dependencies — SUPERSEDED, see pyproject.toml.
+#
+# 2026-09-10: these dependencies are now managed by uv as the `frontend`
+# dependency group in the repository root pyproject.toml, and that group is
+# listed in [tool.uv] default-groups. This file is kept only as a fallback
+# for standalone/CI installs that bypass uv:
+#
+#     uv sync                              # installs solver + frontend + dev (recommended)
+#     uv sync --no-default-groups          # solver only
+#     pip install -r frontend/requirements.txt   # legacy fallback, no lock
+#
+# Keeping the source of truth in one place matters: the numeric upper bounds
+# below MUST match the solver envelope (docs/dev/dependency-envelope.md).
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+python-multipart>=0.0.9   # STL upload — FastAPI raises without it
+ruamel-yaml>=0.18
+numpy>=2.3,<2.6           # STL parsing + slice downsampling（上限随 numba 走）
+pyvista>=0.49,<0.50       # VTK frame reading for the slice endpoint
+matplotlib>=3.10,<4.0     # contour isolines for the overlay endpoint
+
+# Dependency-envelope note (2026-09-10): the earlier `numpy<2.2` ceiling here
+# was a misattribution. The "f32 case NaN after 200 steps under numpy 2.5"
+# incident was actually the speed-unit-convention split (m/s stamped as LU →
+# Ma 2.4, see DEVELOPMENT.md #13). numpy 2.5.3 + taichi 1.7.4 is verified good.
+# The real ceiling <2.6 comes from cadquery → numba 0.67 declaring numpy<2.6.

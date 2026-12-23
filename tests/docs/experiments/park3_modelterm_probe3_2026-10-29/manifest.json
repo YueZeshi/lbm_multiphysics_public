@@ -1,0 +1,45 @@
+{
+  "source_commit": "28a670f3",
+  "overlay_files": {
+    "src/LBM/GEO/sdf.py": "69c15aecc9c8dca46d529a6cf948f65657f2aa09b09a35e986a75d1ab12985b6",
+    "src/LBM/app.py": "dfb9403e895929ec7d4fe81598700fa50b273fe8703af7b6d5e3e759f400555e",
+    "src/LBM/config/_config_validator.py": "1e29dc0d85eef01b362eaee36f7f287a91dfaf63bf6ee586104189a0f21e16d0"
+  },
+  "inertness_check": {
+    "weights_bit_identical": true,
+    "gain_identical": true,
+    "support_gain_identical": true,
+    "support_weights_sum": 1.0000000000000002,
+    "band_cells": 85,
+    "solid_cells": 281,
+    "support_cells": 281,
+    "power_share_beyond_band": 0.4325766918645143,
+    "power_share_core": 0.0010452409956636813,
+    "gain": 0.23662050566314685
+  },
+  "end_time_s": 100.0,
+  "ckpt_interval_s": 10.0,
+  "sample_interval_s": 2.0,
+  "legs": {
+    "deepcell": {
+      "tag": "deepcell",
+      "purpose": "bandSupport: particle, cell-volume split (support change only)",
+      "config": "configs/park3_modelterm_probe3_2026-10-29/T879_deepcell.yaml",
+      "config_sha256": "a0ba17deee60a6221446e77c6bf17b7a0fc15d29d1ba982426f77ba6f4501c7e",
+      "source_commit": "28a670f3",
+      "started_local": "2026-10-29T08:13:22+0800",
+      "returncode": 0,
+      "wall_seconds": 1082.704
+    },
+    "deepsolid": {
+      "tag": "deepsolid",
+      "purpose": "bandSupport: particle + bandVolumeWeighting: solid",
+      "config": "configs/park3_modelterm_probe3_2026-10-29/T879_deepsolid.yaml",
+      "config_sha256": "4d30aa98feca4456370375acfa16ad0f063025388415cef97dc7a236fbe5b201",
+      "source_commit": "28a670f3",
+      "started_local": "2026-10-29T08:31:25+0800",
+      "returncode": 0,
+      "wall_seconds": 991.214
+    }
+  }
+}

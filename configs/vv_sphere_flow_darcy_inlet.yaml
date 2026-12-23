@@ -1,0 +1,86 @@
+basic:
+  units: si
+  name      : vv_sphere_flow_darcy_inlet
+  author    : visualization — creeping flow past an on-axis sphere (latest solver, strict)
+  date      : 2026-09
+  dimension : 2
+  axisym    : true
+  arch      : cpu
+  type      : configuration
+  collision : bgk
+  streaming : ab
+  pyroMassSourceEnthalpy: true  # same: the birth-enthalpy companion of the mass source
+  # Re = U*2a/nu ~ 0.02 (creeping); lambda = a/R_duct = 0.2 (HS wall factor)
+  # 2x finer than the archived V&V fixture, purely for picture quality.
+
+module:
+  flow         : true
+  porous_media : true
+  temperature  : false
+  chemistry    : false
+  radiation    : false
+
+spaceControl:
+  geometry : [4.0e-4, 3.2e-3]   # duct doubled: 160 LU upstream + 160 LU downstream of the sphere   # R_duct = 0.4 mm (40dx), L_z = 1.6 mm (160dx)
+  DX       : 1.0e-5
+
+timeControl:
+  startTime : 0
+  endTime   : 0.40    # 40000 steps: longer duct, keep near-steady               # 30000 steps at DT=1e-5 (~2 duct viscous times past t=0.16)
+  DT        : 1.0e-5
+
+geometry:
+  sphere:
+    type: sphere
+    center: [0, 1.6e-3, 0]      # z mid-domain
+    radius: 8.0e-5              # a = 8dx -> lambda = 0.2
+
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  solid:
+    sphere:
+      type: poro
+      zone: sphere
+      rho: 1000
+      porosity: 0.05            # near-impermeable: Darcy drag kills interior flow
+      porousModel: darcy
+      darcy: 5.0e10             # D_lu=50 explicit-Guo ceiling (archived fixture value)
+      exchangeSurface: 0
+      exchangeCoef: 0
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.0e-6               # nu_lu = 0.1
+  bodyForce:
+    x: 0.0
+
+boundaryCondition:
+  left:
+    flow:
+      type: axis
+  right:
+    flow:
+      type: wall
+  down:
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.005
+  up:
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+
+outputControl:
+  log:
+    interval: 0.05
+  vtk:
+    interval: 1.0e10
+    path: runs/output_vv_sphere_viz
+  snapshot:
+    interval: 1.0e10

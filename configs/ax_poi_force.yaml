@@ -1,0 +1,88 @@
+basic:
+  units: si
+  name: ax_poi_force
+  author: LBM_ax vs porousGasificationFoam (Zuk 2022) micro-TGA benchmark
+  date: 2026-09-21
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  pyroMassSourceEnthalpy: true  # same: the birth-enthalpy companion of the mass source
+module:
+  flow: true
+  porous_media: false
+  temperature: false
+  chemistry: false
+  radiation: false
+spaceControl:
+  geometry:
+  - 0.008
+  - 0.024
+  DX: 0.00025
+timeControl:
+  startTime: 0
+  endTime: 100.0
+  DT: 1e-3
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-05
+  bodyForce:
+    x: 0.0
+    y: 0.0235
+boundaryCondition:
+  left:
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:
+    flow:
+      type: wall
+    thermalFluid:
+      type: ramp
+      start: 300
+      rate: 10
+      unit: K/min
+      end: 1300
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:
+    flow:
+      type: periodic
+  up:
+    flow:
+      type: periodic
+outputControl:
+  vtk:
+    interval: 100000000
+    path: runs/vtk_ax_poif
+    LOD: 1
+    clear: false
+  log:
+    interval: 10
+    LOD: 1
+  snapshot:
+    interval: 100000000
+    path: runs/poi_chk.yaml
+sampling:
+  output_dir: runs/sampling_ax_poif
+  interval: 5.0
+  clear: true
+  items: []
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity:
+    - 0
+    - 0
+    - 0

@@ -1,0 +1,123 @@
+{
+  "a2": {
+    "meta": {
+      "h": 1000.0,
+      "R_mm": 16.0,
+      "nr": 16,
+      "nz": 4,
+      "lambda": 239.48162313796942,
+      "lambda_R": 3.8317059702075107,
+      "t_end_s": 2.0,
+      "num_f_end": 32.20285111367504,
+      "ana_f_end": 32.29009375820096,
+      "num_s_end": 56.48585919516829,
+      "ana_s_end": 56.34472364478702,
+      "rms_rel_TF_end": 0.00043621322262961116,
+      "tf_amp_end": 32.3681640625,
+      "ts_amp_end": 56.3265380859375,
+      "max_dT_end": 23.9583740234375
+    },
+    "figure": "D:\\YZS\\lbm_multiphysics\\tests\\docs\\experiments\\figs\\ltne_ax\\field1_A2_radial_cross_section.png",
+    "figure_diff": "D:\\YZS\\lbm_multiphysics\\tests\\docs\\experiments\\figs\\ltne_ax\\field1b_A2_difference_field.png"
+  },
+  "a3": {
+    "meta": {
+      "h": 10000.0,
+      "k": 196.34954084936206,
+      "nz": 32,
+      "nr": 6,
+      "num_f_end": 52.45709228515625,
+      "ana_f_end": 52.98601194848365,
+      "rms_rel_TF": 0.002644598316637001
+    },
+    "figure": "D:\\YZS\\lbm_multiphysics\\tests\\docs\\experiments\\figs\\ltne_ax\\field2_A3_axial_rz_maps.png"
+  },
+  "flow": {
+    "lanes": {
+      "laminar": {
+        "u_max_meas": 0.05777216702699661,
+        "u_max_theory": 0.05759999999999999,
+        "u_max_rel_err": 0.002989028114825487,
+        "ubar_meas": 0.029060724507908357,
+        "ubar_theory": 0.028799999999999996,
+        "ubar_rel_err": 0.009052934302373666,
+        "profile_rms_rel_err": 0.007232557343606607,
+        "porosity_scale_meas": 0.6054317605814242,
+        "nu_lu": 0.2,
+        "eps": 0.6,
+        "accel_LU": 0.0003,
+        "profile_theory": [
+          0.05754374999465653,
+          0.05709374999119899,
+          0.05619375006286426,
+          0.054843749829847355,
+          0.053043750392273055,
+          0.05079375007376074,
+          0.048093749607726916,
+          0.04494375056577845,
+          0.04134374823309475,
+          0.037293751305900485,
+          0.03279375066887587,
+          0.027843749884329732,
+          0.022443748952262095,
+          0.016593747872672947,
+          0.01029375272244211,
+          0.003543751766905175
+        ]
+      },
+      "porous": {
+        "ubar_meas": 0.04953889483986608,
+        "plug_spread": 0.06788443773984909,
+        "interior_rows": 7,
+        "wall_row_value": 0.046637095510959625,
+        "interior_value": 0.04999999701976776,
+        "dc_phys": 10000000.0,
+        "eps": 0.6,
+        "accel_LU": 0.1
+      }
+    },
+    "figure": "D:\\YZS\\lbm_multiphysics\\tests\\docs\\experiments\\figs\\ltne_ax\\field3_flow_cross_sections.png"
+  },
+  "b1": {
+    "meta": {
+      "h": 1000.0,
+      "ubar": 0.04953889483986608,
+      "Courant": 0.04953889483986608,
+      "plug_spread": 0.06788443773984909,
+      "tf_end_mean": 420.3070373535156,
+      "ts_end_mean": 400.41729736328125,
+      "field_deviation_radial_K": 0.003204345703125,
+      "field_deviation_axial_K": 0.0
+    },
+    "figure": "D:\\YZS\\lbm_multiphysics\\tests\\docs\\experiments\\figs\\ltne_ax\\field4_B1_uniform_cross_sections.png"
+  },
+  "b2": {
+    "meta": {
+      "1e+06": {
+        "h": 1000000.0,
+        "ubar": 0.04953889483986608,
+        "u_meas_from_map": 0.00451419085134997,
+        "u_e_exact": 0.00449897238496294,
+        "alpha_exact": 6.547119047969057e-06,
+        "retardation": 0.09090909090909091,
+        "u_e_theory": 0.00450353589453328,
+        "amp0": 197.7916259765625,
+        "amp_end": 119.47259521484375,
+        "max_abs_dT": 2.64801025390625
+      },
+      "1e+03": {
+        "h": 1000.0,
+        "ubar": 0.04953889483986608,
+        "u_meas_from_map": -1.4821577880922889e-05,
+        "u_e_exact": 5.122540241316775e-05,
+        "alpha_exact": 7.554090330325179e-06,
+        "retardation": 0.09090909090909091,
+        "u_e_theory": 0.00450353589453328,
+        "amp0": 197.7916259765625,
+        "amp_end": 101.91355895996094,
+        "max_abs_dT": 106.1876220703125
+      }
+    },
+    "figure": "D:\\YZS\\lbm_multiphysics\\tests\\docs\\experiments\\figs\\ltne_ax\\field5_B2_wave_spacetime.png"
+  }
+}

@@ -1,0 +1,58 @@
+### §28 A19 合并树逐位复验  09-24 22:40  tree=feat/ax-drho-mass-source@a608ed81
+--- control: sampling_ax688_long_strictzh_chk100 (100 s 重跑) vs 归档 sampling_ax688_long_strictzh (600 s)
+A = sampling_ax688_long_strictzh_chk100
+B = sampling_ax688_long_strictzh
+
+char_S_global_integral.csv                   rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+intermediate_S_global_integral.csv           rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+syngas_outlet_outlet_flux.csv                rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+syngas_S_global_integral.csv                 rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+tar_outlet_outlet_flux.csv                   rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+tar_S_global_integral.csv                    rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+TF_center_point.csv                          rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+TF_surface_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r11mm_point.csv                           rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r12_2mm_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r2mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r4mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r6_25mm_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r9mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+TS_center_point.csv                          rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r11mm_point.csv                           rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r12_2mm_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r2mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r4mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r6_25mm_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r9mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+TS_surface_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+wood_S_global_integral.csv                   rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+exit=0
+
+--- _drho(钉 enthalpy=false): sampling_ax688_long_strictzh_drho_chk100 vs 归档 sampling_ax688_long_strictzh_drho
+A = sampling_ax688_long_strictzh_drho_chk100
+B = sampling_ax688_long_strictzh_drho
+
+char_S_global_integral.csv                   rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+intermediate_S_global_integral.csv           rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+syngas_outlet_outlet_flux.csv                rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+syngas_S_global_integral.csv                 rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+tar_outlet_outlet_flux.csv                   rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+tar_S_global_integral.csv                    rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+TF_center_point.csv                          rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+TF_surface_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r11mm_point.csv                           rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r12_2mm_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r2mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r4mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r6_25mm_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r9mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+TS_center_point.csv                          rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r11mm_point.csv                           rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r12_2mm_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r2mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r4mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r6_25mm_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r9mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+TS_surface_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+wood_S_global_integral.csv                   rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+exit=0

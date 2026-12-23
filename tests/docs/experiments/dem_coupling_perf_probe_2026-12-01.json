@@ -1,0 +1,76 @@
+{
+  "commit": "a72171634",
+  "date": "2026-12-01",
+  "machine": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.12",
+    "taichi": "1.7.4",
+    "cpu_count": 16
+  },
+  "backend_probe": {
+    "cuda": false,
+    "arch": "Arch.x64",
+    "reason": "ti.init(arch=cuda) fell back to Arch.x64"
+  },
+  "note": "LBM-only vs LBM+DEM with a two-way LbmCoupler, same shared configs/dem_freefall_2d.yaml (demModel schema unchanged); coupling.mode switched off->two-way in memory only. GPU row is 'unavailable' when ti.cuda cannot initialise; it is never reported as a measurement.",
+  "rows": [
+    {
+      "arch": "cpu",
+      "mode": "lbm-only",
+      "ms_per_frame": 1.7034839990083128,
+      "passes_ms_per_frame": [
+        1.7137360002379864,
+        1.9656069995835423,
+        1.6962079994846135,
+        1.5327440004330128,
+        1.7034839990083128
+      ],
+      "warmup": 20,
+      "timed": 100,
+      "passes": 5,
+      "meta": {
+        "nx": 40,
+        "ny": 60,
+        "dx": 0.0002,
+        "dt": 1e-05,
+        "particles": 4
+      },
+      "state": "measured"
+    },
+    {
+      "arch": "cpu",
+      "mode": "lbm-dem",
+      "ms_per_frame": 3.337994000175968,
+      "passes_ms_per_frame": [
+        3.5827880003489554,
+        2.823397999163717,
+        3.2434250006917864,
+        3.337994000175968,
+        3.448052000021562
+      ],
+      "warmup": 20,
+      "timed": 100,
+      "passes": 5,
+      "meta": {
+        "nx": 40,
+        "ny": 60,
+        "dx": 0.0002,
+        "dt": 1e-05,
+        "particles": 4
+      },
+      "state": "measured"
+    },
+    {
+      "arch": "cpu",
+      "mode": "ratio",
+      "dem_over_lbm": 1.9595100406691162,
+      "delta_ms_per_frame": 1.634510001167655
+    },
+    {
+      "arch": "cuda",
+      "mode": "lbm-only/lbm-dem",
+      "state": "unavailable",
+      "reason": "ti.init(arch=cuda) fell back to Arch.x64"
+    }
+  ]
+}

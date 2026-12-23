@@ -1,0 +1,72 @@
+{
+  "dataset": "park_macro_tga_of_v2606",
+  "description": "porousGasificationFoam @ OpenFOAM-v2606 (upstream a9da3e5) 六炉温 ax 结果 × Park macro-TGA 实验的整理数据集",
+  "generated_utc": "2026-10-22T07:30:00Z",
+  "generator": "docs/audit/tools/build_dataset.py",
+  "solver": {
+    "upstream_commit": "a9da3e5",
+    "repo": "pjzuk/porousGasificationFoam (origin/main)",
+    "openfoam": "v2606 (ESI)",
+    "binary_built": "2026-10-21T03:57:04+08:00",
+    "run_window": "2026-10-21T03:53 .. 07:27",
+    "supersedes": "2026-09-22 build with Srho-cache (R1) and RRg(i) (R2) regressions"
+  },
+  "mesh": {
+    "cells": 4180,
+    "kind": "axisymmetric wedge +/-1.5 deg",
+    "pellet_R_m": 0.0127,
+    "pellet_cells": 332
+  },
+  "levels_K": [
+    633,
+    688,
+    736,
+    783,
+    831,
+    879
+  ],
+  "endTime_s": 800,
+  "m0_kg": 0.00004451175,
+  "m0_definition": "1050 * sum((1-eps0)*V) over pellet cells — geometric initial solid mass, temperature independent",
+  "columns_of": [
+    "time_s",
+    "T_gas_center_K",
+    "T_solid_center_K",
+    "T_gas_surface_K",
+    "T_solid_surface_K",
+    "T_gas_mean_K",
+    "T_gas_max_K",
+    "m_total_m0",
+    "m_wood_m0",
+    "m_char1_m0",
+    "m_char_m0",
+    "gas_produced_kg",
+    "gas_rate_kg_s",
+    "p2p_Pa",
+    "U_pellet_mean_m_s",
+    "U_pellet_max_m_s"
+  ],
+  "columns_exp": [
+    "time_s",
+    "m_over_m0",
+    "m_over_m0_err",
+    "T_center_K",
+    "T_surface_K",
+    "T_source"
+  ],
+  "experiment_sources": {
+    "massdrop": "park_macro_tga/<K>K/experiment/massdrop_<K>K_column.csv",
+    "temperature": "park_macro_tga/fig3/park_fig3_T<K>_{center,surface}.csv (ALL six levels; vector-PDF digitised)",
+    "temperature_partial": "park_macro_tga/<K>K/experiment/temperature_park.csv (only 633/688/879)",
+    "massdrop_errors": "park_macro_tga/massdrop_errors.txt (683/879)",
+    "temperature_errors": "park_macro_tga/{688K_temperature_errors.dat, 879K_temperatura_errors.dat}"
+  },
+  "caveats": [
+    "massdrop_errors.txt has SWAPPED headers: the column labelled #879K holds 683 K values and vice versa; corrected on read",
+    "fig3 digitisation for 783 K has no independent cross-check (weakest of the twelve curves)",
+    "fig3 783 K surface ink starts at 364 K at t=1 s (hotter than 879 K) — artwork artefact, do not use first ~30 s",
+    "fig3 633 K is a 638 K furnace run, mapped to the 633 K benchmark level",
+    "experimental overshoot is non-monotone (+25.3 K at 783 K, -5.9 K at 831 K): do not interpolate across",
+    "of3d/ is NOT included here and still holds the 2026-09 regressed build"
+  ]
+}

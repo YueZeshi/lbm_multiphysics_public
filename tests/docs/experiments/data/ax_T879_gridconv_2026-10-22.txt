@@ -1,0 +1,7 @@
+879 K grid/time-step convergence, final_u01 physics
+leg       DX/DT                       te75    te50    te25  X_end%  Ts_peak   steps
+baseline  DX 1e-3 / DT 5e-3           62.6   105.9   173.5   83.17   878.19     101
+temporal  DX 1e-3 / DT 2.5e-3         63.7   111.3   189.6   82.84   879.09     101
+
+temporal refinement (DT halved, same grid) vs baseline: te50 +5.03 %, X_end -0.326 pp, Ts_peak +0.89 K
+figure tests\docs\experiments\figs\ax_T879_gridconv_2026-10-22.png

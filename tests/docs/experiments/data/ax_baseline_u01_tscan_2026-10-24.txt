@@ -1,0 +1,6 @@
+T633: done=True te50=1102.7 peak=627.52@1500 t_end=1500 mm0_end=0.3848 wall=633
+T688: done=True te50=616.3 peak=837.98@860 t_end=1200 mm0_end=0.2374 wall=688
+T736: done=True te50=426.0 peak=931.27@570 t_end=800 mm0_end=0.2193 wall=736
+T783: done=True te50=313.6 peak=927.57@425 t_end=800 mm0_end=0.2043 wall=783
+T831: done=True te50=237.5 peak=921.06@335 t_end=600 mm0_end=0.1911 wall=831
+T879: done=True te50=184.8 peak=879.13@500 t_end=500 mm0_end=0.1796 wall=879

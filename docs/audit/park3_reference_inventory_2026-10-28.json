@@ -1,0 +1,374 @@
+{
+  "633": {
+    "exp_mass": {
+      "file": "massdrop_633K_column.csv",
+      "rows": 26,
+      "t0": 0.0,
+      "t1": 1000.0,
+      "v_first": 1.0,
+      "v_last": 0.321,
+      "v_max": 1.0
+    },
+    "exp_temp": {
+      "file": "temperature_park.csv",
+      "rows": 61,
+      "t0": 0.0,
+      "t1": 1200.0,
+      "v_first": 304.0,
+      "v_last": 632.0,
+      "v_max": 637.0
+    },
+    "fig3_center": {
+      "file": "park_fig3_T633_center.csv",
+      "rows": 1001,
+      "t0": 1.02,
+      "t1": 1198.98,
+      "v_first": 306.251,
+      "v_last": 631.769,
+      "v_max": 636.925
+    },
+    "fig3_surface": {
+      "file": "park_fig3_T633_surface.csv",
+      "rows": 1200,
+      "t0": 1.02,
+      "t1": 1198.99,
+      "v_first": 319.179,
+      "v_last": 615.548,
+      "v_max": 621.461
+    },
+    "ofax_mass": {
+      "file": "mass_yields.csv",
+      "rows": 161,
+      "t0": 0.0,
+      "t1": 800.0,
+      "v_first": 1.0,
+      "v_last": 0.448553,
+      "v_max": 1.0
+    },
+    "ofax_temp": {
+      "file": "temperature_probes_1s.csv",
+      "rows": 801,
+      "t0": 0.0,
+      "t1": 800.0,
+      "v_first": 305.0,
+      "v_last": 596.7083,
+      "v_max": 596.7083
+    },
+    "of3d_mass": {
+      "file": "mass_yields.csv",
+      "rows": 300,
+      "t0": 5.0,
+      "t1": 1500.0,
+      "v_first": 1.0,
+      "v_last": 0.31237,
+      "v_max": 1.0
+    },
+    "fig3_peak": "636.925"
+  },
+  "688": {
+    "exp_mass": {
+      "file": "massdrop_688K_column.csv",
+      "rows": 26,
+      "t0": 0.0,
+      "t1": 1000.0,
+      "v_first": 1.0,
+      "v_last": 0.242,
+      "v_max": 1.0
+    },
+    "exp_temp": {
+      "file": "temperature_park.csv",
+      "rows": 61,
+      "t0": 0.0,
+      "t1": 1200.0,
+      "v_first": 306.0,
+      "v_last": 676.0,
+      "v_max": 722.0
+    },
+    "fig3_center": {
+      "file": "park_fig3_T688_center.csv",
+      "rows": 1121,
+      "t0": 1.02,
+      "t1": 1198.99,
+      "v_first": 305.155,
+      "v_last": 675.785,
+      "v_max": 722.418
+    },
+    "fig3_surface": {
+      "file": "park_fig3_T688_surface.csv",
+      "rows": 1199,
+      "t0": 1.02,
+      "t1": 1198.99,
+      "v_first": 319.266,
+      "v_last": 671.226,
+      "v_max": 678.831
+    },
+    "ofax_mass": {
+      "file": "mass_yields.csv",
+      "rows": 161,
+      "t0": 0.0,
+      "t1": 800.0,
+      "v_first": 1.0,
+      "v_last": 0.237963,
+      "v_max": 1.0
+    },
+    "ofax_temp": {
+      "file": "temperature_probes_1s.csv",
+      "rows": 801,
+      "t0": 0.0,
+      "t1": 800.0,
+      "v_first": 305.0,
+      "v_last": 702.7596,
+      "v_max": 849.7983
+    },
+    "of3d_mass": {
+      "file": "mass_yields.csv",
+      "rows": 240,
+      "t0": 5.0,
+      "t1": 1200.0,
+      "v_first": 1.0,
+      "v_last": 0.230177,
+      "v_max": 1.0
+    },
+    "fig3_peak": "722.418"
+  },
+  "736": {
+    "exp_mass": {
+      "file": "massdrop_736K_column.csv",
+      "rows": 16,
+      "t0": 0.0,
+      "t1": 600.0,
+      "v_first": 1.0,
+      "v_last": 0.211,
+      "v_max": 1.0
+    },
+    "exp_temp": null,
+    "fig3_center": {
+      "file": "park_fig3_T736_center.csv",
+      "rows": 945,
+      "t0": 1.02,
+      "t1": 1107.0,
+      "v_first": 304.817,
+      "v_last": 718.536,
+      "v_max": 794.401
+    },
+    "fig3_surface": {
+      "file": "park_fig3_T736_surface.csv",
+      "rows": 1107,
+      "t0": 1.02,
+      "t1": 1107.0,
+      "v_first": 311.658,
+      "v_last": 720.057,
+      "v_max": 729.939
+    },
+    "ofax_mass": {
+      "file": "mass_yields.csv",
+      "rows": 161,
+      "t0": 0.0,
+      "t1": 800.0,
+      "v_first": 1.0,
+      "v_last": 0.221107,
+      "v_max": 1.0
+    },
+    "ofax_temp": {
+      "file": "temperature_probes_1s.csv",
+      "rows": 801,
+      "t0": 0.0,
+      "t1": 800.0,
+      "v_first": 305.0,
+      "v_last": 750.7353,
+      "v_max": 846.9844
+    },
+    "of3d_mass": {
+      "file": "mass_yields.csv",
+      "rows": 160,
+      "t0": 5.0,
+      "t1": 800.0,
+      "v_first": 1.0,
+      "v_last": 0.212382,
+      "v_max": 1.0
+    },
+    "fig3_peak": "794.401"
+  },
+  "783": {
+    "exp_mass": {
+      "file": "massdrop_783K_column.csv",
+      "rows": 9,
+      "t0": 0.0,
+      "t1": 320.0,
+      "v_first": 1.0,
+      "v_last": 0.226,
+      "v_max": 1.0
+    },
+    "exp_temp": null,
+    "fig3_center": {
+      "file": "park_fig3_T783_center.csv",
+      "rows": 498,
+      "t0": 1.02,
+      "t1": 516.98,
+      "v_first": 306.844,
+      "v_last": 772.267,
+      "v_max": 808.257
+    },
+    "fig3_surface": {
+      "file": "park_fig3_T783_surface.csv",
+      "rows": 518,
+      "t0": 1.02,
+      "t1": 516.98,
+      "v_first": 364.378,
+      "v_last": 768.89,
+      "v_max": 770.917
+    },
+    "ofax_mass": {
+      "file": "mass_yields.csv",
+      "rows": 161,
+      "t0": 0.0,
+      "t1": 800.0,
+      "v_first": 1.0,
+      "v_last": 0.209427,
+      "v_max": 1.0
+    },
+    "ofax_temp": {
+      "file": "temperature_probes_1s.csv",
+      "rows": 801,
+      "t0": 0.0,
+      "t1": 800.0,
+      "v_first": 305.0,
+      "v_last": 800.0406,
+      "v_max": 866.7403
+    },
+    "of3d_mass": {
+      "file": "mass_yields.csv",
+      "rows": 120,
+      "t0": 5.0,
+      "t1": 600.0,
+      "v_first": 1.0,
+      "v_last": 0.199978,
+      "v_max": 1.0
+    },
+    "fig3_peak": "808.257"
+  },
+  "831": {
+    "exp_mass": {
+      "file": "massdrop_831K_column.csv",
+      "rows": 9,
+      "t0": 0.0,
+      "t1": 320.0,
+      "v_first": 1.0,
+      "v_last": 0.191,
+      "v_max": 1.0
+    },
+    "exp_temp": null,
+    "fig3_center": {
+      "file": "park_fig3_T831_center.csv",
+      "rows": 387,
+      "t0": 1.02,
+      "t1": 401.14,
+      "v_first": 307.095,
+      "v_last": 815.686,
+      "v_max": 825.067
+    },
+    "fig3_surface": {
+      "file": "park_fig3_T831_surface.csv",
+      "rows": 415,
+      "t0": 1.02,
+      "t1": 416.98,
+      "v_first": 317.574,
+      "v_last": 815.941,
+      "v_max": 816.96
+    },
+    "ofax_mass": {
+      "file": "mass_yields.csv",
+      "rows": 161,
+      "t0": 0.0,
+      "t1": 800.0,
+      "v_first": 1.0,
+      "v_last": 0.200167,
+      "v_max": 1.0
+    },
+    "ofax_temp": {
+      "file": "temperature_probes_1s.csv",
+      "rows": 801,
+      "t0": 0.0,
+      "t1": 800.0,
+      "v_first": 305.0,
+      "v_last": 818.8787,
+      "v_max": 839.8063
+    },
+    "of3d_mass": {
+      "file": "mass_yields.csv",
+      "rows": 120,
+      "t0": 5.0,
+      "t1": 600.0,
+      "v_first": 1.0,
+      "v_last": 0.189984,
+      "v_max": 1.0
+    },
+    "fig3_peak": "825.067"
+  },
+  "879": {
+    "exp_mass": {
+      "file": "massdrop_879K_column.csv",
+      "rows": 10,
+      "t0": 0.0,
+      "t1": 360.0,
+      "v_first": 1.0,
+      "v_last": 0.171,
+      "v_max": 1.0
+    },
+    "exp_temp": {
+      "file": "temperature_park.csv",
+      "rows": 73,
+      "t0": 0.0,
+      "t1": 360.0,
+      "v_first": 300.0,
+      "v_last": 863.0,
+      "v_max": 863.0
+    },
+    "fig3_center": {
+      "file": "park_fig3_T879_center.csv",
+      "rows": 347,
+      "t0": 1.02,
+      "t1": 356.99,
+      "v_first": 308.365,
+      "v_last": 862.581,
+      "v_max": 862.581
+    },
+    "fig3_surface": {
+      "file": "park_fig3_T879_surface.csv",
+      "rows": 357,
+      "t0": 1.02,
+      "t1": 356.99,
+      "v_first": 323.236,
+      "v_last": 866.889,
+      "v_max": 868.92
+    },
+    "ofax_mass": {
+      "file": "mass_yields.csv",
+      "rows": 161,
+      "t0": 0.0,
+      "t1": 800.0,
+      "v_first": 1.0,
+      "v_last": 0.192304,
+      "v_max": 1.0
+    },
+    "ofax_temp": {
+      "file": "temperature_probes_1s.csv",
+      "rows": 801,
+      "t0": 0.0,
+      "t1": 800.0,
+      "v_first": 305.0,
+      "v_last": 865.1107,
+      "v_max": 865.1107
+    },
+    "of3d_mass": {
+      "file": "mass_yields.csv",
+      "rows": 100,
+      "t0": 5.0,
+      "t1": 500.0,
+      "v_first": 1.0,
+      "v_last": 0.181667,
+      "v_max": 1.0
+    },
+    "fig3_peak": "862.581"
+  }
+}

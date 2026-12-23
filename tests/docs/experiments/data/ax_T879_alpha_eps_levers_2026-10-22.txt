@@ -1,0 +1,14 @@
+te50 lever table, 879 K, Park 25.4 mm sphere, 2026-10-22
+curve legs: runs/sampling_axT879_final_u01 (eps ramp) te50 77.80 s
+            runs/sampling_axT879_final_u01_eps06 te50 108.14 s
+numeric-only legs: see module docstring for provenance
+2.5e6  ·  const $\alpha$  ·  const $c_p$  ·  $\varepsilon$ 0.6                   149.8 s
+6e10  ·  const $\alpha$  ·  const $c_p$  ·  $\varepsilon$ 0.6                    136.7 s
+6e10 + NASA-7 + derived ($\rho_\mathrm{matrix}$)  ·  $\varepsilon$ ramp           83.2 s
+6e10 + NASA-7 + derived ($\rho_\mathrm{bulk}$)  ·  $\varepsilon$ ramp   ← this change    77.8 s
+6e10 + NASA-7 + derived ($\rho_\mathrm{bulk}$)  ·  $\varepsilon$ 0.6             108.1 s
+experiment (Park 2010 Fig. 3)                                                    139.9 s
+OpenFOAM ax v2606 (upstream a9da3e5)                                             128.5 s
+alpha basis effect (83.2 -> 77.80): -6.5 %
+eps effect (108.14 -> 77.80): -28.1 %
+figure tests\docs\experiments\figs\ax_T879_alpha_eps_levers_2026-10-22.png

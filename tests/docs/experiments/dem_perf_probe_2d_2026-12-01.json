@@ -1,0 +1,63 @@
+{
+  "commit": "a72171634",
+  "machine": "current workspace host, Windows, Taichi 1.7.4 CPU x64, f64, 1 thread",
+  "note": "capacity fixed at 1024; the fused kernel loops over capacity, not active count",
+  "rows": [
+    {
+      "active_particles": 1,
+      "spacing_over_diameter": 4.0,
+      "substeps": 1,
+      "ms_per_frame": 1.5704214997822419,
+      "layout": "sparse"
+    },
+    {
+      "active_particles": 120,
+      "spacing_over_diameter": 4.0,
+      "substeps": 1,
+      "ms_per_frame": 0.9394510003039613,
+      "layout": "sparse"
+    },
+    {
+      "active_particles": 400,
+      "spacing_over_diameter": 4.0,
+      "substeps": 1,
+      "ms_per_frame": 1.1073130002478138,
+      "layout": "sparse"
+    },
+    {
+      "active_particles": 1024,
+      "spacing_over_diameter": 4.0,
+      "substeps": 1,
+      "ms_per_frame": 1.2725595000665635,
+      "layout": "sparse"
+    },
+    {
+      "active_particles": 1,
+      "spacing_over_diameter": 1.0,
+      "substeps": 1,
+      "ms_per_frame": 0.8753099996829405,
+      "layout": "contacting"
+    },
+    {
+      "active_particles": 120,
+      "spacing_over_diameter": 1.0,
+      "substeps": 1,
+      "ms_per_frame": 0.9536649996880442,
+      "layout": "contacting"
+    },
+    {
+      "active_particles": 400,
+      "spacing_over_diameter": 1.0,
+      "substeps": 1,
+      "ms_per_frame": 1.0874215001240373,
+      "layout": "contacting"
+    },
+    {
+      "active_particles": 1024,
+      "spacing_over_diameter": 1.0,
+      "substeps": 1,
+      "ms_per_frame": 2.0575645001372322,
+      "layout": "contacting"
+    }
+  ]
+}

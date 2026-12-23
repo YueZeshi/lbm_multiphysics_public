@@ -1,0 +1,245 @@
+# -*- coding: utf-8 -*-
+"""Independently verify the delivered DEM–LBM coupled GIF evidence.
+
+Role:
+    Reads the delivered GIF + metadata JSON, checks frame count/size/per-frame
+    content and JSON↔GIF consistency, then runs two short live solver probes from
+    the SAME config to prove the coupling is active: a coupled run (flow drags
+    particles) and an uncoupled control (mode=off, no fluid). Evidence is written
+    as JSON under tests/docs/experiments/ and is fully regenerable by this script.
+
+Callers:
+    python scripts/experiments/verify_dem_flow_gif.py
+    python scripts/experiments/verify_dem_flow_gif.py --probe-steps 600
+"""
+import argparse
+import hashlib
+import json
+import logging
+import os
+import sys
+import time
+from pathlib import Path
+
+for _name in (
+    "OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+    "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "TI_CPU_MULTI_THREAD",
+):
+    os.environ.setdefault(_name, "1")
+
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+LOG = logging.getLogger("verify_dem_gif")
+
+DEFAULT_CONFIG = "configs/dem_flow_coupled_2d.yaml"
+DEFAULT_GIF = "docs/figures/dem_flow_coupled_2d.gif"
+DEFAULT_META = "tests/docs/experiments/dem_flow_coupled_gif_2026-12-02.json"
+DEFAULT_OUT = "tests/docs/experiments/dem_flow_coupled_gif_verify_2026-12-02.json"
+
+
+def _sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _resolve(root, value):
+    p = Path(value)
+    return p if p.is_absolute() else root / p
+
+
+def check_gif(gif_path, picks=3):
+    with Image.open(gif_path) as im:
+        n = int(im.n_frames)
+        size = tuple(int(x) for x in im.size)
+        fmt = str(im.format)
+        indices = sorted(set([0, n // 2, n - 1][:max(1, picks)]))
+        frames = {}
+        for i in indices:
+            im.seek(i)
+            rgb = np.asarray(im.convert("RGB"))
+            white = int(np.all(rgb > 245, axis=2).sum())
+            lum = rgb.astype(np.float64).mean(axis=2)
+            frames[str(i)] = {
+                "white_px": white,
+                "lum_std": round(float(lum.std()), 3),
+                "distinct_lum_bins8": int(np.unique((lum // 8).astype(int)).size),
+            }
+    return {"format": fmt, "n_frames": n, "size_px": list(size),
+            "sampled_frames": frames}
+
+
+def check_json(meta_path, gif_path, config_path, gif_info):
+    with open(meta_path, encoding="utf-8") as fh:
+        meta = json.load(fh)
+    rows = meta.get("frame_table", [])
+    steps = [int(r["step"]) for r in rows]
+    expected = list(range(0, int(meta["steps"]), int(meta["frame_every"]))) + [int(meta["steps"])]
+    checks = {
+        "gif_sha256_matches_file": meta.get("gif_sha256") == _sha256(gif_path),
+        "config_sha256_matches_file": meta.get("config_sha256") == _sha256(config_path),
+        "frames_field_matches_gif": int(meta.get("frames", -1)) == gif_info["n_frames"],
+        "frame_table_len_matches": len(rows) == int(meta.get("frames", -1)),
+        "frame_steps_contiguous": steps == expected,
+        "all_frames_finite": bool(meta.get("all_frames_finite")) and all(bool(r["finite"]) for r in rows),
+        "coupling_non_off": str(meta.get("coupling_mode", "off")).lower() != "off",
+        "one_way_ledger_zero": (not bool(meta.get("two_way")))
+        and abs(float(meta.get("exchange_impulse_si", -1.0))) == 0.0,
+        "img_paths_recorded": all(bool(r.get("image")) for r in rows),
+    }
+    u = [float(r["u_max_si"]) for r in rows]
+    rmin = min(float(r["rho_min"]) for r in rows)
+    rmax = max(float(r["rho_max"]) for r in rows)
+    readings = {
+        "n_active_set": sorted(set(int(r["n_active"]) for r in rows)),
+        "u_max_si_range": [round(min(u), 6), round(max(u), 6)],
+        "rho_range": [round(rmin, 6), round(rmax, 6)],
+        "coupling_mode": meta.get("coupling_mode"),
+        "two_way": meta.get("two_way"),
+        "steps": meta.get("steps"),
+        "frame_every": meta.get("frame_every"),
+    }
+    return {"checks": checks, "readings": readings, "meta": meta}
+
+
+def _live_probe(config_path, probe_steps, zero_injection, mode_override):
+    from LBM.config import load_config
+    from LBM.run.runner import SimulationRunner
+
+    cfg = load_config(str(config_path))
+    if zero_injection:
+        for inj in cfg.get("demModel", {}).get("injection", []):
+            inj["velocity"] = [0.0, 0.0]
+    if mode_override is not None:
+        cfg["demModel"]["coupling"]["mode"] = mode_override
+    out = cfg.setdefault("outputControl", {})
+    out.setdefault("vtk", {})["interval"] = 1.0e30
+    out.setdefault("snapshot", {})["interval"] = 1.0e30
+    out.setdefault("checkpoint", {})["enabled"] = False
+
+    runner = SimulationRunner(cfg, LOG)
+    runner.mode = "verify"
+    runner._t_start = time.time()
+    runner._load_all()
+    runner._load_initial()
+    lb = runner.lb
+    dem = runner.dem
+    if dem is None:
+        raise RuntimeError("no DEM system attached")
+    lb.init_simulation()
+    coupler = dem._coupler
+
+    def sample():
+        v = np.asarray(lb.v.to_numpy(), dtype=np.float64)
+        while v.ndim > 3 and v.shape[2] == 1:
+            v = v[:, :, 0, :]
+        if v.ndim == 4 and v.shape[-1] == 1:
+            v = v[..., 0]
+        u_ref = float(lb.dx) / float(lb.dt)
+        speed = np.linalg.norm(v[..., :2], axis=-1) * u_ref
+        n = int(dem.n_active[None])
+        pos = np.asarray(dem.pos.to_numpy(), dtype=np.float64)[:n]
+        vel = np.asarray(dem.vel.to_numpy(), dtype=np.float64)[:n]
+        impulse = 0.0
+        if hasattr(coupler, "exchange_impulse_si"):
+            impulse = float(coupler.exchange_impulse_si())
+        return {
+            "n": n,
+            "field_speed_mean_si": round(float(speed.mean()), 8),
+            "field_speed_std_si": round(float(speed.std()), 8),
+            "field_speed_max_si": round(float(speed.max()), 8),
+            "particle_mean_x_m": round(float(pos[:, 0].mean()), 8) if n else None,
+            "particle_mean_y_m": round(float(pos[:, 1].mean()), 8) if n else None,
+            "particle_mean_vx_si": round(float(vel[:, 0].mean()), 8) if n else None,
+            "exchange_impulse_si": impulse,
+        }
+
+    start = sample()
+    for step in range(probe_steps):
+        runner._apply_ramps(lb)
+        lb.step()
+        dem.step()
+    end = sample()
+    return {"mode": str(getattr(coupler, "mode", "off")),
+            "two_way": bool(getattr(coupler, "two_way", False)),
+            "steps": probe_steps, "start": start, "end": end}
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--config", default=DEFAULT_CONFIG)
+    p.add_argument("--gif", default=DEFAULT_GIF)
+    p.add_argument("--meta", default=DEFAULT_META)
+    p.add_argument("--out", default=DEFAULT_OUT)
+    p.add_argument("--probe-steps", type=int, default=600)
+    args = p.parse_args(argv)
+    logging.basicConfig(level=logging.INFO,
+                        format="%(asctime)s %(levelname)-6s %(message)s")
+
+    config_path = _resolve(ROOT, args.config)
+    gif_path = _resolve(ROOT, args.gif)
+    meta_path = _resolve(ROOT, args.meta)
+    out_path = _resolve(ROOT, args.out)
+
+    gif_info = check_gif(gif_path)
+    json_info = check_json(meta_path, gif_path, config_path, gif_info)
+    coupled = _live_probe(config_path, args.probe_steps, True, None)
+    control = _live_probe(config_path, args.probe_steps, True, "off")
+
+    # Drag verdict: with injection velocity zeroed, the coupled particles must
+    # acquire +x velocity from the fluid while the uncoupled control stays at
+    # machine zero.  The threshold is a mechanism-detection floor (f64 Taichi
+    # fields give ~1e-18 noise), NOT a claim that drag dominates the animation:
+    # the measured magnitude is reported separately in `drag_note`.
+    drag_floor = 1e-9
+    dx_coupled = (coupled["end"]["particle_mean_vx_si"] or 0.0) - (coupled["start"]["particle_mean_vx_si"] or 0.0)
+    dx_control = (control["end"]["particle_mean_vx_si"] or 0.0) - (control["start"]["particle_mean_vx_si"] or 0.0)
+    drag_checks = {
+        "coupled_particle_gains_positive_vx": dx_coupled > drag_floor,
+        "coupled_drag_exceeds_control": dx_coupled > dx_control + drag_floor,
+        "coupled_flow_field_non_uniform": coupled["end"]["field_speed_std_si"] > 1e-4,
+        "one_way_no_reaction_impulse": abs(coupled["end"]["exchange_impulse_si"]) == 0.0,
+        "control_has_no_fluid_drag": abs(dx_control) <= drag_floor,
+    }
+    readings = {
+        "coupled_dvx_si": round(dx_coupled, 9),
+        "control_dvx_si": round(dx_control, 9),
+        "coupled_field_speed_std_si": coupled["end"]["field_speed_std_si"],
+        "control_field_speed_std_si": control["end"]["field_speed_std_si"],
+        "coupled_exchange_impulse_si": coupled["end"]["exchange_impulse_si"],
+        "drag_note": (
+            "drag term is active but magnitude is small: rho_p/rho_f ~= 2083 and "
+            "t=0.02 s << particle response time, so the GIF particle motion is "
+            "driven mainly by injection velocity (0.2 m/s) + gravity, not by drag"
+        ),
+    }
+    verdict = all(json_info["checks"].values()) and all(drag_checks.values())
+    report = {
+        "kind": "dem-flow-coupled-gif-verification",
+        "verdict": "PASS" if verdict else "FAIL",
+        "config": str(config_path.relative_to(ROOT)).replace("\\", "/"),
+        "gif": str(gif_path.relative_to(ROOT)).replace("\\", "/"),
+        "meta": str(meta_path.relative_to(ROOT)).replace("\\", "/"),
+        "gif_info": gif_info,
+        "json_checks": json_info["checks"],
+        "json_readings": json_info["readings"],
+        "drag_checks": drag_checks,
+        "drag_readings": readings,
+        "live_probes": {"coupled": coupled, "control_off": control},
+    }
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as fh:
+        json.dump(report, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    LOG.info("verdict=%s -> %s", report["verdict"], out_path)
+    return 0 if verdict else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

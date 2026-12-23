@@ -1,0 +1,134 @@
+# =============================================================================
+# jet_2d_line_2mm_slot_15mm_chan.yaml
+#   LBM2D (笛卡尔 2D) 受限线射流 (slot jet):
+#     2 mm 缝喷嘴 (沿 z 贯穿的线, 落在 2D 截面) 射入 15 mm 受限通道,
+#     是"受限圆射流 (2mm 孔/15mm 管, Re≈12.5)" 的二维对应.
+#
+#   几何约定 (LBM2D):
+#     geometry: [Lx, Ly]  Lx=流向(x), Ly=管径/缝高(y)
+#     left=inlet, right=outlet, down/up=无滑移平行板壁
+#     2D 网格无 ax 的 +1 陷阱: ny = int(15mm/DX) 精确
+#
+#   造孔板: 入口左端放两块 solid (poro, porosity 0) 板, 封住缝高两侧,
+#     仅中央 y∈[6.5,8.5]mm (2mm) 留缝进流 —— 镜像 ax_jet 基线的 zone_plate 手法.
+#     porosity 0 = 等效硬 bounce-back 不透流体.
+#
+#   物理 (SI):
+#     nu     = 1.5e-5 m^2/s
+#     DX=5e-4 -> nu_lu = nu*DT/DX^2 = 0.03 (tau=0.59, 稳)
+#     u_jet  = 0.094 m/s -> u_lu = u*DT/DX = 0.094, Re_jet = u*D_j/nu = 12.5
+#     Lx=120mm = 8 通道高; 缝/通道 面积比 2/15 = 0.133 (圆射流为 (2/15)^2)
+#        => 2D 线射流相对约束更强, 穿透/回流更显著.
+#
+#   运行:
+#     .venv/Scripts/python.exe scripts/experiments/run_jet_2d_line.py \
+#         --config configs/jet_2d_line_2mm_slot_15mm_chan.yaml \
+#         --out output_jet_2d_line --steps 20000
+# =============================================================================
+
+basic:
+  units: si
+  name: jet_2d_line_2mm_slot_15mm_chan
+  author: confined 2D line jet - 2mm slot into 15mm channel, Re≈12.5
+  date: 2026-10
+  dimension: 2
+  axisym: false
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+
+module:
+  flow: true
+  porous_media: true          # concrete 孔板走几何 wall mask, 此开关仅占位
+  temperature: false
+  chemistry: false
+  radiation: false
+
+spaceControl:
+  geometry: [0.120, 0.015]    # Lx=120mm (流向), Ly=15mm (通道缝高)
+  DX: 5e-4                    # 0.5 mm -> nx=240, ny=30 (2D 无 +1); 缝=4 格
+
+timeControl:
+  startTime: 0
+  endTime: 15.0               # 由 --steps 覆盖; 10s ≈ 8 次射流穿越
+  DT: 5e-4                    # nu_lu=0.03, u_lu=0.094
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+# -----------------------------------------------------------------------------
+# 几何: 入口左端两块不透孔板, 封住缝高两侧, 中央留 2mm 缝 (y∈[6.5,8.5]mm)
+#   - plate_bottom 覆盖 y∈[0, 6.75]mm
+#   - plate_top    覆盖 y∈[8.75, 15]mm
+#   => 留缝 y 中心 7.0/7.5/8.0/8.5 mm (4 格 = 2mm 精确)
+#   板厚 x∈[0,1]mm (2 格), 与 ax 基线 1mm 板一致
+# -----------------------------------------------------------------------------
+geometry:
+  plate_bottom:
+    type: box
+    center: [0.0005, 0.003375, 0.0]
+    size: [0.001, 0.00675, 0.01]
+  plate_top:
+    type: box
+    center: [0.0005, 0.011875, 0.0]
+    size: [0.001, 0.00625, 0.01]
+
+initialCondition:
+  solid:
+    # concrete = 永久不透硬壁 (bounce-back), 不需要 darcy
+    plate_b:
+      zone: plate_bottom
+      type: concrete
+      rho: 2200
+    plate_t:
+      zone: plate_top
+      type: concrete
+      rho: 2200
+  flow:
+    rho: 1.0
+    velocity: [0.0, 0.0, 0.0]   # 环境静止, 射流从缝侵入
+  # 仅 flow: 不写 thermal/chemical
+
+boundaryCondition:
+  left:                         # x=0 入口: 整面给 u_jet, 但板区为固体 -> 仅缝进流
+    flow:
+      type: inlet
+      velocity: [0.094, 0.0, 0.0]   # SI m/s, Re_jet=u*D_j/nu=12.5
+      rho: 1.0
+    thermalFluid: {type: none}
+    thermalSolid: {type: none}
+    chemical: {type: none}
+  right:                        # x=Lx 出口 (零梯度, 与 2D 三明治同款 BC)
+    flow:
+      type: outlet
+      rho: 1.0
+    thermalFluid: {type: none}
+    thermalSolid: {type: none}
+    chemical: {type: none}
+  down:                         # y=0 无滑移壁
+    flow: {type: wall}
+    thermalFluid: {type: none}
+    thermalSolid: {type: none}
+    chemical: {type: none}
+  up:                           # y=15mm 无滑移壁
+    flow: {type: wall}
+    thermalFluid: {type: none}
+    thermalSolid: {type: none}
+    chemical: {type: none}
+
+outputControl:
+  vtk:
+    interval: 1.0e9
+    path: vtk_jet_2d_line
+    LOD: 1
+    clear: true
+  snapshot:
+    interval: 1.0e9
+    path: snapshot_jet_2d_line.yaml
+  log:
+    interval: 1000
+    LOD: 1

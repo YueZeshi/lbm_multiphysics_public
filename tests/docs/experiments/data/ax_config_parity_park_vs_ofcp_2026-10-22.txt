@@ -1,0 +1,147 @@
+# A = configs/park_macro_ax_m3_T736_asphere_dry_ofgeom_h300_kt_ngs_dh_nb.yaml
+# B = configs/ax_ofcp_T736_suth.yaml
+# compared paths: 141  same: 120  different: 18  only-A: 3  only-B: 0
+
+   PATH                                                         | A                                            | B
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+=  basic.arch                                                   | cuda                                         | cuda
+=  basic.author                                                 | LBM vs porousGasificationFoam macro-TGA benchmark — Park model-3 scheme | LBM vs porousGasificationFoam macro-TGA benchmark — Park model-3 scheme
+=  basic.axisym                                                 | True                                         | True
+=  basic.collision                                              | bgk                                          | bgk
+=  basic.date                                                   | 2026-10                                      | 2026-10
+=  basic.dimension                                              | 2                                            | 2
+~  basic.dragSeedCompensation                                   | True                                         | False
+~  basic.name                                                   | park_macro_ax_m3_T736_asphere_dry_ofgeom_h300_kt_ngs_dh_nb_suth | ax_ofcp_T736_suth
+A  basic.pressureEvolution                                      | True                                         | 
+=  basic.pyroMassSource                                         | True                                         | True
+=  basic.pyroMassSourceEnthalpy                                 | False                                        | False
+A  basic.pyroVolumeProjection                                   | False                                        | 
+=  basic.scalarStreamMode                                       | 20                                           | 20
+=  basic.streaming                                              | ab                                           | ab
+=  basic.type                                                   | configuration                                | configuration
+=  basic.units                                                  | si                                           | si
+=  boundaryCondition.down.chemical.N2                           | 1.0                                          | 1.0
+=  boundaryCondition.down.chemical.type                         | fixedValue                                   | fixedValue
+=  boundaryCondition.down.flow.type                             | inlet                                        | inlet
+~  boundaryCondition.down.flow.velocity                         | [0.0, 0.005]                                 | [0.0, 0.01]
+=  boundaryCondition.down.thermalFluid.type                     | fixedValue                                   | fixedValue
+=  boundaryCondition.down.thermalFluid.value                    | 736.0                                        | 736.0
+=  boundaryCondition.down.thermalSolid.type                     | none                                         | none
+=  boundaryCondition.left.chemical.type                         | zeroGradient                                 | zeroGradient
+=  boundaryCondition.left.flow.type                             | symmetric                                    | symmetric
+=  boundaryCondition.left.thermalFluid.type                     | zeroGradient                                 | zeroGradient
+=  boundaryCondition.left.thermalSolid.type                     | zeroGradient                                 | zeroGradient
+=  boundaryCondition.right.chemical.type                        | zeroGradient                                 | zeroGradient
+=  boundaryCondition.right.flow.type                            | wall                                         | wall
+=  boundaryCondition.right.thermalFluid.type                    | fixedValue                                   | fixedValue
+=  boundaryCondition.right.thermalFluid.value                   | 736.0                                        | 736.0
+=  boundaryCondition.right.thermalSolid.type                    | none                                         | none
+=  boundaryCondition.up.chemical.type                           | zeroGradient                                 | zeroGradient
+=  boundaryCondition.up.flow.rho                                | 1.0                                          | 1.0
+=  boundaryCondition.up.flow.type                               | outlet_pressure                              | outlet_pressure
+=  boundaryCondition.up.thermalFluid.type                       | zeroGradient                                 | zeroGradient
+=  boundaryCondition.up.thermalSolid.type                       | none                                         | none
+=  chemicalProperties.diffusionForm                             | concentration                                | concentration
+=  chemicalProperties.inertSpecie                               | N2                                           | N2
+~  chemicalProperties.reactions                                 | [{name, equation, rate-constant, deltaH, unit, kinetics}, {name, equation, rate-const... | [{name, equation, rate-constant, deltaH, unit, kinetics}, {name, equation, rate-const...
+=  chemicalProperties.species.H2O.diffusitivity.type            | constant                                     | constant
+=  chemicalProperties.species.H2O.diffusitivity.value           | 0.000115                                     | 0.000115
+=  chemicalProperties.species.H2O.molemass                      | 18                                           | 18
+=  chemicalProperties.species.H2O.type                          | fluid                                        | fluid
+=  chemicalProperties.species.N2.diffusitivity.type             | constant                                     | constant
+=  chemicalProperties.species.N2.diffusitivity.value            | 1e-5                                         | 1e-5
+=  chemicalProperties.species.N2.molemass                       | 28                                           | 28
+=  chemicalProperties.species.N2.type                           | fluid                                        | fluid
+=  chemicalProperties.species.char.molemass                     | 100                                          | 100
+~  chemicalProperties.species.char.thermal.capacity             | 1500                                         | 1054
+~  chemicalProperties.species.char.thermal.conductivity         | 0.2                                          | 0.156
+=  chemicalProperties.species.char.type                         | solid                                        | solid
+=  chemicalProperties.species.intermediate.molemass             | 100                                          | 100
+~  chemicalProperties.species.intermediate.thermal.capacity     | 1500                                         | 1054
+~  chemicalProperties.species.intermediate.thermal.conductivity | 0.2                                          | 0.156
+=  chemicalProperties.species.intermediate.type                 | solid                                        | solid
+=  chemicalProperties.species.moisture.molemass                 | 18.0                                         | 18.0
+=  chemicalProperties.species.moisture.state                    | solid                                        | solid
+=  chemicalProperties.species.syngas.diffusitivity.type         | constant                                     | constant
+=  chemicalProperties.species.syngas.diffusitivity.value        | 1e-5                                         | 1e-5
+=  chemicalProperties.species.syngas.molemass                   | 100                                          | 100
+=  chemicalProperties.species.syngas.type                       | fluid                                        | fluid
+=  chemicalProperties.species.tar.diffusitivity.type            | constant                                     | constant
+=  chemicalProperties.species.tar.diffusitivity.value           | 1e-5                                         | 1e-5
+=  chemicalProperties.species.tar.molemass                      | 100                                          | 100
+=  chemicalProperties.species.tar.type                          | fluid                                        | fluid
+=  chemicalProperties.species.wood.molemass                     | 100                                          | 100
+~  chemicalProperties.species.wood.thermal.capacity             | 2400                                         | 1800
+~  chemicalProperties.species.wood.thermal.conductivity         | 0.25                                         | 0.341
+=  chemicalProperties.species.wood.type                         | solid                                        | solid
+=  chemicalProperties.type                                      | input                                        | input
+=  flowProperties.eos                                           | compressible                                 | compressible
+=  flowProperties.gasState.referencePressure                    | 101325.0                                     | 101325.0
+A  flowProperties.gasState.referenceTemperature                 | 305.0                                        | 
+=  flowProperties.openZScalarBC                                 | True                                         | True
+=  flowProperties.viscosity.As                                  | 1.67212e-06                                  | 1.67212e-06
+=  flowProperties.viscosity.Ts                                  | 170.672                                      | 170.672
+=  flowProperties.viscosity.type                                | sutherland                                   | sutherland
+=  geometry.wood_particle.center                                | [0, 0.15, 0]                                 | [0, 0.15, 0]
+=  geometry.wood_particle.radius                                | 0.0127                                       | 0.0127
+=  geometry.wood_particle.type                                  | sphere                                       | sphere
+=  geometry.wood_particle.volumeFraction                        | True                                         | True
+=  initialCondition.chemical.N2.value                           | 1.0                                          | 1.0
+=  initialCondition.chemical.N2.zone                            | ALL                                          | ALL
+=  initialCondition.chemical.moisture.value                     | 0.0                                          | 0.0
+=  initialCondition.chemical.moisture.zone                      | wood_particle                                | wood_particle
+=  initialCondition.chemical.wood.value                         | 630                                          | 630
+=  initialCondition.chemical.wood.zone                          | wood_particle                                | wood_particle
+=  initialCondition.flow.rho                                    | 1.0                                          | 1.0
+=  initialCondition.flow.velocity                               | [0, 0, 0]                                    | [0, 0, 0]
+=  initialCondition.solid.particle.darcy                        | 2.5e6                                        | 2.5e6
+=  initialCondition.solid.particle.emissivity                   | 0.6                                          | 0.6
+=  initialCondition.solid.particle.exchangeCoef                 | 2.0                                          | 2.0
+=  initialCondition.solid.particle.exchangeSurface              | 100000.0                                     | 100000.0
+=  initialCondition.solid.particle.porosity                     | 0.4                                          | 0.4
+~  initialCondition.solid.particle.porousModel                  | darcy-high                                   | darcy
+=  initialCondition.solid.particle.rho                          | 630                                          | 630
+=  initialCondition.solid.particle.type                         | poro                                         | poro
+=  initialCondition.solid.particle.zone                         | wood_particle                                | wood_particle
+=  initialCondition.thermal.T                                   | 305                                          | 305
+=  initialCondition.thermal.TF                                  | 305                                          | 305
+=  initialCondition.thermal.TS                                  | 305                                          | 305
+=  module.chemistry                                             | True                                         | True
+=  module.flow                                                  | True                                         | True
+=  module.porous_media                                          | True                                         | True
+=  module.radiation                                             | True                                         | True
+=  module.temperature                                           | True                                         | True
+=  outputControl.checkpoint.enabled                             | True                                         | True
+=  outputControl.checkpoint.interval                            | 50.0                                         | 50.0
+~  outputControl.checkpoint.path                                | runs/ckpt_axT736_ngs_dh_nb_suth              | runs/ckpt_ofcp_T736_suth
+=  outputControl.log.LOD                                        | 1                                            | 1
+=  outputControl.log.interval                                   | 100                                          | 100
+=  outputControl.snapshot.interval                              | 100000                                       | 100000
+~  outputControl.snapshot.path                                  | runs/snap_axT736_ngs_dh_nb_suth.yaml         | runs/snap_ofcp_T736_suth.yaml
+=  outputControl.vtk.LOD                                        | 1                                            | 1
+=  outputControl.vtk.clear                                      | True                                         | True
+~  outputControl.vtk.interval                                   | 800.0                                        | 20.0
+~  outputControl.vtk.path                                       | runs/vtk_axT736_ngs_dh_nb_suth               | runs/vtk_ofcp_T736_suth
+=  radiationProperties.Tambient                                 | 736.0                                        | 736.0
+=  radiationProperties.surfaceAreaMode                          | analyticSphere                               | analyticSphere
+=  radiationProperties.type                                     | mean_temp                                    | mean_temp
+=  sampling.clear                                               | True                                         | True
+=  sampling.interval                                            | 5.0                                          | 5.0
+~  sampling.items                                               | [{type, field}, {type, field}, {type, field}, {type, field}, {type, field}, {type, fi... | [{type, field}, {type, field}, {type, field}, {type, field}, {type, field}, {type, fi...
+~  sampling.output_dir                                          | runs/sampling_axT736_ngs_dh_nb_suth          | runs/sampling_ofcp_T736_suth
+=  spaceControl.DX                                              | 0.001                                        | 0.001
+=  spaceControl.geometry                                        | [0.053, 0.3]                                 | [0.053, 0.3]
+=  thermalPropertiesFluid.capacity.type                         | constant                                     | constant
+=  thermalPropertiesFluid.capacity.value                        | 1000                                         | 1000
+=  thermalPropertiesFluid.conductivity.data                     | [-0.005169808, 3.701805e-05, 2.364851e-07, -5.761062e-11, 0.0] | [-0.005169808, 3.701805e-05, 2.364851e-07, -5.761062e-11, 0.0]
+=  thermalPropertiesFluid.conductivity.type                     | polynomial                                   | polynomial
+=  thermalPropertiesFluid.normalize.Trange                      | [250.0, 2300.0]                              | [250.0, 2300.0]
+=  thermalPropertiesFluid.thermalDiff.type                      | derived                                      | derived
+=  thermalPropertiesSolid.capacity.type                         | mixture                                      | mixture
+=  thermalPropertiesSolid.conductivity.type                     | mixture                                      | mixture
+=  thermalPropertiesSolid.normalize.Trange                      | [250.0, 2300.0]                              | [250.0, 2300.0]
+=  thermalPropertiesSolid.thermalDiff.type                      | constant                                     | constant
+~  thermalPropertiesSolid.thermalDiff.value                     | 1.6534391534391535e-07                       | 3.0070546737213404e-07
+=  timeControl.DT                                               | 0.005                                        | 0.005
+=  timeControl.endTime                                          | 800.0                                        | 800.0
+=  timeControl.startTime                                        | 0                                            | 0

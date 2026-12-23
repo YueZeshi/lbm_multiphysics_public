@@ -1,0 +1,130 @@
+basic:
+  units: si
+  name: ax_jet_15mm_pipe_2mm_inlet
+  author: confined round jet - 15 mm pipe, inlet plugged by a plate with a 2 mm bore
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: gpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  pyroMassSourceEnthalpy: false
+  dragSeedCompensation: true
+  wallMassProjection: true
+
+# ============================================================================
+# 15 mm pipe (R = 7.5 mm) whose inlet face is PLUGGED except for a centred
+# 2 mm bore.  Isothermal air, no chemistry / radiation / heat transfer: the
+# case is pure incompressible flow, a confined round jet into a sudden
+# expansion (area ratio (7.5/1)^2 = 56).
+#
+# Sizing, every number derived, nothing fitted:
+#   nu        = 1.5e-5 m^2/s   air at ~300 K
+#   nu_lu     = nu*dt/dx^2 = 0.0100  -> tau = 3*nu_lu + 0.5 = 0.530
+#   u_lu      = u_si*dt/dx  = 0.0800 (Ma_lu = 0.08/cs = 0.14, compressibility
+#               error O(Ma^2) ~ 2 %, the usual LBM window)
+#   dx = 1.0e-4 m  ->  jet bore d = 2 mm = 20 cells
+#   dt = nu_lu*dx^2/nu = 0.0100*1.0e-8/1.5e-5 = 6.6667e-6 s
+#   u_si = u_lu*dx/dt = 0.08*1.0e-4/6.6667e-6 = 1.200 m/s
+#   Re_jet = u_si*d/nu = 1.200*0.002/1.5e-5 = 160  (laminar)
+#   Re_pipe = u_mean*D/nu, u_mean = u_si*(1/7.5)^2 = 0.02133 m/s -> 21
+#   L = 0.12 m = 16 bore diameters = 8 pipe diameters
+#   one jet transit L/u_si = 0.10 s; endTime 0.60 s = 6 transits
+# ============================================================================
+
+module:
+  flow: true
+  porous_media: true      # needed only to carry the impermeable orifice plate
+  temperature: false
+  chemistry: false
+  radiation: false
+
+spaceControl:
+  # Radial extent is 7.5 mm + dx/2 = 7.55 mm ON PURPOSE.  A box zone is
+  # clipped to the declared extent and cells are marked by their CENTRE, so a
+  # plug ending exactly at 7.5 mm leaves the last radial cell (centre
+  # 7.55 mm) open: the inlet then pressurises that one-cell-wide annular gap
+  # and rho runs away (measured: rho 1.0 -> 27.5 in 100 steps, lattice
+  # Poiseuille drop for 1.2 m/s through a dx-wide slot ~ 35).  At 7.55 mm the
+  # last centre sits INSIDE the plug and the only opening is the bore.
+  geometry: [0.00755, 0.12]  # radial 7.55 mm (pipe radius 7.5 + dx/2), axial 120 mm
+  DX: 1.0e-4                 # -> nr = 76, nz = 1200 (91,200 cells)
+
+timeControl:
+  startTime: 0
+  endTime: 0.60              # 90000 steps x DT = 6.6667e-6 s
+  DT: 6.666666666666667e-6   # = 20/3 us exactly; keeps u_lu = 0.08 exact
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+geometry:
+  zone_plate:
+    type: box
+    # axisymmetric (r,z) rectangle: r in [1.0, 7.55] mm, z in [0, 1.0] mm.
+    # The jet bore is therefore r < 1.0 mm, i.e. d = 2.0 mm exactly (cell
+    # centres 0.05 ... 0.95 mm, 10 cells).
+    center: [0.004275, 0.0005, 0.0]
+    size: [0.00655, 0.001, 0.01]
+
+initialCondition:
+  solid:
+    plate:
+      zone: zone_plate
+      type: poro
+      rho: 2200
+      porosity: 0.0           # full solid: hard bounce-back, no flow through it
+      porousModel: darcy
+      darcy: 1.0e8
+      exchangeSurface: 0
+      exchangeCoef: 0
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+
+boundaryCondition:
+  left:      # r = 0 symmetry axis
+    flow:
+      type: symmetric
+  right:     # r = 7.5 mm pipe wall
+    flow:
+      type: wall
+  down:      # z = 0 inlet: the plate blocks r > 1 mm, so only the 2 mm bore flows
+    flow:
+      type: inlet
+      velocity: [0.0, 1.200, 0.0]    # SI m/s, u_lu = 0.08
+      rho: 1.0
+  up:        # z = 120 mm open outlet
+    # outlet_convective, NOT outlet / outlet_pressure: both of those absorb the
+    # jet -- measured over 8000 steps they drive rho -> 0 and the whole field
+    # to rest (max|u| 0.117 -> 0.000), while outlet_convective holds
+    # max|u| = 0.120 and rho in [0.96, 1.06] for the same 8000 steps.
+    # (2026-10-18) This choice is HIGH-ENERGY-specific: outlet_convective has no
+    # density anchor (no NEBB/ZH closure, _flow.py:2330-2334) and is therefore
+    # non-conservative: at low energy (u_jet=0.068 m/s, R=15 mm) it loses 15% of
+    # Q/Q_in along the axis and collapses the exit r_half back to the bore
+    # radius. Do NOT copy this BC into a case whose mass balance or pressure
+    # drop must be quantitative; use `outlet` there. See open_items_inventory
+    # 2026-10-15.md 11.3 "ax outlet_convective 未接入 NEBB/ZH 闭合".
+    flow:
+      type: outlet_convective
+      rho: 1.0
+
+outputControl:
+  vtk:
+    interval: 1000000000      # off: this case is read out from the .npz dumps
+    path: runs/vtk_ax_jet
+    LOD: 1
+    clear: true
+  snapshot:
+    interval: 1000000000
+    path: runs/snapshot_ax_jet.yaml
+  log:
+    interval: 0.05
+    LOD: 1

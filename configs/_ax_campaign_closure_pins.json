@@ -1,0 +1,98 @@
+[
+  {
+    "file": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300.yaml",
+    "adds": [
+      "dragSeedCompensation"
+    ]
+  },
+  {
+    "file": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300_nocap_zukprop.yaml",
+    "adds": [
+      "dragSeedCompensation"
+    ]
+  },
+  {
+    "file": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300_ofalign.yaml",
+    "adds": [
+      "dragSeedCompensation"
+    ]
+  },
+  {
+    "file": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300_ofalign_kt.yaml",
+    "adds": [
+      "dragSeedCompensation"
+    ]
+  },
+  {
+    "file": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300_openz.yaml",
+    "adds": [
+      "dragSeedCompensation"
+    ]
+  },
+  {
+    "file": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300_openz_dx0500.yaml",
+    "adds": [
+      "dragSeedCompensation"
+    ]
+  },
+  {
+    "file": "configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300_openz_dx2000.yaml",
+    "adds": [
+      "dragSeedCompensation"
+    ]
+  },
+  {
+    "file": "configs/park_macro_ax_m3_T633_asphere_dry_ofgeom_h300_kt.yaml",
+    "adds": [
+      "dragSeedCompensation"
+    ]
+  },
+  {
+    "file": "configs/park_macro_ax_m3_T736_asphere_dry_ofgeom_h300_kt.yaml",
+    "adds": [
+      "dragSeedCompensation"
+    ]
+  },
+  {
+    "file": "configs/park_macro_ax_m3_T783_asphere_dry_ofgeom_h300_kt.yaml",
+    "adds": [
+      "dragSeedCompensation",
+      "pyroVolumeProjection"
+    ]
+  },
+  {
+    "file": "configs/park_macro_ax_m3_T783_asphere_dry_ofgeom_h300_kt_dt1p5e3.yaml",
+    "adds": [
+      "dragSeedCompensation",
+      "pyroVolumeProjection"
+    ]
+  },
+  {
+    "file": "configs/park_macro_ax_m3_T831_asphere_dry_ofgeom_h300_kt.yaml",
+    "adds": [
+      "dragSeedCompensation",
+      "pyroVolumeProjection"
+    ]
+  },
+  {
+    "file": "configs/park_macro_ax_m3_T831_asphere_dry_ofgeom_h300_kt_dt1p5e3.yaml",
+    "adds": [
+      "dragSeedCompensation",
+      "pyroVolumeProjection"
+    ]
+  },
+  {
+    "file": "configs/park_macro_ax_m3_T879_asphere_dry_ofgeom_h300_kt.yaml",
+    "adds": [
+      "dragSeedCompensation",
+      "pyroVolumeProjection"
+    ]
+  },
+  {
+    "file": "configs/park_macro_ax_m3_T879_asphere_dry_ofgeom_h300_kt_dt1p5e3.yaml",
+    "adds": [
+      "dragSeedCompensation",
+      "pyroVolumeProjection"
+    ]
+  }
+]

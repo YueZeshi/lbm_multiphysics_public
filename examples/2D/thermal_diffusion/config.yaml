@@ -1,0 +1,102 @@
+basic:
+  name      : thermal_diffusion
+  author    : Sylvain
+  date      : 2025-12-19
+  dimension : 2
+  arch      : cpu
+  type      : configuration
+
+module : 
+  flow : true
+  chemistry : false
+  temperature : true
+  porous_media : false
+  radiation : false
+
+spaceControl:
+  geometry : [0.2,0.1]
+  DX : 1e-3
+
+timeControl:
+  startTime : 0
+  endTime : 1000
+  DT : 1e-3
+
+flowProperties:
+  eos: compressible
+  viscosity:
+    type : constant
+    value : 0.01
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [0, 1]
+  thermalDiff:
+    type : constant
+    value : 1e-5
+  conductivity:
+    type : constant
+    value : 0.05
+  capacity:
+    type : constant
+    value : 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [0, 1]
+  thermalDiff:
+    type : constant
+    value : 1e-5
+  conductivity:
+    type : constant
+    value : 0.05
+  capacity:
+    type : constant
+    value : 1000
+
+boundaryCondition:
+  left:
+    flow:
+      type: inlet
+      velocity : [0.01,0,0]
+    thermalFluid:
+      type: fixedValue
+      value : 300
+  right:
+    flow:
+      type: outlet
+      rho: 1
+    thermalFluid :
+      type : zeroGradient
+  down:
+    flow:
+      type: wall
+    thermalFluid :
+      type : fixedValue
+      value : 300
+  up:
+    flow:
+      type : wall
+    thermalFluid :
+      type : fixedValue
+      value : 300
+
+initialCondition:
+  flow:
+    rho : 1
+    velocity : [0,0,0]
+  thermal:
+    T : 300
+
+outputControl:
+  vtk:
+    interval : 10
+    path : vtk
+    LOD : 1
+    clear : true
+  log:
+    interval : 10
+    LOD : 1
+  snapshot:
+    interval : 100
+    path : snapshot

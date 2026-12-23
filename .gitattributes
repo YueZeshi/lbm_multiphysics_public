@@ -1,0 +1,4 @@
+# 对标参考数据必须字节级稳定：data/reference/park_macro_tga/manifest.json 记录逐文件
+# sha256，而 core.autocrlf=true 的机器会在 checkout 时把文本文件写成 CRLF，使
+# import_park_macro_tga_benchmark.py --check 伪报漂移。此处显式钉住 LF。
+data/reference/park_macro_tga/** text eol=lf

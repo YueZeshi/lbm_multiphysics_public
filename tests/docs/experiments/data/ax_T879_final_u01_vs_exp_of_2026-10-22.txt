@@ -1,0 +1,14 @@
+leg              runs/sampling_axT879_final_u01
+temperature      879 K
+m0 [kg]          5.405555e-03
+te50 LBM [s]     105.93
+te50 exp [s]     139.87
+te50 OF [s]      128.47
+LBM/exp          0.757
+LBM/OF           0.825
+y_end LBM        0.1683
+y_end exp        0.1710
+y_end OF         0.1923
+Ts centre peak   878.19 K
+Tg centre peak   878.19 K
+figure           tests\docs\experiments\figs\ax_T879_final_u01_vs_exp_of_2026-10-22.png

@@ -1,0 +1,380 @@
+# wood_sphere_ax_ha50.yaml -- 2026-10-15 温度诊断会话的**最优 score 候选**
+# 基线 = configs/wood_sphere_ax_calibrated.yaml（2026-10-14 归档 29 腿标定腿，score 10.960）
+# 唯一改动 = initialCondition.solid.particle.surfaceH: 5.0 -> 50.0（COMSOL 声明可拟合的 h_conv，界 [1,100]）
+# 实测（615 s 全窗，仓库自带打分器 wood_sphere_calib_compare.py）:
+#   score 10.520 / RTc 64.53 / RTm 52.66 / RTs 34.58 / RY 0.13493 / Y_end 0.4308
+#   vs 归档 10.960 / 68.76 / 52.81 / 39.81 / 0.13494 / 0.4324
+# => T_surface RMSE -13%、T_center RMSE -6%，T_middle 与 Y 持平（无一项变差）
+# 图: docs/audit/figures/wood_sphere_HA50_compare.png
+# 注意: surfaceH=100（COMSOL 上界）在本求解器上数值失稳（char 积分 4.3e25，t~167 s NaN）
+
+# ============================================================================
+# 木材球热解对标 + 标定算例 —— **已标定腿**（对 Park et al. 2010 **实验数据**）
+# （campaign = tests/docs/experiments/wood_sphere_experiment_calib_2026-10-14.md；
+#   baseline / 探索腿 = configs/wood_sphere_ax_calib.yaml）
+#
+# ⚠ 口径：docs/comsol/pyrolysis_wood_experimental_data_*.txt 是实验测量，
+#   我们手里没有 COMSOL 计算结果 ⇒ 本腿是 LBM 对实验的标定。
+#
+# 标定结果（2026-10-14，29 腿扫描，判据 = 四条实验曲线的 RMSE 加权分）：
+#   bulk  630 → 378 kg/m³   干体密度（COMSOL rho_b = (1-eps)*rho_w_init）
+#   k_wood 0.134 → 0.35 W/mK        k_inter/k_char 0.071 → 0.105
+#   四个模型自由参数保持初值：hconv=5 W/m²K、A_is=1e7 1/s、
+#   DH_t=50 kJ/kg、DH_c=-200 kJ/kg（本构下四者近乎退化，见报告 §5-§6）
+# 标定腿读数（data/benchmark/wood_sphere_legs/calibrated/metrics.json）：
+#   RMSE = T_center 68.8 K / T_middle 52.8 K / T_surface 39.8 K / Y 0.135
+#   锚点：t(Y=0.9)=96.3 s（实验 132.1）、t(Y=0.5)=277.2 s（265.4）、
+#         T_center 峰 810.9 K（794.6）、Y_end 0.432（0.210）
+# ============================================================================
+# 以下为算例定义（与 baseline 逐字段同构，仅上述标定值不同）。
+#
+# COMSOL 模型定义（docs/comsol/*.txt，球半径 0.5 inch = 12.7 mm）：
+#   - 初温 310 K；炉壁(辐射) 736 K；环境气体 670 K；表面对流 hconv = 自由参数
+#     （优化区间 1..100 W/m²K，初值 5）
+#   - 表面发射率 e_s: 450 K 以下 0.7（木材），550 K 以上 0.92（炭），中间线性
+#   - 六反应机理（与仓库 park_open 家族逐条同构）：
+#       w→t  A=1.08e10 Ea=148.0 kJ/mol  ΔH=DH_t
+#       w→g  A=4.38e9  Ea=152.7 kJ/mol  ΔH=DH_t
+#       w→is A=A_is    Ea=111.7 kJ/mol  ΔH=DH_t      (A_is: 1e4..1e9, 初值 1e7)
+#       is→c A=1.38e10 Ea=161.0 kJ/mol  ΔH=DH_c      (DH_c: -400..-10 kJ/kg, 初值 -200)
+#       t→c  A=1.00e5  Ea=108.0 kJ/mol  ΔH=-42 kJ/kg（固定）
+#       t→g  A=4.28e6  Ea=108.0 kJ/mol  ΔH=-42 kJ/kg（固定）
+#     DH_t = DH_g = DH_is = DH_t（1..400 kJ/kg，初值 50 kJ/kg）
+#   - 固相表观密度 630 kg/m³、孔隙率 0.4（固体基质 1050）
+#   - 固相导热 across-fiber：木材 0.134 = 630/1000*(0.1941+0.01864)，炭 0.071
+#   - cp_w = 1500+T，cp_c = 420+2.09T+6.85e-4T²（COMSOL 为 T 的函数；本求解器
+#     per-species 固相 cp 只支持常数 ⇒ 取行程质量加权代表值，偏差由标定吸收）
+#   - 孔隙气：N2 cp=950+0.188T、k=0.0258、μ=3e-5；产气经 Darcy 多孔介质排出
+#
+# 参考曲线 = docs/comsol/pyrolysis_wood_experimental_data_{T_center,T_middle,
+# T_surface,Y}.txt（t ∈ [0, 615] s）。
+#
+# 标定旋钮（本文件显式登记，scripts/experiments/wood_sphere_calib_sweep.py 扫描）：
+#   1) hconv   → initialCondition.solid.surfaceH      [1..100]
+#   2) A_is    → R3_wood_to_intermediate.A            [1e4..1e9]
+#   3) DH_t    → R1/R2/R3.deltaH                      [1e3..4e5]
+#   4) DH_c    → R4_intermediate_to_char.deltaH       [-4e5..-1e4]
+# ============================================================================
+basic:
+  units: si
+  name: wood_sphere_ax_ha50
+  author: CALIBRATED leg - COMSOL wood-sphere pyrolysis benchmark (2026-10-14 campaign)
+  date: 2026-10-14
+  dimension: 2
+  axisym: true
+  arch: cpu                   # 本机无 dGPU，小格 CPU 更快
+  type: configuration
+  collision: bgk
+  streaming: ab
+  # 产气源注入流场（含伴生焓）：与 thick_particle_ax_dt5e4_pyro_on PROD 配方一致
+  pyroMassSourceEnthalpy: true
+  # park/ax688 家族显式钉住的徽标（2026-10-06 起口径：derived 需要显式声明，
+  # 本腿用 bare 约定 = 与 ax688_gpu_T736 等归档腿一致）
+  dragSeedCompensation: false
+  wallMassProjection: true
+  # 轴行固气交换必须在 mode 20（默认 16 曾丢失轴列交换 ⇒ 轴列绝热、
+  # 放热反应把轴列泵到 Trange 上限）；20 = 家族验收配方
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: true
+
+spaceControl:
+  geometry:                   # 径向 25 mm、轴向 40 mm；球心 z=0.020 居中
+  - 0.025
+  - 0.040
+  DX: 0.001                   # nr = 26, nz = 40 → 1040 格；球半径 12.7 格
+
+timeControl:
+  startTime: 0
+  endTime: 615.0              # = 参考数据末端（T_center/Y 最后一点 t=615 s）
+  DT: 0.005                   # 123000 步；ν_lu = 3e-5*5e-3/1e-6 = 0.15（ω=1.05）
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 3.0e-5            # COMSOL 气相混合物动力粘度（物理值）
+  # 出口 z 面 D2Q5 标量透明闭合（否则 outlet_pressure 面的入流槽无写入者 ⇒
+  # 出口列是无写入者的恒定冷汇）。⚠ 该键属于 flowProperties——放在 basic: 下
+  # loader 只告警、**完全不生效**（2026-10-14 本轮实测：run.log 首行
+  # "basic.openZScalarBC=True is not a recognized basic-section key"）。
+
+# 气相（域内 N2 + 孔隙气 + 产气）。cp 常数 1000 ≈ N2 的 950+0.188T
+# （310K→1008、670K→1076，偏差 <8%，且气相热容占比小）。
+thermalPropertiesFluid:
+  normalize:
+    Trange: [250.0, 1200.0]   # 参考最高 ~795 K、炉壁 736 K ⇒ 带宽留裕
+  thermalDiff:
+    type: constant
+    value: 2.58e-5            # α = k/(ρ·cp) = 0.0258/1000
+  conductivity:
+    type: constant
+    value: 0.0258             # COMSOL k_mixture
+  capacity:
+    type: constant
+    value: 1000
+
+# 固相：per-species cp/k 走 MIXTURE（Σ 物种质量分数加权，随转化演化）。
+# cp 代表值（COMSOL 的 T 依赖在行程上的质量加权平均）：
+#   wood: 1500+T → 1810@310K .. 2200@700K，平均 ~2000
+#   char/intermediate: 420+2.09T+6.85e-4T² → 1134@310K .. 2219@700K，平均 ~1700
+# k（across-fiber）：wood 0.134、intermediate/char 0.071（COMSOL 常数）。
+thermalPropertiesSolid:
+  normalize:
+    Trange: [250.0, 1200.0]
+  thermalDiff:
+    type: derived             # D = k_mix/(rhos·cp_mix)·dt/dx²，随转化逐格更新
+  conductivity:
+    type: mixture
+  capacity:
+    type: mixture
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+      thermal:
+        capacity: 2000.0
+        conductivity: 0.35
+    intermediate:
+      type: solid
+      molemass: 100
+      thermal:
+        capacity: 1700.0
+        conductivity: 0.105
+    tar:                       # COMSOL 伪物种 tar，Mw = 110 g/mol
+      type: fluid
+      molemass: 110
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:                    # COMSOL 伪物种 gas，Mw = 38 g/mol
+      type: fluid
+      molemass: 38
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+      thermal:
+        capacity: 1700.0
+        conductivity: 0.105
+  reactions:
+  # COMSOL pyrolysis_wood_reaction_parameters.txt / _reaction_variables.txt
+  # （R1/R2/R3 的 ΔH = DH_t；R4 的 ΔH = DH_c；R5/R6 固定 -42 kJ/kg）
+  - name: R1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 1.08e10, b: 0.0, Ea: 148000.0}
+    deltaH: 50000.0            # = DH_t 初值
+    unit: mass-based
+    kinetics: mass-based
+  - name: R2_wood_to_gas
+    equation: wood => syngas
+    rate-constant: {A: 4.38e9, b: 0.0, Ea: 152700.0}
+    deltaH: 50000.0            # = DH_t
+    unit: mass-based
+    kinetics: mass-based
+  - name: R3_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 1.0e7, b: 0.0, Ea: 111700.0}     # = A_is 初值
+    deltaH: 50000.0            # = DH_t
+    unit: mass-based
+    kinetics: mass-based
+  - name: R4_intermediate_to_char
+    equation: intermediate => char
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+    deltaH: -200000.0          # = DH_c 初值
+    unit: mass-based
+    kinetics: mass-based
+  - name: R5_tar_to_char
+    equation: tar => char
+    rate-constant: {A: 1.00e5, b: 0.0, Ea: 108000.0}
+    deltaH: -42000.0
+    unit: mass-based
+    kinetics: mass-based
+  - name: R6_tar_to_gas
+    equation: tar => syngas
+    rate-constant: {A: 4.28e6, b: 0.0, Ea: 108000.0}
+    deltaH: -42000.0
+    unit: mass-based
+    kinetics: mass-based
+
+geometry:
+  wood_sphere:
+    type: sphere               # COMSOL 木球（ax 子午截面，r=0 轴上）
+    center:
+    - 0
+    - 0.020                   # 轴域正中（0.040/2）
+    - 0
+    radius: 0.0127             # 0.5 inch
+    volumeFraction: true
+
+initialCondition:
+  solid:
+    particle:
+      zone: wood_sphere
+      type: poro
+      rho: 378                 # 标定值：COMSOL 干体密度 rho_b = (1-eps)*rho_w_init = 0.6*630
+      porosity: 0.4            # COMSOL epsilon_w_init
+      # COMSOL ε(t) = 1-(rho_w+rho_is+rho_c)(1-ε0)/rho_w_init ⇒ 骨架密度
+      # rho0/(1-eps0) = 630/0.6 = 1050 kg/m³（与 porosityEvolution 同口径）
+      porosityEvolution: true
+      porousModel: darcy
+      # COMSOL 渗透率（wood 5e-16 .. char 1e-12 m²）远超本求解器 LU 稳定上限
+      # （D_lu = D·dx² ≤ ~10 ⇒ D ≤ 1e7 m⁻² @DX=1e-3；见 configs/ax688_gpu_T736
+      # 头部第 2 条），取 2.5e6 = ax688 家族同款数值钳位；孔隙气输运在本算例
+      # 中对温度/失重曲线的贡献是二阶的（Darcy 流阻下 Pe≪1），差异并入标定残差。
+      darcy: 2.5e6
+      exchangeSurface: 100000.0   # Zuk/OF 家族 Sigma_conv [1/m]
+      exchangeCoef: 2.0           # 孔内气固交换 h [W/m²K]
+      emissivity: 0.7             # Park/COMSOL 木材发射率（UDF 的种子值）
+      emissivityUdf: "0.7 + 0.22*min(max((T-450)/100,0),1)"
+      # COMSOL e_s: <450K 0.7 → >550K 0.92（450..550 线性），与此式逐字同形
+      # ============================================================================
+      # 标定旋钮 1：hconv（COMSOL 自由参数，W/m²K）
+      surfaceConvection: true
+      surfaceH: 50.0
+      # ============================================================================
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 310                     # COMSOL T0
+    TF: 310
+    TS: 310
+  chemical:
+    wood:
+      zone: wood_sphere
+      value: 378               # 与 rho 一致（标定值）
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:      # r=0 对称轴
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:     # r=25 mm 外壁：气体 670 K
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 670.0             # COMSOL T_gas
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:      # z=0
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 670.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  up:        # z=40 mm 出口：热解气排出
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: fixedValue
+      value: 670.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 100.0
+    path: runs/vtk_ha50
+    LOD: 1
+    clear: true
+  checkpoint:
+    enabled: true
+    interval: 100.0
+    path: runs/ckpt_ha50
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 100000000
+    path: runs/snap_ha50.yaml
+
+sampling:
+  output_dir: runs/sampling_ha50
+  interval: 5.0
+  clear: true
+  items:
+  # Y(t) = (wood + intermediate + char)/m0（COMSOL Y 变量口径）
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: intermediate.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  - type: outlet_flux
+    field: tar.S
+    name: tar_outlet
+    interval: 5.0
+  - type: outlet_flux
+    field: syngas.S
+    name: syngas_outlet
+    interval: 5.0
+  # 参考三支温度曲线。格位（ax rad 向 cell-centred，r_i=(i+0.5)dx）：
+  #   center  i=0  (r=0.5 mm，轴行)
+  #   middle  i=6  (r=6.5 mm ≈ R/2=6.35 mm)
+  #   surface i=12 (r=12.5 mm，R=12.7 mm 内侧 0.2 mm；割格 α≈0.7)
+  - type: point
+    field: TS.S
+    name: TS_center
+    location: [0.0, 0.020]
+  - type: point
+    field: TS.S
+    name: TS_middle
+    location: [0.0065, 0.020]
+  - type: point
+    field: TS.S
+    name: TS_surface
+    location: [0.0125, 0.020]
+  - type: point
+    field: TF.S
+    name: TF_surface
+    location: [0.0125, 0.020]
+  - type: point
+    field: wood.S
+    name: wood_center
+    location: [0.0, 0.020]
+
+radiationProperties:
+  # analyticSphere = 精确 4πR² 摊到全部边界格（家族 2026-10 验收口径）
+  surfaceAreaMode: analyticSphere
+  type: mean_temp
+  Tambient: 736.0             # COMSOL T_furnace（辐射壁）

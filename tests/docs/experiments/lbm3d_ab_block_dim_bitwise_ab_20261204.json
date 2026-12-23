@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-12-05T00:45:45+08:00",
+  "gate": "lbm3d_ab_block_dim_bitwise_ab",
+  "commit": "9aaa836c6",
+  "streaming": "ab",
+  "grid": {
+    "n": 12
+  },
+  "steps": 6,
+  "arms": [
+    {
+      "block_dim": 0,
+      "sha256": "e5c049085b2744d65ac507df5297c8fb0034ef7ea7b721cda2fd1e168c08cf87",
+      "peak_u": 0.0686439573764801,
+      "rho_dev": 0.6338415145874023,
+      "finite": true,
+      "fields": 40
+    },
+    {
+      "block_dim": 64,
+      "sha256": "e5c049085b2744d65ac507df5297c8fb0034ef7ea7b721cda2fd1e168c08cf87",
+      "peak_u": 0.0686439573764801,
+      "rho_dev": 0.6338415145874023,
+      "finite": true,
+      "fields": 40
+    }
+  ],
+  "bitwise_identical": true,
+  "verdict": "PASS"
+}

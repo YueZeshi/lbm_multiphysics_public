@@ -1,0 +1,521 @@
+### [1] 载入期探针（scripts/experiments/ax_parity_leg_probe.py）—— 四腿的 host 读数
+生成时间: 2026-10-22
+树: develop @ eba4bd00
+[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13
+[probe] LBM from D:\yzs\lbm_multiphysics\src\LBM\__init__.py
+==============================================================================
+PROBE benchmarks/park3_ax/parity_legs_2026-10-22/ax_T736_darcy6e10.yaml
+==============================================================================
+[Taichi] Starting on arch=x64
+  fluid capacity model = CONSTANT
+  TF_capacity (constant slot) = 1000
+  TF_NASA_coef = [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]
+  TF_Trange    = [300.0, 1300.0, 0.0]
+    cp(  305.0 K) =   1000.000 J/(kg K)   (constant slot)
+    cp(  736.0 K) =   1000.000 J/(kg K)   (constant slot)
+    cp( 2300.0 K) =   1000.000 J/(kg K)   (constant slot)
+  fluid diff model = DERIVED  TF_thermal_diff = 2e-05
+  fluid conductivity model = POLYNOMIAL  poly = [-0.005169808, 3.701805e-05, 2.364851e-07, -5.761062e-11, 0.0]  k_const = 0.0258
+    kappa_eff(  305.0 K) = 0.026485 W/(m K)
+    kappa_eff(  736.0 K) = 0.127210 W/(m K)
+    kappa_eff( 2300.0 K) = 0.630029 W/(m K)
+  solid diff model = CONSTANT  TS_thermal_diff = 1.6534391534391535e-07
+  solid conductivity model = MIXTURE  solidK table (only when thermalPropertiesSolid.solidK is declared): k_wood = 0.0  k_inter = 0.0  k_char = 0.0
+  species = ['N2', 'wood', 'intermediate', 'tar', 'syngas', 'char', 'moisture', 'H2O']
+  sp__D (resolved physical diffusivity, m2/s) = {'N2': 1e-05, 'wood': 0.0, 'intermediate': 0.0, 'tar': 1e-05, 'syngas': 1e-05, 'char': 0.0, 'moisture': 0.0, 'H2O': 0.000115}
+  _sp_visco (kind, As, Ts, Tref) = {'N2': None, 'wood': None, 'intermediate': None, 'tar': None, 'syngas': None, 'char': None, 'moisture': None, 'H2O': None}
+  coefDarcy: max = 60000  nonzero cells = 281
+    beta = eps*nu_lu*coefDarcy = 0.4*0.078560*60000 = 1885.5   (nu_lu@Trange-low)
+    beta = eps*nu_lu*coefDarcy = 0.4*0.373262*60000 = 8958.3   (nu_lu@Trange-high)
+  solid: rhos(apparent) = 630.0  solid fraction = 0.600  rho_m(matrix) = 1050.000 kg/m3
+    derived alpha_s(wood       ) = k/(rho_m*cp) = 0.25/(1050.0*2400.0) = 9.920635e-08 m2/s
+    derived alpha_s(intermediate) = k/(rho_m*cp) = 0.2/(1050.0*1500.0) = 1.269841e-07 m2/s
+    derived alpha_s(char       ) = k/(rho_m*cp) = 0.2/(1050.0*1500.0) = 1.269841e-07 m2/s
+  WARN: Inert EOS declaration: flowProperties.eos: 'compressible' is not a switch on this path -- LBM2DAxialSolver runs the strict/plain population format, whose kernels never read eos (only the ax SLBM path does; setting it is measured to be bit-identical). The flow carries the weakly-compressible lattice pressure p = cs^2 * rho_lattice, and the physical gas density comes from flowProperties.gasState where declared. Arm 'streaming: slbm' to make eos live, or treat this key as documentation.
+  WARN: basic.pyroMassSourceEnthalpy: false injects the pyrolysis gas into the continuity WITHOUT its birth enthalpy: the induced volumetric flushing then cools the pore gas artificially (~5 W on the 688 K macro-TGA leg, report ��26). Reproducing the archived ��22 _drho digits is the only reason to set this.
+  WARN: chemical fixedValue on face 2: reactive species ['tar', 'syngas', 'H2O'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.
+  WARN: initialCondition.solid.darcy = 6e+10 m^-2 gives an upper-bound drag rate beta = nu_lu*dc_lu ~= 10000.0 (nu_lu=0.1667, dx=0.001 m, DT=0.005). beta_upper omits the open-porosity factor eps; the kernel's drag rate is eps*beta_upper (eps = 1 - solid = the config's porosity). The pressure-density decoupled format (basic.pressureEvolution) is armed, so basic.pyroVolumeProjection is NOT an option here: the two carriers are mutually exclusive (set_pressure_evolution raises when the projection is armed). The decoupled format publishes the absolute pressure and the real gas density, but the lattice density is still the only pressure carrier and the format adds NO volume-relief mechanism, so the drag-rate envelope below still governs what the leg may cost. Measured on this tree (2026-10-22, 736 K Park leg, DX=1e-3, DT=5e-3, porosity 0.4): with the decoupled format the darcy-high 6e10 leg (eps*beta ~ 1800) runs the full t = 300 s with basic.pyroMassSourceEnthalpy: true and the full t = 600 s with it false, all finite, and the classic darcy 2.5e6 leg runs the same. Two caveats: the 6e10 leg only survives by letting the carrier excursion reach rho_lattice ~ 2.3 (+129 %, versus the ~1e-2 the weakly-compressible tolerance allows), and the published p_abs / rho_g cannot see that excursion (the ledger slope is ~6e-3 Pa per unit lattice density), so read rho_lattice for carrier health, not the pressure readout; see tests/docs/experiments/ax_T736_darcy_high_rhop_2026-10-22.md.
+
+==============================================================================
+PROBE benchmarks/park3_ax/parity_legs_2026-10-22/ax_T736_capNASA7.yaml
+==============================================================================
+[Taichi] Starting on arch=x64
+  fluid capacity model = NASA7
+  TF_capacity (constant slot) = 1000.0
+  TF_NASA_coef = [[117.75365, 0.050270228, -0.00014147587, 2.0138648e-07, -8.7274661e-11, -36443.274, 141.01716], [104.47286, 0.053116723, -2.0293003e-05, 3.6043465e-09, -2.410757e-13, -32941.307, 213.48819]]
+  TF_Trange    = [200.0, 1000.0, 5000.0]
+    cp(  305.0 K) =   1038.340 J/(kg K)   (kernel formula Horner(a0..a4) * R=8.314441)   ratio vs 1000 = 1.03834
+    cp(  736.0 K) =   1104.130 J/(kg K)   (kernel formula Horner(a0..a4) * R=8.314441)   ratio vs 1000 = 1.10413
+    cp( 2300.0 K) =   1300.371 J/(kg K)   (kernel formula Horner(a0..a4) * R=8.314441)   ratio vs 1000 = 1.30037
+  fluid diff model = DERIVED  TF_thermal_diff = 2e-05
+  fluid conductivity model = POLYNOMIAL  poly = [-0.005169808, 3.701805e-05, 2.364851e-07, -5.761062e-11, 0.0]  k_const = 0.0258
+    kappa_eff(  305.0 K) = 0.026485 W/(m K)
+    kappa_eff(  736.0 K) = 0.127210 W/(m K)
+    kappa_eff( 2300.0 K) = 0.630029 W/(m K)
+  solid diff model = CONSTANT  TS_thermal_diff = 1.6534391534391535e-07
+  solid conductivity model = MIXTURE  solidK table (only when thermalPropertiesSolid.solidK is declared): k_wood = 0.0  k_inter = 0.0  k_char = 0.0
+  species = ['N2', 'wood', 'intermediate', 'tar', 'syngas', 'char', 'moisture', 'H2O']
+  sp__D (resolved physical diffusivity, m2/s) = {'N2': 1e-05, 'wood': 0.0, 'intermediate': 0.0, 'tar': 1e-05, 'syngas': 1e-05, 'char': 0.0, 'moisture': 0.0, 'H2O': 0.000115}
+  _sp_visco (kind, As, Ts, Tref) = {'N2': None, 'wood': None, 'intermediate': None, 'tar': None, 'syngas': None, 'char': None, 'moisture': None, 'H2O': None}
+  coefDarcy: max = 2.5  nonzero cells = 281
+    beta = eps*nu_lu*coefDarcy = 0.4*0.078560*2.5 = 0.1   (nu_lu@Trange-low)
+    beta = eps*nu_lu*coefDarcy = 0.4*0.373262*2.5 = 0.4   (nu_lu@Trange-high)
+  solid: rhos(apparent) = 630.0  solid fraction = 0.600  rho_m(matrix) = 1050.000 kg/m3
+    derived alpha_s(wood       ) = k/(rho_m*cp) = 0.25/(1050.0*2400.0) = 9.920635e-08 m2/s
+    derived alpha_s(intermediate) = k/(rho_m*cp) = 0.2/(1050.0*1500.0) = 1.269841e-07 m2/s
+    derived alpha_s(char       ) = k/(rho_m*cp) = 0.2/(1050.0*1500.0) = 1.269841e-07 m2/s
+  WARN: basic.pyroMassSourceEnthalpy: false injects the pyrolysis gas into the continuity WITHOUT its birth enthalpy: the induced volumetric flushing then cools the pore gas artificially (~5 W on the 688 K macro-TGA leg, report ��26). Reproducing the archived ��22 _drho digits is the only reason to set this.
+  WARN: chemical fixedValue on face 2: reactive species ['tar', 'syngas', 'H2O'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.
+
+==============================================================================
+PROBE benchmarks/park3_ax/parity_legs_2026-10-22/ax_T736_solidderived.yaml
+==============================================================================
+[Taichi] Starting on arch=x64
+  fluid capacity model = CONSTANT
+  TF_capacity (constant slot) = 1000
+  TF_NASA_coef = [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]
+  TF_Trange    = [300.0, 1300.0, 0.0]
+    cp(  305.0 K) =   1000.000 J/(kg K)   (constant slot)
+    cp(  736.0 K) =   1000.000 J/(kg K)   (constant slot)
+    cp( 2300.0 K) =   1000.000 J/(kg K)   (constant slot)
+  fluid diff model = DERIVED  TF_thermal_diff = 2e-05
+  fluid conductivity model = POLYNOMIAL  poly = [-0.005169808, 3.701805e-05, 2.364851e-07, -5.761062e-11, 0.0]  k_const = 0.0258
+    kappa_eff(  305.0 K) = 0.026485 W/(m K)
+    kappa_eff(  736.0 K) = 0.127210 W/(m K)
+    kappa_eff( 2300.0 K) = 0.630029 W/(m K)
+  solid diff model = DERIVED  TS_thermal_diff = 2e-05
+  solid conductivity model = MIXTURE  solidK table (only when thermalPropertiesSolid.solidK is declared): k_wood = 0.0  k_inter = 0.0  k_char = 0.0
+  species = ['N2', 'wood', 'intermediate', 'tar', 'syngas', 'char', 'moisture', 'H2O']
+  sp__D (resolved physical diffusivity, m2/s) = {'N2': 1e-05, 'wood': 0.0, 'intermediate': 0.0, 'tar': 1e-05, 'syngas': 1e-05, 'char': 0.0, 'moisture': 0.0, 'H2O': 0.000115}
+  _sp_visco (kind, As, Ts, Tref) = {'N2': None, 'wood': None, 'intermediate': None, 'tar': None, 'syngas': None, 'char': None, 'moisture': None, 'H2O': None}
+  coefDarcy: max = 2.5  nonzero cells = 281
+    beta = eps*nu_lu*coefDarcy = 0.4*0.078560*2.5 = 0.1   (nu_lu@Trange-low)
+    beta = eps*nu_lu*coefDarcy = 0.4*0.373262*2.5 = 0.4   (nu_lu@Trange-high)
+  solid: rhos(apparent) = 630.0  solid fraction = 0.600  rho_m(matrix) = 1050.000 kg/m3
+    derived alpha_s(wood       ) = k/(rho_m*cp) = 0.25/(1050.0*2400.0) = 9.920635e-08 m2/s
+    derived alpha_s(intermediate) = k/(rho_m*cp) = 0.2/(1050.0*1500.0) = 1.269841e-07 m2/s
+    derived alpha_s(char       ) = k/(rho_m*cp) = 0.2/(1050.0*1500.0) = 1.269841e-07 m2/s
+  WARN: basic.pyroMassSourceEnthalpy: false injects the pyrolysis gas into the continuity WITHOUT its birth enthalpy: the induced volumetric flushing then cools the pore gas artificially (~5 W on the 688 K macro-TGA leg, report ��26). Reproducing the archived ��22 _drho digits is the only reason to set this.
+  WARN: chemical fixedValue on face 2: reactive species ['tar', 'syngas', 'H2O'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.
+
+==============================================================================
+PROBE benchmarks/park3_ax/parity_legs_2026-10-22/ax_T736_scmschmidt.yaml
+==============================================================================
+[Taichi] Starting on arch=x64
+  fluid capacity model = CONSTANT
+  TF_capacity (constant slot) = 1000
+  TF_NASA_coef = [[0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]
+  TF_Trange    = [300.0, 1300.0, 0.0]
+    cp(  305.0 K) =   1000.000 J/(kg K)   (constant slot)
+    cp(  736.0 K) =   1000.000 J/(kg K)   (constant slot)
+    cp( 2300.0 K) =   1000.000 J/(kg K)   (constant slot)
+  fluid diff model = DERIVED  TF_thermal_diff = 2e-05
+  fluid conductivity model = POLYNOMIAL  poly = [-0.005169808, 3.701805e-05, 2.364851e-07, -5.761062e-11, 0.0]  k_const = 0.0258
+    kappa_eff(  305.0 K) = 0.026485 W/(m K)
+    kappa_eff(  736.0 K) = 0.127210 W/(m K)
+    kappa_eff( 2300.0 K) = 0.630029 W/(m K)
+  solid diff model = CONSTANT  TS_thermal_diff = 1.6534391534391535e-07
+  solid conductivity model = MIXTURE  solidK table (only when thermalPropertiesSolid.solidK is declared): k_wood = 0.0  k_inter = 0.0  k_char = 0.0
+  species = ['N2', 'wood', 'intermediate', 'tar', 'syngas', 'char', 'moisture', 'H2O']
+  sp__D (resolved physical diffusivity, m2/s) = {'N2': 0.00011444866073195956, 'wood': 0.0, 'intermediate': 0.0, 'tar': 0.00011444866073195956, 'syngas': 0.00011444866073195956, 'char': 0.0, 'moisture': 0.0, 'H2O': 0.00011444866073195956}
+  _sp_visco (kind, As, Ts, Tref) = {'N2': (2, 1.67212e-06, 170.672, 736.0), 'wood': None, 'intermediate': None, 'tar': (2, 1.67212e-06, 170.672, 736.0), 'syngas': (2, 1.67212e-06, 170.672, 736.0), 'char': None, 'moisture': None, 'H2O': (2, 1.67212e-06, 170.672, 736.0)}
+  coefDarcy: max = 2.5  nonzero cells = 281
+    beta = eps*nu_lu*coefDarcy = 0.4*0.078560*2.5 = 0.1   (nu_lu@Trange-low)
+    beta = eps*nu_lu*coefDarcy = 0.4*0.373262*2.5 = 0.4   (nu_lu@Trange-high)
+  solid: rhos(apparent) = 630.0  solid fraction = 0.600  rho_m(matrix) = 1050.000 kg/m3
+    derived alpha_s(wood       ) = k/(rho_m*cp) = 0.25/(1050.0*2400.0) = 9.920635e-08 m2/s
+    derived alpha_s(intermediate) = k/(rho_m*cp) = 0.2/(1050.0*1500.0) = 1.269841e-07 m2/s
+    derived alpha_s(char       ) = k/(rho_m*cp) = 0.2/(1050.0*1500.0) = 1.269841e-07 m2/s
+  WARN: basic.pyroMassSourceEnthalpy: false injects the pyrolysis gas into the continuity WITHOUT its birth enthalpy: the induced volumetric flushing then cools the pore gas artificially (~5 W on the 688 K macro-TGA leg, report ��26). Reproducing the archived ��22 _drho digits is the only reason to set this.
+  WARN: chemical fixedValue on face 2: reactive species ['tar', 'syngas', 'H2O'] fall back to zeroGradient (only listed species get a fixed value).  At an inflow face that recirculates the domain's own products �� the incoming gas carries the interior concentration, so net evacuation is ~0.  List them explicitly (e.g. `tar: 0.0`) for a clean inflow; the mass_fraction branch already defaults unlisted species to 0.0.
+
+
+### [3] 载体健康度（checkpoint 扫描：rho 弱可压容量 / max|v| / 温度）
+========================================================================================================
+CARRIER HEALTH  runs/ckpt_axT736_ngs_dh_nb_suth   (17 checkpoints)
+  T = 250.0 + 2050.0 * S   (normalize.Trange = [250.0, 2300.0])
+ckpt                       t [s]     rho min     rho max    rho mean      max|v|   max T_f [K]   max T_s [K]
+--------------------------------------------------------------------------------------------------------
+step_0000000.npz             0.0    1.000000    1.000000    1.000000    0.000000      305.0000      305.0000
+step_0010000.npz            50.0    0.998752    1.036952    1.007785    0.047101      736.2669      522.5389
+step_0020000.npz           100.0    0.998443    1.036868    1.007798    0.048799      736.2721      602.4917
+step_0030000.npz           150.0    1.000000    1.077501    1.011178    0.062147      736.2564      649.3634
+step_0040000.npz           200.0    1.000000    1.115681    1.013922    0.073830      736.2285      697.8204
+step_0050000.npz           250.1    1.000000    1.147032    1.013511    0.072904      736.2310      709.6037
+step_0060000.npz           300.1    1.000000    1.168660    1.012471    0.067409      736.2404      715.2365
+step_0070000.npz           350.2    1.000000    1.168716    1.011520    0.062743      736.2473      719.2208
+step_0080000.npz           400.2    1.000000    1.162857    1.010739    0.059223      736.2527      722.3329
+step_0090000.npz           450.3    1.000000    1.155699    1.010106    0.056512      736.2565      724.9407
+step_0100000.npz           500.3    1.000000    1.147593    1.009574    0.054387      736.2595      727.2282
+step_0110000.npz           550.4    0.999829    1.137918    1.009109    0.052661      736.2618      729.2845
+step_0120000.npz           600.4    0.999343    1.124000    1.008696    0.051225      736.2640      731.1436
+step_0130000.npz           650.5    0.998964    1.089803    1.008367    0.050079      736.2654      732.7909
+step_0140000.npz           700.5    0.998375    1.061930    1.007876    0.048522      736.2676      734.0707
+step_0150000.npz           750.6    0.997941    1.036418    1.007504    0.047343      736.2700      735.2929
+step_0160000.npz           800.6    0.997731    1.036334    1.007377    0.046936      736.7433      735.9960
+
+========================================================================================================
+CARRIER HEALTH  runs/ckpt_axT736_ngs_dh_nb_suth_darcy6e10   (17 checkpoints)
+  T = 250.0 + 2050.0 * S   (normalize.Trange = [250.0, 2300.0])
+ckpt                       t [s]     rho min     rho max    rho mean      max|v|   max T_f [K]   max T_s [K]
+--------------------------------------------------------------------------------------------------------
+step_0000000.npz             0.0    1.000000    1.000000    1.000000    0.000000      305.0000      305.0000
+step_0010000.npz            50.0    0.998190    1.037421    1.008028    0.046844      736.2662      521.5218
+step_0020000.npz           100.0    0.997734    1.054031    1.008429    0.048492      736.2692      601.7103
+step_0030000.npz           150.0    0.997580    1.358506    1.014981    0.060234      736.2537      649.0725
+step_0040000.npz           200.0    0.995427    1.773462    1.021459    0.067774      736.2331      697.4790
+step_0050000.npz           250.1    0.994812    2.130848    1.023539    0.065563      736.2388      709.3306
+step_0060000.npz           300.1    0.996057    2.301647    1.022799    0.061265      736.2458      715.5642
+step_0070000.npz           350.2    0.996616    2.293698    1.020872    0.057881      736.2510      720.2766
+step_0080000.npz           400.2    0.996838    2.226241    1.018745    0.055257      736.2549      723.9862
+step_0090000.npz           450.3    0.996964    2.132049    1.016672    0.053228      736.2578      727.0393
+step_0100000.npz           500.3    0.997054    1.994594    1.014690    0.051620      736.2600      729.6641
+step_0110000.npz           550.4    0.997139    1.745586    1.013007    0.050311      736.2619      731.9373
+step_0120000.npz           600.4    0.997208    1.506316    1.010908    0.048719      736.2638      733.7707
+step_0130000.npz           650.5    0.997309    1.173246    1.008587    0.047259      736.2662      735.0359
+step_0140000.npz           700.5    0.997349    1.036807    1.007758    0.046764      736.9969      735.8336
+step_0150000.npz           750.6    0.997356    1.036791    1.007617    0.046679      737.3795      736.1530
+step_0160000.npz           800.6    0.997357    1.036790    1.007604    0.046672      737.4846      736.2328
+
+========================================================================================================
+CARRIER HEALTH  runs/ckpt_axT736_ngs_dh_nb_suth_capNASA7   (17 checkpoints)
+  T = 250.0 + 2050.0 * S   (normalize.Trange = [250.0, 2300.0])
+ckpt                       t [s]     rho min     rho max    rho mean      max|v|   max T_f [K]   max T_s [K]
+--------------------------------------------------------------------------------------------------------
+step_0000000.npz             0.0    1.000000    1.000000    1.000000    0.000000      305.0000      305.0000
+step_0010000.npz            50.0    0.998770    1.036951    1.007785    0.047110      736.2140      521.9799
+step_0020000.npz           100.0    0.998437    1.036843    1.007779    0.048746      736.2192      602.0256
+step_0030000.npz           150.0    1.000000    1.075340    1.011006    0.061549      736.1940      648.3385
+step_0040000.npz           200.0    1.000000    1.110976    1.013647    0.072802      736.1657      696.2847
+step_0050000.npz           250.1    1.000000    1.139440    1.013318    0.072214      736.1714      708.4949
+step_0060000.npz           300.1    1.000000    1.159982    1.012340    0.067139      736.1827      714.2092
+step_0070000.npz           350.2    1.000000    1.160473    1.011444    0.062622      736.1912      718.2415
+step_0080000.npz           400.2    1.000000    1.155306    1.010706    0.059256      736.1975      721.3716
+step_0090000.npz           450.3    1.000000    1.148937    1.010107    0.056645      736.2023      723.9747
+step_0100000.npz           500.3    1.000000    1.141759    1.009605    0.054590      736.2060      726.2423
+step_0110000.npz           550.4    0.999929    1.133527    1.009169    0.052926      736.2089      728.2816
+step_0120000.npz           600.4    0.999453    1.122976    1.008780    0.051536      736.2113      730.1347
+step_0130000.npz           650.5    0.999066    1.102975    1.008444    0.050386      736.2135      731.8176
+step_0140000.npz           700.5    0.998674    1.075129    1.008122    0.049299      736.2151      733.2492
+step_0150000.npz           750.6    0.998172    1.046806    1.007699    0.047948      736.2177      734.3246
+step_0160000.npz           800.6    0.997854    1.036378    1.007445    0.047152      736.2192      735.4099
+
+========================================================================================================
+CARRIER HEALTH  runs/ckpt_axT736_ngs_dh_nb_suth_solidderived   (17 checkpoints)
+  T = 250.0 + 2050.0 * S   (normalize.Trange = [250.0, 2300.0])
+ckpt                       t [s]     rho min     rho max    rho mean      max|v|   max T_f [K]   max T_s [K]
+--------------------------------------------------------------------------------------------------------
+step_0000000.npz             0.0    1.000000    1.000000    1.000000    0.000000      305.0000      305.0000
+step_0010000.npz            50.0    0.998752    1.036969    1.007797    0.047112      736.2670      545.2425
+step_0020000.npz           100.0    0.998612    1.037250    1.008069    0.049877      736.2712      619.2523
+step_0030000.npz           150.0    1.000000    1.087002    1.011162    0.062439      736.2554      660.8895
+step_0040000.npz           200.0    1.000000    1.132636    1.013809    0.073175      736.2292      687.6823
+step_0050000.npz           250.1    1.000000    1.158425    1.013863    0.073872      736.2291      697.3785
+step_0060000.npz           300.1    1.000000    1.186915    1.013247    0.069831      736.2363      706.2073
+step_0070000.npz           350.2    1.000000    1.213268    1.012333    0.065145      736.2435      712.8943
+step_0080000.npz           400.2    1.000000    1.219169    1.011323    0.060775      736.2501      718.1995
+step_0090000.npz           450.3    1.000000    1.215132    1.010361    0.056958      736.2558      722.7704
+step_0100000.npz           500.3    1.000000    1.203251    1.009459    0.053714      736.2603      726.8569
+step_0110000.npz           550.4    0.999448    1.155013    1.008653    0.051088      736.2641      730.5354
+step_0120000.npz           600.4    0.998546    1.072329    1.007953    0.048844      736.2671      733.4208
+step_0130000.npz           650.5    0.997926    1.036397    1.007476    0.047277      736.2709      735.3170
+step_0140000.npz           700.5    0.997717    1.036329    1.007368    0.046907      737.1053      736.1018
+step_0150000.npz           750.6    0.997693    1.036322    1.007357    0.046865      737.2826      736.2717
+step_0160000.npz           800.6    0.997691    1.036321    1.007356    0.046862      737.3130      736.3042
+
+
+### [2] A/B：base = 同树 suth 基腿, new = darcy6e10
+====================================================================================================
+A/B 黏度模型：constant -> Sutherland   炉温 736 K
+  [base] runs\sampling_axT736_ngs_dh_nb_suth
+        腿名(meta) = park_macro_ax_m3_T736_asphere_dry_ofgeom_h300_kt_ngs_dh_nb_suth
+        dx=0.001 m  dt=0.005 s  网格 54.0x300.0x300.0   t_end=800.0 s   m0_solid=5.405555e-03 kg
+        非有限采样值 = 0 / 4830   值域 [0.000000e+00, 8.000000e+02]
+  [new] runs\sampling_axT736_ngs_dh_nb_suth_darcy6e10
+        腿名(meta) = park_macro_ax_m3_T736_asphere_dry_ofgeom_h300_kt_ngs_dh_nb_suth_darcy6e10
+        dx=0.001 m  dt=0.005 s  网格 54.0x300.0x300.0   t_end=800.0 s   m0_solid=5.405555e-03 kg
+        非有限采样值 = 0 / 4830   值域 [0.000000e+00, 8.000000e+02]
+----------------------------------------------------------------------------------------------------
+判据                         base(常黏度) new(Sutherland)         Δ  new/base      of3d      ofax       exp
+Y_solid<=0.90 [s]              175.9           175.0      -0.9     0.995     132.4     107.8     131.4
+Y_solid<=0.75 [s]              229.0           225.5      -3.4     0.985     164.6     158.1     187.8
+Y_solid<=0.50 [s]              335.7           317.8     -17.9     0.947     221.3     221.1     265.5
+Y_solid<=0.25 [s]              603.4           526.6     -76.8     0.873     309.0     306.2     411.9
+wood<=50%   [s]                258.4           252.4      -6.0     0.977     185.3     182.8       —
+wood<=10%   [s]                432.5           394.0     -38.4     0.911     273.3     270.7       —
+wood<=1%    [s]                562.8           494.5     -68.3     0.879     317.4     313.7       —
+char<=90%终值 [s]                663.8           581.9     -81.9     0.877     317.1     313.6       —
+char/m0 终值                    0.2188          0.2158   -0.0031     0.986    0.2124    0.2128       —
+Y_solid 终值                    0.2192          0.2158   -0.0034     0.984    0.2124    0.2128    0.2110
+X_end 转化率 [%]                 78.082          78.422     0.340              78.760    78.720    78.900   ← of3d/ofax/exp
+----------------------------------------------------------------------------------------------------
+同刻轨迹（两腿同一时刻；— = 该腿记录窗口外）
+  t[s]   Ys_base    Ys_new    wood_b    wood_n     Tsc_b     Tsc_n     Tss_b     Tss_n     dT_b     dT_n
+    30    1.0000    1.0000    1.0000    1.0000    305.26    305.26    407.84    408.81   102.58   103.55
+    60    1.0000    1.0000    0.9999    0.9999    315.36    315.34    481.26    482.69   165.90   167.35
+   120    0.9891    0.9892    0.9805    0.9807    399.02    398.83    579.18    580.59   180.16   181.75
+   180    0.8897    0.8869    0.8255    0.8215    500.93    501.25    621.28    622.78   120.35   121.53
+   240    0.7186    0.7054    0.5722    0.5536    561.72    565.12    642.99    645.04    81.27    79.92
+   300    0.5693    0.5405    0.3597    0.3202    581.65    589.22    680.02    682.33    98.37    93.11
+   360    0.4597    0.4188    0.2132    0.1611    588.77    598.95    703.77    705.69   115.00   106.75
+   420    0.3799    0.3346    0.1155    0.0651    595.27    608.97    712.31    715.74   117.05   106.76
+   480    0.3220    0.2788    0.0533    0.0163    603.82    625.39    718.44    722.76   114.62    97.37
+   540    0.2803    0.2436    0.0179    0.0007    616.85    665.82    723.47    728.28   106.62    62.46
+   600    0.2513    0.2228    0.0025    0.0000    642.11    716.02    727.78    732.50    85.66    16.48
+----------------------------------------------------------------------------------------------------
+峰值                              base K @ s           new K @ s        ΔK   OF 峰值 (of3d / ofax)
+TS_center                     732.13 @ 800        735.73 @ 800      3.60   948.9294 @ 331.0 / 958.9138 @ 326.0
+TS_surface                    735.71 @ 800        735.93 @ 800      0.22   737.502 @ 331.0 / 738.8118 @ 326.0
+TF_center                     731.95 @ 800        735.73 @ 800      3.79   737.502 @ 331.0 / 738.8118 @ 326.0
+TF_surface                    735.62 @ 800        735.86 @ 800      0.24   737.502 @ 331.0 / 738.8118 @ 326.0
+----------------------------------------------------------------------------------------------------
+出口气体账                                 base                 new             Δ
+tar 累计 (kg)                       0.006395            0.006489      0.000093
+tar 最大速率 (kg/s)                   0.000028            0.000029      0.000002
+syngas 累计 (kg)                    0.001263            0.001256     -0.000007
+syngas 最大速率 (kg/s)                0.000003            0.000004      0.000001
+固相失重 (kg)                         0.004221            0.004239
+气账闭合率 [%]                            181.4               182.7   （出口 tar+syngas / 固相失重）
+----------------------------------------------------------------------------------------------------
+域内物种质量（global_integral 末值, kg） —— 用来判「出口累计列」是不是真的质量账
+物种                                 base 域内              new 域内           base 出口累计            new 出口累计
+wood                              0.000000            0.000000                 —                 —
+intermediate                      0.000002            0.000000                 —                 —
+char                              0.001183            0.001166                 —                 —
+tar                               0.000000            0.000000            0.006395            0.006489
+syngas                            0.000004            0.000000            0.001263            0.001256
+  [base] tar: 出口累计/域内存量 = 2.083e+10   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+  [base] syngas: 出口累计/域内存量 = 3.400e+02   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+  [new] tar: 出口累计/域内存量 = 4.063e+14   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+  [new] syngas: 出口累计/域内存量 = 2.412e+04   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+----------------------------------------------------------------------------------------------------
+  [base] runs\axT736_ngs_dh_nb_suth_prod.log
+        progress 记录 1882 条   step 20000..160000   t 100.0..800.0 s
+        vmax: 末值 0.0469365  峰值 0.0744652  非有限 0   （相对末值的最大回退 36.97 %）
+        tmax: 末值 736.743 K  峰值 736.743 K
+  [new] runs\axT736_darcy6e10_parity_prod.log
+        progress 记录 1088 条   step 20000..160000   t 100.0..800.0 s
+        vmax: 末值 0.0466725  峰值 0.0678139  非有限 0   （相对末值的最大回退 31.18 %）
+        tmax: 末值 737.485 K  峰值 737.485 K
+
+### [2] A/B：base = 同树 suth 基腿, new = capNASA7
+====================================================================================================
+A/B 黏度模型：constant -> Sutherland   炉温 736 K
+  [base] runs\sampling_axT736_ngs_dh_nb_suth
+        腿名(meta) = park_macro_ax_m3_T736_asphere_dry_ofgeom_h300_kt_ngs_dh_nb_suth
+        dx=0.001 m  dt=0.005 s  网格 54.0x300.0x300.0   t_end=800.0 s   m0_solid=5.405555e-03 kg
+        非有限采样值 = 0 / 4830   值域 [0.000000e+00, 8.000000e+02]
+  [new] runs\sampling_axT736_ngs_dh_nb_suth_capNASA7
+        腿名(meta) = park_macro_ax_m3_T736_asphere_dry_ofgeom_h300_kt_ngs_dh_nb_suth_capNASA7
+        dx=0.001 m  dt=0.005 s  网格 54.0x300.0x300.0   t_end=800.0 s   m0_solid=5.405555e-03 kg
+        非有限采样值 = 0 / 4830   值域 [0.000000e+00, 8.000000e+02]
+----------------------------------------------------------------------------------------------------
+判据                         base(常黏度) new(Sutherland)         Δ  new/base      of3d      ofax       exp
+Y_solid<=0.90 [s]              175.9           177.6       1.6     1.009     132.4     107.8     131.4
+Y_solid<=0.75 [s]              229.0           232.4       3.5     1.015     164.6     158.1     187.8
+Y_solid<=0.50 [s]              335.7           344.5       8.8     1.026     221.3     221.1     265.5
+Y_solid<=0.25 [s]              603.4           631.6      28.2     1.047     309.0     306.2     411.9
+wood<=50%   [s]                258.4           262.7       4.4     1.017     185.3     182.8       —
+wood<=10%   [s]                432.5           445.5      13.1     1.030     273.3     270.7       —
+wood<=1%    [s]                562.8           583.5      20.7     1.037     317.4     313.7       —
+char<=90%终值 [s]                663.8           690.6      26.7     1.040     317.1     313.6       —
+char/m0 终值                    0.2188          0.2194    0.0006     1.003    0.2124    0.2128       —
+Y_solid 终值                    0.2192          0.2210    0.0018     1.008    0.2124    0.2128    0.2110
+X_end 转化率 [%]                 78.082          77.898    -0.184              78.760    78.720    78.900   ← of3d/ofax/exp
+----------------------------------------------------------------------------------------------------
+同刻轨迹（两腿同一时刻；— = 该腿记录窗口外）
+  t[s]   Ys_base    Ys_new    wood_b    wood_n     Tsc_b     Tsc_n     Tss_b     Tss_n     dT_b     dT_n
+    30    1.0000    1.0000    1.0000    1.0000    305.26    305.26    407.84    407.12   102.58   101.86
+    60    1.0000    1.0000    0.9999    0.9999    315.36    315.25    481.26    480.30   165.90   165.05
+   120    0.9891    0.9894    0.9805    0.9810    399.02    398.46    579.18    578.15   180.16   179.70
+   180    0.8897    0.8941    0.8255    0.8319    500.93    500.06    621.28    619.93   120.35   119.87
+   240    0.7186    0.7292    0.5722    0.5867    561.72    560.49    642.99    640.31    81.27    79.82
+   300    0.5693    0.5834    0.3597    0.3775    581.65    580.10    680.02    674.31    98.37    94.21
+   360    0.4597    0.4752    0.2132    0.2311    588.77    586.86    703.77    700.56   115.00   113.69
+   420    0.3799    0.3954    0.1155    0.1315    595.27    592.75    712.31    709.77   117.05   117.02
+   480    0.3220    0.3365    0.0533    0.0660    603.82    600.21    718.44    716.21   114.62   116.00
+   540    0.2803    0.2933    0.0179    0.0262    616.85    610.88    723.47    721.39   106.62   110.50
+   600    0.2513    0.2623    0.0025    0.0061    642.11    628.99    727.78    725.77    85.66    96.78
+----------------------------------------------------------------------------------------------------
+峰值                              base K @ s           new K @ s        ΔK   OF 峰值 (of3d / ofax)
+TS_center                     732.13 @ 800        725.36 @ 800     -6.77   948.9294 @ 331.0 / 958.9138 @ 326.0
+TS_surface                    735.71 @ 800        735.03 @ 800     -0.68   737.502 @ 331.0 / 738.8118 @ 326.0
+TF_center                     731.95 @ 800        724.47 @ 800     -7.47   737.502 @ 331.0 / 738.8118 @ 326.0
+TF_surface                    735.62 @ 800        734.73 @ 800     -0.89   737.502 @ 331.0 / 738.8118 @ 326.0
+----------------------------------------------------------------------------------------------------
+出口气体账                                 base                 new             Δ
+tar 累计 (kg)                       0.006395            0.006364     -0.000032
+tar 最大速率 (kg/s)                   0.000028            0.000027     -0.000001
+syngas 累计 (kg)                    0.001263            0.001257     -0.000006
+syngas 最大速率 (kg/s)                0.000003            0.000003     -0.000000
+固相失重 (kg)                         0.004221            0.004211
+气账闭合率 [%]                            181.4               181.0   （出口 tar+syngas / 固相失重）
+----------------------------------------------------------------------------------------------------
+域内物种质量（global_integral 末值, kg） —— 用来判「出口累计列」是不是真的质量账
+物种                                 base 域内              new 域内           base 出口累计            new 出口累计
+wood                              0.000000            0.000000                 —                 —
+intermediate                      0.000002            0.000009                 —                 —
+char                              0.001183            0.001186                 —                 —
+tar                               0.000000            0.000000            0.006395            0.006364
+syngas                            0.000004            0.000012            0.001263            0.001257
+  [base] tar: 出口累计/域内存量 = 2.083e+10   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+  [base] syngas: 出口累计/域内存量 = 3.400e+02   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+  [new] tar: 出口累计/域内存量 = 9.458e+08   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+  [new] syngas: 出口累计/域内存量 = 1.075e+02   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+----------------------------------------------------------------------------------------------------
+  [base] runs\axT736_ngs_dh_nb_suth_prod.log
+        progress 记录 1882 条   step 20000..160000   t 100.0..800.0 s
+        vmax: 末值 0.0469365  峰值 0.0744652  非有限 0   （相对末值的最大回退 36.97 %）
+        tmax: 末值 736.743 K  峰值 736.743 K
+  [new] runs\axT736_capNASA7_parity_prod.log
+        progress 记录 967 条   step 20000..160000   t 100.0..800.0 s
+        vmax: 末值 0.0471505  峰值 0.0735254  非有限 0   （相对末值的最大回退 35.87 %）
+        tmax: 末值 736.219 K  峰值 736.219 K
+
+### [2] A/B：base = 同树 suth 基腿, new = solidderived
+====================================================================================================
+A/B 黏度模型：constant -> Sutherland   炉温 736 K
+  [base] runs\sampling_axT736_ngs_dh_nb_suth
+        腿名(meta) = park_macro_ax_m3_T736_asphere_dry_ofgeom_h300_kt_ngs_dh_nb_suth
+        dx=0.001 m  dt=0.005 s  网格 54.0x300.0x300.0   t_end=800.0 s   m0_solid=5.405555e-03 kg
+        非有限采样值 = 0 / 4830   值域 [0.000000e+00, 8.000000e+02]
+  [new] runs\sampling_axT736_ngs_dh_nb_suth_solidderived
+        腿名(meta) = park_macro_ax_m3_T736_asphere_dry_ofgeom_h300_kt_ngs_dh_nb_suth_solidderived
+        dx=0.001 m  dt=0.005 s  网格 54.0x300.0x300.0   t_end=800.0 s   m0_solid=5.405555e-03 kg
+        非有限采样值 = 0 / 4830   值域 [0.000000e+00, 8.000000e+02]
+----------------------------------------------------------------------------------------------------
+判据                         base(常黏度) new(Sutherland)         Δ  new/base      of3d      ofax       exp
+Y_solid<=0.90 [s]              175.9           172.8      -3.1     0.982     132.4     107.8     131.4
+Y_solid<=0.75 [s]              229.0           227.0      -2.0     0.991     164.6     158.1     187.8
+Y_solid<=0.50 [s]              335.7           321.3     -14.4     0.957     221.3     221.1     265.5
+Y_solid<=0.25 [s]              603.4           506.5     -96.9     0.839     309.0     306.2     411.9
+wood<=50%   [s]                258.4           257.6      -0.8     0.997     185.3     182.8       —
+wood<=10%   [s]                432.5           403.8     -28.6     0.934     273.3     270.7       —
+wood<=1%    [s]                562.8           502.1     -60.8     0.892     317.4     313.7       —
+char<=90%终值 [s]                663.8           571.3     -92.5     0.861     317.1     313.6       —
+char/m0 终值                    0.2188          0.2106   -0.0082     0.963    0.2124    0.2128       —
+Y_solid 终值                    0.2192          0.2106   -0.0085     0.961    0.2124    0.2128    0.2110
+X_end 转化率 [%]                 78.082          78.935     0.853              78.760    78.720    78.900   ← of3d/ofax/exp
+----------------------------------------------------------------------------------------------------
+同刻轨迹（两腿同一时刻；— = 该腿记录窗口外）
+  t[s]   Ys_base    Ys_new    wood_b    wood_n     Tsc_b     Tsc_n     Tss_b     Tss_n     dT_b     dT_n
+    30    1.0000    1.0000    1.0000    1.0000    305.26    305.04    407.84    416.02   102.58   110.98
+    60    1.0000    0.9999    0.9999    0.9998    315.36    306.98    481.26    493.18   165.90   186.20
+   120    0.9891    0.9840    0.9805    0.9726    399.02    348.31    579.18    588.94   180.16   240.64
+   180    0.8897    0.8825    0.8255    0.8178    500.93    434.51    621.28    624.41   120.35   189.90
+   240    0.7186    0.7119    0.5722    0.5709    561.72    514.82    642.99    645.75    81.27   130.92
+   300    0.5693    0.5497    0.3597    0.3463    581.65    565.35    680.02    678.90    98.37   113.55
+   360    0.4597    0.4214    0.2132    0.1818    588.77    586.46    703.77    699.73   115.00   113.27
+   420    0.3799    0.3292    0.1155    0.0771    595.27    599.57    712.31    711.28   117.05   111.71
+   480    0.3220    0.2684    0.0533    0.0208    603.82    618.24    718.44    719.95   114.62   101.71
+   540    0.2803    0.2330    0.0179    0.0011    616.85    661.67    723.47    727.19   106.62    65.52
+   600    0.2513    0.2156    0.0025    0.0000    642.11    717.44    727.78    732.73    85.66    15.29
+----------------------------------------------------------------------------------------------------
+峰值                              base K @ s           new K @ s        ΔK   OF 峰值 (of3d / ofax)
+TS_center                     732.13 @ 800        735.92 @ 800      3.79   948.9294 @ 331.0 / 958.9138 @ 326.0
+TS_surface                    735.71 @ 800        736.13 @ 800      0.41   737.502 @ 331.0 / 738.8118 @ 326.0
+TF_center                     731.95 @ 800        735.91 @ 800      3.97   737.502 @ 331.0 / 738.8118 @ 326.0
+TF_surface                    735.62 @ 800        736.18 @ 800      0.56   737.502 @ 331.0 / 738.8118 @ 326.0
+----------------------------------------------------------------------------------------------------
+出口气体账                                 base                 new             Δ
+tar 累计 (kg)                       0.006395            0.006549      0.000154
+tar 最大速率 (kg/s)                   0.000028            0.000028      0.000000
+syngas 累计 (kg)                    0.001263            0.001224     -0.000039
+syngas 最大速率 (kg/s)                0.000003            0.000004      0.000000
+固相失重 (kg)                         0.004221            0.004267
+气账闭合率 [%]                            181.4               182.2   （出口 tar+syngas / 固相失重）
+----------------------------------------------------------------------------------------------------
+域内物种质量（global_integral 末值, kg） —— 用来判「出口累计列」是不是真的质量账
+物种                                 base 域内              new 域内           base 出口累计            new 出口累计
+wood                              0.000000            0.000000                 —                 —
+intermediate                      0.000002            0.000000                 —                 —
+char                              0.001183            0.001139                 —                 —
+tar                               0.000000            0.000000            0.006395            0.006549
+syngas                            0.000004            0.000000            0.001263            0.001224
+  [base] tar: 出口累计/域内存量 = 2.083e+10   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+  [base] syngas: 出口累计/域内存量 = 3.400e+02   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+  [new] tar: 出口累计/域内存量 = 2.823e+14   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+  [new] syngas: 出口累计/域内存量 = 6.707e+04   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+----------------------------------------------------------------------------------------------------
+  [base] runs\axT736_ngs_dh_nb_suth_prod.log
+        progress 记录 1882 条   step 20000..160000   t 100.0..800.0 s
+        vmax: 末值 0.0469365  峰值 0.0744652  非有限 0   （相对末值的最大回退 36.97 %）
+        tmax: 末值 736.743 K  峰值 736.743 K
+  [new] runs\axT736_solidderived_parity_prod.log
+        progress 记录 1238 条   step 20000..160000   t 100.0..800.0 s
+        vmax: 末值 0.0468616  峰值 0.0744252  非有限 0   （相对末值的最大回退 37.04 %）
+        tmax: 末值 737.313 K  峰值 737.313 K
+
+### [2] A/B：base = 同树 suth 基腿, new = scmschmidt
+====================================================================================================
+A/B 黏度模型：constant -> Sutherland   炉温 736 K
+  [base] runs\sampling_axT736_ngs_dh_nb_suth
+        腿名(meta) = park_macro_ax_m3_T736_asphere_dry_ofgeom_h300_kt_ngs_dh_nb_suth
+        dx=0.001 m  dt=0.005 s  网格 54.0x300.0x300.0   t_end=800.0 s   m0_solid=5.405555e-03 kg
+        非有限采样值 = 0 / 4830   值域 [0.000000e+00, 8.000000e+02]
+  [new] runs\sampling_axT736_ngs_dh_nb_suth_scmschmidt
+        腿名(meta) = park_macro_ax_m3_T736_asphere_dry_ofgeom_h300_kt_ngs_dh_nb_suth_scmschmidt
+        dx=0.001 m  dt=0.005 s  网格 54.0x300.0x300.0   t_end=800.0 s   m0_solid=5.405555e-03 kg
+        非有限采样值 = 0 / 4830   值域 [0.000000e+00, 8.000000e+02]
+----------------------------------------------------------------------------------------------------
+判据                         base(常黏度) new(Sutherland)         Δ  new/base      of3d      ofax       exp
+Y_solid<=0.90 [s]              175.9           175.9       0.0     1.000     132.4     107.8     131.4
+Y_solid<=0.75 [s]              229.0           229.0       0.0     1.000     164.6     158.1     187.8
+Y_solid<=0.50 [s]              335.7           335.7       0.0     1.000     221.3     221.1     265.5
+Y_solid<=0.25 [s]              603.4           603.4       0.0     1.000     309.0     306.2     411.9
+wood<=50%   [s]                258.4           258.4       0.0     1.000     185.3     182.8       —
+wood<=10%   [s]                432.5           432.5       0.0     1.000     273.3     270.7       —
+wood<=1%    [s]                562.8           562.8       0.0     1.000     317.4     313.7       —
+char<=90%终值 [s]                663.8           663.8       0.0     1.000     317.1     313.6       —
+char/m0 终值                    0.2188          0.2188    0.0000     1.000    0.2124    0.2128       —
+Y_solid 终值                    0.2192          0.2192    0.0000     1.000    0.2124    0.2128    0.2110
+X_end 转化率 [%]                 78.082          78.082     0.000              78.760    78.720    78.900   ← of3d/ofax/exp
+----------------------------------------------------------------------------------------------------
+同刻轨迹（两腿同一时刻；— = 该腿记录窗口外）
+  t[s]   Ys_base    Ys_new    wood_b    wood_n     Tsc_b     Tsc_n     Tss_b     Tss_n     dT_b     dT_n
+    30    1.0000    1.0000    1.0000    1.0000    305.26    305.26    407.84    407.84   102.58   102.58
+    60    1.0000    1.0000    0.9999    0.9999    315.36    315.36    481.26    481.26   165.90   165.90
+   120    0.9891    0.9891    0.9805    0.9805    399.02    399.02    579.18    579.18   180.16   180.16
+   180    0.8897    0.8897    0.8255    0.8255    500.93    500.93    621.28    621.28   120.35   120.35
+   240    0.7186    0.7186    0.5722    0.5722    561.72    561.72    642.99    642.99    81.27    81.27
+   300    0.5693    0.5693    0.3597    0.3597    581.65    581.65    680.02    680.02    98.37    98.37
+   360    0.4597    0.4597    0.2132    0.2132    588.77    588.77    703.77    703.77   115.00   115.00
+   420    0.3799    0.3799    0.1155    0.1155    595.27    595.27    712.31    712.31   117.05   117.05
+   480    0.3220    0.3220    0.0533    0.0533    603.82    603.82    718.44    718.44   114.62   114.62
+   540    0.2803    0.2803    0.0179    0.0179    616.85    616.85    723.47    723.47   106.62   106.62
+   600    0.2513    0.2513    0.0025    0.0025    642.11    642.11    727.78    727.78    85.66    85.66
+----------------------------------------------------------------------------------------------------
+峰值                              base K @ s           new K @ s        ΔK   OF 峰值 (of3d / ofax)
+TS_center                     732.13 @ 800        732.13 @ 800      0.00   948.9294 @ 331.0 / 958.9138 @ 326.0
+TS_surface                    735.71 @ 800        735.71 @ 800      0.00   737.502 @ 331.0 / 738.8118 @ 326.0
+TF_center                     731.95 @ 800        731.95 @ 800      0.00   737.502 @ 331.0 / 738.8118 @ 326.0
+TF_surface                    735.62 @ 800        735.62 @ 800      0.00   737.502 @ 331.0 / 738.8118 @ 326.0
+----------------------------------------------------------------------------------------------------
+出口气体账                                 base                 new             Δ
+tar 累计 (kg)                       0.006395            0.006292     -0.000104
+tar 最大速率 (kg/s)                   0.000028            0.000027     -0.000001
+syngas 累计 (kg)                    0.001263            0.001245     -0.000018
+syngas 最大速率 (kg/s)                0.000003            0.000003     -0.000000
+固相失重 (kg)                         0.004221            0.004221
+气账闭合率 [%]                            181.4               178.6   （出口 tar+syngas / 固相失重）
+----------------------------------------------------------------------------------------------------
+域内物种质量（global_integral 末值, kg） —— 用来判「出口累计列」是不是真的质量账
+物种                                 base 域内              new 域内           base 出口累计            new 出口累计
+wood                              0.000000            0.000000                 —                 —
+intermediate                      0.000002            0.000002                 —                 —
+char                              0.001183            0.001183                 —                 —
+tar                               0.000000            0.000000            0.006395            0.006292
+syngas                            0.000004            0.000008            0.001263            0.001245
+  [base] tar: 出口累计/域内存量 = 2.083e+10   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+  [base] syngas: 出口累计/域内存量 = 3.400e+02   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+  [new] tar: 出口累计/域内存量 = 9.392e+04   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+  [new] syngas: 出口累计/域内存量 = 1.512e+02   !! 出口累计 ≫ 域内存量 ⇒ 该列不是质量账
+----------------------------------------------------------------------------------------------------
+  [base] runs\axT736_ngs_dh_nb_suth_prod.log
+        progress 记录 1882 条   step 20000..160000   t 100.0..800.0 s
+        vmax: 末值 0.0469365  峰值 0.0744652  非有限 0   （相对末值的最大回退 36.97 %）
+        tmax: 末值 736.743 K  峰值 736.743 K
+  [new] runs\axT736_scmschmidt_parity_prod.log
+        progress 记录 1089 条   step 20000..160000   t 100.0..800.0 s
+        vmax: 末值 0.0469365  峰值 0.0744653  非有限 0   （相对末值的最大回退 36.97 %）
+        tmax: 末值 736.743 K  峰值 736.743 K

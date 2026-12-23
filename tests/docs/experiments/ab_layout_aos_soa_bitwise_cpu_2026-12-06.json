@@ -1,0 +1,21 @@
+{
+  "arch": "cpu",
+  "grid": [
+    128,
+    64
+  ],
+  "steps": 40,
+  "bitwise_equal": false,
+  "field_bitwise": {
+    "f": true,
+    "rho": true,
+    "v": false
+  },
+  "field_max_diff": {
+    "f": 0.0,
+    "rho": 0.0,
+    "v": 1.4886270882641384e-08
+  },
+  "max_abs_diff": 1.4886270882641384e-08,
+  "note": "Identical arithmetic; only field layout differs (AoS Vector(9) vs SoA list[field]). Bitwise leg covers f, rho and v. The population state (f) and rho are bitwise equal; v is a derived output whose x/r reduction can differ by 1 ulp between the two generated kernels (LLVM fast-math reassociation), constant in step count rather than growing \u2014 a codegen artifact, not layout-driven physics drift."
+}

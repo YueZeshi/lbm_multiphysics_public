@@ -1,0 +1,79 @@
+﻿=== ignition_onset.py: when does each side start reacting (150 s legs) ===
+## ignition onset — T633
+legs: ax=runs\park6_six\T633_ax150\T633  3d=runs\park6_six\T633_3d150\T633
+
+| quantity | ax | 3d | 3D - ax |
+|---|---|---|---|
+| t@1% | -- | -- | -- |
+| t@5% | -- | -- | -- |
+| t@10% | -- | -- | -- |
+| t@max dX/dt | 139.50 | 149.50 | +10.000 |
+| max dX/dt [1/s] | 0.000 | 0.000 | -- |
+| X_end | 0.000 | 0.000 | -- |
+
+NOTE: neither side reached 1 % conversion — this pair never ignites in the window;
+      the lag column is meaningless here (pre-ignition temperatures).
+## ignition onset — T688
+legs: ax=runs\park6_six\T688_ax150\T688  3d=runs\park6_six\T688_3d150\T688
+
+| quantity | ax | 3d | 3D - ax |
+|---|---|---|---|
+| t@1% | -- | -- | -- |
+| t@5% | -- | -- | -- |
+| t@10% | -- | -- | -- |
+| t@max dX/dt | 149.50 | 149.50 | +0.000 |
+| max dX/dt [1/s] | 0.000 | 0.000 | -- |
+| X_end | 0.001 | 0.002 | -- |
+
+NOTE: neither side reached 1 % conversion — this pair never ignites in the window;
+      the lag column is meaningless here (pre-ignition temperatures).
+## ignition onset — T736
+legs: ax=runs\park6_six\T736_ax150\T736  3d=runs\park6_six\T736_3d150\T736
+
+| quantity | ax | 3d | 3D - ax |
+|---|---|---|---|
+| t@1% | -- | 140.86 | -- |
+| t@5% | -- | -- | -- |
+| t@10% | -- | -- | -- |
+| t@max dX/dt | 149.50 | 149.50 | +0.000 |
+| max dX/dt [1/s] | 0.000 | 0.001 | -- |
+| X_end | 0.007 | 0.015 | -- |
+
+NOTE: neither side reached 1 % conversion — this pair never ignites in the window;
+      the lag column is meaningless here (pre-ignition temperatures).
+## ignition onset — T783
+legs: ax=runs\park6_six\T783_ax150\T783  3d=runs\park6_six\T783_3d150\T783
+
+| quantity | ax | 3d | 3D - ax |
+|---|---|---|---|
+| t@1% | 119.69 | 105.61 | -14.088 |
+| t@5% | -- | 135.62 | -- |
+| t@10% | -- | -- | -- |
+| t@max dX/dt | 149.50 | 149.50 | +0.000 |
+| max dX/dt [1/s] | 0.002 | 0.003 | -- |
+| X_end | 0.046 | 0.087 | -- |
+
+## ignition onset — T831
+legs: ax=runs\park6_six\T831_ax150\T831  3d=runs\park6_six\T831_3d150\T831
+
+| quantity | ax | 3d | 3D - ax |
+|---|---|---|---|
+| t@1% | 91.60 | 80.24 | -11.357 |
+| t@5% | 116.43 | 103.00 | -13.434 |
+| t@10% | 132.18 | 117.37 | -14.808 |
+| t@max dX/dt | 149.50 | 149.50 | +0.000 |
+| max dX/dt [1/s] | 0.005 | 0.007 | -- |
+| X_end | 0.178 | 0.281 | -- |
+
+## ignition onset — T879
+legs: ax=runs\park6_six\T879_ax150\T879  3d=runs\park6_3d_2026-11-01_parity\park6_T879_3d_parity\T879
+
+| quantity | ax | 3d | 3D - ax |
+|---|---|---|---|
+| t@1% | 71.28 | 62.06 | -9.219 |
+| t@5% | 90.51 | 79.55 | -10.958 |
+| t@10% | 102.96 | 90.83 | -12.133 |
+| t@max dX/dt | 149.50 | 121.50 | -28.000 |
+| max dX/dt [1/s] | 0.007 | 0.009 | -- |
+| X_end | 0.402 | 0.531 | -- |
+

@@ -1,0 +1,94 @@
+{
+  "schema": "packed-bed-pyrolysis-request-v1",
+  "source_case": "configs/packed_disks_2d_40x20mm_bed3mm_200um_u1mms_20261204_buffer5mm.json",
+  "source_packing": "configs/packed_disks_2d_40x20mm_bed3mm_200um_u1mms_20261204_buffer5mm_packing.json",
+  "domain": {
+    "width_m": 0.028,
+    "height_m": 0.04,
+    "dx_m": 5e-05,
+    "dt_s": 5e-05
+  },
+  "bed": {
+    "x_min_m": 0.008,
+    "x_max_m": 0.02,
+    "packing_bounds_m": [
+      0.008,
+      0.02
+    ],
+    "particle_count": 5738,
+    "particle_diameter_m": 0.00037999999999999997,
+    "packing_seed": 20261217,
+    "packing_metadata_file": "configs/fiber_bed_d380um_L2mm_bed12mm_seed20261217_inbuf8mm_packing.json",
+    "solid_volume_fraction_inside_envelope": 0.5,
+    "porosity": 0.5,
+    "note": "porosity is intra-particle pore fraction; solid volume fraction complement set to 0.5",
+    "realized_projected_fraction": 0.4597947505482456,
+    "minimum_surface_gap_m": 0.0,
+    "packing_attempts": 181801
+  },
+  "flow": {
+    "viscosity_m2_s": 1e-05,
+    "inlet_velocity_m_s": 0.001,
+    "darcy_m2_inv": 100000000.0
+  },
+  "thermal": {
+    "initial_temperature_K": 500.0,
+    "inlet_temperature_K": 500.0,
+    "wall_temperature_K": 500.0,
+    "furnace_ramp": {
+      "start_K": 500.0,
+      "end_K": 1000.0,
+      "rate_K_min": 20.0,
+      "rate_K_s": 0.3333333333333333,
+      "duration_to_end_s": 1500.0,
+      "target": "fluid inlet + upper/lower fixed-temperature gas BC; solid-particle BC remains zero-gradient"
+    },
+    "fluid_capacity_J_kgK": 1000.0,
+    "fluid_diffusivity_m2_s": 2.58e-05,
+    "fluid_conductivity_W_mK": 0.0258,
+    "solid_capacity_J_kgK": 1500.0,
+    "solid_diffusivity_m2_s": 2.17e-07,
+    "solid_conductivity_W_mK": 0.20487,
+    "heat_transfer_coefficient_W_m2K": 500.0,
+    "specific_surface_m2_m3_solid": 1000.0,
+    "reaction_heat_cap_K": 0.0
+  },
+  "chemistry": {
+    "enabled": true,
+    "reaction_delay_s": 0.0,
+    "wood_loading_solver_units": 600.0,
+    "species_stop_relative_to_initial_wood": 1e-06,
+    "species_stop_condition": "max(wood) and max(intermediate), each in solver concentration units, are both <= initial_max(wood)*1e-6",
+    "wood_to_tar": {
+      "A_s_inv": 20000000000.0,
+      "Ea_J_mol": 147996.9,
+      "deltaH_J_kg": 110000.0
+    },
+    "wood_to_intermediate": {
+      "A_s_inv": 25100000.0,
+      "Ea_J_mol": 116402.5,
+      "deltaH_J_kg": 0.0
+    },
+    "intermediate_to_char_syngas": {
+      "A_s_inv": 13800000000.0,
+      "Ea_J_mol": 157975.3,
+      "deltaH_J_kg": -210000.0
+    },
+    "stoichiometry": "wood => tar; wood => intermediate; intermediate => 0.65 char + 0.35 syngas"
+  },
+  "reporting": {
+    "target": "Continue through ramp and 1000K hold until both species stop limits are met",
+    "segment_seconds": 2.5,
+    "checkpoint_interval_steps": 10000,
+    "finite_check_interval_steps": 1000,
+    "milestone_interval_s": 50.0,
+    "disable_auto_visualization": true,
+    "note": "40-mesh fibre-like bed: capsule width 380 um, length 2 mm, sub-disk chain. This case file is a provenance request, not a production LBM YAML."
+  },
+  "numerics": {
+    "corner_priority": "inlet_wall_NEBB_v2_wall_owns_xy_corners",
+    "inlet_wall_corners_solid": false,
+    "inlet_corner_velocity_zero": false,
+    "note": "NEBB x-faces skip first/last y rows; top/bottom wall faces own corner reconstruction exactly once"
+  }
+}

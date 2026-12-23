@@ -1,0 +1,468 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ════════════════════════════════════════════════════════════════
+   主题变量 —— 唯一真值来源
+   深色：保留原有 Discord 风格深靛蓝，微调对比度
+   浅色：全新设计，保持品牌识别度的同时确保 WCAG AA 可读性
+   所有 Tailwind 颜色 token 在 tailwind.config.ts 引用这些变量
+   ════════════════════════════════════════════════════════════════ */
+
+:root,
+[data-theme="dark"] {
+  /* 字体栈（两主题共用）—— 真值来源 src/lib/fonts.ts：canvas 的 ctx.font
+     只吃完整 CSS font 串、SVG 的 fontFamily 同理，TS 侧因此持有一份字符串
+     形式；这里经变量引用同一份，tests/unit/fonts.test.ts 逐字对账，
+     防止再次漂移（P2-1：fonts.ts / 本文件 / tailwind.config.ts 三处曾漂移）。 */
+  --font-ui: 'Inter Variable', Inter, 'Sarasa Gothic SC', 'PingFang SC', 'Microsoft YaHei UI', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --canvas: 10 13 58;        /* #0A0D3A */
+  --surface: 30 35 83;        /* #1E2353 */
+  --surface-2: 12 16 68;      /* #0C1044 */
+  --surface-3: 15 19 64;      /* #0F1340 */
+  --surface-deep: 6 9 43;     /* #06092B */
+  --elevated: 18 23 79;       /* #12174F */
+  --hairline: 26 31 85;       /* #1A1F55 */
+  --divider: 46 52 112;       /* #2E3470 */
+  --statusbar: 8 11 51;       /* #080B33 */
+  --ink: 255 255 255;         /* #FFFFFF */
+  --ink-mute: 154 161 212;    /* #9AA1D4 */
+  --ink-dim: 133 140 208;     /* #858CD0 — P1-6：对 surface 4.69:1（旧 #6B73AE 仅 3.30:1） */
+  --primary: 88 101 242;      /* #5865F2 */
+  --primary-soft: 34 42 110;  /* #222A6E */
+  /* 实心填充上的文字（P2-7）：确认对话框的 primary / danger 按钮。
+     --ink 双主题翻转（深=白 / 浅=深青）而两种填充都是中明度，单一文字
+     token 无法两主题都达 AA，故按填充拆一对、各自取值（designTokens 测试对账）。 */
+  --on-primary: 255 255 255;  /* 白字 on #5865F2 = 4.61:1 */
+  --on-danger: 6 9 43;        /* 深底字 on #FF5C6C = 6.47:1 */
+  --success: 53 237 126;      /* #35ED7E */
+  --success-bg: 18 54 43;     /* #12362B */
+  --warn: 245 166 35;         /* #F5A623 */
+  --warn-bg: 58 42 27;        /* #3A2A1B */
+  --danger: 255 92 108;       /* #FF5C6C */
+  --danger-bg: 58 27 38;      /* #3A1B26 */
+  --danger-text: 255 138 148; /* #FF8A94 */
+  --data-magenta: 236 72 189; /* #EC48BD */
+  --data-cyan: 0 176 244;     /* #00B0F4 */
+  --lattice-dot: 154 161 212; /* 晶格点 = ink-mute */
+  /* ── 数据可视化：7 条序列色（图表 / 图例 / canvas 折线共用）──
+     为什么必须成组：此前 Monitor/Sampling/SamplingSetup 各自写死 hex，
+     浅色主题下 #35ED7E 荧光绿、白底画白网格直接失效。浅色档全部压到
+     700 级以保证白底对比度 ≥ AA，深色档保持高饱和（深底上更亮更清晰）。 */
+  --series-1: 88 101 242;  /* 主色系 */
+  --series-2: 53 237 126;  /* 绿 */
+  --series-3: 245 166 35;  /* 琥珀 */
+  --series-4: 236 72 189;  /* 品红 */
+  --series-5: 0 176 244;   /* 青 */
+  --series-6: 255 138 148; /* 告警红 */
+  --series-7: 201 230 52;  /* 柠檬 */
+  /* ── 三轴指示色（X/Y/Z）：全站唯一口径，Setup 画布与后处理视口共用 ── */
+  --axis-x: 255 122 122;
+  --axis-y: 53 237 126;
+  --axis-z: 124 139 255;
+  /* ── 选中 / 高亮 ── */
+  --select: 245 166 35;
+  /* ── 视口（canvas 画布）── 跟随主题，不再是浅色界面里的深色孤岛 */
+  --vp-bg: 6 9 43;
+  --vp-grid: 255 255 255;        /* 配 /0.22 网格线 */
+  --vp-outline: 255 255 255;     /* 配 /0.4 边框 */
+  --vp-label: 154 161 212;       /* 轴标注 / 色标文字 */
+  --vp-label-strong: 220 225 245;/* 色标数值 */
+  --prose-heading: 231 233 255; /* #E7E9FF */
+  --prose-code: 201 205 245;  /* #C9CDF5 */
+  --spinner-track: 58 65 128;/* #3A4180 */
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --canvas: 243 244 251;      /* #F3F4FB */
+  --surface: 255 255 255;     /* #FFFFFF */
+  --surface-2: 236 238 247;   /* #ECEEF7 */
+  --surface-3: 226 229 241;   /* #E2E5F1 */
+  --surface-deep: 221 225 238;/* #DDE1EE */
+  --elevated: 240 241 250;    /* #F0F1FA */
+  --hairline: 224 227 240;    /* #E0E3F0 */
+  --divider: 210 214 230;     /* #D2D6E6 */
+  --statusbar: 232 234 245;   /* #E8EAF5 */
+  --ink: 26 29 58;            /* #1A1D3A */
+  --ink-mute: 79 86 128;      /* #4F5680 */
+  --ink-dim: 92 99 148;       /* #5C6394 — P1-6：对 statusbar 4.78:1（旧 #878DAE 仅 2.72:1） */
+  --primary: 75 86 232;       /* #4B56E8 — 浅底上加深以保证对比度 */
+  --primary-soft: 231 232 252;/* #E7E8FC */
+  /* 实心填充上的文字（P2-7）：与深色主题成对，见上方说明 */
+  --on-primary: 255 255 255;  /* 白字 on #4B56E8 = 5.53:1 */
+  --on-danger: 255 255 255;   /* 白字 on #DC2626 = 4.83:1 */
+  --success: 21 163 74;       /* #15A34A */
+  --success-bg: 220 252 231;  /* #DCFCE7 */
+  --warn: 194 116 10;         /* #C2740A */
+  --warn-bg: 254 243 199;     /* #FEF3C7 */
+  --danger: 220 38 38;        /* #DC2626 */
+  --danger-bg: 254 226 226;   /* #FEE2E2 */
+  --danger-text: 201 40 44;   /* #C9282C */
+  --data-magenta: 184 50 158; /* #B8329E */
+  --data-cyan: 8 145 178;     /* #0891B2 */
+  --lattice-dot: 92 99 148;  /* 晶格点 = ink-dim */
+  --series-1: 75 86 232;
+  --series-2: 21 128 61;
+  --series-3: 180 83 9;
+  --series-4: 184 50 158;
+  --series-5: 8 145 178;
+  --series-6: 201 40 44;
+  --series-7: 77 124 15;
+  --axis-x: 201 40 44;
+  --axis-y: 21 128 61;
+  --axis-z: 75 86 232;
+  --select: 180 83 9;
+  --vp-bg: 232 235 245;
+  --vp-grid: 26 29 58;
+  --vp-outline: 26 29 58;
+  --vp-label: 79 86 128;
+  --vp-label-strong: 26 29 58;
+  --prose-heading: 26 29 58;  /* = ink */
+  --prose-code: 79 86 128;    /* = ink-mute */
+  --spinner-track: 210 214 230; /* = divider */
+  color-scheme: light;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   基础重置 + 画布背景
+   ════════════════════════════════════════════════════════════════ */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  /* 拉丁字形走自托管的 Inter（main.tsx 引入 woff2），中文逐级兜底到系统中文字体。
+     最后一级必须落在无衬线：Windows 上兜到 SimSun/宋体会让全站气质崩掉。
+     栈真值在 src/lib/fonts.ts（canvas/SVG 用其字符串形式），此处经 --font-ui
+     引用同一份；tests/unit/fonts.test.ts 逐字对账（P2-1）。 */
+  font-family: var(--font-ui);
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 晶格点阵 + 极光渐变 —— LBM 的「晶格」基因。
+   ⚠️ 曾经挂在 body 上配 `background-attachment: fixed`，那条属性会让**每次
+   滚动都强制重绘整个背景**（视口大时明显掉帧）。现在搬到 `position: fixed`
+   的伪元素：背景层由合成器单独处理，滚动不再触发它的重绘。
+   ⚠️ --bg-aurora 里是 3 个渐变，展开进 background-image 后合计 4 层；
+   下面三个列表都必须给足 4 个值。少写时 CSS 会按规则循环复用取值：
+   size 复用成 `22px 22px, 100% 100%, 22px 22px, 100% 100%`、
+   repeat 复用成 `repeat, no-repeat, repeat, no-repeat` ⇒ 第 3 层（青色极光）
+   被当成壁纸按 22px 平铺，每个格子里糊出一团光斑，与点阵叠在一起发脏。
+   两主题共用这条规则，--bg-aurora 都是 3 个渐变，故此处一处修好即可。 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1; /* 负层：压在 body 背景之上、内容之下 */
+  pointer-events: none; /* 纯装饰，绝不能吃掉点击 */
+  background-image: var(--bg-lattice), var(--bg-aurora);
+  background-size: 22px 22px, 100% 100%, 100% 100%, 100% 100%;
+  background-position: 0 0, 0 0, 0 0, 0 0;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+}
+
+/* 晶格点阵 + 极光：用变量组合，两主题共用同一表达式 */
+:root,
+[data-theme="dark"] {
+  --bg-lattice: radial-gradient(circle, rgb(var(--lattice-dot) / 0.12) 1px, transparent 1px);
+  --bg-aurora:
+    radial-gradient(60% 80% at 15% 8%, rgb(var(--primary) / 0.14), transparent 60%),
+    radial-gradient(50% 70% at 88% 18%, rgb(var(--data-cyan) / 0.10), transparent 60%),
+    radial-gradient(55% 75% at 72% 95%, rgb(var(--data-magenta) / 0.08), transparent 60%);
+}
+[data-theme="light"] {
+  --bg-lattice: radial-gradient(circle, rgb(var(--lattice-dot) / 0.18) 1px, transparent 1px);
+  --bg-aurora:
+    radial-gradient(60% 80% at 15% 8%, rgb(var(--primary) / 0.07), transparent 60%),
+    radial-gradient(50% 70% at 88% 18%, rgb(var(--data-cyan) / 0.06), transparent 60%),
+    radial-gradient(55% 75% at 72% 95%, rgb(var(--data-magenta) / 0.05), transparent 60%);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   主题切换平滑过渡 —— 给颜色相关属性加 transition
+   常驻改成临时（审计 P2-9 #3）：类由 theme.ts 在切换瞬间挂到 <html>，
+   0.36s 后摘除。首次 apply 不挂（theme.ts 的 firstApply），避免首屏
+   元素逐个淡入。
+   ════════════════════════════════════════════════════════════════ */
+/* .theme-switching 由 theme.ts 在切换瞬间挂到 <html> 上，0.36s 后摘除。
+   只在切换的这一瞬给整棵树加 transition，其余时间零成本。 */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition:
+    background-color 0.32s ease,
+    border-color 0.32s ease,
+    color 0.32s ease,
+    fill 0.32s ease,
+    stroke 0.32s ease,
+    box-shadow 0.32s ease,
+    filter 0.32s ease,
+    opacity 0.32s ease;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   选区色 / 滚动条
+   ════════════════════════════════════════════════════════════════ */
+::selection {
+  background: rgb(var(--primary) / 0.28);
+  color: rgb(var(--ink));
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--divider));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--ink-dim));
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ════════════════════════════════════════════════════════════════
+   可复用工具类
+   ════════════════════════════════════════════════════════════════ */
+@layer components {
+  /* 细线分隔 */
+  .hairline {
+    height: 1px;
+    background: rgb(var(--hairline));
+  }
+
+  /* 玻璃拟态卡片 */
+  .glass {
+    background: rgb(var(--surface) / 0.72);
+    backdrop-filter: blur(14px) saturate(1.2);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  }
+
+  /* 渐变品牌文字 */
+  .text-gradient {
+    background: linear-gradient(110deg, rgb(var(--primary)), rgb(var(--data-cyan)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* 微光描边（悬停时高亮） */
+  .ring-glow {
+    box-shadow: 0 0 0 1px rgb(var(--primary) / 0.25), 0 6px 28px -6px rgb(var(--primary) / 0.3);
+  }
+
+  /* Button 的结构性默认值（尺寸 / 内边距 / 字号）。
+     刻意放在 components 层：Tailwind 把 @tailwind utilities 排在最后，
+     所以调用方传的 h-7 / px-2 / text-[11px] 一定覆盖这里。反过来，如果
+     这些默认值写成通用工具类挂在 Button 的 className 上，产物 CSS 里
+     .h-9 / .px-3.5 / .text-\[13px\] 会排在 .h-7 / .px-2 / .text-\[11px\]
+     之后 —— 调用方的紧凑尺寸会被静默吃掉，窄栏里的按钮就撑不下了。 */
+  .btn-base {
+    height: 2.25rem; /* h-9 */
+    padding-inline: 0.875rem; /* px-3.5 */
+    font-size: 13px; /* text-[13px] */
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   文档 prose —— 阅读排版（所有颜色跟随主题）
+   要点：正文 14px / 行高 1.8；Tailwind preflight 把 p 的 margin 清零，
+   所以纵向节奏必须在这里显式恢复，否则段落全部贴在一起。
+   ════════════════════════════════════════════════════════════════ */
+.prose-console {
+  /* 与全站同一份字体栈（--font-ui，真值在 src/lib/fonts.ts）—— 曾经这里
+     另抄了一份带 Segoe UI / Source Han Sans SC 的变体，是 P2-1 三处漂移
+     之外的第四处；归一后文档正文与界面同字体、同兜底顺序。 */
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgb(var(--ink-mute));
+  overflow-wrap: break-word;
+}
+.prose-console > :first-child {
+  margin-top: 0;
+}
+.prose-console > :last-child {
+  margin-bottom: 0;
+}
+
+.prose-console h1,
+.prose-console h2,
+.prose-console h3,
+.prose-console h4 {
+  line-height: 1.4;
+  scroll-margin-top: 16px;
+}
+.prose-console h1 {
+  font-size: 1.6em;
+  font-weight: 700;
+  margin: 0 0 16px;
+  color: rgb(var(--ink));
+}
+.prose-console h2 {
+  font-size: 1.28em;
+  font-weight: 600;
+  margin: 28px 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgb(var(--hairline));
+  color: rgb(var(--ink));
+}
+.prose-console h3 {
+  font-size: 1.1em;
+  font-weight: 600;
+  margin: 22px 0 8px;
+  color: rgb(var(--prose-heading));
+}
+.prose-console h4 {
+  font-size: 1em;
+  font-weight: 600;
+  margin: 16px 0 6px;
+  color: rgb(var(--prose-heading));
+}
+.prose-console p {
+  margin: 0 0 12px;
+  color: rgb(var(--ink-mute));
+}
+.prose-console li {
+  margin: 4px 0;
+  color: rgb(var(--ink-mute));
+}
+.prose-console li > p {
+  margin: 0 0 6px;
+}
+.prose-console a {
+  color: rgb(var(--primary));
+  text-decoration: none;
+  border-bottom: 1px solid rgb(var(--primary) / 0.35);
+}
+.prose-console a:hover {
+  border-bottom-color: rgb(var(--primary));
+}
+/* 解析不到的站内链接：显式「未收录」，不再静默失效 */
+.prose-console a.doc-link-dead {
+  color: rgb(var(--ink-dim));
+  border-bottom: 1px dashed rgb(var(--ink-dim) / 0.7);
+  cursor: not-allowed;
+}
+.prose-console table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 18px;
+  font-size: 0.93em;
+}
+.prose-console th,
+.prose-console td {
+  border: 1px solid rgb(var(--hairline));
+  padding: 7px 12px;
+  text-align: left;
+  vertical-align: top;
+  color: rgb(var(--prose-code));
+  overflow-wrap: break-word;
+}
+.prose-console th {
+  background: rgb(var(--elevated));
+  color: rgb(var(--ink));
+  font-weight: 600;
+}
+.prose-console pre {
+  background: rgb(var(--surface-deep));
+  border: 1px solid rgb(var(--hairline));
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0 16px;
+  overflow: auto;
+  line-height: 1.6;
+}
+.prose-console code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+}
+.prose-console ul {
+  list-style: disc;
+  padding-left: 22px;
+  margin: 10px 0 14px;
+}
+.prose-console ol {
+  list-style: decimal;
+  padding-left: 24px;
+  margin: 10px 0 14px;
+}
+.prose-console li {
+  margin: 4px 0;
+}
+
+/* 行内代码 vs 代码块 */
+.prose-console p code,
+.prose-console li code,
+.prose-console td code,
+.prose-console th code {
+  background: rgb(var(--elevated));
+  border: 1px solid rgb(var(--hairline));
+  border-radius: 5px;
+  padding: 1.5px 6px;
+  color: rgb(var(--data-cyan));
+}
+.prose-console pre code {
+  font-size: 12.5px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: rgb(var(--prose-code));
+}
+
+.prose-console blockquote {
+  border-left: 3px solid rgb(var(--primary));
+  background: rgb(var(--elevated));
+  border-radius: 0 8px 8px 0;
+  margin: 14px 0;
+  padding: 10px 14px;
+  color: rgb(var(--ink-mute));
+}
+.prose-console blockquote p {
+  margin: 0 0 6px;
+}
+.prose-console blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-console hr {
+  border: 0;
+  border-top: 1px solid rgb(var(--hairline));
+  margin: 22px 0;
+}
+
+.prose-console strong {
+  color: rgb(var(--ink));
+  font-weight: 600;
+}
+.prose-console em {
+  color: rgb(var(--prose-code));
+}
+
+.prose-console img {
+  max-width: 100%;
+  border-radius: 8px;
+}
+
+/* 表格奇偶行，长文档更好读 */
+.prose-console tbody tr:nth-child(even) {
+  background: rgb(var(--elevated) / 0.45);
+}
+
+/* Range inputs */
+input[type="range"] {
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(var(--divider));
+  accent-color: rgb(var(--primary));
+}

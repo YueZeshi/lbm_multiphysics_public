@@ -1,0 +1,35 @@
+{
+  "kind": "merge_gpu_ab",
+  "before_ref": "29237b229^",
+  "after_ref": "afe39fc53",
+  "format": "2d",
+  "arch": "cuda",
+  "grid": [
+    1024,
+    512
+  ],
+  "streaming": "ab",
+  "bc": "nee-box",
+  "steps": 200,
+  "warmup": 50,
+  "repeats": 3,
+  "arms": {
+    "before": {
+      "mlups_median": 378.26,
+      "ms_per_step_median": 1.3861,
+      "thermal": "PASS",
+      "arch": "Arch.cuda",
+      "post_arm_idle": true
+    },
+    "after": {
+      "mlups_median": 317.56,
+      "ms_per_step_median": 1.651,
+      "thermal": "PASS",
+      "arch": "Arch.cuda",
+      "post_arm_idle": false
+    }
+  },
+  "speedup": 0.8395283667318776,
+  "verdict": "CONTENDED_OR_INVALID",
+  "note": "Both arms wait for an idle GPU; a contended or WARN/BLOCK arm invalidates the reading. 'before' is a detached worktree, 'after' is the live tree."
+}

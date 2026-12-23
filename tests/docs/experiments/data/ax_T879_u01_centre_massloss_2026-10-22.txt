@@ -1,0 +1,29 @@
+﻿D:\yzs\lbm_multiphysics\tests\docs\experiments\figs\ax_T879_u01_centre_temperature_2026-10-22.png
+D:\yzs\lbm_multiphysics\tests\docs\experiments\figs\ax_T879_u01_centre_temperature_2026-10-22.pdf
+D:\yzs\lbm_multiphysics\tests\docs\experiments\figs\ax_T879_u01_massloss_2026-10-22.png
+D:\yzs\lbm_multiphysics\tests\docs\experiments\figs\ax_T879_u01_massloss_2026-10-22.pdf
+
+=== 879 K leg vs corrected OpenFOAM-v2606 / Park dataset ===
+quantity                                   LBM   OF ax v2606         exp
+solid centre T @ 50 s [K]               314.85        330.80      347.30
+solid centre T @ 100 s [K]              421.17        471.80      443.57
+solid centre T @ 150 s [K]              543.26        574.33      529.25
+solid centre T @ 200 s [K]              591.58        609.75      622.09
+solid centre T @ 300 s [K]              628.34        861.39      858.36
+solid centre T @ 400 s [K]              869.35        865.11      862.58
+solid centre T @ 500 s [K]              877.78        865.11      862.58
+m/m0 @ 50 s                             0.9742        0.8449      0.9068
+m/m0 @ 100 s                            0.6961        0.6082      0.6705
+m/m0 @ 150 s                            0.4993        0.4242      0.4612
+m/m0 @ 200 s                            0.3556        0.2812      0.2960
+m/m0 @ 300 s                            0.2048        0.1923      0.1760
+m/m0 @ 400 s                            0.1836        0.1923      0.1710
+m/m0 @ 500 s                            0.1836        0.1923      0.1710
+te (m/m0 = 0.5) [s]                      149.8         128.5       139.9
+te / exp (-)                             1.071         0.918       1.000
+solid-centre peak [K]                   877.78        865.11      862.58
+solid-centre peak time [s]               500.0         310.0       354.0
+m/m0 at t_end                           0.1836        0.1923      0.1710
+
+LBM X_end (1 - m/m0) = 81.64 %   OF ax = 80.77 %   exp = 82.90 %
+LBM m0 = 0.005406 kg (sampling); OF wedge m0 is not comparable in kg (3-deg wedge), only m/m0 is)

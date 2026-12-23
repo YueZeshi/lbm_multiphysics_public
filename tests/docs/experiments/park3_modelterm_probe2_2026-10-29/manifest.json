@@ -1,0 +1,61 @@
+{
+  "source_commit": "28a670f3",
+  "overlay_files": {
+    "src/LBM/GEO/sdf.py": "0ce5c0ef6fed4796550812dd78b1cf0002427ffebc9745d68f510416f249703a",
+    "src/LBM/app.py": "435b745f352a346fd8bffa0330cc9271400d47c6bc0095d64936db576370c4ac",
+    "src/LBM/config/_config_validator.py": "0b61c207e69e71fec56865869a8e227d44b4106c2306ce2354e70d96fd80315d"
+  },
+  "inertness_check": {
+    "weights_bit_identical": true,
+    "gain_identical": true,
+    "band_cells": 85,
+    "band_solid": 281.0,
+    "gain": 0.23662050566314685,
+    "dTdt_spread_cell": 295.80059406614663,
+    "dTdt_spread_solid": 1.2783355385536292,
+    "occupancy_min_in_band": 0.00259296759031713,
+    "weights_sum_solid_split": 0.9999999999999999
+  },
+  "end_time_s": 100.0,
+  "ckpt_interval_s": 10.0,
+  "sample_interval_s": 2.0,
+  "d_ref_m2_s": 0.000108306182872,
+  "temperature_ratio_879_305_pow_1p75": 6.374642186657173,
+  "legs": {
+    "dlow": {
+      "tag": "dlow",
+      "purpose": "species D divided by 6.375 (the 305 K end of D ~ T^1.75)",
+      "kind": "diffusion",
+      "config": "configs/park3_modelterm_probe2_2026-10-29/T879_dlow.yaml",
+      "config_sha256": "f7adc3fda552233b603c971950f34a01d359e7b6a64ab3c3c3ab187422947ba6",
+      "source_commit": "28a670f3",
+      "started_local": "2026-10-29T05:06:52+0800",
+      "diffusivity_m2_s": 1.699015877294207e-05,
+      "returncode": 0,
+      "wall_seconds": 1015.603
+    },
+    "dhigh": {
+      "tag": "dhigh",
+      "purpose": "species D multiplied by 6.375 (the 879 K end of D ~ T^1.75)",
+      "kind": "diffusion",
+      "config": "configs/park3_modelterm_probe2_2026-10-29/T879_dhigh.yaml",
+      "config_sha256": "22f96f313c2dc8cc0ed433a80563263d64e4cb6368160de978961dd73836ce02",
+      "source_commit": "28a670f3",
+      "started_local": "2026-10-29T05:23:48+0800",
+      "diffusivity_m2_s": 0.0006904131624116578,
+      "returncode": 0,
+      "wall_seconds": 1196.429
+    },
+    "solid": {
+      "tag": "solid",
+      "purpose": "band power split by solid volume (bandVolumeWeighting: solid)",
+      "kind": "weighting",
+      "config": "configs/park3_modelterm_probe2_2026-10-29/T879_solid.yaml",
+      "config_sha256": "6a8de1b09d2d9d67fb35804c046117f58e15f742bd2d1a32cf86d116b97e0d89",
+      "source_commit": "28a670f3",
+      "started_local": "2026-10-29T05:43:44+0800",
+      "returncode": 0,
+      "wall_seconds": 998.066
+    }
+  }
+}

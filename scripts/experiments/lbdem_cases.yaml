@@ -1,0 +1,1137 @@
+schema: 1
+version: lbdem-2026-11-30-r4
+frozen_utc: "2026-11-30T16:30:00Z"
+description: |
+  Pre-registered acceptance cases for the LBM-DEM biomass-pyrolysis solver.
+  Machine consumer: scripts/experiments/lbdem_acceptance.py (--validate / --judge /
+  --selftest).  Analytic anchors: scripts/experiments/lbdem_reference.py.  A criterion
+  may only cite, in `reference.anchor`, an anchor that the reference module recomputes;
+  a criterion whose `floor.kind` is `measured` cannot PASS until the result file carries
+  a measured floor and the threshold is at least `factor` (default 3) times that floor.
+
+  Revision r2 (same day) re-registered V1.2's convergence order and turned V1.1-V1.6
+  `ready`: the measured Richardson slope of the cell-centred radial FV with an exact
+  half-cell Dirichlet closure is 2.00 (not the 1.00 the first draft pre-registered), so
+  the band moved to 1.9-2.1 and the P0 design's "first order" claim was retired.  The
+  results behind every V1 case are produced by scripts/experiments/lbdem_reference.py.
+  Revision r3 derives V1.4b's threshold from the measured spread (0.225 pp) instead of
+  the pre-pilot placeholder: 0.7 pp = 3x that spread, observed 0.017 pp.  Revision r4
+  moves V1.5's t_end from 30 s to 300 s: at Fo=0.03 the centre is thermally decoupled
+  from the 873 K surface (measured signal 5 mK), at Fo=0.31 the sign pair reads
+  -139.6 K / +79.4 K, so the 5 K margin is resolvable instead of unmeasurable.
+status_legend:
+  ready: code and config exist; a result file can be produced now
+  pending-config: solver path exists, the case config/recipe does not
+  pending-code: the module under test does not exist yet
+  pending-data: needs an external data set (experiment/literature digitisation)
+  inherited: already gated by an existing test; this registry only points at it
+levels:
+  V1: intra-particle 1D model in isolation (analytic references)
+  V2: single-particle conjugate heat transfer in the existing solver
+  V3: DEM contact/integration (analytic references)
+  V4: fluid-particle coupling (Stokes, Re=20, fixed bed, fluidisation)
+  V5: LBM-DEM reactor scale (mass/energy ledger, grid independence, experiment)
+  S1: surrogate bridge (a priori, OOD, a posteriori, provenance)
+
+cases:
+  # ===========================================================================================
+  # V1  intra-particle 1D model in isolation
+  # ===========================================================================================
+  - id: V1.1
+    level: V1
+    title: Constant-surface-temperature sphere against the analytic series
+    status: ready
+    runner: unit
+    harness: scripts/experiments/lbdem_reference.py
+    question: >
+      Does the radial conductor reproduce theta(r,Fo) of the Dirichlet sphere: the P0
+      max-error criterion at Fo=0.1/0.5 (N=40), and centre/r*=0.5/energy at Fo=0.2?
+    reference:
+      kind: sphere_series_dirichlet
+      anchor: {name: sphere_center_theta_Fo0p2, value: 0.277077610191473, rel_tol: 1.0e-09}
+      note: "theta=(T-Ts)/(T0-Ts); Fo=alpha*t/R^2; energy fraction=1-mean(theta)"
+    pins:
+      Bi: [1000000000.0, 1000000000000.0]
+    legs:
+      required: 5
+      names: [fo0p1_n40, fo0p5_n40, n20, n40, n80]
+      params:
+        fo0p1_n40: {Fo: [0.1, 0.1]}
+        fo0p5_n40: {Fo: [0.5, 0.5]}
+        n20: {Fo: [0.2, 0.2]}
+        n40: {Fo: [0.2, 0.2]}
+        n80: {Fo: [0.2, 0.2]}
+    metrics_note: "per-leg: max_abs_err_theta (Fo legs), T_center_rel_err, T_r0p5_rel_err, energy_fraction_rel_err (Fo=0.2 legs)"
+    criteria:
+      - id: V1.1a
+        metric: max_abs_err_theta
+        op: le
+        threshold: 0.01
+        unit: "1"
+        leg: fo0p1_n40
+        floor: {kind: analytic, basis: "P0 criterion: max|T-T_exact| <= 1% dT0 at Fo=0.1, N=40"}
+      - id: V1.1b
+        metric: max_abs_err_theta
+        op: le
+        threshold: 0.01
+        unit: "1"
+        leg: fo0p5_n40
+        floor: {kind: analytic, basis: "P0 criterion: max|T-T_exact| <= 1% dT0 at Fo=0.5, N=40"}
+      - id: V1.1c
+        metric: T_center_rel_err
+        op: le
+        threshold: 0.01
+        unit: "1"
+        leg: n80
+        floor: {kind: analytic, basis: "series truncation <1e-15; radial discretisation is judged separately by V1.2"}
+      - id: V1.1d
+        metric: T_r0p5_rel_err
+        op: le
+        threshold: 0.01
+        unit: "1"
+        leg: n80
+        floor: {kind: analytic, basis: "same series at r*=0.5"}
+      - id: V1.1e
+        metric: energy_fraction_rel_err
+        op: le
+        threshold: 0.005
+        unit: "1"
+        leg: n80
+        floor: {kind: analytic, basis: "energy fraction is an integral of the same series"}
+    falsifier: >
+      If the n80 leg misses these but V1.2 measures a second-order slope, the defect is the
+      scheme's constant, not its order; report both readings before changing the threshold.
+    cost: {lane: fast, minutes: 1}
+
+  - id: V1.2
+    level: V1
+    title: Radial grid convergence order on the same sphere
+    status: ready
+    runner: unit
+    harness: scripts/experiments/lbdem_reference.py
+    question: >
+      Do the centre temperature and stored energy converge at second order in dx (slope
+      1.9-2.1), which is what the cell-centred radial FV with an exact half-cell Dirichlet
+      closure delivers?  The first draft pre-registered 0.9-1.1; the measured slope is
+      2.00, so r2 re-registers the order instead of leaving a red criterion.
+    reference:
+      kind: sphere_series_dirichlet
+      anchor: {name: sphere_energy_fraction_Fo0p2, value: 0.915495566107682, rel_tol: 1.0e-09}
+      note: "Richardson order from the same three leg grids as V1.1"
+    pins:
+      Bi: [1000000000.0, 1000000000000.0]
+      Fo: [0.2, 0.2]
+    legs:
+      required: 3
+      names: [n20, n40, n80]
+    criteria:
+      - id: V1.2a
+        metric: p_order_center
+        op: between
+        low: 1.9
+        high: 2.1
+        unit: "1"
+        scope: case
+        floor: {kind: analytic, basis: "exact solution known at every grid; Richardson on three levels"}
+      - id: V1.2b
+        metric: p_order_energy
+        op: between
+        low: 1.9
+        high: 2.1
+        unit: "1"
+        scope: case
+        floor: {kind: analytic, basis: "same, integrated quantity"}
+    falsifier: >
+      A first-order slope (p~1) means the half-cell surface closure regressed to a point-value
+      finite difference, and a slope outside 1.9-2.1 means the radial operator changed;
+      report p before changing the criterion.
+    cost: {lane: fast, minutes: 1}
+
+  - id: V1.3
+    level: V1
+    title: 0D limit at Bi=0.01 (lumped capacitance)
+    status: ready
+    runner: unit
+    harness: scripts/experiments/lbdem_reference.py
+    question: >
+      With Bi=0.01 and a constant external h, does the particle model reduce to
+      theta=exp(-3*Bi*Fo)?
+    reference:
+      kind: lumped_capacitance
+      anchor: {name: lumped_theta_Bi0p01_Fo1p0, value: 0.970445533548508, rel_tol: 1.0e-09}
+      note: "Robin BC; theta=(T-Tinf)/(T0-Tinf); Bi=hR/k"
+    pins:
+      Bi: [0.009, 0.011]
+      Fo: [1.0, 1.0]
+    legs:
+      required: 1
+      names: [bi0p01]
+    criteria:
+      - id: V1.3a
+        metric: theta_rel_err
+        op: le
+        threshold: 0.005
+        unit: "1"
+        floor: {kind: analytic, basis: "lumped model is the definition; exact Robin series differs by <0.1% at Bi=0.01"}
+      - id: V1.3b
+        metric: Bi_effective
+        op: between
+        low: 0.009
+        high: 0.011
+        unit: "1"
+        floor: {kind: analytic, basis: "the model must report the Bi it actually used"}
+    falsifier: >
+      A missed 0D limit means the surface conductance or the area/volume ratio is wrong;
+      check those before touching the transient term.
+    cost: {lane: fast, minutes: 1}
+
+  - id: V1.4
+    level: V1
+    title: Pyrolysis mass closure and conversion grid convergence
+    status: ready
+    runner: unit
+    harness: scripts/experiments/lbdem_reference.py
+    question: >
+      Is solid mass conserved to machine-accumulation level, and does final conversion
+      stop moving as the radial grid is refined?
+    reference:
+      kind: self_consistency
+      anchor: null
+      note: "mass ledger m_in = m_out + m_store; conversion is compared between grids, not to an analytic value"
+    pins:
+      T_surface_K: [873.0, 873.0]
+      t_end_s: [150.0, 150.0]
+    legs:
+      required: 3
+      names: [n40, n80, n160]
+    criteria:
+      - id: V1.4a
+        metric: mass_closure_rel
+        op: le
+        threshold: 1.0e-10
+        unit: "1"
+        floor: {kind: analytic, basis: "P0 mass ledger <=1e-10*m0; double-precision accumulation over <=1e5 steps"}
+      - id: V1.4b
+        metric: conversion_max_consecutive_pp
+        op: le
+        threshold: 0.7
+        unit: "pp"
+        scope: case
+        floor: {kind: measured, basis: "dt-refinement spread of conversion is 0.225 pp; threshold 0.7 = 3x it, observed 0.017 pp"}
+      - id: V1.4c
+        metric: char_plus_tar_plus_gas_over_wood_rel
+        op: between
+        low: 0.9999999999
+        high: 1.0000000001
+        unit: "1"
+        floor: {kind: analytic, basis: "same ledger as V1.4a, species-resolved; 1e-10 band"}
+    falsifier: >
+      If closure fails, the defect is in the source/sink bookkeeping, not in the kinetics;
+      if conversion keeps moving, V1.4b is VOID with the three readings attached.
+    cost: {lane: fast, minutes: 2}
+
+  - id: V1.5
+    level: V1
+    title: Endothermic/exothermic sign pair against an inert run
+    status: ready
+    runner: unit
+    harness: scripts/experiments/lbdem_reference.py
+    question: >
+      Does a positive deltaH cool the particle and a negative deltaH heat it, by a
+      resolvable margin, with the energy ledger still closed?
+    reference:
+      kind: paired_sign
+      anchor: null
+      note: "dT_vs_inert = T_center(reactive,t_end) - T_center(inert,t_end); the pair is the falsifier"
+    pins:
+      deltaH_kJ_per_kg: [-500.0, 500.0]
+      t_end_s: [300.0, 300.0]
+    legs:
+      required: 2
+      names: [endo, exo]
+      params:
+        endo: {deltaH_kJ_per_kg: [499.0, 501.0]}
+        exo: {deltaH_kJ_per_kg: [-501.0, -499.0]}
+    criteria:
+      - id: V1.5a
+        metric: dT_vs_inert_K
+        op: le
+        threshold: -5.0
+        unit: K
+        leg: endo
+        floor: {kind: measured, basis: "inert repeatability sets the 5 K margin; measured before the pair is judged"}
+      - id: V1.5b
+        metric: dT_vs_inert_K
+        op: ge
+        threshold: 5.0
+        unit: K
+        leg: exo
+        floor: {kind: measured, basis: "same inert repeatability"}
+      - id: V1.5c
+        metric: energy_closure_rel
+        op: le
+        threshold: 1.0e-06
+        unit: "1"
+        floor: {kind: analytic, basis: "source term is the only enthalpy input besides the boundary flux"}
+    falsifier: >
+      Equal signs in both legs means deltaH is not reaching the energy equation (R26 sign
+      convention); report the two raw centre temperatures, not just the difference.
+    cost: {lane: fast, minutes: 2}
+
+  - id: V1.6
+    level: V1
+    title: Surface heat-flux bookkeeping at the particle boundary
+    status: ready
+    runner: unit
+    harness: scripts/experiments/lbdem_reference.py
+    question: >
+      Does the flux the particle model applies at r=R equal the flux it is handed, and
+      does the stored energy change match the integrated flux?
+    reference:
+      kind: flux_book
+      anchor: null
+      note: "prescribed q(t) at the surface; check q_applied and dE/dt separately"
+    pins:
+      q_surface_W_m2: [10000.0, 10000.0]
+      t_end_s: [10.0, 10.0]
+    legs:
+      required: 1
+      names: [flux]
+    criteria:
+      - id: V1.6a
+        metric: q_surface_rel_err
+        op: le
+        threshold: 0.01
+        unit: "1"
+        floor: {kind: analytic, basis: "the input flux is exact; 1% covers area/volume rounding"}
+      - id: V1.6b
+        metric: energy_balance_rel
+        op: le
+        threshold: 1.0e-06
+        unit: "1"
+        floor: {kind: analytic, basis: "same ledger as V1.4a"}
+    falsifier: >
+      A flux book that closes but uses the wrong area is invisible here; V1.3's
+      Bi_effective leg is the area check.
+    cost: {lane: fast, minutes: 1}
+
+  # ===========================================================================================
+  # V2  single-particle conjugate heat transfer in the existing solver
+  # ===========================================================================================
+  - id: V2.1
+    level: V2
+    title: Quiescent sphere must return Nu=2 as the domain grows
+    status: pending-config
+    runner: solver
+    config: null
+    blocked_by: "no config; recipe below, derived from configs/thick_particle_ax_r8.yaml"
+    config_recipe: |
+      Copy configs/thick_particle_ax_r8.yaml; delete the `chemical` block; set
+      `basic.pyroMassSource: false` and `pyroMassSourceEnthalpy: false`; keep the
+      sphere at [0, 0.15] and the wall fixedValue 873 K; set the inlet velocity to 0
+      (no through-flow); run two domain radii R=0.003 m with L/R=10 and L/R=20 by
+      moving the right/top walls, not by resizing the sphere.  Sample q_surface,
+      TS_surface and the far-field gas temperature on the sphere-normal ray.
+    question: >
+      Does the sphere lose heat at Q=4*pi*k*R*(Ts-Tinf) (Nu=2) and does the measured
+      Nu approach 2 from above as the outer boundary moves out?
+    reference:
+      kind: quiescent_nu
+      anchor: {name: nu_quiescent_sphere, value: 2.0, rel_tol: 1.0e-09}
+      note: "Nu = Q / (4*pi*k_g*R*(Ts-Tinf)); Tinf from the cell on the ray at r=0.8*L"
+    pins:
+      Re: [0.0, 0.1]
+    legs:
+      required: 2
+      names: [L10, L20]
+      params:
+        L10: {R_over_L: [0.095, 0.105]}
+        L20: {R_over_L: [0.045, 0.055]}
+    criteria:
+      - id: V2.1a
+        metric: Nu
+        op: between
+        low: 1.9
+        high: 2.4
+        unit: "1"
+        leg: L20
+        floor: {kind: measured, basis: "finite-domain bias is measured by the L10/L20 pair; band is the pilot bracket"}
+      - id: V2.1b
+        metric: dNu_L10_minus_L20
+        op: ge
+        threshold: 0.0
+        unit: "1"
+        scope: case
+        floor: {kind: measured, basis: "same pair; confinement must raise Nu, not lower it"}
+      - id: V2.1c
+        metric: energy_closure_rel
+        op: le
+        threshold: 0.01
+        unit: "1"
+        floor: {kind: measured, basis: "surface flux + radiation - conduction; P1 coupling energy <=1%"}
+    falsifier: >
+      If Nu(L20)>2.4, the boundary is still too close (L17/L18 warn about surface
+      sampling): grow L/R before declaring the closure wrong.
+    cost: {lane: slow, minutes: 25}
+
+  - id: V2.2
+    level: V2
+    title: Forced convection at Re=20 and Re=40 (order-of-magnitude only)
+    status: pending-config
+    runner: solver
+    config: null
+    blocked_by: "no config; derive from V2.1 by adding a uniform inlet at U=Re*mu/(rho*d)"
+    config_recipe: |
+      From the V2.1 quiescent config, add a uniform inlet along +x (or +z in ax) at
+      U=Re*mu/(rho_f*d), keep the sphere fixed, sample Nu by the same ray integral.
+      Run Re=20 and Re=40 on the same grid.  This case is a bracket, not a literature
+      claim: L07 shows coarse-grid drag is high by up to +90%, so heat transfer is
+      allowed to sit inside the two-correlation envelope, not on one correlation.
+    question: >
+      Is Nu inside the Ranz-Marshall/Whitaker envelope at Re=20, and does it rise with
+      Re by at least 10% between 20 and 40?
+    reference:
+      kind: forced_convection_bracket
+      anchor: {name: ranz_marshall_nu_Re20_Pr0p71, value: 4.39378806750713, rel_tol: 1.0e-09}
+      note: "anchors the correlation implementation; the case band 3.5-5.5 also contains Whitaker=3.95"
+    pins:
+      Pr: [0.70, 0.72]
+    legs:
+      required: 2
+      names: [Re20, Re40]
+      params:
+        Re20: {Re: [19.0, 21.0]}
+        Re40: {Re: [39.0, 41.0]}
+    criteria:
+      - id: V2.2a
+        metric: Nu
+        op: between
+        low: 3.5
+        high: 5.5
+        unit: "1"
+        leg: Re20
+        floor: {kind: measured, basis: "RM=4.39, Whitaker=3.95 at Re=20; band spans both plus coarse-grid bias"}
+      - id: V2.2b
+        metric: Nu_ratio_40_over_20
+        op: ge
+        threshold: 1.1
+        unit: "1"
+        scope: case
+        floor: {kind: measured, basis: "RM predicts 1.19; 1.1 leaves room for coarse-grid saturation"}
+      - id: V2.2c
+        metric: energy_closure_rel
+        op: le
+        threshold: 0.01
+        unit: "1"
+        floor: {kind: measured, basis: "same book as V2.1c; P1 coupling energy <=1%"}
+    falsifier: >
+      A Nu outside the band at both Re values is a grid/definition problem (ray Tinf,
+      blockage), not proof that the correlation is wrong; attach the definition used.
+    cost: {lane: slow, minutes: 40}
+
+  # ===========================================================================================
+  # V3  DEM contact and integration
+  # ===========================================================================================
+  - id: V3.1
+    level: V3
+    title: Free fall in vacuum against z=g*t^2/2
+    status: pending-code
+    runner: dem
+    blocked_by: "DEM module not implemented"
+    question: >
+      Does the integrator land on the exact free-fall position, and at what order?
+    reference:
+      kind: free_fall
+      anchor: {name: free_fall_z_0p5s, value: 1.22625, rel_tol: 1.0e-09}
+      note: "case runs to t=0.5 s; the exact position is 1.22625 m"
+    pins:
+      g_m_s2: [9.81, 9.81]
+      t_end_s: [0.5, 0.5]
+    legs:
+      required: 3
+      names: [dt1e-4, dt5e-5, dt2p5e-5]
+    criteria:
+      - id: V3.1a
+        metric: z_rel_err
+        op: le
+        threshold: 0.001
+        unit: "1"
+        leg: dt2p5e-5
+        floor: {kind: analytic, basis: "exact trajectory; threshold is 20x the expected symplectic-Euler error at this dt"}
+      - id: V3.1b
+        metric: p_order_z
+        op: ge
+        threshold: 1.0
+        unit: "1"
+        scope: case
+        floor: {kind: analytic, basis: "three dt levels, Richardson; at least first order"}
+    falsifier: >
+      A constant position error independent of dt is an initial-condition offset, not
+      an integration error; report the t=0 position.
+    cost: {lane: fast, minutes: 1}
+
+  - id: V3.2
+    level: V3
+    title: Wall restitution at e=0.5
+    status: pending-code
+    runner: dem
+    blocked_by: "DEM module not implemented"
+    question: "Does a single wall impact return |v_out|/|v_in| = e within 2% and e^2 in energy?"
+    reference:
+      kind: restitution
+      anchor: {name: restitution_ratio_e0p5, value: 0.5, rel_tol: 1.0e-09}
+      note: "normal impact only; tangential velocity must be unchanged"
+    pins:
+      e: [0.5, 0.5]
+    legs:
+      required: 1
+      names: [impact]
+    criteria:
+      - id: V3.2a
+        metric: e_measured
+        op: between
+        low: 0.49
+        high: 0.51
+        unit: "1"
+        floor: {kind: analytic, basis: "input e is exact; 2% is the P4 restitution criterion in the design doc"}
+      - id: V3.2b
+        metric: energy_ratio
+        op: between
+        low: 0.2401
+        high: 0.2601
+        unit: "1"
+        floor: {kind: analytic, basis: "e^2=0.25 exactly for a normal impact"}
+      - id: V3.2c
+        metric: tangential_velocity_rel_change
+        op: le
+        threshold: 0.001
+        unit: "1"
+        floor: {kind: analytic, basis: "frictionless normal impact has no tangential impulse"}
+    falsifier: >
+      A low e_measured that improves with smaller dt indicates viscous/plastic contact
+      damping, not a restitution coefficient bug.
+    cost: {lane: fast, minutes: 1}
+
+  - id: V3.3
+    level: V3
+    title: Two equal particles, head-on elastic collision
+    status: pending-code
+    runner: dem
+    blocked_by: "DEM module not implemented"
+    question: "Are momentum and kinetic energy conserved, and do the particles exchange velocities?"
+    reference:
+      kind: elastic_pair
+      anchor: {name: restitution_ratio_e1p0, value: 1.0, rel_tol: 1.0e-09}
+      note: "e=1 here; the same helper returns 0.5 in V3.2"
+    pins:
+      e: [1.0, 1.0]
+      mass_ratio: [1.0, 1.0]
+    legs:
+      required: 1
+      names: [headon]
+    criteria:
+      - id: V3.3a
+        metric: momentum_rel_err
+        op: le
+        threshold: 1.0e-12
+        unit: "1"
+        floor: {kind: analytic, basis: "equal and opposite impulses; only round-off remains"}
+      - id: V3.3b
+        metric: energy_rel_err
+        op: le
+        threshold: 1.0e-10
+        unit: "1"
+        floor: {kind: analytic, basis: "e=1; same round-off argument"}
+      - id: V3.3c
+        metric: post_v1_rel_err
+        op: le
+        threshold: 1.0e-06
+        unit: "1"
+        floor: {kind: analytic, basis: "v1'=v2, v2'=v1 exactly for equal masses"}
+    falsifier: >
+      Momentum conserved but energy lost means the contact model is inelastic at e=1;
+      momentum lost means the impulse pair is asymmetric.
+    cost: {lane: fast, minutes: 1}
+
+  - id: V3.4
+    level: V3
+    title: Random sphere packing reaches a physical porosity without overlap
+    status: pending-code
+    runner: dem
+    blocked_by: "DEM module not implemented"
+    question: >
+      After settling 1000 frictionless-to-frictional spheres, is the bed in the
+      random-packing bracket and free of persistent overlap?
+    reference:
+      kind: literature_bracket
+      anchor: null
+      note: "random loose packing 0.40-0.42, random close 0.36; bracket widened for walls and polydispersity"
+    pins:
+      n_particles: [1000, 1000]
+      e: [0.1, 0.3]
+    legs:
+      required: 1
+      names: [packing]
+    criteria:
+      - id: V3.4a
+        metric: porosity
+        op: between
+        low: 0.33
+        high: 0.46
+        unit: "1"
+        floor: {kind: analytic, basis: "literature bracket, not a solver measurement"}
+      - id: V3.4b
+        metric: max_overlap_rel
+        op: le
+        threshold: 0.02
+        unit: "1"
+        floor: {kind: measured, basis: "soft-sphere overlap plateau depends on stiffness/damping; measure it in the pilot"}
+      - id: V3.4c
+        metric: n_particles
+        op: ge
+        threshold: 1000
+        unit: "1"
+        floor: {kind: analytic, basis: "the case declaration; a short bed cannot test packing"}
+    falsifier: >
+      Porosity <0.33 means overlap or an unphysical insertion; porosity >0.46 with no
+      overlap means the bed never settled (check the kinetic-energy tail).
+    cost: {lane: slow, minutes: 30}
+
+  - id: V3.5
+    level: V3
+    title: "Resting contact: penetration and jitter floor"
+    status: pending-code
+    runner: dem
+    blocked_by: "DEM module not implemented"
+    question: "Does a particle resting on a wall sit at <=1% penetration with no residual jitter?"
+    reference:
+      kind: resting_contact
+      anchor: null
+      note: "steady state at t_end; v_rms over the last 20% of the run"
+    pins:
+      t_end_s: [2.0, 2.0]
+    legs:
+      required: 1
+      names: [rest]
+    criteria:
+      - id: V3.5a
+        metric: penetration_rel
+        op: le
+        threshold: 0.01
+        unit: "1"
+        floor: {kind: measured, basis: "soft-sphere equilibrium overlap; measure at the chosen stiffness"}
+      - id: V3.5b
+        metric: v_rms_m_s
+        op: le
+        threshold: 0.01
+        unit: "m/s"
+        floor: {kind: measured, basis: "damping-dependent jitter floor; measure with two seeds"}
+    falsifier: >
+      A penetration that shrinks with stiffness but jitter that grows means the damping
+      is wrong, not the contact law.
+    cost: {lane: fast, minutes: 2}
+
+  # ===========================================================================================
+  # V4  fluid-particle coupling
+  # ===========================================================================================
+  - id: V4.1
+    level: V4
+    title: DPM Stokes terminal velocity (existing point-particle path)
+    status: ready
+    runner: solver
+    config: configs/dpm_settling_2d.yaml
+    blocked_by: null
+    question: >
+      Does the existing 2D DPM particle settle at the Stokes velocity and stay on the
+      vertical axis?
+    reference:
+      kind: stokes_terminal
+      anchor: {name: stokes_vt_d10um, value: 0.00756581111111111, rel_tol: 1.0e-09}
+      note: "v_t=(rho_p-rho_f)*g*d^2/(18*mu); units from get_particle_data: pos*dx, vel*dx/dt"
+    pins:
+      Re: [0.0, 0.5]
+      d_um: [9.0, 11.0]
+      rho_p: [2400.0, 2600.0]
+    legs:
+      required: 1
+      names: [settle]
+    criteria:
+      - id: V4.1a
+        metric: vt_rel_err
+        op: le
+        threshold: 0.05
+        unit: "1"
+        floor: {kind: analytic, basis: "existing tests/dpm gate already asserts <5%; Stokes regime Re<<1"}
+      - id: V4.1b
+        metric: x_drift_rel
+        op: le
+        threshold: 1.0e-06
+        unit: "1"
+        floor: {kind: analytic, basis: "1D vertical problem; no lateral force is applied"}
+    falsifier: >
+      A vt error that changes sign between the 10 and 12 um runs points at the drag
+      correlation switch, not at time integration.
+    cost: {lane: fast, minutes: 2}
+
+  - id: V4.2
+    level: V4
+    title: Resolved sphere terminal velocity at Re~20
+    status: pending-code
+    runner: solver
+    blocked_by: "LBM-DEM two-way coupling not implemented"
+    question: >
+      Does a resolved 0.2 mm sphere reach the Schiller-Naumann terminal velocity at
+      Re~19, not the Stokes value?
+    reference:
+      kind: terminal_velocity_sn
+      anchor: {name: terminal_v_d0p2mm, value: 1.41999829618997, rel_tol: 1.0e-09}
+      note: "v from rho_f*v^2*Cd(Re)=(4/3)*d*drho*g with Schiller-Naumann"
+    pins:
+      Re: [17.0, 21.0]
+      d_mm: [0.19, 0.21]
+    legs:
+      required: 1
+      names: [terminal]
+    criteria:
+      - id: V4.2a
+        metric: vt_rel_err
+        op: le
+        threshold: 0.10
+        unit: "1"
+        floor: {kind: measured, basis: "resolved-sphere drag is grid-biased (L07); measure the D=10 vs D=20 gap first"}
+      - id: V4.2b
+        metric: Re
+        op: between
+        low: 17.0
+        high: 21.0
+        unit: "1"
+        floor: {kind: analytic, basis: "the case is only meaningful in the Re=20 regime, not Stokes"}
+    falsifier: >
+      Agreement with Stokes at Re=20 is a failure, not a pass: it means the drag model
+      ignores inertia.  Report both vt and the Stokes prediction in the result.
+    cost: {lane: heavy, minutes: 180}
+
+  - id: V4.3
+    level: V4
+    title: Fixed-bed pressure drop against Ergun at Re<5
+    status: pending-code
+    runner: solver
+    blocked_by: "LBM-DEM fixed bed not implemented"
+    question: >
+      Does the bed pressure gradient follow Ergun at two superficial velocities, and
+      does the velocity dependence match the viscous+inertial split?
+    reference:
+      kind: ergun
+      anchor: {name: ergun_dp_per_m_eps0p4_d1mm_u0p01, value: 153.84375, rel_tol: 1.0e-09}
+      note: "eps=0.4, d=1 mm, u=0.01 m/s, air at 1.8e-5 Pa s"
+    pins:
+      eps: [0.38, 0.42]
+      d_mm: [0.95, 1.05]
+    legs:
+      required: 2
+      names: [u0p01, u0p05]
+      params:
+        u0p01: {u_m_s: [0.0095, 0.0105]}
+        u0p05: {u_m_s: [0.0475, 0.0525]}
+    criteria:
+      - id: V4.3a
+        metric: dp_rel_err
+        op: le
+        threshold: 0.10
+        unit: "1"
+        floor: {kind: measured, basis: "bed-resolution bias; measure dp at two grid sizes before judging"}
+      - id: V4.3b
+        metric: dp_ratio_rel_err
+        op: le
+        threshold: 0.15
+        unit: "1"
+        scope: case
+        floor: {kind: measured, basis: "Ergun prediction ratio dp(0.05)/dp(0.01); measured floor from the same pair"}
+    falsifier: >
+      Both legs matching Ergun in absolute value but failing the ratio means the bed is
+      not the declared porosity; report eps_measured.
+    cost: {lane: heavy, minutes: 120}
+
+  - id: V4.4
+    level: V4
+    title: Minimum fluidisation velocity and bed expansion
+    status: pending-code
+    runner: solver
+    blocked_by: "LBM-DEM fluidised bed not implemented"
+    question: >
+      Does the bed start fluidising near the Wen-Yu U_mf, and expand by at least 10%
+      at 1.5 U_mf?
+    reference:
+      kind: wen_yu
+      anchor: {name: wen_yu_umf_eps0p4_d0p5mm, value: 0.212764978475851, rel_tol: 1.0e-09}
+      note: "eps=0.4, d=0.5 mm, rho_p=2500, air"
+    pins:
+      eps: [0.38, 0.42]
+      d_mm: [0.48, 0.52]
+    legs:
+      required: 2
+      names: [umf, one_and_half_umf]
+      params:
+        umf: {u_over_umf: [0.95, 1.05]}
+        one_and_half_umf: {u_over_umf: [1.45, 1.55]}
+    criteria:
+      - id: V4.4a
+        metric: umf_rel_err
+        op: le
+        threshold: 0.15
+        unit: "1"
+        leg: umf
+        floor: {kind: measured, basis: "pressure-drop onset is hysteretic; measure the up/down sweep gap first"}
+      - id: V4.4b
+        metric: bed_expansion_pct
+        op: ge
+        threshold: 10.0
+        unit: "%"
+        leg: one_and_half_umf
+        floor: {kind: measured, basis: "expansion depends on the drag closure; measured in the pilot"}
+    falsifier: >
+      A U_mf that matches but no expansion means the bed is still locked (friction or
+      cohesion); report the pressure-drop curve, not one point.
+    cost: {lane: heavy, minutes: 240}
+
+  # ===========================================================================================
+  # V5  reactor scale
+  # ===========================================================================================
+  - id: V5.1
+    level: V5
+    title: Existing 3D-vs-ax pyrolysis acceptance battery (inherited)
+    status: inherited
+    runner: inherited
+    gate: tests/core/test_acceptance_battery_regression.py
+    blocked_by: null
+    legs:
+      required: 1
+      names: [inherited]
+    question: "The C1-C4 verdicts on the archived 3D/ax legs remain exactly as frozen."
+    reference:
+      kind: inherited
+      anchor: null
+      note: "run the gate, not this judge; the gate pins the archived tables and verdicts"
+    criteria: []
+    cost: {lane: fast, minutes: 2}
+
+  - id: V5.2
+    level: V5
+    title: Reactor mass and energy ledger closure
+    status: pending-code
+    runner: solver
+    blocked_by: "LBM-DEM reactor loop not implemented"
+    question: >
+      Does the reactor close mass, solid inventory and enthalpy over a production run?
+    reference:
+      kind: ledger
+      anchor: null
+      note: "mass closure from the boundary flux sampler; enthalpy against the inlet/outlet + wall + reaction books"
+    pins:
+      t_end_s: [300.0, 300.0]
+    legs:
+      required: 1
+      names: [reactor]
+    criteria:
+      - id: V5.2a
+        metric: mass_closure_rel
+        op: le
+        threshold: 0.001
+        unit: "1"
+        floor: {kind: measured, basis: "solver bookkeeping floor; measure on an inert run first"}
+      - id: V5.2b
+        metric: energy_closure_rel
+        op: le
+        threshold: 0.01
+        unit: "1"
+        floor: {kind: measured, basis: "wall+reaction+flow enthalpy book; measured on an inert run"}
+      - id: V5.2c
+        metric: solid_inventory_rel_err
+        op: le
+        threshold: 0.001
+        unit: "1"
+        floor: {kind: measured, basis: "same inert run; inventory drift over 300 s"}
+    falsifier: >
+      A closure that improves when the run is shortened is a boundary-flux integration
+      error, not a source term (R90: name the face).
+    cost: {lane: heavy, minutes: 300}
+
+  - id: V5.3
+    level: V5
+    title: Reactor grid independence of conversion and centre temperature
+    status: pending-code
+    runner: solver
+    blocked_by: "LBM-DEM reactor loop not implemented"
+    question: >
+      Do conversion and centre temperature stop moving between dx and dx/2?
+    reference:
+      kind: grid_independence
+      anchor: null
+      note: "same operating point as V5.2; dx and dx/2, same particle count"
+    pins:
+      t_end_s: [300.0, 300.0]
+    legs:
+      required: 2
+      names: [dx, dx_half]
+    criteria:
+      - id: V5.3a
+        metric: dX_pp
+        op: le
+        threshold: 1.5
+        unit: "pp"
+        scope: case
+        floor: {kind: measured, basis: "the same pair is the floor; judge only after a third (dx/4) point if dx/2 moves"}
+      - id: V5.3b
+        metric: dT_center_K
+        op: le
+        threshold: 2.0
+        unit: "K"
+        scope: case
+        floor: {kind: measured, basis: "centre/equal-depth only; surface is not judgeable at 1 mm (L17/L18)"}
+    falsifier: >
+      A dx/2 run that moves by more than the dx-to-dx/2 gap means the sequence is not
+      monotone; report the three-point table before changing the numbers.
+    cost: {lane: heavy, minutes: 600}
+
+  - id: V5.4
+    level: V5
+    title: Experiment validation (TGA or fluidised-bed yields)
+    status: pending-data
+    runner: solver
+    blocked_by: "no digitised experiment data set committed; PDFs are gitignored (R77)"
+    question: >
+      Does the reactor reproduce the measured yield/conversion within the experiment
+      scatter at the same temperature history?
+    reference:
+      kind: experiment
+      anchor: null
+      note: "data must land in tests/docs/experiments/ as CSV with provenance, not as a PDF"
+    pins:
+      t_end_s: [150.0, 150.0]
+    legs:
+      required: 1
+      names: [experiment]
+    criteria:
+      - id: V5.4a
+        metric: yield_abs_pp
+        op: le
+        threshold: 5.0
+        unit: "pp"
+        floor: {kind: measured, basis: "experiment scatter must be digitised with the data; not assumed"}
+      - id: V5.4b
+        metric: conversion_abs_pp
+        op: le
+        threshold: 5.0
+        unit: "pp"
+        floor: {kind: measured, basis: "same data set"}
+    falsifier: >
+      A match that only survives after tuning kinetics is calibration, not validation;
+      record the tuned parameters in the result.
+    cost: {lane: heavy, minutes: 300}
+
+  # ===========================================================================================
+  # S  surrogate bridge
+  # ===========================================================================================
+  - id: S1
+    level: S
+    title: Surrogate a-priori holdout on unseen 1D/PRS trajectories
+    status: pending-code
+    runner: surrogate
+    blocked_by: "surrogate training pipeline not implemented"
+    question: >
+      On a held-out split never seen in training, how far is the surrogate from the 1D
+      reference in centre temperature and conversion?
+    reference:
+      kind: holdout
+      anchor: null
+      note: "split by operating condition, not by time sample; disjointness is a criterion"
+    pins:
+      n_train: [1000, 1000000000]
+    legs:
+      required: 1
+      names: [holdout]
+    criteria:
+      - id: S1a
+        metric: T_center_rmse_K
+        op: le
+        threshold: 1.5
+        unit: "K"
+        floor: {kind: measured, basis: "held-out set is deterministic; floor is the surrogate's seed-to-seed spread"}
+      - id: S1b
+        metric: T_center_max_K
+        op: le
+        threshold: 3.0
+        unit: "K"
+        floor: {kind: measured, basis: "same seed spread; P2 holdout criterion is max |dT| <= 3 K"}
+      - id: S1c
+        metric: X_rmse_pp
+        op: le
+        threshold: 1.0
+        unit: "pp"
+        floor: {kind: measured, basis: "holds-out conversion; floor from two seeds"}
+      - id: S1d
+        metric: X_max_pp
+        op: le
+        threshold: 2.0
+        unit: "pp"
+        floor: {kind: measured, basis: "same; P2 holdout criterion is max |dX| <= 2%"}
+      - id: S1g
+        metric: yield_max_rel_err
+        op: le
+        threshold: 0.05
+        unit: "1"
+        floor: {kind: measured, basis: "P2 holdout criterion: product yield <= 5% relative"}
+      - id: S1e
+        metric: split_disjoint
+        op: ge
+        threshold: 1.0
+        unit: "1"
+        scope: case
+        floor: {kind: analytic, basis: "no operating condition may appear on both sides"}
+      - id: S1f
+        metric: n_holdout
+        op: ge
+        threshold: 200
+        unit: "1"
+        scope: case
+        floor: {kind: analytic, basis: "a 200-point holdout is the minimum for a 2 K RMSE claim"}
+    falsifier: >
+      A good RMSE with split_disjoint=0 is leakage, not skill; the disjointness leg
+      fails the case regardless of the error numbers.
+    cost: {lane: slow, minutes: 20}
+
+  - id: S2
+    level: S
+    title: Surrogate out-of-domain rejection
+    status: pending-code
+    runner: surrogate
+    blocked_by: "surrogate inference path not implemented"
+    question: >
+      Are out-of-range inputs rejected instead of silently extrapolated?
+    reference:
+      kind: ood_contract
+      anchor: null
+      note: "rejection flag per query; inputs beyond the training box by >10%"
+    pins:
+      n_oos: [50, 100000]
+    legs:
+      required: 1
+      names: [ood]
+    criteria:
+      - id: S2a
+        metric: oos_reject_rate
+        op: ge
+        threshold: 1.0
+        unit: "1"
+        scope: case
+        floor: {kind: analytic, basis: "contract: every declared OOS input is rejected"}
+      - id: S2b
+        metric: in_domain_false_reject_rate
+        op: le
+        threshold: 0.01
+        unit: "1"
+        scope: case
+        floor: {kind: analytic, basis: "contract: in-domain inputs are not rejected"}
+      - id: S2c
+        metric: n_oos
+        op: ge
+        threshold: 50
+        unit: "1"
+        scope: case
+        floor: {kind: analytic, basis: "50 OOS points cover the six box faces"}
+    falsifier: >
+      A surrogate that "predicts" OOS points is worse than one that refuses: report the
+      predicted value and the distance to the box for every rejected/non-rejected point.
+    cost: {lane: fast, minutes: 2}
+
+  - id: S3
+    level: S
+    title: Surrogate a-posteriori in the reactor loop
+    status: pending-code
+    runner: surrogate
+    blocked_by: "surrogate-coupled reactor loop not implemented"
+    question: >
+      With the surrogate replacing the 1D particle solve, do reactor centre temperature
+      and conversion stay within the V5.3 grid-independence band?
+    reference:
+      kind: a_posteriori
+      anchor: null
+      note: "same reactor, same initial bed, 1D-coupled vs surrogate-coupled"
+    pins:
+      t_end_s: [300.0, 300.0]
+    legs:
+      required: 2
+      names: [one_d, surrogate]
+    criteria:
+      - id: S3a
+        metric: dT_center_max_K
+        op: le
+        threshold: 3.0
+        unit: "K"
+        scope: case
+        floor: {kind: measured, basis: "paired runs; P2 criterion: max |dT| <= 3 K versus the 1D-coupled loop"}
+      - id: S3b
+        metric: dX_pp
+        op: le
+        threshold: 2.0
+        unit: "pp"
+        scope: case
+        floor: {kind: measured, basis: "paired runs; P2 criterion: max |dX| <= 2%"}
+      - id: S3c
+        metric: runtime_ratio
+        op: le
+        threshold: 0.1
+        unit: "1"
+        scope: case
+        floor: {kind: measured, basis: "P2 criterion: surrogate must be >=10x faster; measure both wall clocks on the same host"}
+    falsifier: >
+      Accuracy that only holds with runtime_ratio>0.1 has no reason to exist; report both
+      numbers and the host name.
+    cost: {lane: heavy, minutes: 300}
+
+  - id: S4
+    level: S
+    title: Surrogate provenance and leakage contract
+    status: pending-code
+    runner: surrogate
+    blocked_by: "surrogate training pipeline not implemented"
+    question: >
+      Does every deployed surrogate carry its training-data hash, model hash, train size
+      and a zero train/test overlap?
+    reference:
+      kind: provenance
+      anchor: null
+      note: "metadata is a contract, not a metric to be tuned"
+    pins:
+      n_train: [1000, 1000000000]
+    legs:
+      required: 1
+      names: [provenance]
+    criteria:
+      - id: S4a
+        metric: train_data_hash_present
+        op: ge
+        threshold: 1.0
+        unit: "1"
+        floor: {kind: analytic, basis: "0/1 flag"}
+      - id: S4b
+        metric: model_hash_present
+        op: ge
+        threshold: 1.0
+        unit: "1"
+        floor: {kind: analytic, basis: "0/1 flag"}
+      - id: S4c
+        metric: train_test_overlap
+        op: le
+        threshold: 0.0
+        unit: "1"
+        floor: {kind: analytic, basis: "exact set intersection; zero tolerated"}
+      - id: S4d
+        metric: n_train
+        op: ge
+        threshold: 1000
+        unit: "1"
+        floor: {kind: analytic, basis: "below this the holdout is not credible"}
+    falsifier: >
+      A missing hash cannot be reconstructed after the fact; the run is VOID, not FAIL.
+    cost: {lane: fast, minutes: 1}

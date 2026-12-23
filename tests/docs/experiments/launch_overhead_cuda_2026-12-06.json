@@ -1,0 +1,9 @@
+{
+  "arch_requested": "cuda",
+  "elements": 1048576,
+  "one_launch_us": 170.1,
+  "sixteen_launches_us": 3071.4,
+  "per_launch_us": 193.42,
+  "repeats": 20,
+  "note": "Same sweep work; the split arm pays 15 extra launches."
+}

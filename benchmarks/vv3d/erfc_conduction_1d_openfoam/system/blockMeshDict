@@ -1,0 +1,15 @@
+convertToMeters 1;
+vertices
+(
+    (0 -3e-4 -3e-4) (6e-3 -3e-4 -3e-4) (6e-3 3e-4 -3e-4) (0 3e-4 -3e-4)
+    (0 -3e-4 3e-4) (6e-3 -3e-4 3e-4) (6e-3 3e-4 3e-4) (0 3e-4 3e-4)
+);
+blocks (hex (0 1 2 3 4 5 6 7) (60 6 6) simpleGrading (1 1 1));
+edges ();
+boundary
+(
+    hotWall  { type wall; faces ((0 3 7 4)); }
+    sideWall { type wall; faces ((0 4 5 1) (1 5 6 2) (2 6 7 3)); }
+    farWall  { type wall; faces ((3 2 6 7)); }
+);
+mergePatchPairs ();

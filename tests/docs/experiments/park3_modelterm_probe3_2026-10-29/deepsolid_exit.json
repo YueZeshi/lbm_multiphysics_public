@@ -1,0 +1,10 @@
+{
+  "tag": "deepsolid",
+  "purpose": "bandSupport: particle + bandVolumeWeighting: solid",
+  "config": "configs/park3_modelterm_probe3_2026-10-29/T879_deepsolid.yaml",
+  "config_sha256": "4d30aa98feca4456370375acfa16ad0f063025388415cef97dc7a236fbe5b201",
+  "source_commit": "28a670f3",
+  "started_local": "2026-10-29T08:31:25+0800",
+  "returncode": 0,
+  "wall_seconds": 991.214
+}

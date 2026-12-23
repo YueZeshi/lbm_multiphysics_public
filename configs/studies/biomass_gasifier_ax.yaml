@@ -1,0 +1,339 @@
+basic:
+  units: si
+  name      : biomass_gasifier_ax
+  author    : biomass gasification feasibility case -- air-blown fixed bed, ax.
+             Stoichiometry / geometry / airflow ported from the
+             porousGasificationFoam `gasifier` tutorial; kinetics are a
+             SELF-CONSISTENT CALIBRATION, see the reaction block.
+  date      : 2026-10
+  dimension : 2
+  axisym    : true
+  arch      : cpu
+  type      : configuration
+  collision : bgk
+  streaming: ab
+  # Kept on the archived, validated path: the strict AB flow does not consume
+  # drho, so the bed's own gas production does NOT push the flow field here
+  # (legit #22/#27).  The visible gas motion is therefore the air purge.
+  pyroMassSourceEnthalpy: false
+  dragSeedCompensation: true
+  wallMassProjection: true
+
+# ============================================================================
+# SOURCE: _tmp/tutorials/gasifier (porousGasificationFoam 8, wedge, axisymmetric)
+#   domain      r in [0, 43 mm], z in [0, 260 mm], bed z in [20, 160] mm
+#   porosity    0.4 ; ignition slab z in [155, 160] mm at Ts = 800 K
+#   air         O2 0.233 / N2 0.767 (mass), inlet u_z = 0.1 m/s
+#   reaction    wood + 1.25 O2 => 0.5 ash + 1.75 CO
+#   solid       wood  K 0.15  Cp 2810  rho 663
+#
+# DEVIATIONS (each one is a real porting decision, not a convenience):
+#  D1  Scale.  OF's 43 x 260 mm bed is ported at 8 x 48 mm (DX 0.5 mm,
+#      17 x 96 = 1632 cells) so a 100 s run costs minutes, not hours.  The
+#      dimensionless group that matters (bed depth / tube diameter = 2.75 in
+#      both) is preserved; the absolute Reynolds number is not.
+#  D2  Ignition.  OF stamps Ts = 800 K on a 5 mm slab.  This repo's thermal IC
+#      is uniform (app.py::_load_thermal_ic takes one number for TF and one for
+#      TS -- there is no zone-wise temperature entry), so the ignition slab is
+#      replaced by a preheated AIR INLET at 800 K.  Same purpose (start the
+#      oxidation front), different actuator.  See the report: this is the one
+#      genuine capability gap found.
+#  D3  Kinetics.  OF's (A, Ea) = (5.61e9, 1.96e4) pair is NOT dropped in: OF's
+#      Arrhenius Ea is in J/kmol against RR = 8314, so k(T) ~ A at every
+#      temperature of interest, and the pair only means anything together with
+#      OF's `diffusionLimitedReactions` clamp.  Resolving that caliber is a
+#      separate task; here the constants are calibrated against this engine's
+#      own normalised-concentration convention (rho = 1, S in kg/m3), with the
+#      target time constants written next to each A.
+# ============================================================================
+
+module:
+  flow         : true
+  porous_media : true
+  temperature  : true
+  chemistry    : true
+  radiation    : false
+
+spaceControl:
+  geometry : [0.008, 0.048]    # R = 8 mm, L = 48 mm
+  DX       : 5e-4              # -> nr = 17, nz = 96; dr = dz = 0.5 mm
+
+timeControl:
+  startTime : 0
+  endTime   : 100.0            # 200000 steps x DT = 5e-4 s
+  DT        : 5e-4             # u_lu = 0.1 m/s * dt/dx = 0.05 LU
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5              # 1.5e-5 m2/s ~ air at 300 K
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1500]
+  thermalDiff:
+    type: constant
+    value: 4.0e-5              # air kappa/cp/rho at ~1000 K
+  conductivity:
+    type: constant
+    value: 0.044
+  capacity:
+    type: constant
+    value: 1100
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1500]
+  thermalDiff:
+    type: constant
+    value: 8.05e-8             # OF solid: K 0.15 / (663 * 2810)
+  conductivity:
+    type: constant
+    value: 0.15
+  capacity:
+    type: constant
+    value: 2810
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+
+  # SPECIES ORDER IS LOAD-BEHAVING, not cosmetic.  `_reaction_base.py` picks
+  # `first_reactant_idx` as the LOWEST-indexed reactant, and that species is the
+  # one the analytical exponential integration consumes.  All three gas-solid
+  # steps must therefore have their solid carbon listed before any gas, or the
+  # engine would integrate the gas concentration instead of the solid inventory.
+  species:
+    wood:
+      type: solid
+      molemass: 100
+    char:
+      type: solid
+      molemass: 100           # lumped carbon
+    ash:
+      type: solid
+      molemass: 100
+    O2:
+      type: fluid
+      molemass: 32
+      diffusitivity: {type: constant, value: 1e-5}
+    CO:
+      type: fluid
+      molemass: 28
+      diffusitivity: {type: constant, value: 1e-5}
+    CO2:
+      type: fluid
+      molemass: 44
+      diffusitivity: {type: constant, value: 1e-5}
+    H2O:
+      type: fluid
+      molemass: 18
+      diffusitivity: {type: constant, value: 1e-5}
+    H2:
+      type: fluid
+      molemass: 2
+      diffusitivity: {type: constant, value: 1e-5}
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity: {type: constant, value: 1e-5}
+
+  reactions:
+    # All four are gas-solid (char/wood + gas) => they NEED `elementary`.
+    # Without it the shared base now WARNS (n_reactants > 1); before the
+    # 2026-10 refactor ax had no check at all and silently consumed the wrong
+    # species.
+    #
+    # A in (m3/mol)^(n-1)/s; concentrations mol/m3; Ea in J/mol (literature
+    # bands: oxidation 50-120, steam gasification 130-180, Boudouard 160-190
+    # kJ/mol); deltaH in J/kg of the FIRST REACTANT CONSUMED.
+    #
+    # CALIBRATION NOTE: the A values are 7.5e2x the LBM2D twin
+    # (biomass_gasifier_2d.yaml).  Same physics, same formula -- but the two
+    # formats normalise a fluid species concentration differently (ax reads the
+    # absolute transported sum(sp_g_comp)/r_field; 2D reads S*rho), so the SAME
+    # A gives an O2 fold ~7.5e2x weaker on ax.  Measured, not assumed: at A=440
+    # the ax leg burned 0.05 % of the bed in 100 s.  The factor is common to all
+    # four steps (the offset lives in the gas concentration they all fold), so
+    # the network keeps its internal calibration.
+
+    - name: R_ox_wood
+      equation: wood + 1.25 O2 => 0.5 ash + 1.75 CO
+      rate-constant: {A: 3.3e5, b: 0.0, Ea: 80000.0}
+      deltaH: -4.95e7
+      unit: mass-based
+      kinetics: elementary
+
+    - name: R_ox_char
+      equation: char + 1.25 O2 => 0.5 ash + 1.75 CO
+      rate-constant: {A: 3.3e5, b: 0.0, Ea: 80000.0}
+      deltaH: -4.95e7
+      unit: mass-based
+      kinetics: elementary
+
+    - name: R_water_gas
+      equation: char + 1.0 H2O => 1.0 CO + 1.0 H2
+      rate-constant: {A: 1.83e6, b: 0.0, Ea: 135000.0}
+      deltaH: 1.09e7
+      unit: mass-based
+      kinetics: elementary
+
+    - name: R_boudouard
+      equation: char + 1.0 CO2 => 2.0 CO
+      rate-constant: {A: 1.95e8, b: 0.0, Ea: 170000.0}
+      deltaH: 1.43e7
+      unit: mass-based
+      kinetics: elementary
+
+geometry:
+  biomass_bed:
+    type: box                # full-cross-section bed, as in the OF setFields box
+    center: [0.004, 0.023, 0.0]
+    size: [0.008, 0.022, 0.01]     # r in [0, 8 mm], z in [12, 34] mm
+    # NO `volumeFraction: true` here.  That flag routes the zone through the
+    # strict PLIC cut-cell measure, which raises on a grid-ALIGNED box:
+    #   "strict STL measure correction has insufficient cut-cell capacity"
+    # (delta=-2.66e-6, capacity=9.63e-8).  A full-cross-section rectangular bed
+    # has no cut interface to measure -- the flag only feeds the radiation
+    # S/V, and radiation is off in this case.  The flag is a trap for exactly
+    # the shape a fixed-bed case uses; `configs/studies/biomass_bed_ax.yaml`
+    # carries it on the same kind of grid-aligned box.
+
+initialCondition:
+  solid:
+    bed:
+      zone: biomass_bed
+      type: poro
+      rho: 663                      # OF wood density
+      porosity: 0.4                 # OF
+      porousModel: darcy
+      darcy: 2.5e6
+      # OF constCONV: h = 8 W/m2K with SAV = 468 1/m  ->  h*SAV = 3744 W/m3K
+      exchangeSurface: 468.0
+      exchangeCoef: 8.0
+      emissivity: 0.8
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    # Isothermal 900 K start, same rationale as the LBM2D twin
+    # (configs/studies/biomass_gasifier_2d.yaml): heating 22 mm of biomass from
+    # 300 K through h*SAV = 3744 W/m3K runs at ~1.7 K/s, i.e. ~300 s before
+    # the oxidation front even starts.  Starting hot isolates the chemistry.
+    T: 900
+    TF: 900
+    TS: 900
+  chemical:
+    wood:
+      zone: biomass_bed
+      value: 398.0                  # 0.6 * 663 (solid fraction = 1 - porosity)
+    O2:
+      zone: ALL
+      value: 0.233                  # air, mass fraction (OF 0.orig/O2)
+    N2:
+      zone: ALL
+      value: 0.767
+
+boundaryCondition:
+  left:      # r = 0 axis
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:     # r = R tube wall
+    flow:
+      type: wall
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:      # z = 0 preheated-air inlet (replaces OF's 800 K ignition slab)
+    flow:
+      type: inlet
+      # 0.05 LU, not OF's 0.1 m/s: the LBM2D twin NaN'd in the inlet corner at
+      # the higher rate, with chemistry disabled -- a boundary-corner effect,
+      # not a chemistry one.
+      velocity: [0.0, 0.05, 0]
+      rho: 1.0
+    thermalFluid:
+      type: fixedValue
+      value: 900
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 0.767
+      O2: 0.233
+  up:        # z = L: product gas leaves with the purge
+    flow:
+      type: outlet
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 20.0
+    path: runs/vtk_ax_gasifier
+    LOD: 1
+    clear: true
+  log:
+    interval: 10
+    LOD: 1
+  checkpoint:
+    enabled: true
+    interval: 20
+    path: runs/ckpt_ax_gasifier
+  snapshot:
+    interval: 100000000
+    path: runs/snapshot_ax_gasifier.yaml
+
+sampling:
+  output_dir: runs/sampling_ax_gasifier
+  interval: 2.0
+  clear: true
+  items:
+    - type: global_integral
+      field: wood.S
+    - type: global_integral
+      field: char.S
+    - type: global_integral
+      field: ash.S
+    - type: global_integral
+      field: O2.S
+    - type: global_integral
+      field: CO.S
+    - type: global_integral
+      field: CO2.S
+    - type: global_integral
+      field: H2O.S
+    - type: global_integral
+      field: H2.S
+    - type: point
+      field: TS.S
+      name: TS_bed_inlet
+      location: [0.0, 0.013]
+    - type: point
+      field: TS.S
+      name: TS_bed_mid
+      location: [0.0, 0.023]
+    - type: point
+      field: TS.S
+      name: TS_bed_outlet
+      location: [0.0, 0.033]
+    - type: point
+      field: TF.S
+      name: TF_bed_mid
+      location: [0.0, 0.023]

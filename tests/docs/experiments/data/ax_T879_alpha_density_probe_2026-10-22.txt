@@ -1,0 +1,26 @@
+﻿CKPT DIR  runs/ckpt_axT879_alpha_ab_alpha_derived  (7 frames)
+   t [s]   rhos_axis  rhos_max  alpha_rel  solid_axis
+     0.0      630.00     630.0       1.00      0.6000
+    50.0      630.00     630.0       1.00      0.6000
+   100.0      630.00     630.0       1.00      0.6000
+   150.0      608.01     610.4       1.04      0.6000
+   200.0       95.30     109.9       6.61      0.6000
+   250.1       95.30     109.9       6.61      0.6000
+   300.1       95.30     109.9       6.61      0.6000
+
+alpha_rel = rhos(t=0)/rhos(t): the 1/rhos factor alone;
+k also drops 0.25->0.20 and cp 2400->1500 during charring, so the true
+alpha(t)/alpha(0) is alpha_rel * (k/k0) * (cp0/cp) (<=1.6x extra).
+CKPT DIR  runs/ckpt_axT879_alpha_ab_alpha_const  (7 frames)
+   t [s]   rhos_axis  rhos_max  alpha_rel  solid_axis
+     0.0      630.00     630.0       1.00      0.6000
+    50.0      630.00     630.0       1.00      0.6000
+   100.0      630.00     630.0       1.00      0.6000
+   150.0      629.07     629.1       1.00      0.6000
+   200.0      573.19     573.2       1.10      0.6000
+   250.1      363.59     364.4       1.73      0.6000
+   300.1      120.32     120.9       5.24      0.6000
+
+alpha_rel = rhos(t=0)/rhos(t): the 1/rhos factor alone;
+k also drops 0.25->0.20 and cp 2400->1500 during charring, so the true
+alpha(t)/alpha(0) is alpha_rel * (k/k0) * (cp0/cp) (<=1.6x extra).

@@ -1,0 +1,82 @@
+basic:
+  name: vv_sphere_flow_solid_fine
+  author: velocity-inlet + FULLY SOLID sphere (bounce-back), strict
+  date: 2026-09
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  pyroMassSourceEnthalpy: true  # same: the birth-enthalpy companion of the mass source
+
+  units: si
+module:
+  flow: true
+  porous_media: true
+  temperature: false
+  chemistry: false
+  radiation: false
+
+spaceControl:
+  geometry: [4.0e-4, 1.6e-3]    # same domain, finer sphere below
+  DX: 1.0e-5
+
+timeControl:
+  startTime: 0
+  endTime: 0.30
+  DT: 1.0e-5
+
+geometry:
+  sphere:
+    type: sphere
+    center: [0, 8.0e-4, 0]
+    radius: 1.6e-4
+
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  solid:
+    sphere:
+      type: poro
+      zone: sphere
+      rho: 1000
+      porosity: 0.0             # FULLY SOLID: solid_frac = occ = 1 -> hard bounce-back
+      porousModel: darcy
+      darcy: 5.0e10             # irrelevant at eps=0 (no pore flow)
+      exchangeSurface: 0
+      exchangeCoef: 0
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.0e-6               # nu_lu = 0.1; Re = U*2a/nu = 0.005*16/0.1 = 0.8
+
+boundaryCondition:
+  left:
+    flow:
+      type: axis
+  right:
+    flow:
+      type: wall
+  down:        # z=0 velocity inlet (Zou-He, strict-native since 6b0b886a)
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.005
+  up:          # z=L pressure outlet
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+
+outputControl:
+  log:
+    interval: 0.05
+  vtk:
+    interval: 1.0e10
+    path: runs/output_vv_sphere_solid
+  snapshot:
+    interval: 1.0e10

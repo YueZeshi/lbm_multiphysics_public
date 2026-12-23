@@ -1,0 +1,56 @@
+{
+  "kind": "ab_pingpong_equivalence_periodic",
+  "timestamp_utc": "2026-12-06T04:58:27Z",
+  "machine": "RTX 4060 Laptop / CPU x64 backend",
+  "arch": "cpu",
+  "grid": [
+    40,
+    20
+  ],
+  "streaming": "ab",
+  "collision": "bgk",
+  "bc": "all four faces periodic (no BC kernel writes any cell)",
+  "steps": [
+    1,
+    20
+  ],
+  "seed": "f_q = w_q * (1 + 0.05 sin(2*pi*x/NX + 0.3q) + 0.05 cos(2*pi*y/NY + 0.7q))",
+  "arm_definitions": {
+    "fused_default": "ab_macro_flow_kernel(f_stream, f_next) -- macro sum + write-back in one kernel (HEAD structure, LBM_AB_PINGPONG unset)",
+    "split_copy": "experiment mode, ping-pong inactive: _ab_macro_sum_kernel(f_stream) + _ab_copy_back_kernel(f_stream, f_next)",
+    "split_pingpong": "experiment mode, ping-pong active: _ab_macro_sum_kernel(f_stream) only, parity alternates the buffers"
+  },
+  "results": {
+    "fused_vs_split_copy_20_steps": {
+      "bitwise_equal": false,
+      "note": "<=1 ulp: the fused kernel's write-back changes LLVM's re-association of the rho/v sums"
+    },
+    "split_copy_vs_split_pingpong_20_steps": {
+      "bitwise_equal": true,
+      "fields_compared": [
+        "f0..f8",
+        "rho",
+        "v"
+      ],
+      "max_abs_diff": 0.0
+    },
+    "pre_split_copy_vs_pingpong_1_step": {
+      "f_comp_bitwise_equal": true,
+      "rho_max_abs_diff": 2.384e-07,
+      "rho_cells_differing": 382,
+      "v_max_abs_diff": 1.56e-08,
+      "v_cells_differing": 1276
+    },
+    "pre_split_copy_vs_pingpong_20_steps": {
+      "f0_max_abs_diff": 7.153e-07,
+      "rho_max_abs_diff": 1.431e-06,
+      "v_max_abs_diff": 4.591e-07
+    }
+  },
+  "verdict": "BITWISE_EQUAL_WITH_SPLIT_MACRO_KERNEL",
+  "limitations": [
+    "periodic domain only: the NEE wall family is NOT covered, because wall cells are never written in F_comp and the copy mode carries stale values into f_comp (see the mass_b question).",
+    "timing not measured: the copy arm in experiment mode pays one extra launch, so the speedup must be measured against the fused default, not against split_copy."
+  ],
+  "reproduce": "_tmp/pp_periodic_probe.py (env LBM_AB_PINGPONG=0|1, arg: out.npz steps); comparison in _tmp/pp_cmp2.py"
+}

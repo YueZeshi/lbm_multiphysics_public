@@ -1,0 +1,152 @@
+# =============================================================================
+# bed3d_flow_dp27p5.yaml
+#   3D 紧密堆积生物质床 · 粒径 Dp = 27.5 mm · 纯流场烟测 (stage 1)
+#
+# 用途: 「粒径对生物质床层热解行为」系列的 3D 成员之一。只跑流场，先验证
+#       几何/周期边界/掩膜在 3D 上不崩。
+#
+# 最小周期晶胞 (3D)
+#   正方排列 (simple cubic)，横截面周期内 1 颗球 —— 3D 单粒子周期晶胞的最小取值。
+#     周期 a x a    = 30 x 30 mm
+#     粒径 Dp       = 27.5 mm
+#     间隙 a-Dp     = 2.5 mm = 2.5 格  (三个方向同宽)
+#     固体分数 phi  = pi*Dp^3/(6a^3) = 0.4033  =>  床层空隙率 eps = 0.5967
+#   a/Dp = 12/11 严格恒定 -> 三个粒径同一 eps，粒径变化是纯尺度放大。
+#   流向放 3 层 (间距 = a)，入口/出口各留约 1 个周期的空段。
+#
+#   ⚠ 几何上限: simple cubic 的接触堆积分数只有 pi/6 = 0.5236，所以 3D 的
+#     eps >= 0.476 是「1 粒子/晶胞」这个前提决定的，不是没贴紧。要 eps~0.36
+#     (随机密堆) 必须 BCC/FCC (2/4 粒子每晶胞)，属于另一组算例。
+#
+# 边界
+#   左  = 速度入口 u = 0.01 m/s (x)
+#   右  = 压力出口
+#   下/上/前/后 = 周期  <- 除入口/出口外全部周期
+#   几何在域边界被裁切 -> 球必须整颗落在域内，故用「球心居中」正方排列
+#   (交错排列的球必然跨过周期缝而被裁掉)。
+#
+# solid 设计 (与 2D 同构)
+#   球 = 多孔生物质: type: poro, porosity 0.4, porousModel: darcy, darcy = 1.0e7 [1/m^2]
+#   为什么不用 type: concrete (全固): 3D 的 init_simulation 有硬门
+#     "fully solid (solid>=1) but rhos=0" -> ValueError (README 8.74.7)，而 rhos 只在
+#     temperature=true 时才播种；纯流场 + 全固球在 3D 里是跑不起来的组合。
+#   porosity 0.4 让 solid 场 = 0.6 < 1，既避开该门，又是真实生物质该有的形态。
+#   稳定: 3D 显式 darcy beta = 0.4*0.03*10 = 0.12 ✓ (要真实 K=1e-13 时把
+#   porousModel 换成 darcy-high：2D(AB/AA/ET) 与 3D(AB) 是同一份算术，任意 darcy
+#   无条件稳定。但 2026-11-26 实测：1e13 + 入口 1 cm/s 在 3D 里照样崩（rho → −84）——
+#   崩的是「约束」不是「lane」：把入口关掉（u_in=0）同一条 1e13 腿 rho=1±1e-6、
+#   |u|=2e-6，床层纹丝不动。物理上 1e-13 的床过 1 cm/s 要 dp/dx≈9e5 Pa/m，
+#   弱可压 carrier 撑不住。真实 K 的收敛腿要用体积力/压差驱动。)
+#
+#   几何占用用 volumeFraction: true (PLIC 解析切格，不是 0/1 体素)：裸体素在 Dp≈10 格
+#   时球体积会少 7~15%，而且小颗粒少得更多 —— 那会把「粒径效应」和「离散误差」搅在一起。
+#   PLIC 把每个颗粒的体积误差压到 <0.1%（构建日志会打 target/integrated 两个数）。
+#
+#   stage 2 (热解) 只需再加三处，solid 段不用动:
+#     1) module.temperature / chemistry: true + thermalProperties* / chemicalProperties
+#     2) initialCondition.thermal / chemical (wood 只在颗粒 zone 里种)
+#     3) 每个面补 thermalFluid / thermalSolid / chemical
+#
+# 网格 / 时间
+#   DX = 1 mm, DT = 2 ms, nu = 1.5e-05 m^2/s
+#     -> nu_lu = 0.030 (tau = 0.590)，u_lu = 0.020
+#   Re_Dp = u*Dp/nu = 18.3
+#   域 120 x 30 x 30 mm = 120 x 30 x 30 格
+#     = 108000 格
+#   endTime = 5 s = 2500 步 (烟测)；贯穿时间 Lx/u = 12.0 s。
+# =============================================================================
+
+basic:
+  units: si
+  name: bed3d_flow_dp27p5
+  author: 3D packed-bed particle-size sweep (flow stage)
+  date: 2026-11
+  dimension: 3
+  axisym: false
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  fluidCapacityVolumetric: true
+module:
+  flow: true
+  porous_media: true
+  temperature: false
+  chemistry: false
+  radiation: false
+spaceControl:
+  geometry: [0.12, 0.03, 0.03]
+  DX: 0.001
+timeControl:
+  startTime: 0
+  endTime: 5.0
+  DT: 0.002
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-05
+geometry:
+  p1:
+    type: sphere
+    center: [0.03, 0.015, 0.015]
+    radius: 0.01375
+    volumeFraction: true
+  p2:
+    type: sphere
+    center: [0.06, 0.015, 0.015]
+    radius: 0.01375
+    volumeFraction: true
+  p3:
+    type: sphere
+    center: [0.09, 0.015, 0.015]
+    radius: 0.01375
+    volumeFraction: true
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0.0, 0.0, 0.0]
+  solid:
+    bed:
+      type: poro
+      zone: [p1, p2, p3]
+      rho: 630.0
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 10000000.0
+      exchangeSurface: 1000.0
+      exchangeCoef: 100.0
+boundaryCondition:
+  left:
+    flow:
+      type: inlet
+      velocity: [0.01, 0.0, 0.0]
+      rho: 1.0
+  right:
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+  down:
+    flow:
+      type: periodic
+  up:
+    flow:
+      type: periodic
+  forward:
+    flow:
+      type: periodic
+  back:
+    flow:
+      type: periodic
+outputControl:
+  log:
+    interval: 1.0
+    LOD: 1
+  vtk:
+    interval: 1.25
+    path: runs/bed3d_flow_dp27p5
+    LOD: 1
+    clear: false
+  snapshot:
+    interval: 1000000000.0
+    path: runs/bed3d_flow_dp27p5_snapshot.yaml

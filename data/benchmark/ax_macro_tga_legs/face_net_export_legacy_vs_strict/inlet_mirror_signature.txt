@@ -1,0 +1,22 @@
+# strict+ZH 600 s 腿：轴向两端的物种面 = 邻列镜像（§13.a 静默入口降级的直接图象证据）
+# 生成: python scripts/experiments/ax_face_net_export.py <vtk> --step 600000 --dx 5e-4 --dt 1e-3 的伴生剖面dump
+#   c_i = 导出数组原值（按 kg/m3 读，绝对口径不可信见 §13.a 条3）；flux 用 _face 同探针口径
+
+-- 入口端（j=0 与邻列 j=1 逐格相同 ⇒ zeroGradient 镜像，非 fixedValue）
+  tar j=0: ring-mean c=83.412  axis c=133.982  wall c=49.038  |c[:,j]-c[:,j±1]|max=0.000e+00
+  tar j=1: ring-mean c=83.412  axis c=133.982  wall c=49.038  |c[:,j]-c[:,j±1]|max=1.806e+01
+  tar j=2: ring-mean c=83.186  axis c=134.177  wall c=49.863  |c[:,j]-c[:,j±1]|max=1.780e+01
+  syn j=0: ring-mean c=11.924  axis c=19.174  wall c=7.005  |c[:,j]-c[:,j±1]|max=0.000e+00
+  syn j=1: ring-mean c=11.924  axis c=19.174  wall c=7.005  |c[:,j]-c[:,j±1]|max=2.581e+00
+
+-- 出口端（j=67 与邻列 j=66 逐格相同 ⇒ 同样镜像）
+  tar j=67: ring-mean c=76.638  axis c=116.379  wall c=50.957  |c[:,j]-c[:,j±1]|max=0.000e+00
+  tar j=66: ring-mean c=76.638  axis c=116.379  wall c=50.957  |c[:,j]-c[:,j±1]|max=0.000e+00
+  tar j=65: ring-mean c=76.153  axis c=109.798  wall c=55.017  |c[:,j]-c[:,j±1]|max=6.991e+00
+
+-- 轴向环加权 tar 剖面 [kg/m3]（流向 inlet->outlet，全程几乎平坦）
+   j0=83.4  j8=81.7  j16=81.1  j24=81.3  j34=81.7  j44=81.7  j52=80.7  j58=78.7  j62=76.7  j67=76.6
+
+-- 进口带入按环分解（tar, kg/s；正 u_z = 流入域内）
+   Σ = 5.5063e-04  最大环 i=25 r=12.75 mm 值 1.826e-05；前 8 环占比 6.1 %
+   出口带出 Σ = 5.6912e-04  ⇒ 进口/出口 = 96.7 %（净出流仅 3.3 % 的毛出口流量）

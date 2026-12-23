@@ -1,0 +1,30 @@
+[
+  {
+    "T": 736,
+    "file": "T736_aligned_trajectory.csv",
+    "sha256": "c8f98674cbfc1cd6e54058912b391722dad06cda7e54649d9637e1d1a043df46",
+    "samples": 81,
+    "last_time_s": 800.0
+  },
+  {
+    "T": 783,
+    "file": "T783_aligned_trajectory.csv",
+    "sha256": "e1c5d75cb4b36bcbd30dc14a96510be04fc4e549265a326c5a47e88db494e333",
+    "samples": 81,
+    "last_time_s": 800.0
+  },
+  {
+    "T": 831,
+    "file": "T831_aligned_trajectory.csv",
+    "sha256": "5f2d3837f50cd4e34ec12f12a3d1027fd66100e6d4bd672a51b35a400866391f",
+    "samples": 61,
+    "last_time_s": 600.0
+  },
+  {
+    "T": 879,
+    "file": "T879_aligned_trajectory.csv",
+    "sha256": "0053b59591de58780690e3a1c9a1fda2d79495a7c902219f6e8af43b91959983",
+    "samples": 51,
+    "last_time_s": 500.0
+  }
+]

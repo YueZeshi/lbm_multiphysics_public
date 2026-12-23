@@ -1,0 +1,32 @@
+{
+  "kind": "ab3d_flop_census",
+  "note": "Source-derived LOWER BOUND on scalar arithmetic (FLOP/cell) for the 3D AB hot functions. NOT a measured FLOP/s or instruction count: FMA fusion and helper ti.func arithmetic are excluded. Compile-time-exclusive EOS/temperature/chemistry branches take the cheaper arm; the collision-model branch takes the default BGK arm. No MLUPS restated unless --mlups/--roofline given (AGENTS R63/R68/R72).",
+  "census": {
+    "source": "src\\LBM\\LBM3D\\_evolution.py",
+    "vector_width": 3,
+    "dot_flop": 5,
+    "static_directions": 19,
+    "collision_model_counted": "BGK (default; else arm of the MRT static branch)",
+    "per_function": {
+      "_ab_fluid_point": {
+        "role": "collide",
+        "flop_per_cell_lower_bound": 819,
+        "dot_calls": 5
+      },
+      "_ab_macro_flow_sparse": {
+        "role": "macro",
+        "flop_per_cell_lower_bound": 19,
+        "dot_calls": 0
+      }
+    },
+    "ab3d_bgk_flop_per_cell": 838
+  },
+  "compute_speed": {
+    "mlups": 77.41,
+    "flop_per_cell": 838,
+    "actual_gflops": 64.87,
+    "measured_fma_peak_gflops": 6649.4,
+    "fraction_of_fma_peak": 0.009756,
+    "roofline_source": "tests\\docs\\experiments\\gpu_roofline_2026-12-05.json"
+  }
+}

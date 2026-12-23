@@ -1,0 +1,28 @@
+{
+  "kind": "sync_macro_boundary_gpu_ab",
+  "format": "2d",
+  "grid": [
+    1024,
+    512,
+    1
+  ],
+  "cells": 524288,
+  "steps": 200,
+  "warmup": 50,
+  "repeats": 3,
+  "file_sha256_new": "4e94b570caeb2e2913022b479a39eb7fb2c75b761a7a6c7eeba4fd885439708f",
+  "arms": {
+    "before_full_sweep": {
+      "mlups_median": 284.73,
+      "ms_per_step": 1.8413514557651107,
+      "thermal": "PASS"
+    },
+    "after_boundary_only": {
+      "mlups_median": 337.44,
+      "ms_per_step": 1.5537221431958275,
+      "thermal": "PASS"
+    }
+  },
+  "speedup_x": 1.1851227478663997,
+  "verdict": "GPU_ONSITE_EVIDENCE"
+}

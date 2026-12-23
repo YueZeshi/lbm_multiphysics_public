@@ -1,0 +1,85 @@
+basic:
+  units: si
+  name      : dpm_settling_2d
+  author    : DPM promotion template — 2D particle settling (R5 criteria)
+  date      : 2026-09-20
+  dimension : 2
+  arch      : cpu
+  type      : configuration
+  collision : bgk
+  streaming : ab
+
+module:
+  flow         : true
+  porous_media : false
+  temperature  : false
+  chemistry    : false
+  radiation    : false
+
+spaceControl:
+  geometry : [2.0e-5, 8.0e-5]   # 20 x 80 um, DX=1um -> 20x80 cells
+  DX       : 1.0e-6
+
+timeControl:
+  startTime : 0
+  endTime   : 4000               # 4000 steps x DT=1ns (~6 tau_p to terminal)
+  DT        : 1.0e-6
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.8e-5               # air ~20C
+
+# Lagrangian silica spheres settling under gravity in quiescent air.
+# Terminal velocity (Stokes): v_t = g*(1-rho_f/rho_p)*d_p^2/(18*mu) ~ 7.6 mm/s
+# Flow is quiescent -> steady fires immediately; the DPM phase then tracks
+# the settling particle on the frozen converged field.
+# 已知缺陷：DPM2D 的 reflect 边界拦不住高速穿底颗粒 —— 若颗粒深出域后状态
+# 异常，改 wallBC: escape 或缩短 duration（docs/dev/dpm-experimental-decision.md）。
+steadyState:
+  enabled: true
+  checkInterval: 1.0e-3
+  velocityTolerance: 1.0e-6
+
+dpmModel:
+  maxParticles: 64
+  start: after-steady
+  duration: 4.0e-3
+  coupling: one-way
+  gravity: [0.0, -9.81]
+  fluidDensity: 1.2
+  fluidViscosity: 1.8e-5
+  physics:
+    gravity: true
+    brownian: false
+    drw: false
+  wallBC: reflect
+  restitution: 0.9
+  injection:
+    - region: {x: [0.4, 0.6], y: [0.45, 0.55]}
+      count: 1
+      diameter: 1.0e-5
+      density: 2500
+      velocity: [0.0, 0.0]
+      seed: 2026
+
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+
+boundaryCondition:
+  left:
+    flow: {type: wall}
+  right:
+    flow: {type: wall}
+  down:
+    flow: {type: wall}
+  up:
+    flow: {type: wall}
+
+outputControl:
+  log: {interval: 1000}
+  vtk: {interval: 1e9, path: vtk_dpm}
+  snapshot: {path: snapshot_dpm.yaml}

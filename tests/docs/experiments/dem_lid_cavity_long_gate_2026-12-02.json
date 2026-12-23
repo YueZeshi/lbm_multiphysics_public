@@ -1,0 +1,533 @@
+{
+  "gate": "lid_cavity_zero_g",
+  "ndim": 2,
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "gravity_x_is_zero",
+      "value": 0.0,
+      "target": 0.0,
+      "tol": 0.0,
+      "unit": "m/s2",
+      "kind": "abs",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "gravity_y_is_zero",
+      "value": 0.0,
+      "target": 0.0,
+      "tol": 0.0,
+      "unit": "m/s2",
+      "kind": "abs",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "up_face_is_lid_inlet",
+      "value": 1.0,
+      "target": 1.0,
+      "tol": 0.0,
+      "unit": "1",
+      "kind": "abs",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "lid_velocity_positive",
+      "value": 0.1,
+      "target": 0.05,
+      "tol": 0.0,
+      "unit": "LU",
+      "kind": "min",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "other_faces_are_walls",
+      "value": 3.0,
+      "target": 3.0,
+      "tol": 0.0,
+      "unit": "1",
+      "kind": "min",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "follow_feasible_within_run",
+      "value": 0.01666666666666667,
+      "target": 2.0,
+      "tol": 0.0,
+      "unit": "s",
+      "kind": "bound",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "lid_top_row_speed",
+      "value": 0.10000000894069672,
+      "target": 0.09000000000000001,
+      "tol": 0.0,
+      "unit": "LU",
+      "kind": "min",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "wall_bottom_row_speed",
+      "value": 2.9802322387695312e-08,
+      "target": 0.0,
+      "tol": 0.001,
+      "unit": "LU",
+      "kind": "bound",
+      "error": 2.9802322387695312e-08,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "counter_flow_at_mid_height",
+      "value": -0.07000575307756662,
+      "target": -0.01,
+      "tol": 0.0,
+      "unit": "1",
+      "kind": "bound",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "all_frames_finite",
+      "value": 1.0,
+      "target": 1.0,
+      "tol": 0.0,
+      "unit": "1",
+      "kind": "min",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "rho_min_bound",
+      "value": 0.9516693353652954,
+      "target": 0.5,
+      "tol": 0.0,
+      "unit": "LU",
+      "kind": "min",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "rho_max_bound",
+      "value": 1.047568440437317,
+      "target": 2.0,
+      "tol": 0.0,
+      "unit": "LU",
+      "kind": "bound",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "u_max_bound",
+      "value": 0.10000000894069672,
+      "target": 0.3,
+      "tol": 0.0,
+      "unit": "LU",
+      "kind": "bound",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "particles_inside_domain",
+      "value": 1.0,
+      "target": 1.0,
+      "tol": 0.0,
+      "unit": "1",
+      "kind": "min",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "n_active_conserved",
+      "value": 0.0,
+      "target": 0.0,
+      "tol": 0.0,
+      "unit": "1",
+      "kind": "bound",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "particle_displacement_5pct_box",
+      "value": 0.005606982828110049,
+      "target": 0.00032,
+      "tol": 0.0,
+      "unit": "m",
+      "kind": "min",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "align_cos_mean",
+      "value": 0.7155929610306384,
+      "target": 0.5,
+      "tol": 0.0,
+      "unit": "1",
+      "kind": "min",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "align_positive_fraction",
+      "value": 0.8973728813559323,
+      "target": 0.6,
+      "tol": 0.0,
+      "unit": "1",
+      "kind": "min",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "no_net_settling_y_slope",
+      "value": 0.001351111397701545,
+      "target": -0.0001,
+      "tol": 0.0,
+      "unit": "m/s",
+      "kind": "min",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "vortex_corr_x_positive",
+      "value": 0.4417997301562177,
+      "target": 0.0,
+      "tol": 0.0,
+      "unit": "1",
+      "kind": "min",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "vortex_corr_y_positive",
+      "value": 0.5829997398416584,
+      "target": 0.0,
+      "tol": 0.0,
+      "unit": "1",
+      "kind": "min",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "vortex_corr_strength",
+      "value": 0.5829997398416584,
+      "target": 0.2,
+      "tol": 0.0,
+      "unit": "1",
+      "kind": "min",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "one_way_no_reaction_impulse",
+      "value": 0.0,
+      "target": 0.0,
+      "tol": 0.0,
+      "unit": "N",
+      "kind": "bound",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "gravity_control_settles",
+      "value": 0.001961999999998314,
+      "target": 1e-05,
+      "tol": 0.0,
+      "unit": "m",
+      "kind": "min",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    },
+    {
+      "name": "zero_g_drift_is_zero",
+      "value": 0.0,
+      "target": 0.0,
+      "tol": 1e-06,
+      "unit": "m",
+      "kind": "bound",
+      "error": 0.0,
+      "ok": true,
+      "note": ""
+    }
+  ],
+  "metrics": {
+    "n": 60.0,
+    "gravity": [
+      0.0,
+      0.0
+    ],
+    "u_lid_lu": 0.1,
+    "lid_speed_si": 1.0,
+    "tau_lbm": 0.6920000000000001,
+    "tau_v_s": 0.43402777777777785,
+    "tau_sphere_s": 5.787037037037038e-05,
+    "run_time_over_tau": 4.608,
+    "feasible_time_for_5pct_box_s": 0.01666666666666667,
+    "top_speed_lu": 0.10000000894069672,
+    "bottom_speed_lu": 2.9802322387695312e-08,
+    "lower_quarter_normalized_ux": -0.07000575307756662,
+    "max_disp_m": 0.005606982828110049,
+    "disp_over_box": 0.8760910668921952,
+    "align_cos_mean": 0.7155929610306384,
+    "align_positive_fraction": 0.8973728813559323,
+    "y_slope_m_s": 0.001351111397701545,
+    "y_slope_window": "developed_tail",
+    "y_slope_full_m_s": -0.001378633736101285,
+    "y_slope_tail_m_s": 0.001351111397701545,
+    "strict_branch": 1.0,
+    "gravity_control_dy_m": -0.001961999999998314,
+    "gravity_control_y_slope_m_s": -0.10055249999988025,
+    "zero_g_control_dy_m": 0.0,
+    "zero_g_control_y_slope_m_s": -2.2651709564638136e-17,
+    "steps": 200000.0,
+    "sample_every": 5000.0,
+    "frames": 41.0,
+    "rho_range": [
+      0.9516693353652954,
+      1.047568440437317
+    ],
+    "vortex_corr_x": 0.4417997301562177,
+    "vortex_corr_y": 0.5829997398416584,
+    "vortex_corr_max": 0.5829997398416584,
+    "vortex_corr_series": [
+      {
+        "step": 0,
+        "corr_x": null,
+        "corr_y": null
+      },
+      {
+        "step": 5000,
+        "corr_x": -0.42480559060662765,
+        "corr_y": 0.9387169177966169
+      },
+      {
+        "step": 10000,
+        "corr_x": 0.6929131729226372,
+        "corr_y": 0.8770658824559731
+      },
+      {
+        "step": 15000,
+        "corr_x": 0.6331337456136741,
+        "corr_y": 0.3474988393132174
+      },
+      {
+        "step": 20000,
+        "corr_x": 0.458590804837003,
+        "corr_y": 0.5106395756140572
+      },
+      {
+        "step": 25000,
+        "corr_x": 0.4075818205432578,
+        "corr_y": 0.6983733668945217
+      },
+      {
+        "step": 30000,
+        "corr_x": 0.4805115921883274,
+        "corr_y": 0.6629014004889673
+      },
+      {
+        "step": 35000,
+        "corr_x": 0.5377089003168936,
+        "corr_y": 0.6284451057713409
+      },
+      {
+        "step": 40000,
+        "corr_x": 0.5412254710627804,
+        "corr_y": 0.6907984502787813
+      },
+      {
+        "step": 45000,
+        "corr_x": 0.3978992911053726,
+        "corr_y": 0.6545112426161684
+      },
+      {
+        "step": 50000,
+        "corr_x": 0.38144578372065685,
+        "corr_y": 0.5561400965917698
+      },
+      {
+        "step": 55000,
+        "corr_x": 0.3999155601945393,
+        "corr_y": 0.5142002737262983
+      },
+      {
+        "step": 60000,
+        "corr_x": 0.6024511818519368,
+        "corr_y": 0.5150780582194088
+      },
+      {
+        "step": 65000,
+        "corr_x": 0.4708611107595365,
+        "corr_y": 0.5961466318341221
+      },
+      {
+        "step": 70000,
+        "corr_x": 0.6404932046620793,
+        "corr_y": 0.4808010925014457
+      },
+      {
+        "step": 75000,
+        "corr_x": 0.26204666101186386,
+        "corr_y": 0.30543057260983997
+      },
+      {
+        "step": 80000,
+        "corr_x": -0.04663195602790937,
+        "corr_y": 0.3047246235525995
+      },
+      {
+        "step": 85000,
+        "corr_x": -0.00580151130281935,
+        "corr_y": 0.2984877474523073
+      },
+      {
+        "step": 90000,
+        "corr_x": 0.497313690442416,
+        "corr_y": 0.1586794393467301
+      },
+      {
+        "step": 95000,
+        "corr_x": 0.25046041767463273,
+        "corr_y": 0.37903568459946907
+      },
+      {
+        "step": 100000,
+        "corr_x": 0.40669690127219404,
+        "corr_y": 0.27771964249873
+      },
+      {
+        "step": 105000,
+        "corr_x": 0.07206683615435606,
+        "corr_y": 0.27308413691618777
+      },
+      {
+        "step": 110000,
+        "corr_x": 0.45216985418539635,
+        "corr_y": 0.2473930066056393
+      },
+      {
+        "step": 115000,
+        "corr_x": -0.3973988984503274,
+        "corr_y": 0.5327262414621106
+      },
+      {
+        "step": 120000,
+        "corr_x": -0.12338288144547484,
+        "corr_y": 0.4047738315507239
+      },
+      {
+        "step": 125000,
+        "corr_x": 0.07451397203532868,
+        "corr_y": 0.3092947917583328
+      },
+      {
+        "step": 130000,
+        "corr_x": 0.34789743156141795,
+        "corr_y": 0.3520719251866695
+      },
+      {
+        "step": 135000,
+        "corr_x": 0.12303496084876736,
+        "corr_y": 0.4586808702503754
+      },
+      {
+        "step": 140000,
+        "corr_x": 0.4414243162375904,
+        "corr_y": 0.3991711608096776
+      },
+      {
+        "step": 145000,
+        "corr_x": 0.564328430713689,
+        "corr_y": 0.47138070964717677
+      },
+      {
+        "step": 150000,
+        "corr_x": 0.33161113535980824,
+        "corr_y": 0.4667754524547651
+      },
+      {
+        "step": 155000,
+        "corr_x": 0.5689481905018755,
+        "corr_y": 0.4696780107618952
+      },
+      {
+        "step": 160000,
+        "corr_x": 0.40986193413647637,
+        "corr_y": 0.4154969760256488
+      },
+      {
+        "step": 165000,
+        "corr_x": 0.30917920632131446,
+        "corr_y": 0.49467693082444664
+      },
+      {
+        "step": 170000,
+        "corr_x": 0.48127524456019244,
+        "corr_y": 0.557987270020689
+      },
+      {
+        "step": 175000,
+        "corr_x": 0.3375922634280056,
+        "corr_y": 0.530886684899612
+      },
+      {
+        "step": 180000,
+        "corr_x": 0.5973438761042374,
+        "corr_y": 0.5005367518743635
+      },
+      {
+        "step": 185000,
+        "corr_x": 0.3635196759671355,
+        "corr_y": 0.4693693009397286
+      },
+      {
+        "step": 190000,
+        "corr_x": 0.4826093207362318,
+        "corr_y": 0.5436058139211585
+      },
+      {
+        "step": 195000,
+        "corr_x": 0.6298702887158781,
+        "corr_y": 0.6050668073354089
+      },
+      {
+        "step": 200000,
+        "corr_x": 0.4417997301562177,
+        "corr_y": 0.5829997398416584
+      }
+    ],
+    "vortex_corr_definition": "per-frame Pearson corr(u_p,x, y_p-y_mid) & corr(u_p,y, x_mid-x_p) on valid samples (sp>1e-9), final developed frame; both>0 and max>0.2"
+  },
+  "n_particles": 60,
+  "note": "config=configs/dem_lid_cavity_2d_long.yaml",
+  "adaptations": []
+}

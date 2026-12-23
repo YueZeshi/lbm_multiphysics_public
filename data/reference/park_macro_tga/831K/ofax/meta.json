@@ -1,0 +1,41 @@
+{
+  "source": "ofax",
+  "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606",
+  "solver_provenance": {
+    "upstream_commit": "a9da3e5",
+    "openfoam": "v2606 (ESI)",
+    "binary_built_utc": "2026-10-21T03:57:04+08:00",
+    "run_completed_utc": "2026-10-21",
+    "supersedes": "2026-09-22 build with Srho-cache (R1) and RRg(i) (R2) regressions"
+  },
+  "wall_temperature_K": 831,
+  "endTime_s": "800",
+  "n_cells": 4180,
+  "mesh": "axisymmetric wedge +/-1.5 deg sector, axis=z, r 0-0.5mm cells to 26mm + 3x9mm to 53mm wall, axial 7.5/1.5/6mm zones",
+  "m0_kg": 4.451175251811776e-05,
+  "theta_scale_for_extensive_quantities": 120,
+  "probe_positions_m": [
+    [
+      0.0004,
+      0.0,
+      1e-06
+    ],
+    [
+      0.00625,
+      0.0,
+      1e-06
+    ],
+    [
+      0.0122,
+      0.0,
+      1e-06
+    ]
+  ],
+  "probe_cell_ids": [
+    702,
+    1071,
+    1521
+  ],
+  "yields_method": "V = 1/3 sum(Cf.Sf) cell volumes from polyMesh; m_i = int rhos*(1-porosityF)*Yi dV",
+  "n_time_samples": 161
+}

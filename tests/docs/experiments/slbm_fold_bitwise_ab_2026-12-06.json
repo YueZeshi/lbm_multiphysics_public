@@ -1,0 +1,68 @@
+{
+  "kind": "slbm_fold_bitwise_ab",
+  "date": "2026-12-06",
+  "change": "dd9d87b85 perf(2d): fold SLBM u-slbm sync into scalar BC kernel",
+  "before": "git worktree at aba088116 (_tmp/wt-merge-before)",
+  "after": "current tree at 14607beb1",
+  "grid": [
+    48,
+    24
+  ],
+  "steps": 30,
+  "fp": "f64",
+  "streaming": "SLBM",
+  "arms": [
+    {
+      "src": "D:\\yzs\\lbm_multiphysics\\_tmp\\wt-merge-before\\src",
+      "collision": "bgk",
+      "steps": 30
+    },
+    {
+      "src": "D:\\yzs\\lbm_multiphysics\\src",
+      "collision": "bgk",
+      "steps": 30
+    },
+    {
+      "src": "D:\\yzs\\lbm_multiphysics\\_tmp\\wt-merge-before\\src",
+      "collision": "mrt",
+      "steps": 30
+    },
+    {
+      "src": "D:\\yzs\\lbm_multiphysics\\src",
+      "collision": "mrt",
+      "steps": 30
+    }
+  ],
+  "per_collision": {
+    "bgk": {
+      "rho": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "v": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "u_slbm": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      }
+    },
+    "mrt": {
+      "rho": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "v": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      },
+      "u_slbm": {
+        "bitwise_equal": true,
+        "max_abs_diff": 0.0
+      }
+    }
+  },
+  "verdict": "BITWISE_IDENTICAL",
+  "note": "Before tree also predates the NEE fold; periodic SLBM never reaches NEE, so that commit is inert here. Both arms run the same current-tree probe driver."
+}

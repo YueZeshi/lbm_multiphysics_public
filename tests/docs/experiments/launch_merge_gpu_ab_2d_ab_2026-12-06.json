@@ -1,0 +1,20 @@
+{
+  "kind": "merge_gpu_ab",
+  "before_ref": "29237b229^",
+  "after_ref": "2ea29b24b",
+  "format": "2d",
+  "arch": "cuda",
+  "grid": [1024, 512],
+  "streaming": "ab",
+  "bc": "periodic (solver default)",
+  "steps": 200,
+  "warmup": 50,
+  "repeats": 3,
+  "arms": {
+    "before": {"mlups_median": 390.03, "thermal": "PASS"},
+    "after": {"mlups_median": 376.65, "thermal": "PASS"}
+  },
+  "speedup": 0.9657,
+  "verdict": "INVALID_MEASUREMENT_DESIGN",
+  "note": "The step-perf probe left the 2D solver at its default all-periodic BC (src/LBM/LBM2D/_core.py:753), so apply_boundary_model never enters the NEE/REGULARIZED/BOUZIDI branches. Neither the NEE+sync merge (29237b229) nor the SLBM u-sync fold (dd9d87b85) is exercised by this case; the 0.966x is noise plus unrelated doc-only commits. Do not quote as a merge result. Fix: use --bc nee-box (x periodic, y NEE wall) for the NEE merge, and --streaming slbm for the SLBM fold."
+}

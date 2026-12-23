@@ -1,0 +1,30 @@
+# Complexity baseline — functions/methods with CC >= 30.
+# Regenerate with: python scripts/ci/check_complexity.py --update
+# Entries must only shrink over time (see audit item R7 / R12).
+src/LBM/GEO/_strict_geometry.py::run_strict_geometry  # CC=32
+src/LBM/LBM2D/_bchandler.py::apply_NEE_flow_face_AB  # CC=30
+src/LBM/LBM2D/_flow.py::FlowSolver2D.ab_step_fluid_mrt  # CC=31
+src/LBM/LBM2D/_initialize.py::LBM2DInitialization._init_boundary_face  # CC=31
+src/LBM/LBM3D/_boundary.py::LBM3DBoundary._apply_mass_fraction_boundary  # CC=75
+src/LBM/LBM3D/_collision.py::mrt_collide_D3Q19  # CC=30
+src/LBM/LBM3D/_evolution.py::LBM3DEvolution._ab_macro_scalar_dense  # CC=50
+src/LBM/LBM3D/_evolution.py::LBM3DEvolution._ab_solid_point  # CC=32
+src/LBM/LBM_ax/_chemical.py::ReactionsAxial.update_dS  # CC=39
+src/LBM/LBM_ax/_flow.py::AxialFlowSolver.ab_step_fluid  # CC=39
+src/LBM/LBM_ax/_io.py::AxialOutput.export_checkpoint  # CC=31
+src/LBM/LBM_ax/_step_sources.py::AxialScalarSolver._ab_scalar_stream  # CC=74
+src/LBM/LBM_ax/_step_sources.py::AxialScalarSolver._fused_scalar_body  # CC=37
+src/LBM/LBM_ax/_step_sources.py::AxialScalarSolver.apply_scalar_BC  # CC=37
+src/LBM/LBM_ax/_step_sources.py::AxialScalarSolver.step_ab_macro_scalar  # CC=50
+src/LBM/LBM_ax/_step_sources.py::AxialScalarSolver.sync_scalar_g_at_boundary  # CC=46
+src/LBM/app.py::_load_radiation_props  # CC=40
+src/LBM/app.py::load_geometry  # CC=35
+src/LBM/common/_reaction_base.py::Reactions.update_dS  # CC=50
+src/LBM/config/_case_factory.py::build_case  # CC=31
+src/LBM/config/_config_loader.py::load_axis_closures  # CC=92
+src/LBM/config/_config_loader.py::load_basic_config  # CC=30
+src/LBM/config/_config_loader.py::load_flow_properties  # CC=62
+src/LBM/config/_config_loader.py::load_thermal_properties_solid  # CC=31
+src/LBM/config/_config_validator.py::_validate_module_sections  # CC=31
+src/LBM/run/runner.py::SimulationRunner._run_production  # CC=39
+src/LBM/transport/porous_scalar.py::PrescribedPorousScalarD2Q5.__init__  # CC=38

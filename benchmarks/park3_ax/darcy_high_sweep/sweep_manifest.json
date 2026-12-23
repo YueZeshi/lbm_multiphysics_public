@@ -1,0 +1,16 @@
+{
+  "values": [
+    60000000000.0,
+    1000000000.0,
+    100000000.0,
+    10000000.0,
+    2500000.0
+  ],
+  "configs": [
+    "benchmarks\\park3_ax\\darcy_high_sweep\\ax_T736_darcy_high_6.0e10.yaml",
+    "benchmarks\\park3_ax\\darcy_high_sweep\\ax_T736_darcy_high_1.0e09.yaml",
+    "benchmarks\\park3_ax\\darcy_high_sweep\\ax_T736_darcy_high_1.0e08.yaml",
+    "benchmarks\\park3_ax\\darcy_high_sweep\\ax_T736_darcy_high_1.0e07.yaml",
+    "benchmarks\\park3_ax\\darcy_high_sweep\\ax_T736_darcy_high_2.5e06.yaml"
+  ]
+}

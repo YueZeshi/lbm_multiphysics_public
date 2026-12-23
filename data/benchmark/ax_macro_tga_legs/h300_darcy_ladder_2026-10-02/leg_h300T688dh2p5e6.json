@@ -1,0 +1,23 @@
+{
+  "tag": "h300T688dh2p5e6",
+  "tree": "D:\\yzs\\lbm\\src\\LBM\\__init__.py",
+  "config": "park_macro_ax_m3_688_asphere_dry_ofgeom_h300_ofalign.yaml",
+  "overrides": [
+    "initialCondition.solid.particle.porousModel=darcy-high",
+    "initialCondition.solid.particle.darcy=2.5e6"
+  ],
+  "seconds": 1200.0,
+  "sampling_dir": "D:\\yzs\\lbm\\_tmp\\sampling_matrix_h300T688dh2p5e6",
+  "anchors": {
+    "wood_m0_kg": 0.0054055554792,
+    "te10_s": 344.95162462625586,
+    "te50_s": 233.20942142154652,
+    "te90_s": 130.45198896289637,
+    "char_final_kg": 0.0011647641659,
+    "intermediate_final_kg": 0.0013914664742,
+    "tar_final_kg": 0.00016774694086,
+    "TS_center_peak_K": 692.40442291,
+    "tar_outlet_cum_kg": 0.003539711660506659,
+    "syngas_outlet_cum_kg": 0.0006159277050550017
+  }
+}

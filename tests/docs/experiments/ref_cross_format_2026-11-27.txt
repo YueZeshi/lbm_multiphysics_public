@@ -1,0 +1,46 @@
+REFERENCE CROSS-FORMAT FLOOR  (source: data/reference/park_macro_tga)
+  783K  of3d solver=porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb), 未优化求解设置 (PBiCG/DILU, nNonOrthogo
+        mesh=full 360deg O-grid cylinder, 2-level hex refinement, 18132 cells  n_cells=18132  m0_kg=0.005426059616
+  783K  ofax solver=porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenF
+        mesh=axisymmetric wedge +/-1.5 deg sector, axis=z, r 0-0.5mm cells to 26mm + 3x9mm to 53mm wall, axia  n_cells=4180  m0_kg=4.451175251811776e-05
+  879K  of3d solver=porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb), 未优化求解设置 (PBiCG/DILU, nNonOrthogo
+        mesh=full 360deg O-grid cylinder, 2-level hex refinement, 18132 cells  n_cells=18132  m0_kg=0.005426059616
+  879K  ofax solver=porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenF
+        mesh=axisymmetric wedge +/-1.5 deg sector, axis=z, r 0-0.5mm cells to 26mm + 3x9mm to 53mm wall, axia  n_cells=4180  m0_kg=4.451175251811776e-05
+
+PROBES (K, intensive; no scaling). d = ofax - of3d
+  783K
+    t_s    fmt        Tg_c    Tg_mid   Tg_surf      Ts_c    Ts_mid   Ts_surf
+    20.0   of3d     305.88    317.11    461.09    305.42    312.70    455.81
+    20.0   ofax     305.62    308.58    351.26    305.26    306.89    338.49
+           d         -0.26     -8.54   -109.83     -0.16     -5.81   -117.32
+    50.0   of3d     327.27    380.56    566.07    322.52    368.44    574.19
+    50.0   ofax     323.94    345.65    433.94    322.21    342.75    427.79
+           d         -3.33    -34.92   -132.14     -0.31    -25.70   -146.40
+    150.0  of3d     547.16    598.66    738.96    532.08    583.14    756.56
+    150.0  ofax     542.87    563.49    611.75    532.81    555.67    611.16
+           d         -4.30    -35.16   -127.21     +0.72    -27.47   -145.39
+  879K
+    t_s    fmt        Tg_c    Tg_mid   Tg_surf      Ts_c    Ts_mid   Ts_surf
+    20.0   of3d     306.40    324.56    534.21    305.65    317.06    538.39
+    20.0   ofax     305.44    308.25    360.70    305.36    307.78    356.30
+           d         -0.96    -16.31   -173.51     -0.29     -9.27   -182.08
+    50.0   of3d     336.97    414.06    695.52    332.60    402.05    707.44
+    50.0   ofax     333.11    366.19    496.14    330.71    362.10    488.38
+           d         -3.86    -47.87   -199.38     -1.89    -39.95   -219.06
+    150.0  of3d     615.70    676.98    862.34    597.40    645.72    887.56
+    150.0  ofax     579.70    595.99    682.28    574.31    594.54    666.22
+           d        -36.00    -80.99   -180.06    -23.08    -51.18   -221.33
+
+YIELDS at the last requested time, in percent of m0
+    leg          X_wood   X_mass    char1     char char_tot    Ts_avg
+    783K/of3d    56.879   42.530    7.917    6.431   14.348     629.2
+    783K/ofax    50.355   36.643    9.095    4.616   13.712     638.5
+    879K/of3d    85.628   68.203    4.932   12.494   17.425     722.5
+    879K/ofax    74.410   57.581    7.218    9.611   16.829     713.7
+
+    783K  d(ofax - of3d)  X_wood -6.524 pp  X_mass -5.887 pp  char_tot -0.637 pp
+    879K  d(ofax - of3d)  X_wood -11.218 pp  X_mass -10.621 pp  char_tot -0.596 pp
+
+READ: our own C-A1/C-A2 margins must be compared with these numbers, not with zero;
+      and any surface target quoted from of3d carries the of3d-vs-ofax spread above.

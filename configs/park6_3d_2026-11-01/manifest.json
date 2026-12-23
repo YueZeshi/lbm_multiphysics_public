@@ -1,0 +1,1067 @@
+{
+ "source_family": "park6_ofaligned_2026-10-29",
+ "legs": {
+  "T633": {
+   "source": "configs\\park6_ofaligned_2026-10-29\\T633_park6.yaml",
+   "changes": [
+    {
+     "kind": "change",
+     "path": "basic.dimension",
+     "ax": 2,
+     "why": "3D twin; the ax leg is axisymmetric 2D"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.axisym",
+     "ax": true,
+     "why": "loader rejects dimension:3 + axisym:true (src/LBM/config/_config_loader.py:202)"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pressureEvolution",
+     "ax": true,
+     "why": "no 3D carrier: the pressure module is 2D/ax-only, and the 3D pyrolysis mass source is unconditional (the flow always consumes drho), so neither switch exists here"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pyroMassSource",
+     "ax": true,
+     "why": "no 3D carrier: the pressure module is 2D/ax-only, and the 3D pyrolysis mass source is unconditional (the flow always consumes drho), so neither switch exists here"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pyroMassSourceEnthalpy",
+     "ax": true,
+     "why": "defect 9 term now exists on 2D/3D (ax heatUpGas parity) but defaults OFF; the archived 150 s evidence was produced with it OFF, so the twin keeps the OFF book until the A/B says otherwise"
+    },
+    {
+     "kind": "change",
+     "path": "spaceControl.geometry",
+     "ax": [
+      0.053,
+      0.3
+     ],
+     "why": "ax radial 0.053 m x axial 0.3 m cylinder -> square box with the same width and height so the sphere keeps its 25.4 mm diameter on 1 mm cells"
+    },
+    {
+     "kind": "change",
+     "path": "timeControl.endTime",
+     "ax": 1500.0,
+     "why": "ax campaign end time for this furnace temperature"
+    },
+    {
+     "kind": "drop",
+     "path": "flowProperties.gasState",
+     "ax": {
+      "referencePressure": 100000.0,
+      "referenceTemperature": 305.0
+     },
+     "why": "not implemented on LBM3D (loader raises 'LBM_ax knob' / 'not implemented on LBM3DSolver')"
+    },
+    {
+     "kind": "drop",
+     "path": "flowProperties.openZScalarBC",
+     "ax": true,
+     "why": "not implemented on LBM3D (loader raises 'LBM_ax knob' / 'not implemented on LBM3DSolver')"
+    },
+    {
+     "kind": "change",
+     "path": "flowProperties.viscosity.basis",
+     "ax": "dynamic",
+     "why": "the ax leg ran the OPENFOAM DYNAMIC book (nu = mu/rho_g, rho_g = P0/(R_mix T)); 3D has no flowProperties.gasState, so the polynomial is read as the kinematic book. As/Ts are unchanged, so the 3D gas viscosity is rho_g times smaller than the ax leg's (rho_g ~ 0.55 at 633 K) -- residual, gas viscosity is a second-order knob here"
+    },
+    {
+     "kind": "drop",
+     "path": "thermalPropertiesFluid.capacityDensity",
+     "ax": "physical",
+     "why": "ax-only density book (loader: LBM_ax knob)"
+    },
+    {
+     "kind": "change",
+     "path": "thermalPropertiesFluid.conductivity",
+     "ax": {
+      "type": "eucken"
+     },
+     "why": "3D has no eucken arm (loader: 'only supported by LBM_ax'); replaced by a QUARTIC POLYNOMIAL fitted to the ax corrected-Eucken kappa(T) over 305-900 K (max rel err 2.05e-03), divided by rho_g(T)=P0/(R_s T) because 3D's DERIVED diffusivity uses the lattice density (~1) where ax uses the physical gas density; k_lattice(305/600/900 K) = 0.0255/0.0881/0.1856 W/(m K)"
+    },
+    {
+     "kind": "drop",
+     "path": "chemicalProperties.species.<n>.viscosity",
+     "ax": [
+      "N2",
+      "tar",
+      "syngas",
+      "H2O"
+     ],
+     "why": "3D rejects the LBM_ax species-viscosity channel (Sutherland As/Ts in Pa s + Schmidt at Tref); the ax leg's eucken kappa was replaced by the constant stand-in above, and diffusion uses the species diffusitivity, so these entries had no 3D consumer -- residual, same D as the ax leg"
+    },
+    {
+     "kind": "change",
+     "path": "geometry.wood_particle.center",
+     "ax": [
+      0,
+      0.15,
+      0
+     ],
+     "why": "ax [r, z] = [0, 0.15] on the symmetry axis -> box centre"
+    },
+    {
+     "kind": "change",
+     "path": "geometry.wood_particle.radius",
+     "ax": 0.0127,
+     "why": "same 25.4 mm sphere (R = 12.7 mm) as the ax leg; unchanged"
+    },
+    {
+     "kind": "add",
+     "path": "initialCondition.solid.particle.refreshBackend",
+     "ax": null,
+     "why": "ax refreshes the conversion-driven fields on the device; the 3D host-numpy default round-trips every masked field per step and dominated the step cost. 'kernel' is the documented identical 2D/3D port (common/_evolution_udf.py:209)"
+    },
+    {
+     "kind": "change",
+     "path": "boundaryCondition.left",
+     "ax": {
+      "flow": {
+       "type": "symmetric"
+      },
+      "thermalFluid": {
+       "type": "zeroGradient"
+      },
+      "thermalSolid": {
+       "type": "zeroGradient"
+      },
+      "chemical": {
+       "type": "zeroGradient"
+      }
+     },
+     "why": "ax left face is the r=0 symmetry axis; the 3D box has no axis, so the four lateral walls carry the furnace temperature (right face value)"
+    },
+    {
+     "kind": "change",
+     "path": "boundaryCondition.down.flow.velocity",
+     "ax": [
+      0.0,
+      0.01
+     ],
+     "why": "ax inlet velocity [u_r, u_z] = [0, 0.01] m/s along +z"
+    },
+    {
+     "kind": "change",
+     "path": "sampling.items[*].location",
+     "ax": "ax points [r=0, z]",
+     "why": "3D points on the centre ray: centre z=0.15, TS surface probe z=0.1615 (inside voxel solid), TF surface probe z=0.1629 (gas film)"
+    },
+    {
+     "kind": "change",
+     "path": "sampling.interval",
+     "ax": "ax 10 s",
+     "why": "3D 1 s (50 s common window leaves only five 10 s samples)"
+    },
+    {
+     "kind": "change",
+     "path": "outputControl/sampling paths",
+     "ax": "ax campaign run dir",
+     "why": "one 3D run dir per leg; VTK/checkpoint/snapshot stay off (only sampling)"
+    },
+    {
+     "kind": "change",
+     "path": "radiationProperties.Tambient",
+     "ax": 633.0,
+     "why": "ax leg writes the furnace temperature here; keep it in sync with the BC"
+    },
+    {
+     "kind": "change",
+     "path": "radiationProperties.bandVolumeWeighting",
+     "ax": "cell (default)",
+     "why": "3D PLIC cut cells in the radiation band carry solid fraction down to ~2e-5; cell-volume weighting makes dT/dt of a sliver scale as 1/f and the 879 K leg NaNs in 30 steps. Solid-volume weighting keeps the total power identical and makes dT/dt uniform across the band (ax has binary occupancy, no slivers)."
+    }
+   ],
+   "config": "configs\\park6_3d_2026-11-01\\T633_park6_3d.yaml"
+  },
+  "T688": {
+   "source": "configs\\park6_ofaligned_2026-10-29\\T688_park6.yaml",
+   "changes": [
+    {
+     "kind": "change",
+     "path": "basic.dimension",
+     "ax": 2,
+     "why": "3D twin; the ax leg is axisymmetric 2D"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.axisym",
+     "ax": true,
+     "why": "loader rejects dimension:3 + axisym:true (src/LBM/config/_config_loader.py:202)"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pressureEvolution",
+     "ax": true,
+     "why": "no 3D carrier: the pressure module is 2D/ax-only, and the 3D pyrolysis mass source is unconditional (the flow always consumes drho), so neither switch exists here"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pyroMassSource",
+     "ax": true,
+     "why": "no 3D carrier: the pressure module is 2D/ax-only, and the 3D pyrolysis mass source is unconditional (the flow always consumes drho), so neither switch exists here"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pyroMassSourceEnthalpy",
+     "ax": true,
+     "why": "defect 9 term now exists on 2D/3D (ax heatUpGas parity) but defaults OFF; the archived 150 s evidence was produced with it OFF, so the twin keeps the OFF book until the A/B says otherwise"
+    },
+    {
+     "kind": "change",
+     "path": "spaceControl.geometry",
+     "ax": [
+      0.053,
+      0.3
+     ],
+     "why": "ax radial 0.053 m x axial 0.3 m cylinder -> square box with the same width and height so the sphere keeps its 25.4 mm diameter on 1 mm cells"
+    },
+    {
+     "kind": "change",
+     "path": "timeControl.endTime",
+     "ax": 1200.0,
+     "why": "ax campaign end time for this furnace temperature"
+    },
+    {
+     "kind": "drop",
+     "path": "flowProperties.gasState",
+     "ax": {
+      "referencePressure": 100000.0,
+      "referenceTemperature": 305.0
+     },
+     "why": "not implemented on LBM3D (loader raises 'LBM_ax knob' / 'not implemented on LBM3DSolver')"
+    },
+    {
+     "kind": "drop",
+     "path": "flowProperties.openZScalarBC",
+     "ax": true,
+     "why": "not implemented on LBM3D (loader raises 'LBM_ax knob' / 'not implemented on LBM3DSolver')"
+    },
+    {
+     "kind": "change",
+     "path": "flowProperties.viscosity.basis",
+     "ax": "dynamic",
+     "why": "the ax leg ran the OPENFOAM DYNAMIC book (nu = mu/rho_g, rho_g = P0/(R_mix T)); 3D has no flowProperties.gasState, so the polynomial is read as the kinematic book. As/Ts are unchanged, so the 3D gas viscosity is rho_g times smaller than the ax leg's (rho_g ~ 0.55 at 633 K) -- residual, gas viscosity is a second-order knob here"
+    },
+    {
+     "kind": "drop",
+     "path": "thermalPropertiesFluid.capacityDensity",
+     "ax": "physical",
+     "why": "ax-only density book (loader: LBM_ax knob)"
+    },
+    {
+     "kind": "change",
+     "path": "thermalPropertiesFluid.conductivity",
+     "ax": {
+      "type": "eucken"
+     },
+     "why": "3D has no eucken arm (loader: 'only supported by LBM_ax'); replaced by a QUARTIC POLYNOMIAL fitted to the ax corrected-Eucken kappa(T) over 305-900 K (max rel err 2.05e-03), divided by rho_g(T)=P0/(R_s T) because 3D's DERIVED diffusivity uses the lattice density (~1) where ax uses the physical gas density; k_lattice(305/600/900 K) = 0.0255/0.0881/0.1856 W/(m K)"
+    },
+    {
+     "kind": "drop",
+     "path": "chemicalProperties.species.<n>.viscosity",
+     "ax": [
+      "N2",
+      "tar",
+      "syngas",
+      "H2O"
+     ],
+     "why": "3D rejects the LBM_ax species-viscosity channel (Sutherland As/Ts in Pa s + Schmidt at Tref); the ax leg's eucken kappa was replaced by the constant stand-in above, and diffusion uses the species diffusitivity, so these entries had no 3D consumer -- residual, same D as the ax leg"
+    },
+    {
+     "kind": "change",
+     "path": "geometry.wood_particle.center",
+     "ax": [
+      0,
+      0.15,
+      0
+     ],
+     "why": "ax [r, z] = [0, 0.15] on the symmetry axis -> box centre"
+    },
+    {
+     "kind": "change",
+     "path": "geometry.wood_particle.radius",
+     "ax": 0.0127,
+     "why": "same 25.4 mm sphere (R = 12.7 mm) as the ax leg; unchanged"
+    },
+    {
+     "kind": "add",
+     "path": "initialCondition.solid.particle.refreshBackend",
+     "ax": null,
+     "why": "ax refreshes the conversion-driven fields on the device; the 3D host-numpy default round-trips every masked field per step and dominated the step cost. 'kernel' is the documented identical 2D/3D port (common/_evolution_udf.py:209)"
+    },
+    {
+     "kind": "change",
+     "path": "boundaryCondition.left",
+     "ax": {
+      "flow": {
+       "type": "symmetric"
+      },
+      "thermalFluid": {
+       "type": "zeroGradient"
+      },
+      "thermalSolid": {
+       "type": "zeroGradient"
+      },
+      "chemical": {
+       "type": "zeroGradient"
+      }
+     },
+     "why": "ax left face is the r=0 symmetry axis; the 3D box has no axis, so the four lateral walls carry the furnace temperature (right face value)"
+    },
+    {
+     "kind": "change",
+     "path": "boundaryCondition.down.flow.velocity",
+     "ax": [
+      0.0,
+      0.01
+     ],
+     "why": "ax inlet velocity [u_r, u_z] = [0, 0.01] m/s along +z"
+    },
+    {
+     "kind": "change",
+     "path": "sampling.items[*].location",
+     "ax": "ax points [r=0, z]",
+     "why": "3D points on the centre ray: centre z=0.15, TS surface probe z=0.1615 (inside voxel solid), TF surface probe z=0.1629 (gas film)"
+    },
+    {
+     "kind": "change",
+     "path": "sampling.interval",
+     "ax": "ax 10 s",
+     "why": "3D 1 s (50 s common window leaves only five 10 s samples)"
+    },
+    {
+     "kind": "change",
+     "path": "outputControl/sampling paths",
+     "ax": "ax campaign run dir",
+     "why": "one 3D run dir per leg; VTK/checkpoint/snapshot stay off (only sampling)"
+    },
+    {
+     "kind": "change",
+     "path": "radiationProperties.Tambient",
+     "ax": 688.0,
+     "why": "ax leg writes the furnace temperature here; keep it in sync with the BC"
+    },
+    {
+     "kind": "change",
+     "path": "radiationProperties.bandVolumeWeighting",
+     "ax": "cell (default)",
+     "why": "3D PLIC cut cells in the radiation band carry solid fraction down to ~2e-5; cell-volume weighting makes dT/dt of a sliver scale as 1/f and the 879 K leg NaNs in 30 steps. Solid-volume weighting keeps the total power identical and makes dT/dt uniform across the band (ax has binary occupancy, no slivers)."
+    }
+   ],
+   "config": "configs\\park6_3d_2026-11-01\\T688_park6_3d.yaml"
+  },
+  "T736": {
+   "source": "configs\\park6_ofaligned_2026-10-29\\T736_park6.yaml",
+   "changes": [
+    {
+     "kind": "change",
+     "path": "basic.dimension",
+     "ax": 2,
+     "why": "3D twin; the ax leg is axisymmetric 2D"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.axisym",
+     "ax": true,
+     "why": "loader rejects dimension:3 + axisym:true (src/LBM/config/_config_loader.py:202)"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pressureEvolution",
+     "ax": true,
+     "why": "no 3D carrier: the pressure module is 2D/ax-only, and the 3D pyrolysis mass source is unconditional (the flow always consumes drho), so neither switch exists here"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pyroMassSource",
+     "ax": true,
+     "why": "no 3D carrier: the pressure module is 2D/ax-only, and the 3D pyrolysis mass source is unconditional (the flow always consumes drho), so neither switch exists here"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pyroMassSourceEnthalpy",
+     "ax": true,
+     "why": "defect 9 term now exists on 2D/3D (ax heatUpGas parity) but defaults OFF; the archived 150 s evidence was produced with it OFF, so the twin keeps the OFF book until the A/B says otherwise"
+    },
+    {
+     "kind": "change",
+     "path": "spaceControl.geometry",
+     "ax": [
+      0.053,
+      0.3
+     ],
+     "why": "ax radial 0.053 m x axial 0.3 m cylinder -> square box with the same width and height so the sphere keeps its 25.4 mm diameter on 1 mm cells"
+    },
+    {
+     "kind": "change",
+     "path": "timeControl.endTime",
+     "ax": 800.0,
+     "why": "ax campaign end time for this furnace temperature"
+    },
+    {
+     "kind": "drop",
+     "path": "flowProperties.gasState",
+     "ax": {
+      "referencePressure": 100000.0,
+      "referenceTemperature": 305.0
+     },
+     "why": "not implemented on LBM3D (loader raises 'LBM_ax knob' / 'not implemented on LBM3DSolver')"
+    },
+    {
+     "kind": "drop",
+     "path": "flowProperties.openZScalarBC",
+     "ax": true,
+     "why": "not implemented on LBM3D (loader raises 'LBM_ax knob' / 'not implemented on LBM3DSolver')"
+    },
+    {
+     "kind": "change",
+     "path": "flowProperties.viscosity.basis",
+     "ax": "dynamic",
+     "why": "the ax leg ran the OPENFOAM DYNAMIC book (nu = mu/rho_g, rho_g = P0/(R_mix T)); 3D has no flowProperties.gasState, so the polynomial is read as the kinematic book. As/Ts are unchanged, so the 3D gas viscosity is rho_g times smaller than the ax leg's (rho_g ~ 0.55 at 633 K) -- residual, gas viscosity is a second-order knob here"
+    },
+    {
+     "kind": "drop",
+     "path": "thermalPropertiesFluid.capacityDensity",
+     "ax": "physical",
+     "why": "ax-only density book (loader: LBM_ax knob)"
+    },
+    {
+     "kind": "change",
+     "path": "thermalPropertiesFluid.conductivity",
+     "ax": {
+      "type": "eucken"
+     },
+     "why": "3D has no eucken arm (loader: 'only supported by LBM_ax'); replaced by a QUARTIC POLYNOMIAL fitted to the ax corrected-Eucken kappa(T) over 305-900 K (max rel err 2.05e-03), divided by rho_g(T)=P0/(R_s T) because 3D's DERIVED diffusivity uses the lattice density (~1) where ax uses the physical gas density; k_lattice(305/600/900 K) = 0.0255/0.0881/0.1856 W/(m K)"
+    },
+    {
+     "kind": "drop",
+     "path": "chemicalProperties.species.<n>.viscosity",
+     "ax": [
+      "N2",
+      "tar",
+      "syngas",
+      "H2O"
+     ],
+     "why": "3D rejects the LBM_ax species-viscosity channel (Sutherland As/Ts in Pa s + Schmidt at Tref); the ax leg's eucken kappa was replaced by the constant stand-in above, and diffusion uses the species diffusitivity, so these entries had no 3D consumer -- residual, same D as the ax leg"
+    },
+    {
+     "kind": "change",
+     "path": "geometry.wood_particle.center",
+     "ax": [
+      0,
+      0.15,
+      0
+     ],
+     "why": "ax [r, z] = [0, 0.15] on the symmetry axis -> box centre"
+    },
+    {
+     "kind": "change",
+     "path": "geometry.wood_particle.radius",
+     "ax": 0.0127,
+     "why": "same 25.4 mm sphere (R = 12.7 mm) as the ax leg; unchanged"
+    },
+    {
+     "kind": "add",
+     "path": "initialCondition.solid.particle.refreshBackend",
+     "ax": null,
+     "why": "ax refreshes the conversion-driven fields on the device; the 3D host-numpy default round-trips every masked field per step and dominated the step cost. 'kernel' is the documented identical 2D/3D port (common/_evolution_udf.py:209)"
+    },
+    {
+     "kind": "change",
+     "path": "boundaryCondition.left",
+     "ax": {
+      "flow": {
+       "type": "symmetric"
+      },
+      "thermalFluid": {
+       "type": "zeroGradient"
+      },
+      "thermalSolid": {
+       "type": "zeroGradient"
+      },
+      "chemical": {
+       "type": "zeroGradient"
+      }
+     },
+     "why": "ax left face is the r=0 symmetry axis; the 3D box has no axis, so the four lateral walls carry the furnace temperature (right face value)"
+    },
+    {
+     "kind": "change",
+     "path": "boundaryCondition.down.flow.velocity",
+     "ax": [
+      0.0,
+      0.01
+     ],
+     "why": "ax inlet velocity [u_r, u_z] = [0, 0.01] m/s along +z"
+    },
+    {
+     "kind": "change",
+     "path": "sampling.items[*].location",
+     "ax": "ax points [r=0, z]",
+     "why": "3D points on the centre ray: centre z=0.15, TS surface probe z=0.1615 (inside voxel solid), TF surface probe z=0.1629 (gas film)"
+    },
+    {
+     "kind": "change",
+     "path": "sampling.interval",
+     "ax": "ax 10 s",
+     "why": "3D 1 s (50 s common window leaves only five 10 s samples)"
+    },
+    {
+     "kind": "change",
+     "path": "outputControl/sampling paths",
+     "ax": "ax campaign run dir",
+     "why": "one 3D run dir per leg; VTK/checkpoint/snapshot stay off (only sampling)"
+    },
+    {
+     "kind": "change",
+     "path": "radiationProperties.Tambient",
+     "ax": 736.0,
+     "why": "ax leg writes the furnace temperature here; keep it in sync with the BC"
+    },
+    {
+     "kind": "change",
+     "path": "radiationProperties.bandVolumeWeighting",
+     "ax": "cell (default)",
+     "why": "3D PLIC cut cells in the radiation band carry solid fraction down to ~2e-5; cell-volume weighting makes dT/dt of a sliver scale as 1/f and the 879 K leg NaNs in 30 steps. Solid-volume weighting keeps the total power identical and makes dT/dt uniform across the band (ax has binary occupancy, no slivers)."
+    }
+   ],
+   "config": "configs\\park6_3d_2026-11-01\\T736_park6_3d.yaml"
+  },
+  "T783": {
+   "source": "configs\\park6_ofaligned_2026-10-29\\T783_park6.yaml",
+   "changes": [
+    {
+     "kind": "change",
+     "path": "basic.dimension",
+     "ax": 2,
+     "why": "3D twin; the ax leg is axisymmetric 2D"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.axisym",
+     "ax": true,
+     "why": "loader rejects dimension:3 + axisym:true (src/LBM/config/_config_loader.py:202)"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pressureEvolution",
+     "ax": true,
+     "why": "no 3D carrier: the pressure module is 2D/ax-only, and the 3D pyrolysis mass source is unconditional (the flow always consumes drho), so neither switch exists here"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pyroMassSource",
+     "ax": true,
+     "why": "no 3D carrier: the pressure module is 2D/ax-only, and the 3D pyrolysis mass source is unconditional (the flow always consumes drho), so neither switch exists here"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pyroMassSourceEnthalpy",
+     "ax": true,
+     "why": "defect 9 term now exists on 2D/3D (ax heatUpGas parity) but defaults OFF; the archived 150 s evidence was produced with it OFF, so the twin keeps the OFF book until the A/B says otherwise"
+    },
+    {
+     "kind": "change",
+     "path": "spaceControl.geometry",
+     "ax": [
+      0.053,
+      0.3
+     ],
+     "why": "ax radial 0.053 m x axial 0.3 m cylinder -> square box with the same width and height so the sphere keeps its 25.4 mm diameter on 1 mm cells"
+    },
+    {
+     "kind": "change",
+     "path": "timeControl.endTime",
+     "ax": 800.0,
+     "why": "ax campaign end time for this furnace temperature"
+    },
+    {
+     "kind": "drop",
+     "path": "flowProperties.gasState",
+     "ax": {
+      "referencePressure": 100000.0,
+      "referenceTemperature": 305.0
+     },
+     "why": "not implemented on LBM3D (loader raises 'LBM_ax knob' / 'not implemented on LBM3DSolver')"
+    },
+    {
+     "kind": "drop",
+     "path": "flowProperties.openZScalarBC",
+     "ax": true,
+     "why": "not implemented on LBM3D (loader raises 'LBM_ax knob' / 'not implemented on LBM3DSolver')"
+    },
+    {
+     "kind": "change",
+     "path": "flowProperties.viscosity.basis",
+     "ax": "dynamic",
+     "why": "the ax leg ran the OPENFOAM DYNAMIC book (nu = mu/rho_g, rho_g = P0/(R_mix T)); 3D has no flowProperties.gasState, so the polynomial is read as the kinematic book. As/Ts are unchanged, so the 3D gas viscosity is rho_g times smaller than the ax leg's (rho_g ~ 0.55 at 633 K) -- residual, gas viscosity is a second-order knob here"
+    },
+    {
+     "kind": "drop",
+     "path": "thermalPropertiesFluid.capacityDensity",
+     "ax": "physical",
+     "why": "ax-only density book (loader: LBM_ax knob)"
+    },
+    {
+     "kind": "change",
+     "path": "thermalPropertiesFluid.conductivity",
+     "ax": {
+      "type": "eucken"
+     },
+     "why": "3D has no eucken arm (loader: 'only supported by LBM_ax'); replaced by a QUARTIC POLYNOMIAL fitted to the ax corrected-Eucken kappa(T) over 305-900 K (max rel err 2.05e-03), divided by rho_g(T)=P0/(R_s T) because 3D's DERIVED diffusivity uses the lattice density (~1) where ax uses the physical gas density; k_lattice(305/600/900 K) = 0.0255/0.0881/0.1856 W/(m K)"
+    },
+    {
+     "kind": "drop",
+     "path": "chemicalProperties.species.<n>.viscosity",
+     "ax": [
+      "N2",
+      "tar",
+      "syngas",
+      "H2O"
+     ],
+     "why": "3D rejects the LBM_ax species-viscosity channel (Sutherland As/Ts in Pa s + Schmidt at Tref); the ax leg's eucken kappa was replaced by the constant stand-in above, and diffusion uses the species diffusitivity, so these entries had no 3D consumer -- residual, same D as the ax leg"
+    },
+    {
+     "kind": "change",
+     "path": "geometry.wood_particle.center",
+     "ax": [
+      0,
+      0.15,
+      0
+     ],
+     "why": "ax [r, z] = [0, 0.15] on the symmetry axis -> box centre"
+    },
+    {
+     "kind": "change",
+     "path": "geometry.wood_particle.radius",
+     "ax": 0.0127,
+     "why": "same 25.4 mm sphere (R = 12.7 mm) as the ax leg; unchanged"
+    },
+    {
+     "kind": "add",
+     "path": "initialCondition.solid.particle.refreshBackend",
+     "ax": null,
+     "why": "ax refreshes the conversion-driven fields on the device; the 3D host-numpy default round-trips every masked field per step and dominated the step cost. 'kernel' is the documented identical 2D/3D port (common/_evolution_udf.py:209)"
+    },
+    {
+     "kind": "change",
+     "path": "boundaryCondition.left",
+     "ax": {
+      "flow": {
+       "type": "symmetric"
+      },
+      "thermalFluid": {
+       "type": "zeroGradient"
+      },
+      "thermalSolid": {
+       "type": "zeroGradient"
+      },
+      "chemical": {
+       "type": "zeroGradient"
+      }
+     },
+     "why": "ax left face is the r=0 symmetry axis; the 3D box has no axis, so the four lateral walls carry the furnace temperature (right face value)"
+    },
+    {
+     "kind": "change",
+     "path": "boundaryCondition.down.flow.velocity",
+     "ax": [
+      0.0,
+      0.01
+     ],
+     "why": "ax inlet velocity [u_r, u_z] = [0, 0.01] m/s along +z"
+    },
+    {
+     "kind": "change",
+     "path": "sampling.items[*].location",
+     "ax": "ax points [r=0, z]",
+     "why": "3D points on the centre ray: centre z=0.15, TS surface probe z=0.1615 (inside voxel solid), TF surface probe z=0.1629 (gas film)"
+    },
+    {
+     "kind": "change",
+     "path": "sampling.interval",
+     "ax": "ax 10 s",
+     "why": "3D 1 s (50 s common window leaves only five 10 s samples)"
+    },
+    {
+     "kind": "change",
+     "path": "outputControl/sampling paths",
+     "ax": "ax campaign run dir",
+     "why": "one 3D run dir per leg; VTK/checkpoint/snapshot stay off (only sampling)"
+    },
+    {
+     "kind": "change",
+     "path": "radiationProperties.Tambient",
+     "ax": 783.0,
+     "why": "ax leg writes the furnace temperature here; keep it in sync with the BC"
+    },
+    {
+     "kind": "change",
+     "path": "radiationProperties.bandVolumeWeighting",
+     "ax": "cell (default)",
+     "why": "3D PLIC cut cells in the radiation band carry solid fraction down to ~2e-5; cell-volume weighting makes dT/dt of a sliver scale as 1/f and the 879 K leg NaNs in 30 steps. Solid-volume weighting keeps the total power identical and makes dT/dt uniform across the band (ax has binary occupancy, no slivers)."
+    }
+   ],
+   "config": "configs\\park6_3d_2026-11-01\\T783_park6_3d.yaml"
+  },
+  "T831": {
+   "source": "configs\\park6_ofaligned_2026-10-29\\T831_park6.yaml",
+   "changes": [
+    {
+     "kind": "change",
+     "path": "basic.dimension",
+     "ax": 2,
+     "why": "3D twin; the ax leg is axisymmetric 2D"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.axisym",
+     "ax": true,
+     "why": "loader rejects dimension:3 + axisym:true (src/LBM/config/_config_loader.py:202)"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pressureEvolution",
+     "ax": true,
+     "why": "no 3D carrier: the pressure module is 2D/ax-only, and the 3D pyrolysis mass source is unconditional (the flow always consumes drho), so neither switch exists here"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pyroMassSource",
+     "ax": true,
+     "why": "no 3D carrier: the pressure module is 2D/ax-only, and the 3D pyrolysis mass source is unconditional (the flow always consumes drho), so neither switch exists here"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pyroMassSourceEnthalpy",
+     "ax": true,
+     "why": "defect 9 term now exists on 2D/3D (ax heatUpGas parity) but defaults OFF; the archived 150 s evidence was produced with it OFF, so the twin keeps the OFF book until the A/B says otherwise"
+    },
+    {
+     "kind": "change",
+     "path": "spaceControl.geometry",
+     "ax": [
+      0.053,
+      0.3
+     ],
+     "why": "ax radial 0.053 m x axial 0.3 m cylinder -> square box with the same width and height so the sphere keeps its 25.4 mm diameter on 1 mm cells"
+    },
+    {
+     "kind": "change",
+     "path": "timeControl.endTime",
+     "ax": 600.0,
+     "why": "ax campaign end time for this furnace temperature"
+    },
+    {
+     "kind": "drop",
+     "path": "flowProperties.gasState",
+     "ax": {
+      "referencePressure": 100000.0,
+      "referenceTemperature": 305.0
+     },
+     "why": "not implemented on LBM3D (loader raises 'LBM_ax knob' / 'not implemented on LBM3DSolver')"
+    },
+    {
+     "kind": "drop",
+     "path": "flowProperties.openZScalarBC",
+     "ax": true,
+     "why": "not implemented on LBM3D (loader raises 'LBM_ax knob' / 'not implemented on LBM3DSolver')"
+    },
+    {
+     "kind": "change",
+     "path": "flowProperties.viscosity.basis",
+     "ax": "dynamic",
+     "why": "the ax leg ran the OPENFOAM DYNAMIC book (nu = mu/rho_g, rho_g = P0/(R_mix T)); 3D has no flowProperties.gasState, so the polynomial is read as the kinematic book. As/Ts are unchanged, so the 3D gas viscosity is rho_g times smaller than the ax leg's (rho_g ~ 0.55 at 633 K) -- residual, gas viscosity is a second-order knob here"
+    },
+    {
+     "kind": "drop",
+     "path": "thermalPropertiesFluid.capacityDensity",
+     "ax": "physical",
+     "why": "ax-only density book (loader: LBM_ax knob)"
+    },
+    {
+     "kind": "change",
+     "path": "thermalPropertiesFluid.conductivity",
+     "ax": {
+      "type": "eucken"
+     },
+     "why": "3D has no eucken arm (loader: 'only supported by LBM_ax'); replaced by a QUARTIC POLYNOMIAL fitted to the ax corrected-Eucken kappa(T) over 305-900 K (max rel err 2.05e-03), divided by rho_g(T)=P0/(R_s T) because 3D's DERIVED diffusivity uses the lattice density (~1) where ax uses the physical gas density; k_lattice(305/600/900 K) = 0.0255/0.0881/0.1856 W/(m K)"
+    },
+    {
+     "kind": "drop",
+     "path": "chemicalProperties.species.<n>.viscosity",
+     "ax": [
+      "N2",
+      "tar",
+      "syngas",
+      "H2O"
+     ],
+     "why": "3D rejects the LBM_ax species-viscosity channel (Sutherland As/Ts in Pa s + Schmidt at Tref); the ax leg's eucken kappa was replaced by the constant stand-in above, and diffusion uses the species diffusitivity, so these entries had no 3D consumer -- residual, same D as the ax leg"
+    },
+    {
+     "kind": "change",
+     "path": "geometry.wood_particle.center",
+     "ax": [
+      0,
+      0.15,
+      0
+     ],
+     "why": "ax [r, z] = [0, 0.15] on the symmetry axis -> box centre"
+    },
+    {
+     "kind": "change",
+     "path": "geometry.wood_particle.radius",
+     "ax": 0.0127,
+     "why": "same 25.4 mm sphere (R = 12.7 mm) as the ax leg; unchanged"
+    },
+    {
+     "kind": "add",
+     "path": "initialCondition.solid.particle.refreshBackend",
+     "ax": null,
+     "why": "ax refreshes the conversion-driven fields on the device; the 3D host-numpy default round-trips every masked field per step and dominated the step cost. 'kernel' is the documented identical 2D/3D port (common/_evolution_udf.py:209)"
+    },
+    {
+     "kind": "change",
+     "path": "boundaryCondition.left",
+     "ax": {
+      "flow": {
+       "type": "symmetric"
+      },
+      "thermalFluid": {
+       "type": "zeroGradient"
+      },
+      "thermalSolid": {
+       "type": "zeroGradient"
+      },
+      "chemical": {
+       "type": "zeroGradient"
+      }
+     },
+     "why": "ax left face is the r=0 symmetry axis; the 3D box has no axis, so the four lateral walls carry the furnace temperature (right face value)"
+    },
+    {
+     "kind": "change",
+     "path": "boundaryCondition.down.flow.velocity",
+     "ax": [
+      0.0,
+      0.01
+     ],
+     "why": "ax inlet velocity [u_r, u_z] = [0, 0.01] m/s along +z"
+    },
+    {
+     "kind": "change",
+     "path": "sampling.items[*].location",
+     "ax": "ax points [r=0, z]",
+     "why": "3D points on the centre ray: centre z=0.15, TS surface probe z=0.1615 (inside voxel solid), TF surface probe z=0.1629 (gas film)"
+    },
+    {
+     "kind": "change",
+     "path": "sampling.interval",
+     "ax": "ax 10 s",
+     "why": "3D 1 s (50 s common window leaves only five 10 s samples)"
+    },
+    {
+     "kind": "change",
+     "path": "outputControl/sampling paths",
+     "ax": "ax campaign run dir",
+     "why": "one 3D run dir per leg; VTK/checkpoint/snapshot stay off (only sampling)"
+    },
+    {
+     "kind": "change",
+     "path": "radiationProperties.Tambient",
+     "ax": 831.0,
+     "why": "ax leg writes the furnace temperature here; keep it in sync with the BC"
+    },
+    {
+     "kind": "change",
+     "path": "radiationProperties.bandVolumeWeighting",
+     "ax": "cell (default)",
+     "why": "3D PLIC cut cells in the radiation band carry solid fraction down to ~2e-5; cell-volume weighting makes dT/dt of a sliver scale as 1/f and the 879 K leg NaNs in 30 steps. Solid-volume weighting keeps the total power identical and makes dT/dt uniform across the band (ax has binary occupancy, no slivers)."
+    }
+   ],
+   "config": "configs\\park6_3d_2026-11-01\\T831_park6_3d.yaml"
+  },
+  "T879": {
+   "source": "configs\\park6_ofaligned_2026-10-29\\T879_park6.yaml",
+   "changes": [
+    {
+     "kind": "change",
+     "path": "basic.dimension",
+     "ax": 2,
+     "why": "3D twin; the ax leg is axisymmetric 2D"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.axisym",
+     "ax": true,
+     "why": "loader rejects dimension:3 + axisym:true (src/LBM/config/_config_loader.py:202)"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pressureEvolution",
+     "ax": true,
+     "why": "no 3D carrier: the pressure module is 2D/ax-only, and the 3D pyrolysis mass source is unconditional (the flow always consumes drho), so neither switch exists here"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pyroMassSource",
+     "ax": true,
+     "why": "no 3D carrier: the pressure module is 2D/ax-only, and the 3D pyrolysis mass source is unconditional (the flow always consumes drho), so neither switch exists here"
+    },
+    {
+     "kind": "drop",
+     "path": "basic.pyroMassSourceEnthalpy",
+     "ax": true,
+     "why": "defect 9 term now exists on 2D/3D (ax heatUpGas parity) but defaults OFF; the archived 150 s evidence was produced with it OFF, so the twin keeps the OFF book until the A/B says otherwise"
+    },
+    {
+     "kind": "change",
+     "path": "spaceControl.geometry",
+     "ax": [
+      0.053,
+      0.3
+     ],
+     "why": "ax radial 0.053 m x axial 0.3 m cylinder -> square box with the same width and height so the sphere keeps its 25.4 mm diameter on 1 mm cells"
+    },
+    {
+     "kind": "change",
+     "path": "timeControl.endTime",
+     "ax": 500.0,
+     "why": "ax campaign end time for this furnace temperature"
+    },
+    {
+     "kind": "drop",
+     "path": "flowProperties.gasState",
+     "ax": {
+      "referencePressure": 100000.0,
+      "referenceTemperature": 305.0
+     },
+     "why": "not implemented on LBM3D (loader raises 'LBM_ax knob' / 'not implemented on LBM3DSolver')"
+    },
+    {
+     "kind": "drop",
+     "path": "flowProperties.openZScalarBC",
+     "ax": true,
+     "why": "not implemented on LBM3D (loader raises 'LBM_ax knob' / 'not implemented on LBM3DSolver')"
+    },
+    {
+     "kind": "change",
+     "path": "flowProperties.viscosity.basis",
+     "ax": "dynamic",
+     "why": "the ax leg ran the OPENFOAM DYNAMIC book (nu = mu/rho_g, rho_g = P0/(R_mix T)); 3D has no flowProperties.gasState, so the polynomial is read as the kinematic book. As/Ts are unchanged, so the 3D gas viscosity is rho_g times smaller than the ax leg's (rho_g ~ 0.55 at 633 K) -- residual, gas viscosity is a second-order knob here"
+    },
+    {
+     "kind": "drop",
+     "path": "thermalPropertiesFluid.capacityDensity",
+     "ax": "physical",
+     "why": "ax-only density book (loader: LBM_ax knob)"
+    },
+    {
+     "kind": "change",
+     "path": "thermalPropertiesFluid.conductivity",
+     "ax": {
+      "type": "eucken"
+     },
+     "why": "3D has no eucken arm (loader: 'only supported by LBM_ax'); replaced by a QUARTIC POLYNOMIAL fitted to the ax corrected-Eucken kappa(T) over 305-900 K (max rel err 2.05e-03), divided by rho_g(T)=P0/(R_s T) because 3D's DERIVED diffusivity uses the lattice density (~1) where ax uses the physical gas density; k_lattice(305/600/900 K) = 0.0255/0.0881/0.1856 W/(m K)"
+    },
+    {
+     "kind": "drop",
+     "path": "chemicalProperties.species.<n>.viscosity",
+     "ax": [
+      "N2",
+      "tar",
+      "syngas",
+      "H2O"
+     ],
+     "why": "3D rejects the LBM_ax species-viscosity channel (Sutherland As/Ts in Pa s + Schmidt at Tref); the ax leg's eucken kappa was replaced by the constant stand-in above, and diffusion uses the species diffusitivity, so these entries had no 3D consumer -- residual, same D as the ax leg"
+    },
+    {
+     "kind": "change",
+     "path": "geometry.wood_particle.center",
+     "ax": [
+      0,
+      0.15,
+      0
+     ],
+     "why": "ax [r, z] = [0, 0.15] on the symmetry axis -> box centre"
+    },
+    {
+     "kind": "change",
+     "path": "geometry.wood_particle.radius",
+     "ax": 0.0127,
+     "why": "same 25.4 mm sphere (R = 12.7 mm) as the ax leg; unchanged"
+    },
+    {
+     "kind": "add",
+     "path": "initialCondition.solid.particle.refreshBackend",
+     "ax": null,
+     "why": "ax refreshes the conversion-driven fields on the device; the 3D host-numpy default round-trips every masked field per step and dominated the step cost. 'kernel' is the documented identical 2D/3D port (common/_evolution_udf.py:209)"
+    },
+    {
+     "kind": "change",
+     "path": "boundaryCondition.left",
+     "ax": {
+      "flow": {
+       "type": "symmetric"
+      },
+      "thermalFluid": {
+       "type": "zeroGradient"
+      },
+      "thermalSolid": {
+       "type": "zeroGradient"
+      },
+      "chemical": {
+       "type": "zeroGradient"
+      }
+     },
+     "why": "ax left face is the r=0 symmetry axis; the 3D box has no axis, so the four lateral walls carry the furnace temperature (right face value)"
+    },
+    {
+     "kind": "change",
+     "path": "boundaryCondition.down.flow.velocity",
+     "ax": [
+      0.0,
+      0.01
+     ],
+     "why": "ax inlet velocity [u_r, u_z] = [0, 0.01] m/s along +z"
+    },
+    {
+     "kind": "change",
+     "path": "sampling.items[*].location",
+     "ax": "ax points [r=0, z]",
+     "why": "3D points on the centre ray: centre z=0.15, TS surface probe z=0.1615 (inside voxel solid), TF surface probe z=0.1629 (gas film)"
+    },
+    {
+     "kind": "change",
+     "path": "sampling.interval",
+     "ax": "ax 10 s",
+     "why": "3D 1 s (50 s common window leaves only five 10 s samples)"
+    },
+    {
+     "kind": "change",
+     "path": "outputControl/sampling paths",
+     "ax": "ax campaign run dir",
+     "why": "one 3D run dir per leg; VTK/checkpoint/snapshot stay off (only sampling)"
+    },
+    {
+     "kind": "change",
+     "path": "radiationProperties.Tambient",
+     "ax": 879.0,
+     "why": "ax leg writes the furnace temperature here; keep it in sync with the BC"
+    },
+    {
+     "kind": "change",
+     "path": "radiationProperties.bandVolumeWeighting",
+     "ax": "cell (default)",
+     "why": "3D PLIC cut cells in the radiation band carry solid fraction down to ~2e-5; cell-volume weighting makes dT/dt of a sliver scale as 1/f and the 879 K leg NaNs in 30 steps. Solid-volume weighting keeps the total power identical and makes dT/dt uniform across the band (ax has binary occupancy, no slivers)."
+    }
+   ],
+   "config": "configs\\park6_3d_2026-11-01\\T879_park6_3d.yaml"
+  }
+ }
+}

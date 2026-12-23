@@ -1,0 +1,313 @@
+# ax jet + three-layer packed bed, leg 1 of the incremental ladder.
+#
+# LADDER (user's rule: "依次计算 每加一个物理场都核验一下计算是否正确")
+#   leg 1  <- THIS FILE: flow + porous only.  Verifies the geometry stack, the
+#            three zone masks, the per-zone Darcy coefficients and the BCs.
+#   leg 2  + temperature (bed heat exchange)
+#   leg 3  + chemistry (biomass layer)
+#
+# GEOMETRY as specified by the user (mm, z from the inlet face)
+#   tube radius 15, nozzle radius 1 (see the JET note), total length 665:
+#     0 -> 300    transport
+#     300 -> 330  quartz fibre   (30)
+#     330 -> 335  biomass        (5)
+#     335 -> 365  quartz fibre   (30)
+#     365 -> 665  transport      (300)
+#   No asbestos layer: the user confirmed "石棉区就是石英区" / "没有石棉区".
+#
+# JET NOTE -- READ THIS BEFORE TRUSTING THE INLET
+#   The specified 1 mm nozzle cannot be expressed yet, so THIS LEG USES A
+#   DISTRIBUTED INLET over the full 15 mm face (mass-flow equivalent).  Why:
+#     * the velocity BC is a SINGLE value per face (set_v_BC_value /
+#       set_v_BCs_value take 4 face values); ax has UDFs for emissivity(T) and
+#       Darcy(X, eps) but NOT for velocity;
+#     * an annulus is a boolean DIFFERENCE and the geometry primitives are
+#       sphere/cylinder/cone/box.
+#   `src/LBM/GEO/stl_repo/annulus.stl` has been GENERATED for the real flange
+#   (inner R 1 mm, outer R 15 mm, 2.5 mm thick; see
+#   scripts/experiments/make_annulus_stl.py) and is used from leg 1b on.
+#   It is NOT used here because the jet's stiffness makes the run unaffordable
+#   at any domain length: DT is set by u_jet, the run length by u_tube, and the
+#   225x area ratio makes those differ by 225x.  See
+#   scripts/experiments/jet_bed_cost.py -- at DX=0.25 mm the full case is
+#   ~158 h, and shortening the domain does NOT fix it (DT stays tiny).
+#
+# DARCY -- READ THIS, THE TWO SETS OF NUMBERS ARE NOT THE SAME THING
+#
+# (a) PHYSICAL ESTIMATE from packing (user chose "按堆积推导")
+#     Blake-Kozeny:  k = d^2 * eps^3 / (150 * (1-eps)^2),  Dc = 1/k  [m^-2]
+#       quartz wool : eps = 0.95, d_fibre  = 20 um -> k = 9.145e-10 m^2
+#                                                     -> Dc = 1.0934e+09 m^-2
+#       biomass     : eps = 0.40, d_pellet = 0.3 mm -> k = 1.0667e-10 m^2
+#                                                     -> Dc = 9.3750e+09 m^-2
+#     Direction matches the user's ("石英丝阻力小, 生物质大"): biomass is 8.6x
+#     more resistive per unit length.
+#
+# (b) WHAT IS ACTUALLY WRITTEN BELOW -- RESCALED TO THE LATTICE
+#     (a) is NOT REPRESENTABLE at this DX/DT, and the measurement is:
+#       nu*DT*Dc for (a) = 1.5e-5 * 2.12e-4 * 9.375e9 = 29.8   (must be << 1)
+#       and DX/DT = 0.424 m/s gives cs_phys = 0.424/sqrt(3) = 0.245 m/s, so the
+#       whole domain's pressure scale is ~2 Pa, while pushing 0.118 m/s through
+#       k = 1.07e-10 m^2 needs ~100 Pa => the lattice would have to hold
+#       d(rho) = 45.
+#       Measured: with (a) the run NaNs at step 7; rho collapses to 0.336 at the
+#       biomass layer.
+#       Cross-check from a working precedent: configs/park_macro_ax_m3_* uses
+#       darcy 2.5e6 at DX 1e-3, i.e. k = 4e-7 m^2 and beta_LU = 0.064.  The (a)
+#       values give beta_LU = 29.8, 465x larger.
+#     So Dc below is chosen so that nu*DT*Dc ~ 0.1, i.e. the drag the lattice can
+#     actually carry, keeping the 8.6x quartz:biomass ratio:
+#       quartz  Dc = 3.7e+06 m^-2   (k = 2.70e-07 m^2)
+#       biomass Dc = 3.2e+07 m^-2   (k = 3.13e-08 m^2)
+#     ⚠ CONSEQUENCE: the pressure drop this leg reports is NOT the physical one.
+#     Reading a physical dP requires re-running at a DX/DT where (a) is
+#     representable, and the arithmetic says that is DT ~ 7e-6 s at DX = 0.1 mm,
+#     i.e. ~8e5 steps and ~1e6 cells for one residence time (~64 h here).
+#     Leg 1 therefore verifies the MACHINERY (zones, masks, BCs, closure), not
+#     the pressure drop.
+#
+# Porous model = `darcy-high` for exactly this reason: it is the IMPLICIT drag
+# lane, documented unconditionally stable.  Measured: switching (a) from
+# explicit `darcy` to `darcy-high` moved the failure from step 7 to step 799.
+#
+# TIMESTEP AND INLET VELOCITY ARE COUPLED -- do not change one alone
+#   Measured on the corrected harness, at DX = 5e-4, inlet u_lu held at 0.05:
+#     nu_phys 1.5e-5 -> nu_LU 0.0127 (tau 0.538) -> NaN at step 799, first cell
+#         (r=0, z=nz-3): the AXIS-OUTLET CORNER.  omega = 1/tau = 1.859, i.e.
+#         ABOVE the OMEGA_BGK_MAX = 1.8 cap, so the clamp was binding.
+#     nu_phys 1.5e-4 -> nu_LU 0.127  (tau 0.882) -> finite for 2000 steps.
+#     nu_phys 1.5e-3 -> nu_LU 1.272  (tau 4.32)  -> NaN at step 21 at the inlet
+#         (the other limit: nu_LU << 1/6 is required for the diffusive stencil).
+#   nu_LU = nu_phys * DT / DX^2, so raising tau at FIXED DX and FIXED nu_phys
+#   means raising DT -- and u_lu = u_in * DT / DX rises with it.  The pair below
+#   satisfies both: nu_LU = 0.0762 (tau 0.729, comfortably stable) and
+#   u_lu = 0.0508 (CFL-safe).
+#   Consequence: the inlet velocity is now 0.02 m/s, i.e. 0.85 NL/min through
+#   the 30 mm tube.  The 5 NL/min figure used in the jet-cost analysis is NOT
+#   what this leg runs.  Raising it back requires a smaller DX (more cells), not
+#   a larger DT.
+
+# ROUND: user asked for 速度入口 / 开放边界出口 / 前后少一点 / darcy 都小一点
+#   1. velocity inlet            -- unchanged (`type: inlet`)
+#   2. OPEN outlet               -- `type: outlet_convective`.  Note `outlet`
+#      and `outlet_pressure` are the SAME BC_FLOW value (2), so calling the old
+#      BC "outlet" would have changed nothing; the convective one copies rho and
+#      u from the inboard cell and imposes no pressure.
+#   3. transport sections 300 -> 100 mm each, so Lz 665 -> 265 mm.
+#      Cost at Ma 0.02: nr 132 x nz 2329 = 307 428 cells, one residence time
+#      (0.265 m / 0.02 m/s = 13.25 s) = 201 647 steps => ~5 h.
+#   4. Darcy / 10 everywhere: quartz 3.7e5, biomass 3.2e6.  d(rho) is LINEAR in
+#      Dc, so the S2 stack error goes 0.082 -> 0.008 at Ma 0.02 -- comfortably
+#      inside the 0.05 representability threshold without touching Ma.
+
+# MACH NUMBER ROUND (user: shrink DT to bring the Mach number down, and work
+# simple -> complex).  The complaint was right and it is now quantified:
+#   leg 1's BIOMASS layer had an analytic density error d(rho) = 0.372, i.e.
+#   37 % of the local density, at Ma 0.088.  The 0.05 threshold is passed at
+#   about Ma 0.032.
+#
+#   Shrinking DT at FIXED DX does NOT fix it: nu_LU = nu DT / DX^2 falls with it,
+#   so tau = 3 nu_LU + 0.5 walks 0.729 -> 0.523 -> 0.502, straight into the
+#   low-tau regime that already NaN'd at tau 0.538.  DT and DX must shrink
+#   TOGETHER, holding nu_LU:
+#       Ma 0.05 -> d(rho) 0.120   (marginal)
+#       Ma 0.02 -> d(rho) 0.019   <-- this config
+#       Ma 0.01 -> d(rho) 0.0048
+#   Table: scripts/experiments/jet_bed_pressure_reach.py
+#
+#   ⚠ COST AT THIS LATTICE: nr = 132, nz = 5843 = 771 276 cells and one
+#   residence time is 506 000 steps => ~32 h.  Do NOT launch the full 665 mm
+#   transient.  The RUNG LADDER is the way in, and it is already verified at
+#   this EXACT lattice: scripts/experiments/jet_bed_darcy_ladder.py ran
+#   S0 / S1 / S2 at DX 1.138e-4, DT 6.5703e-5, tau 0.7283 and checked each
+#   against the kernel's own analytic Darcy balance (d(rho) = 3 beta u_lu L_lu,
+#   beta = eps nu_LU Dc DX^2 -- read out of _flow.py and _io.py, not assumed):
+#       S0 empty tube         d(rho) -4.5e-4                       (baseline)
+#       S1 one biomass layer  -0.020660 vs analytic -0.019200  ratio 1.076
+#       S2 the three layers   -0.096408 vs analytic -0.082470  ratio 1.169
+#   The residual grows with the total drag and S2's rho span is 11 %, so it is
+#   compressibility contamination, not a model error: drop to Ma 0.01 to tighten
+#   S2.  That is the next rung.
+
+# UNITS / SETTINGS
+#   DX = 1.138e-4 and DT = 6.5703e-5 come from holding nu_LU = 0.0761 (tau
+#   0.7283) while bringing Ma to 0.02 -- see the two notes above.  The earlier
+#   DX = 5e-4 / DT = 1.27e-3 pair was Ma 0.088.
+basic:
+  units: si
+  name: jet_bed_ax_leg1
+  author: ax incremental ladder leg 1 - flow + porous, distributed inlet
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: gpu                     # overridden with --arch cpu (config not modified)
+  type: configuration
+  collision: bgk
+  streaming: ab
+
+module:
+  flow: true
+  porous_media: true
+  temperature: false            # leg 2
+  chemistry: false              # leg 3
+  radiation: false
+
+spaceControl:
+  geometry:                     # Lr = 15 mm, Lz = 265 mm (was 665:
+  - 0.015                      #   the two 300 mm transports are now 100)
+  - 0.265
+  DX: 1.138e-4                  # Ma = 0.02; see the MACH NUMBER ROUND note
+
+timeControl:
+  startTime: 0
+  endTime: 8.5                  # ~1.5 residence times (L/u_in = 5.64 s)
+  DT: 6.5703e-5                  # see the MACH NUMBER ROUND note
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5               # air at ~300 K
+
+geometry:
+  # A cylinder on the axis at tube radius = a full-cross-section disc in ax.
+  # radius 0.016 deliberately overshoots the 15 mm tube: the BUILT radial extent
+  # is nr*dx = 15.25 mm (axis is the left FACE of row 0, centres at (i+0.5)dx),
+  # so an exactly-15-mm cylinder would leave the outermost row unporous.
+  qf1:
+    type: cylinder
+    center: [0, 0.115]          # z = 115 mm (0.100..0.130)
+    radius: 0.016
+    height: 0.030
+  bio:
+    type: cylinder
+    center: [0, 0.1325]         # z = 132.5 mm (0.130..0.135)
+    radius: 0.016
+    height: 0.005
+  qf2:
+    type: cylinder
+    center: [0, 0.150]          # z = 150 mm (0.135..0.165)
+    radius: 0.016
+    height: 0.030
+
+initialCondition:
+  solid:
+    qf1:
+      zone: qf1
+      type: poro
+      rho: 2200                 # quartz
+      porosity: 0.95
+      porousModel: darcy-high   # implicit drag lane (see the DARCY note above)
+      darcy: 3.7e5              # /10 per the user; physical est. 1.0934e9
+    bio:
+      zone: bio
+      type: poro
+      rho: 600                  # biomass apparent density
+      porosity: 0.40
+      porousModel: darcy-high
+      darcy: 3.2e6              # /10 per the user; physical est. 9.3750e9
+    qf2:
+      zone: qf2
+      type: poro
+      rho: 2200
+      porosity: 0.95
+      porousModel: darcy-high
+      darcy: 3.7e5
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+
+boundaryCondition:
+  left:                         # r = 0 symmetry axis
+    flow:
+      type: symmetric
+  right:                        # r = 15 mm tube wall
+    flow:
+      type: wall
+  down:                         # z = 0 : inlet (DISTRIBUTED over the full face)
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.02                    # see the TIMESTEP note; = 0.85 NL/min at the tube
+  up:                           # z = 265 mm -- open (pressure-referenced) outlet
+    flow:
+      # THE USER ASKED FOR AN OPEN BOUNDARY OUTLET; THE MEASUREMENT SAYS NOT THIS
+      # ONE.  Two separate facts, both measured -- see
+      # scripts/experiments/ax_outlet_convective_mass.py (EMPTY 20 mm tube, no
+      # porous at all, eos incompressible, velocity inlet, 120000 steps):
+      #
+      #   * `outlet` and `outlet_pressure` are the SAME BC_FLOW value (2), so
+      #     calling this face "outlet" instead would be a rename and nothing else.
+      #   * the genuinely open one, `outlet_convective`, is NOT MASS CONSERVATIVE
+      #     on ax: rho mean climbs monotonically and ACCELERATING --
+      #     1.0000 -> 1.0515 -> 1.0921 -> 1.1342 -> 1.1779 -> 1.2234 -> 1.2706,
+      #     increments +0.0514/+0.0406/+0.0421/+0.0438/+0.0454/+0.0472 -- while
+      #     |v|max is already frozen at 0.01505 from step 20000.  A steady
+      #     velocity field with an unbounded density is the outlet making mass.
+      #   * the control, `outlet_pressure`, settles BIT-IDENTICALLY: the last two
+      #     20000-step increments are +0.000e+00 at rho mean 1.000141.
+      #
+      # So this face stays `outlet_pressure`.  It IS an open boundary -- flow
+      # leaves freely -- it just also holds the pressure reference, and that
+      # reference is what makes a pressure drop measurable AND mass-conserving.
+      # Reverting to `outlet_convective` needs that BC fixed first; note it has
+      # no physics test on ax, only
+      # tests/core/test_config_robustness.py::test_outlet_convective_is_expressible
+      # (a config-parse check, not the physics).
+      type: outlet_pressure
+      rho: 1.0
+
+outputControl:
+  vtk:
+    interval: 2.0               # seconds -> frames at 2/4/6/8 s
+    path: runs/vtk_jet_bed_leg1
+    LOD: 1
+    clear: true
+  log:
+    interval: 0.5
+    LOD: 1
+  checkpoint:
+    enabled: true
+    interval: 2.0
+    path: runs/ckpt_jet_bed_leg1
+  snapshot:
+    interval: 100000000
+    path: runs/snapshot_jet_bed_leg1.yaml
+
+sampling:
+  output_dir: runs/sampling_jet_bed_leg1
+  interval: 0.05
+  clear: true
+  items:
+  # inlet delivered vs outlet delivered -- the mass-flux closure for leg 1
+  - type: outlet_flux
+    field: rho
+    name: outlet_mass_flux
+    interval: 0.05
+  # pressure-drop probes: one just upstream of the stack and one just downstream
+  - type: point
+    field: rho
+    name: rho_upstream
+    location: [0.0, 0.090]
+  - type: point
+    field: rho
+    name: rho_downstream
+    location: [0.0, 0.175]
+  # axial velocity on the axis at four stations: inlet, mid-stack, outlet
+  - type: point
+    field: v
+    name: uz_inlet
+    location: [0.0, 0.005]
+  - type: point
+    field: v
+    name: uz_upstream
+    location: [0.0, 0.090]
+  - type: point
+    field: v
+    name: uz_biomass
+    location: [0.0, 0.1325]
+  - type: point
+    field: v
+    name: uz_downstream
+    location: [0.0, 0.175]

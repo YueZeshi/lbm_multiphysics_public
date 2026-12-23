@@ -1,0 +1,21 @@
+﻿D:\yzs\lbm_multiphysics\tests\docs\experiments\figs\ax_T736_darcy6e10_centre_temperature_2026-10-22.png
+D:\yzs\lbm_multiphysics\tests\docs\experiments\figs\ax_T736_darcy6e10_centre_temperature_2026-10-22.pdf
+
+=== readings (LBM legs are air-tight A/B: only `darcy` differs) ===
+quantity                                 2.5e6        6e10       delta
+TF_center (gas) peak [K]               731.946     735.733       3.787
+TF_center (gas) t_peak [s]               800.0       800.0         0.0
+TF_center (gas) @ 300 s [K]            580.000     588.433       8.433
+TF_center (gas) @ 600 s [K]            638.493     712.728      74.235
+TF_center (gas) @ 800 s [K]            731.946     735.733       3.787
+TS_center (solid) peak [K]             732.131     735.734       3.603
+TS_center (solid) t_peak [s]             800.0       800.0         0.0
+TS_center (solid) @ 300 s [K]          581.652     589.215       7.563
+TS_center (solid) @ 600 s [K]          642.115     716.021      73.906
+TS_center (solid) @ 800 s [K]          732.131     735.734       3.603
+max |dT_solid| [K]                                              79.307
+max |dT_gas| [K]                                                79.425
+
+=== OpenFOAM reference (same case) ===
+OF gas centre        peak  886.102 K @   326 s ; t=800 s  748.848 K
+OF solid centre      peak  958.914 K @   326 s ; t=800 s  749.893 K

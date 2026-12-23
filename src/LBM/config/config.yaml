@@ -1,0 +1,394 @@
+# ═══════════════════════════════════════════════════════════════════════
+# LBM 求解器配置文件模板
+# ═══════════════════════════════════════════════════════════════════════
+# 支持的求解器:
+#   LBM2D: 2D 全功能求解器 (AB/AA 流模式)
+#   LBM3D: 3D 全功能求解器 (AB/AA 流模式)
+#   SLBM:  简化求解器, 无分布函数 (CLI --slbm 或 basic.solver_type: slbm)
+# ═══════════════════════════════════════════════════════════════════════
+
+basic:
+  # units: si —— 流驱动键（velocity/bodyForce）为物理量（m/s、m/s^2），loader
+  # 按本文件 DX/DT 换算；缺省 lattice = 历史格子单位语义。新配置一律写 si。
+  units     : si
+  name      : my_simulation
+  author    : 
+  date      : 2026-06-06
+  dimension : 2                        # 2 或 3
+  arch      : cpu                      # cpu / gpu / cuda / vulkan
+  type      : configuration
+  streaming : ab                      # ab (双缓冲) / aa (单阵列交替) / slbm
+  # solver_type: lbm                   # lbm (默认) 或 slbm (简化求解器)
+  # 轴对称(ax)只有一种流格式 (strict 变换 Guo2009)；旧键 flowFormat / scalarStreamMode 已删除，出现即报错。
+
+# ═══════════════════════════════════════════════════════════════════════
+# 模块开关 — 按需启用
+# ═══════════════════════════════════════════════════════════════════════
+module:
+  flow          : true                 # 流场 (必须有)
+  porous_media  : false                # 多孔介质
+  temperature   : false                # 温度场
+  chemistry     : false                # 化学反应
+  radiation     : false                # 辐射传热 (需 temperature=true)
+
+# ═══════════════════════════════════════════════════════════════════════
+# 流体属性
+# ═══════════════════════════════════════════════════════════════════════
+flowProperties:
+  eos: compressible                    # compressible / incompressible / vanderwaals
+                                       # 旧拼写 ideal_gas / weakly_compressible 仍被接受（一次性告警）
+                                       # vanderwaals 还需 vdw: {a: .., b: ..}（格子单位，缺省报错）
+  # vdw: {a: 0.0, b: 0.0}              # 范德华 a/b（仅 eos=vanderwaals）
+  viscosity:
+    type: constant                     # constant / sutherland
+    value: 1e-5                        # [m²/s], 运动粘度 (constant 模式)
+    # Sutherland 参数 (sutherland 模式):
+    # As: 1.6e-6
+    # Ts: 170
+  # bodyForce: {x: 0.0, y: 0.0, z: 0.0}   # 体积力 [m/s^2]（SI；loader 按 DT^2/DX 换算成 LU）
+
+# ═══════════════════════════════════════════════════════════════════════
+# 温度属性 (module.temperature=true 时生效)
+# ═══════════════════════════════════════════════════════════════════════
+thermalPropertiesFluid:
+  delay: 0                             # 温度场延迟启动 [s]
+  normalize:
+    Trange: [0, 2000]                  # 归一化范围 [K]——同时是硬钳制上下限
+                                       # (宏量恢复把归一化温度限制在 [0,1]，
+                                       #  写在带外的温度会被逐步整流，不报错)
+  thermalDiff:
+    type: derived                      # constant / prandtl / derived
+  conductivity:
+    type: constant                     # constant / polynomial / mixture
+    value: 0.0258                      # [W/(m·K)]
+  capacity:
+    type: constant                     # constant / polynomial / mixture
+    value: 1000                        # [J/(kg·K)]
+
+thermalPropertiesSolid:
+  delay: 0
+  shapeFactor: 1.0                     # 圆柱→球体导热修正因子（仅 LBM2D 生效；3D/ax 显式拒绝）
+  normalize:
+    Trange: [0, 2000]                  # 同 fluid：带外的物理温度会被逐步整流
+  thermalDiff:
+    type: derived
+  conductivity:
+    type: constant
+    value: 0.2                         # 橡木 ~0.3, 炭 ~0.09 [W/(m·K)]
+  capacity:
+    type: constant
+    value: 1500
+
+# ═══════════════════════════════════════════════════════════════════════
+# 辐射属性 (module.radiation=true 时生效)
+# ═══════════════════════════════════════════════════════════════════════
+radiationProperties:
+  type: mean_temp
+  Tambient: 300                        # 环境温度 [K]
+  absorptionCoeff: 180                 # 吸收系数 [1/m]
+  # surfaceSV: 13                      # 辐射专用 S/V [1/m]（只覆盖辐射项，换热仍用 exchangeSurface）
+  # surfaceAreaMode: analyticSphere    # volumetricSV(默认) | analyticSphere | strictGeometry
+  # type: rosseland                    # Rosseland 辐射导热（光学厚）；dp: 0.001 = 颗粒直径 [m]
+  # fluidExchangeSurface: 0            # 气相(TF)专属辐射 S/V [1/m]；2D/3D/ax 内核都消费（3D/ax 走专属场+编译期开关）
+  # deposition: band                 # band = 边界层吸收（Zuk Eq.22）；缺省 surface
+  # bandThickness: 1.5e-3            # lambda [m]（OpenFOAM borderL）
+  # bandAbsorption: 180              # a_s [1/m]（OpenFOAM borderAs）
+  # bandPasses: 1                    # 边界层穿越次数，gain = 1-exp(-passes*a_s*lambda)
+  # gasAbsorbedFraction: 0.0         # band 功率落在气相的份额；OpenFOAM heterogeneousP1 的 parity = 1.0
+  # bandEnergyBook: continuous       # physical(缺省) | continuous | zukEq22
+  # bandVolumeWeighting: cell        # cell(缺省) | solid（按吸收固体体积摊，逐格 dT/dt 均匀）
+  # bandSupport: shell               # shell(缺省) | particle
+  # bandSdfMode: analytic            # mask(缺省) | analytic（3D 逐格解析积分）
+  # bandReemission: on               # on(缺省) | off（关掉 T^4 再发射，只吸收；仅敏感性臂，非 OF8 对标）
+  # coolEnhance: 1.0                   # TS>Tamb 冷却增强倍数
+  # cylCorrection: 0.0                 # Chapman-Enskog 圆柱修正（ax 研究开关）
+
+# ═══════════════════════════════════════════════════════════════════════
+# 化学属性 (module.chemistry=true 时生效)
+# ═══════════════════════════════════════════════════════════════════════
+chemicalProperties:
+  type: input
+  delay: 0                             # 化学反应延迟启动 [s]
+  # subcycle: 1                        # 化学隔步调度：每 N 步执行一次并按 dt·N 施加（1=每步）
+  # diffusionForm: concentration       # 缺省=mass_fraction（2D AB）；3D/ax/AA/MRT 自动回退 concentration
+  inertSpecie: N2                      # 惰性组分；concentration 形式下与其它组分一样独立输运，
+                                       # 只有 mass_fraction 形式才作余量 (1 - Σ活性组分)
+  species:
+    N2:
+      molemass: 28
+      composition: {N: 2}
+      state: fluid
+      viscosity:
+        type: constant
+        value: 3e-5
+      thermodynamic:
+        type: constant
+        capacity: 742
+        enthalpy: 100
+        unit: mass-based
+      diffusitivity:
+        type: constant
+        value: 1e-5
+      conductivity:
+        type: constant
+        value: 0.0258
+    wood:
+      molemass: 28
+      state: solid
+      thermodynamic:
+        type: polynomial
+        data: [1500, 1, 0, 0, 0]
+        unit: mass-based
+      conductivity:
+        type: constant
+        value: 0.341
+    tar:
+      molemass: 28
+      state: fluid
+      thermodynamic:
+        type: polynomial
+        data: [-100, 4.4, -1.57e-3, 0, 0]
+        unit: mass-based
+      diffusitivity:
+        type: constant
+        value: 1e-5
+      conductivity:
+        type: constant
+        value: 0.0258
+    syngas:
+      molemass: 28
+      state: fluid
+      thermodynamic:
+        type: polynomial
+        data: [770, 0.629, -1.91e-4, 0, 0]
+        unit: mass-based
+      diffusitivity:
+        type: constant
+        value: 3e-5
+      conductivity:
+        type: constant
+        value: 0.0258
+    char:
+      molemass: 28
+      state: solid
+      thermodynamic:
+        type: constant
+        capacity: 1000
+        enthalpy: 100
+        unit: mass-based
+      conductivity:
+        type: constant
+        value: 0.156
+  reactions:
+    - name: tar formation
+      equation: wood <=> tar
+      rate-constant: {A: 1.08e9, b: 0.0, Ea: 148000.0}   # 校准值 ×0.10
+      deltaH: 80000
+      unit: mass-based
+      kinetics: mass-based
+    - name: syngas formation 1
+      equation: wood <=> syngas
+      rate-constant: {A: 4.38e8, b: 0.0, Ea: 152700.0}
+      deltaH: 80000
+      unit: mass-based
+      kinetics: mass-based
+    - name: intermediate solid formation
+      equation: wood <=> intermediate
+      rate-constant: {A: 3.75e5, b: 0.0, Ea: 111700.0}
+      deltaH: 80000
+      unit: mass-based
+      kinetics: mass-based
+    - name: char formation 1
+      equation: intermediate <=> char
+      rate-constant: {A: 1.38e9, b: 0.0, Ea: 161000.0}
+      deltaH: -300000
+      unit: mass-based
+      kinetics: mass-based
+    - name: char formation 2
+      equation: tar <=> char
+      rate-constant: {A: 1.0e4, b: 0.0, Ea: 108000.0}
+      deltaH: -42000
+      unit: mass-based
+      kinetics: mass-based
+    - name: syngas formation 2
+      equation: tar <=> syngas
+      rate-constant: {A: 4.28e5, b: 0.0, Ea: 108000.0}
+      deltaH: -42000
+      unit: mass-based
+      kinetics: mass-based
+
+# ═══════════════════════════════════════════════════════════════════════
+# 几何 — 定义固体区域
+# ═══════════════════════════════════════════════════════════════════════
+geometry:
+  wood_cyl:
+    type: cylinder                     # cylinder / sphere / stl
+    center: [0.3, 0.1, 0]             # [x, y, z]
+    radius: 0.013                      # [m]
+    height: 0.005                      # [m] (仅 cylinder)
+    # volumeFraction: true             # PLIC cut-cell 精确体积分数（并对齐 radiation
+                                       # surfaceAreaMode=strictGeometry 的前提）
+
+# ═══════════════════════════════════════════════════════════════════════
+# 初始条件
+# ═══════════════════════════════════════════════════════════════════════
+initialCondition:
+  solid:
+    solid1:
+      zone: wood_cyl
+      type: poro
+      rho: 630                         # [kg/m³] 堆积密度
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 100             # 固-流换热面积 [1/m]（radiationProperties.surfaceSV
+                                       # 未设时兼作辐射 S/V）
+      exchangeCoef: 10                 # 换热系数 [W/(m²·K)]
+      emissivity: 0.6
+      # surfaceConvection: true         # 外表面对流修正（可选）
+      # surfaceH: 12.0                  # 直接给 h [W/(m²·K)]；缺省用 surfaceNu·k_f/surfaceCharLength
+      # surfaceNu: 7.1                  #   Nusselt 数（surfaceH 未设时）
+      # surfaceCharLength: 0.026        #   特征长度 [m]
+  flow:
+    rho: 1
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300                             # 初始温度 [K]
+    TS: 300                            # 固体初始温度 [K]
+    TF: 300                            # 流体初始温度 [K]
+  chemical:
+    N2:
+      zone: ALL
+      value: 1.0
+    wood:
+      zone: wood_cyl
+      value: 630                       # [kg/m³]
+
+# ═══════════════════════════════════════════════════════════════════════
+# 边界条件
+# ═══════════════════════════════════════════════════════════════════════
+# 面编号 (2D): 0=left, 1=right, 2=down, 3=up
+# 面编号 (3D): 0=left, 1=right, 2=front, 3=back, 4=bottom, 5=top
+# 流场 BC: inlet / outlet_pressure / wall / periodic / inlet_flow
+# 标量 BC: fixedValue / zeroGradient / periodic / convective
+# ═══════════════════════════════════════════════════════════════════════
+boundaryCondition:
+  left:
+    flow:
+      type: inlet
+      velocity: [0.01, 0, 0]          # [m/s]（SI；loader 按 DT/DX 换算成 LU 进 v_BC）
+    thermalFluid:
+      type: fixedValue
+      value: 638
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  right:
+    flow:
+      type: outlet_pressure
+      rho: 1
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 638
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  up:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 638
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+# ═══════════════════════════════════════════════════════════════════════
+# 空间控制
+# ═══════════════════════════════════════════════════════════════════════
+spaceControl:
+  geometry: [0.6, 0.2]                # [X, Y] (2D) 或 [X, Y, Z] (3D) [m]
+  DX: 2e-3                             # 网格步长 [m]
+
+# ═══════════════════════════════════════════════════════════════════════
+# 时间控制
+# ═══════════════════════════════════════════════════════════════════════
+timeControl:
+  startTime: 0
+  endTime: 1200                        # 总仿真时间 [s]
+  DT: 1e-3                             # 时间步长 [s]
+
+# ═══════════════════════════════════════════════════════════════════════
+# 输出控制
+# ═══════════════════════════════════════════════════════════════════════
+outputControl:
+  vtk:
+    interval: 100                      # 导出间隔 [步]
+    path: vtk
+    LOD: 1
+    clear: true                        # 启动时清空
+  log:
+    interval: 1                        # 控制台日志间隔 [步]
+    LOD: 1
+  snapshot:
+    interval: 100                      # 快照间隔 [步]
+    path: snapshot
+  checkpoint:
+    enabled: true
+    interval: 50                       # 检查点间隔 [步] (~0.05s)
+    path: checkpoint
+
+# ═══════════════════════════════════════════════════════════════════════
+# 稳态检测（可选） — 收敛即提前终止运行
+# ═══════════════════════════════════════════════════════════════════════
+# steadyState:
+#   enabled: true
+#   checkInterval: 0.1            # 物理秒 between 检查
+#   velocityTolerance: 1e-6       # u_max 绝对变化阈值 (LU)
+#   temperatureTolerance: 0.01    # T_max 绝对变化阈值 (K)
+
+# ═══════════════════════════════════════════════════════════════════════
+# 采样系统 — 用于获取场变量随时间的变化
+# ═══════════════════════════════════════════════════════════════════════
+sampling:
+  output_dir: "sampling"
+  interval: 1.0                        # 采样时间间隔 [s]
+  clear: true
+  items:
+    - type: global_integral
+      field: wood.S
+    - type: global_integral
+      field: tar.S
+    - type: global_integral
+      field: syngas.S
+    - type: global_integral
+      field: intermediate.S
+    - type: global_integral
+      field: char.S
+    - type: point
+      field: TS.S
+      location: [0.30, 0.10]
+    - type: point
+      field: TF.S
+      location: [0.30, 0.10]
+    - type: outlet_flux
+      field: tar.S
+    - type: outlet_flux
+      field: syngas.S
+    - type: source_integral
+      field: tar.S
+    - type: source_integral
+      field: syngas.S

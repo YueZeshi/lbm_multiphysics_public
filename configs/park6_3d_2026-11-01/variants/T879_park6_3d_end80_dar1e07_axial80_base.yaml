@@ -1,0 +1,404 @@
+basic:
+  dragSeedCompensation: true
+  units: si
+  name: park3_T879_park6_3d_axial80_base
+  author: LBM vs porousGasificationFoam macro-TGA benchmark — Park model-3 scheme
+  date: 2026-10
+  dimension: 3
+  arch: cuda
+  type: configuration
+  collision: bgk
+  streaming: ab
+  fluidCapacityVolumetric: true
+  pyroVolumeProjection: false
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: true
+spaceControl:
+  geometry:
+  - 0.053
+  - 0.053
+  - 0.3
+  DX: 0.001
+timeControl:
+  startTime: 0
+  endTime: 80
+  DT: 0.0025
+flowProperties:
+  eos: compressible
+  viscosity:
+    type: sutherland
+    As: 1.67212e-06
+    Ts: 170.672
+    basis: kinematic
+thermalPropertiesFluid:
+  normalize:
+    Trange:
+    - 250.0
+    - 2300.0
+  thermalDiff:
+    type: derived
+  conductivity:
+    type: polynomial
+    data:
+    - -0.009255600343004608
+    - 7.308998215371574e-05
+    - 1.1287964963198195e-07
+    - 7.513427219199786e-11
+    - -2.605279096318738e-14
+  capacity:
+    type: NASA7
+    Trange:
+    - 200.0
+    - 1000.0
+    - 5000.0
+    data:
+    - - 117.75364646919
+      - 0.050270227819544
+      - -0.00014147586512169
+      - 2.0138647932775e-07
+      - -8.7274661412039e-11
+      - -36443.273576217
+      - 141.01715607531
+    - - 104.47285941728
+      - 0.053116722711274
+      - -2.0293002634454e-05
+      - 3.604346491322e-09
+      - -2.4107569948667e-13
+      - -32941.306660384
+      - 213.48818779584
+thermalPropertiesSolid:
+  normalize:
+    Trange:
+    - 250.0
+    - 2300.0
+  thermalDiff:
+    type: derived
+  conductivity:
+    type: mixture
+  capacity:
+    type: mixture
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28.0134
+      diffusitivity:
+        type: constant
+        value: 0.000108306182872
+    wood:
+      type: solid
+      molemass: 100
+      thermal:
+        capacity: 1800
+        conductivity: 0.2046
+    intermediate:
+      type: solid
+      molemass: 100
+      thermal:
+        capacity: 1054
+        conductivity: 0.0936
+    tar:
+      type: fluid
+      molemass: 28.0134
+      diffusitivity:
+        type: constant
+        value: 0.000108306182872
+    syngas:
+      type: fluid
+      molemass: 28.0134
+      diffusitivity:
+        type: constant
+        value: 0.000108306182872
+    char:
+      type: solid
+      molemass: 100
+      thermal:
+        capacity: 1054
+        conductivity: 0.0936
+    moisture:
+      molemass: 18.0
+      state: solid
+    H2O:
+      type: fluid
+      molemass: 18.0
+      diffusitivity:
+        type: constant
+        value: 0.000108306182872
+  reactions:
+  - name: R1_wood_to_tar
+    equation: wood => tar
+    rate-constant:
+      A: 10800000000.0
+      b: 0.0
+      Ea: 148000.0
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R2_wood_to_syngas
+    equation: wood => syngas
+    rate-constant:
+      A: 4380000000.0
+      b: 0.0
+      Ea: 152700.0
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R3_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant:
+      A: 3750000.0
+      b: 0.0
+      Ea: 111700.0
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R4_intermediate_to_char
+    equation: intermediate => char
+    rate-constant:
+      A: 13800000000.0
+      b: 0.0
+      Ea: 161000.0
+    deltaH: -300000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R5_tar_to_char
+    equation: tar => char
+    rate-constant:
+      A: 100000.0
+      b: 0.0
+      Ea: 108000.0
+    deltaH: -42000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R6_tar_to_syngas
+    equation: tar => syngas
+    rate-constant:
+      A: 4280000.0
+      b: 0.0
+      Ea: 108000.0
+    deltaH: -42000
+    unit: mass-based
+    kinetics: mass-based
+  - name: D0_drying
+    equation: moisture => H2O
+    rate-constant:
+      A: 13.6
+      b: 0.0
+      Ea: 24100.0
+    deltaH: 2260000.0
+    unit: mass-based
+    kinetics: mass-based
+geometry:
+  wood_particle:
+    type: sphere
+    center:
+    - 0.0265
+    - 0.0265
+    - 0.15
+    radius: 0.0127
+    volumeFraction: true
+initialCondition:
+  solid:
+    particle:
+      zone: wood_particle
+      type: poro
+      rho: 630
+      porosity: 0.4
+      porosityEvolution: true
+      porousModel: darcy-high
+      darcy: 1e+07
+      exchangeSurface: 100000.0
+      exchangeCoef: 2.0
+      emissivity: 1.0
+      refreshBackend: kernel
+  flow:
+    rho: 1.0
+    velocity:
+    - 0
+    - 0
+    - 0
+  thermal:
+    T: 305
+    TF: 305
+    TS: 305
+  chemical:
+    wood:
+      zone: wood_particle
+      value: 630
+    N2:
+      zone: ALL
+      value: 1.0
+    moisture:
+      zone: wood_particle
+      value: 0.0
+boundaryCondition:
+  left:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 879.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  right:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 879.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 879.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  up:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 879.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  forward:
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.0
+      - 0.01
+    thermalFluid:
+      type: fixedValue
+      value: 879.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  back:
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+outputControl:
+  vtk:
+    interval: 1000000000.0
+    path: runs/park6_3d_2026-11-01_axial80_base/park6_T879_3d/vtk_879
+    LOD: 1
+    clear: true
+  checkpoint:
+    enabled: true
+    interval: 1000000000.0
+    path: runs/park6_3d_2026-11-01_axial80_base/park6_T879_3d/ckpt_879
+  log:
+    interval: 2
+    LOD: 1
+  snapshot:
+    interval: 1000000000.0
+    path: runs/park6_3d_2026-11-01_axial80_base/park6_T879_3d/snap_879
+sampling:
+  output_dir: runs/park6_3d_2026-11-01_axial80_base/park6_T879_3d/T879
+  interval: 1.0
+  clear: true
+  items:
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: intermediate.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  - type: outlet_flux
+    face: z+
+    field: tar.S
+    name: tar_outlet
+    interval: 5.0
+  - type: outlet_flux
+    face: z+
+    field: syngas.S
+    name: syngas_outlet
+    interval: 5.0
+  - type: point
+    field: TS.S
+    name: TS_center
+    location:
+    - 0.0265
+    - 0.0265
+    - 0.15
+  - type: point
+    field: TF.S
+    name: TF_center
+    location:
+    - 0.0265
+    - 0.0265
+    - 0.15
+  - type: point
+    field: wood.S
+    name: wood_center
+    location:
+    - 0.0265
+    - 0.0265
+    - 0.15
+  - type: point
+    field: intermediate.S
+    name: inter_center
+    location:
+    - 0.0265
+    - 0.0265
+    - 0.15
+  - type: point
+    field: char.S
+    name: char_center
+    location:
+    - 0.0265
+    - 0.0265
+    - 0.15
+  - type: point
+    field: TS.S
+    name: TS_surface
+    location:
+    - 0.0265
+    - 0.0265
+    - 0.1615
+  - type: point
+    field: TF.S
+    name: TF_surface
+    location:
+    - 0.0265
+    - 0.0265
+    - 0.1629
+radiationProperties:
+  deposition: band
+  bandThickness: 0.0015
+  bandEnergyBook: continuous
+  bandAbsorption: 180.0
+  type: mean_temp
+  Tambient: 879.0
+  bandVolumeWeighting: solid

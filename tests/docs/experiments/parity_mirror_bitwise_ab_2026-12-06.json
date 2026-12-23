@@ -1,0 +1,64 @@
+{
+  "kind": "parity_mirror_bitwise_ab",
+  "date": "2026-12-06",
+  "changes": [
+    "5c5678bdc perf(host): 2D/3D AA/ET parity on host mirror",
+    "ef7965ebd perf(ax): clock/phase/counter on host mirror"
+  ],
+  "before_refs": {
+    "2d-aa": "63f9f814b",
+    "2d-slbm": "63f9f814b",
+    "3d-aa": "63f9f814b",
+    "ax-ab": "5c5678bdc",
+    "ax-aa": "5c5678bdc",
+    "ax-slbm": "5c5678bdc"
+  },
+  "cases": [
+    "2d-aa",
+    "2d-slbm",
+    "3d-aa",
+    "ax-aa",
+    "ax-ab",
+    "ax-slbm"
+  ],
+  "per_case": {
+    "ax-aa": {
+      "before": "326f04e573a1470acca483cf4baa1f3d56b36fffc965df562f41bb736635274e",
+      "after": "326f04e573a1470acca483cf4baa1f3d56b36fffc965df562f41bb736635274e",
+      "recorded": "326f04e573a1470a",
+      "bitwise_equal": true
+    },
+    "ax-slbm": {
+      "before": "20e554d8a9f7e88b21fec40f1c65bcf2b0915df3d0c9135147f7965055da46c2",
+      "after": "20e554d8a9f7e88b21fec40f1c65bcf2b0915df3d0c9135147f7965055da46c2",
+      "recorded": "20e554d8a9f7e88b",
+      "bitwise_equal": true
+    },
+    "ax-ab": {
+      "before": "6c3d0f0ca73054108abb02a7dc4f0c2ed089de2fc6d59a375261234b4b535a76",
+      "after": "6c3d0f0ca73054108abb02a7dc4f0c2ed089de2fc6d59a375261234b4b535a76",
+      "recorded": "6c3d0f0ca7305410",
+      "bitwise_equal": true
+    },
+    "3d-aa": {
+      "before": "a33b63c04317e547d476750c5db1f0193cda32c68285995765609c5388e9fc76",
+      "after": "a33b63c04317e547d476750c5db1f0193cda32c68285995765609c5388e9fc76",
+      "recorded": "a33b63c04317e547d476750c5db1f0193cda32c68285995765609c5388e9fc76",
+      "bitwise_equal": true
+    },
+    "2d-slbm": {
+      "before": "9c22e6cab934d8a152e39c53a71e45dc0738ff67d261a2b72f9a508d82e9990a",
+      "after": "9c22e6cab934d8a152e39c53a71e45dc0738ff67d261a2b72f9a508d82e9990a",
+      "recorded": "9c22e6cab934d8a152e39c53a71e45dc0738ff67d261a2b72f9a508d82e9990a",
+      "bitwise_equal": true
+    },
+    "2d-aa": {
+      "before": "63d418907c2a5a2c4332fcd62d72a2bfb77a702d8e6b50b17da3c0172751d0ad",
+      "after": "63d418907c2a5a2c4332fcd62d72a2bfb77a702d8e6b50b17da3c0172751d0ad",
+      "recorded": "63d418907c2a5a2c4332fcd62d72a2bfb77a702d8e6b50b17da3c0172751d0ad",
+      "bitwise_equal": true
+    }
+  },
+  "verdict": "BITWISE_IDENTICAL",
+  "note": "Before trees via git archive, after tree = current HEAD. recorded = hashes from the original 2026-12-05 A/B; current tree must reproduce them. CPU, deterministic, default-ON path."
+}

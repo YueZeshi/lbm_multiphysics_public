@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software in your research, please cite it."
+title: "Taichi-based Multi-physics LBM for Biomass Pyrolysis Simulation"
+type: software
+authors:
+  - family-names: "Yue"
+    given-names: "Zeshi"
+    alias: "Sylvain"
+    email: "609190542@qq.com"
+version: 0.2.0
+date-released: 2026-10-30
+license: MIT
+repository-code: "https://gitee.com/yuezeshi/lbm_multiphysics"
+abstract: >
+  A Taichi-based multi-physics Lattice Boltzmann Method (LBM) framework for
+  biomass pyrolysis simulation. Supports 2D/3D/axisymmetric geometries,
+  D2Q9/D3Q19 BGK and MRT collision models, SPLIT and AA streaming modes,
+  multi-species chemistry with Arrhenius kinetics, temperature-dependent
+  transport, porous media, and radiation.
+keywords:
+  - Lattice Boltzmann Method
+  - Biomass Pyrolysis
+  - Computational Fluid Dynamics
+  - Taichi
+  - Multi-physics
+  - Porous Media

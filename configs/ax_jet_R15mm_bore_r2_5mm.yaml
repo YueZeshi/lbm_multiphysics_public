@@ -1,0 +1,138 @@
+basic:
+  units: si
+  name: ax_jet_R15mm_bore_r2_5mm
+  author: confined round jet - 15 mm pipe, inlet plate with 2.5 mm-radius central bore
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  pyroMassSourceEnthalpy: false
+  dragSeedCompensation: true
+  wallMassProjection: true
+
+# ============================================================================
+# 15 mm pipe (R = 15 mm) whose inlet face is PLUGGED except for a centred
+# 2.5 mm-radius bore.  Isothermal air, no chemistry / radiation / heat transfer:
+# pure incompressible flow, a confined round jet into a sudden expansion
+# (area ratio (15/2.5)^2 = 36).
+#
+# Sizing, every number derived, nothing fitted:
+#   nu        = 1.5e-5 m^2/s   air at ~300 K
+#   u_pipe    = 0.0019 m/s  -> Q = u*PI*R^2 = 1.343e-6 m^3/s = 80.6 ml/min
+#   u_jet     = Q / (PI*r_bore^2) = 1.343e-6 / (PI*0.0025^2) = 0.0684 m/s
+#   Re_jet    = u_jet*(2*r_bore)/nu = 0.0684*0.005/1.5e-5 = 22.8  (laminar)
+#   Re_pipe   = u_pipe*(2*R)/nu = 0.0019*0.03/1.5e-5 = 3.8
+#   dx = 1.25e-4 m  ->  bore radius 2.5 mm = 20 cells; pipe R 15 mm = 120 cells
+#   nu_lu     = 0.10  -> tau = 3*0.10 + 0.5 = 0.80  (omega 1.25, inside [0.605,1.75])
+#   dt = nu_lu*dx^2/nu = 0.10*1.5625e-8/1.5e-5 = 1.0417e-4 s
+#   u_lu      = u_jet*dt/dx = 0.0684*1.0417e-4/1.25e-4 = 0.0570  (Ma_lu 0.099)
+#   L = 0.12 m = 24 bore diameters; one transit L/u_jet = 1.75 s;
+#   endTime 6.0 s = 3.4 transits = 57,600 steps
+# ============================================================================
+
+module:
+  flow: true
+  porous_media: true      # needed only to carry the impermeable orifice plate
+  temperature: false
+  chemistry: false
+  radiation: false
+
+spaceControl:
+  # Radial extent 15.075 mm = 120.6*dx so round(Lr/dx) = 121 = nr.  This is the
+  # wall-sealing trick from ax_jet_15mm_pipe_2mm_inlet.yaml, but the rounding
+  # parity matters: LBM_ax sets nr = int(Lr/dx)+1 while the STL reader fills
+  # only round(Lr/dx) rows.  An exact-integer Lr (15.0 mm -> 120.0) or a
+  # banker's-half (15.0625 mm -> 120.5 -> rounds to 120) leaves the LAST radial
+  # row -- the pipe wall -- VOID, an annular leak path (rho runs away, NaN by
+  # ~step 400).  120.6 rounds UP to 121, so all 121 rows are filled and the
+  # wall is sealed.  Axial 120 mm: nz = int(0.12/dx) = round(0.12/dx) = 960, OK.
+  geometry: [0.015075, 0.12]
+  DX: 0.000125             # -> nr = 121, nz = 960 (116,160 cells)
+
+timeControl:
+  startTime: 0
+  endTime: 6.0             # 57600 steps x DT
+  DT: 1.0416666666666667e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+geometry:
+  zone_plate:
+    type: box
+    # axisymmetric (r,z) rectangle: r in [2.5, 15.075] mm, z in [0, 1.0] mm.
+    # The outer edge is set to EXACTLY the geometry radial extent (15.075 mm)
+    # and the geometry radial extent is 120.6*dx so the LAST cell centre
+    # (15.0625 mm) falls INSIDE the plug AND the reader fills all 121 rows
+    # (see spaceControl note).  A plate ending at 15.0625 mm would, on the
+    # banker's-half Lr=15.0625 mm geometry, leave the last radial cell void --
+    # an annular leak path around the wall (rho runs away).  The jet bore is
+    # therefore r < 2.5 mm, i.e. r_bore = 2.5 mm exactly
+    # (cell centres 0.0625 ... 2.4375 mm, 20 cells = 97.5 % of 2.5 mm).
+    center: [0.0087875, 0.0005, 0.0]
+    size: [0.012575, 0.001, 0.01]
+
+initialCondition:
+  solid:
+    plate:
+      zone: zone_plate
+      type: poro
+      rho: 2200
+      porosity: 0.0           # full solid: hard bounce-back, no flow through it
+      porousModel: darcy
+      darcy: 1.0e8
+      exchangeSurface: 0
+      exchangeCoef: 0
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+
+boundaryCondition:
+  left:      # r = 0 symmetry axis
+    flow:
+      type: symmetric
+  right:     # r = 15 mm pipe wall
+    flow:
+      type: wall
+  down:      # z = 0 inlet: the plate blocks r > 2.5 mm, so only the bore flows
+    flow:
+      type: inlet
+      velocity: [0.0, 0.0684, 0.0]    # SI m/s, u_lu = 0.0570
+      rho: 1.0
+  up:        # z = 120 mm open outlet
+    flow:
+      # pressure outlet (= outlet_pressure): rho anchored at 1.0 and the axial
+      # face is closed by the seed-aware NEBB (Zou-He) reconstruction in
+      # open_z_missing_pop_bc -- the only mass-conserving open z face on ax.
+      # (outlet_convective is NOT wired into that closure: it takes rho from the
+      #  inboard cell and imposes no pressure.  Measured here over 57600 steps:
+      #  Q/Q_in falls 0.995 -> 0.849 monotonically, rho reaches 1.1168, and the
+      #  exit r_half COLLAPSES from 10.56 mm back to 2.44 mm = the bore radius
+      #  while the centreline climbs back to the inlet speed -- i.e. the BC drags
+      #  the exit profile back into the inlet shape instead of letting it spread.
+      #  With `outlet`: Q/Q_in 0.995 -> 0.992 (flat) and r_half 2.56 -> 10.56 mm
+      #  (a monotonically spreading jet).  See open_items_inventory_2026-10-15.md
+      #  11.3; the 15 mm-pipe configs with a 1.2 m/s jet keep convective, because
+      #  there `outlet` absorbs the jet instead.)
+      type: outlet
+      rho: 1.0
+
+outputControl:
+  vtk:
+    interval: 1000000000      # off: read out from the .npz dumps
+    path: runs/vtk_ax_jet_r15
+    LOD: 1
+    clear: true
+  snapshot:
+    interval: 1000000000
+  log:
+    interval: 1.0
+    LOD: 1

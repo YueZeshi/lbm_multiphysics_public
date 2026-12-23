@@ -1,0 +1,61 @@
+{
+  "radiation_book_t0": {
+    "cells_with_band_source": 84,
+    "band_source_integral_m2": 0.00047958951807718656,
+    "sphere_area_m2": 0.0020268299163899908,
+    "gain_from_integral": 0.23662050485784655,
+    "total_power_t0_W": 15.999093422308604,
+    "of_reference_power_W": 15.069999999999999,
+    "ratio_to_of": 1.0616518528406507,
+    "blackbody_bound_W": 67.61499148994002,
+    "cut_cell_power_share": 0.6372922566890037,
+    "cut_cell_mass_share": 0.40114615354689487,
+    "cut_cell_power_over_mass_share": 1.5886784680698747,
+    "cut_cell_count": 49,
+    "largest_single_cell_share": 0.020836244878470415,
+    "top5_share": 0.10402797701892619,
+    "dTdt_K_per_s_min": 2.875905567316176,
+    "dTdt_K_per_s_median": 4.18862746684065,
+    "dTdt_K_per_s_max": 866.0961202995609,
+    "dTdt_max_over_median": 206.77325141852015,
+    "max_dT_per_step_K": 2.165240300748902,
+    "band_temperature_spread_K_t0": 0.0
+  },
+  "solid_book": {
+    "D_wood_m2_s": 1.8042328042328043e-07,
+    "D_char_m2_s": 1.4095960965031174e-07,
+    "D_of_wood_m2_s": 1.8042328042328043e-07,
+    "D_of_char_m2_s": 1.4095960965031174e-07,
+    "rel_diff_wood": 0.0,
+    "rel_diff_char": 0.0,
+    "alpha_if_instantaneous_rhos_t0_over_alpha_book": 1.0,
+    "note": "D = k/(cp*rhos_ref); k = 0.6*K_OF and rhos_ref = 630 = 1050*0.6 cancel exactly"
+  },
+  "capacity_evolution_879": {
+    "t_half_mass_s": 120.0,
+    "mass_ratio_final": 0.18504085251716856,
+    "alpha_inst_over_book_final": 5.4042120234352975,
+    "rho_cp_ratio_final": 0.18504085251716856,
+    "peak_transient_rate_W": 21.835882275141373,
+    "mean_transient_rate_W": 7.052228017524288,
+    "peak_sensible_rate_W": 13.57233691830315,
+    "centre_temperature_final_K": 878.90604734
+  },
+  "born_gas_enthalpy_879": {
+    "born_mass_kg": 0.004405306884999981,
+    "cp_gas_range_J_per_kgK": [
+      1038.3424536500738,
+      1141.5678095631622
+    ],
+    "max_TS_minus_TF_K": 36.65239661999999,
+    "integral_heatUpGas_J_final_time": -2.7655613922866764,
+    "final_time_s": 500.0
+  },
+  "local_gas_scope": {
+    "sutherland_mu_ratio_879_over_305": 2.2171114705999497,
+    "species_D_ratio_if_T_power_1p75": 6.374642186657173,
+    "gas_exchange_time_constant_s_305": 0.005735177707369621,
+    "gas_exchange_time_constant_s_879": 0.0021879092945548133,
+    "note": "aligned config already carries local mu(T) (Sutherland), local k_g(T) (eucken from mu and NASA7 cp), NASA7 cp(T) and compressible rho(p,T); the fixed-per-temperature input left is the species diffusivity 1.08306182872e-4 m2/s"
+  }
+}

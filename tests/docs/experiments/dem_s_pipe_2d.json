@@ -1,0 +1,93 @@
+{
+  "experiment": "dem_s_pipe_2d",
+  "title": "2-D S-shaped analytic pipe wall: per-frame signed-distance gate",
+  "date": "2026-12-02",
+  "commit": "2ead55474",
+  "geometry": {
+    "length": 0.006,
+    "amplitude": 0.0003,
+    "halfWidth": 0.0006,
+    "xRange": [
+      0.0,
+      0.006
+    ],
+    "closedEnds": false,
+    "friction": false
+  },
+  "gate": {
+    "gate": "s_pipe_walls",
+    "ndim": 2,
+    "status": "PASS",
+    "checks": [
+      {
+        "name": "n_particles",
+        "value": 48.0,
+        "target": 48.0,
+        "tol": 0.0,
+        "unit": "1",
+        "kind": "abs",
+        "error": 0.0,
+        "ok": true,
+        "note": "N>=tens of particles, gate has teeth"
+      },
+      {
+        "name": "per_frame_wall_penetration",
+        "value": 1.9678269430611905e-16,
+        "target": 3.5e-06,
+        "tol": 3.5e-06,
+        "unit": "m",
+        "kind": "bound",
+        "error": 0.0,
+        "ok": true,
+        "note": "max over every frame of |s|+r-W"
+      },
+      {
+        "name": "nan_frames",
+        "value": 0.0,
+        "target": 0.0,
+        "tol": 0.0,
+        "unit": "frames",
+        "kind": "bound",
+        "error": 0.0,
+        "ok": true,
+        "note": ""
+      },
+      {
+        "name": "mass_drift",
+        "value": 0.0,
+        "target": 1e-12,
+        "tol": 1e-12,
+        "unit": "rel",
+        "kind": "bound",
+        "error": 0.0,
+        "ok": true,
+        "note": ""
+      },
+      {
+        "name": "throughput",
+        "value": 0.9375,
+        "target": 0.8,
+        "tol": 0.0,
+        "unit": "1",
+        "kind": "min",
+        "error": 0.0,
+        "ok": true,
+        "note": "fraction reaching x1-2r; seed mean x=0.000425 m"
+      }
+    ],
+    "metrics": {
+      "n": 48,
+      "frames": 900,
+      "worst_penetration_m": 1.9678269430611905e-16,
+      "nan_frames": 0,
+      "mass_drift_rel": 0.0,
+      "passed_exit": 45,
+      "final_x_mean_m": 0.006602730311566625
+    },
+    "n_particles": 48,
+    "table": "check                                      value        target        err ok  unit\nn_particles                                   48            48   0.00e+00 PASS 1\nper_frame_wall_penetration           1.96783e-16       3.5e-06   0.00e+00 PASS m\nnan_frames                                     0             0   0.00e+00 PASS frames\nmass_drift                                     0         1e-12   0.00e+00 PASS rel\nthroughput                                0.9375           0.8   0.00e+00 PASS 1"
+  },
+  "figure": "docs/figures/dem_s_pipe_2d.png",
+  "case": "configs/dem_s_pipe_2d.yaml",
+  "generated_utc": "2026-12-01T19:24:22.048042+00:00"
+}

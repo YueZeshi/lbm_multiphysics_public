@@ -1,0 +1,15 @@
+{
+  "timestamp_utc": "2026-12-05T14:46:00Z",
+  "kind": "ab_pingpong_ceiling",
+  "grid": [1024, 512],
+  "steps": 60,
+  "repeats": 2,
+  "copy_median_ms_per_step": 0.4735,
+  "pingpong_median_ms_per_step": 0.3423,
+  "copy_mlups": 1107.3,
+  "pingpong_mlups": 1531.8,
+  "speedup": 1.383,
+  "device": "RTX 4060 Laptop 8GB, driver 591.86",
+  "note": "standalone D2Q9 AB probe (scripts/bench/ab_pingpong_prototype.py): no BCs, no sparse mask, Vector(9) layout. Two-pass copy arm runs collide->macro(copy F->f); ping-pong arm alternates f->g and g->f so the macro pass only sums rho/v. GPU was shared with a foreign user process at the time (util 38%, 71 C), so both arms are inflated together; only the ratio is used.",
+  "verdict": "PROTOTYPE_CEILING_NOT_A_SOLVER_READING"
+}

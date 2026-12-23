@@ -1,0 +1,60 @@
+{
+  "kind": "ab_fused_pull_ceiling",
+  "date": "2026-12-06",
+  "arch": "cpu",
+  "grid": [
+    128,
+    64
+  ],
+  "steps": 40,
+  "growth_step": 200,
+  "fields": {
+    "f": {
+      "bitwise_equal": false,
+      "max_abs_diff": 0.09781825542449951
+    },
+    "rho": {
+      "bitwise_equal": false,
+      "max_abs_diff": 0.21319282054901123
+    },
+    "v": {
+      "bitwise_equal": false,
+      "max_abs_diff": 0.04455331666395068
+    }
+  },
+  "growth_fields": {
+    "f": {
+      "bitwise_equal": false,
+      "max_abs_diff": 0.0775725245475769
+    },
+    "rho": {
+      "bitwise_equal": false,
+      "max_abs_diff": 0.1772608757019043
+    },
+    "v": {
+      "bitwise_equal": false,
+      "max_abs_diff": 0.08263106271624565
+    }
+  },
+  "ulp_tolerance": 4.76837158203125e-07,
+  "verdict": "SCHEMES_DIFFER_NOT_FUSABLE",
+  "two_pass_ms_per_step": [
+    0.23401250000461005,
+    0.2245424999273382,
+    0.5434049999166746
+  ],
+  "fused_ms_per_step": [
+    0.13004749998799525,
+    0.1318149999860907,
+    0.146807499913848
+  ],
+  "two_pass_median": 0.23401250000461005,
+  "fused_median": 0.1318149999860907,
+  "speedup": 1.7753100939142235,
+  "population_bytes_per_cell": {
+    "two_pass": 144,
+    "fused": 72,
+    "ceiling": "2x"
+  },
+  "note": "Standalone D2Q9 periodic probe, no BC/sparse/force. Gradient seed: uniform seed is a no-teeth trap (both schemes agree to 1-2 ulp because collision is translation-invariant there). Timing is relative only. CPU timing is NOT GPU evidence."
+}

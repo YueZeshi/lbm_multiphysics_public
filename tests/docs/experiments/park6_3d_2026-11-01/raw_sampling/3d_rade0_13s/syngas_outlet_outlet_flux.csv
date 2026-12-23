@@ -1,0 +1,5 @@
+#,"LBM simulation: probe_rade0, dx=0.001, dt=0.0025, nx=53, ny=53, nz=300"
+t (s),"syngas_outlet_flux (kg/s, rho-weighted)",syngas_outlet_cumulative (kg)
+0.000000e+00,0.0000000000e+00,0.0000000000e+00
+5.000000e+00,0.0000000000e+00,0.0000000000e+00
+1.000000e+01,0.0000000000e+00,0.0000000000e+00

@@ -1,0 +1,51 @@
+{
+  "kind": "ax_pyro_noop_cpu_bitwise_ab",
+  "date": "2026-12-07",
+  "tree": "3f44ab53570a28c891d59a9a7796c28e5f32c7d6",
+  "streaming": "AB",
+  "collision": "BGK",
+  "grid": [
+    16,
+    16
+  ],
+  "steps": 40,
+  "fp": "f64",
+  "swap_fold_flag": "0 (isolated)",
+  "transform": "_pyro_mass_source_strict True -> False (pyro block compiled out)",
+  "verdict": "BITWISE_IDENTICAL",
+  "all_fields_bitwise_equal": true,
+  "live_gradient": true,
+  "per_field": {
+    "G_comp": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "finite": true
+    },
+    "G_buffer": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "finite": true
+    },
+    "rho": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "finite": true
+    },
+    "v": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "finite": true
+    },
+    "v_raw": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "finite": true
+    },
+    "drho": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "finite": true
+    }
+  },
+  "note": "Pure flow: chemistry off => drho==0 => the pyro injection/reset kernel is a structural no-op. Both arms use LBM_AX_SWAP_FOLD=0. CPU-only: NO speedup claim; GPU wall-clock is a separate A/B."
+}

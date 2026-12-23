@@ -1,0 +1,12 @@
+{
+  "temp": 831,
+  "config": "configs\\park6_3d_2026-11-01\\variants\\T831_park6_3d_end50_dar1e07_w50d7b.yaml",
+  "end": 50.0,
+  "threads": 1,
+  "arch": "cuda",
+  "darcy": 10000000.0,
+  "returncode": 0,
+  "wall_seconds": 2024.9,
+  "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\T831_park6_3dw50d7b.log",
+  "finished_at": "2026-11-02T01:06:54+0800"
+}

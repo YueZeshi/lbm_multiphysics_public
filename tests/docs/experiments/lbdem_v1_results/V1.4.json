@@ -1,0 +1,57 @@
+{
+  "case_id": "V1.4",
+  "created_utc": "2026-11-30T08:38:35+00:00",
+  "floor": {
+    "conversion_max_consecutive_pp": 0.22467300562059034
+  },
+  "legs": [
+    {
+      "metrics": {
+        "char_plus_tar_plus_gas_over_wood_rel": 0.9999999999999997,
+        "mass_closure_rel": 3.2091493875815546e-16
+      },
+      "name": "n40",
+      "params": {
+        "T_surface_K": 873.0,
+        "dt_s": 1.0,
+        "n_cells": 40,
+        "t_end_s": 150.0
+      }
+    },
+    {
+      "metrics": {
+        "char_plus_tar_plus_gas_over_wood_rel": 0.9999999999999988,
+        "mass_closure_rel": 9.627448162744666e-16
+      },
+      "name": "n80",
+      "params": {
+        "T_surface_K": 873.0,
+        "dt_s": 1.0,
+        "n_cells": 80,
+        "t_end_s": 150.0
+      }
+    },
+    {
+      "metrics": {
+        "char_plus_tar_plus_gas_over_wood_rel": 1.000000000000001,
+        "mass_closure_rel": 9.627448162744664e-16
+      },
+      "name": "n160",
+      "params": {
+        "T_surface_K": 873.0,
+        "dt_s": 1.0,
+        "n_cells": 160,
+        "t_end_s": 150.0
+      }
+    }
+  ],
+  "metrics": {
+    "conversion_max_consecutive_pp": 0.01647514648019932
+  },
+  "reference": {},
+  "registry_version": "lbdem-2026-11-30-r4",
+  "runner": "scripts/experiments/lbdem_reference.py",
+  "schema": 1,
+  "tree": "develop@ab930d0ad+dirty",
+  "wall_s": 18.3
+}

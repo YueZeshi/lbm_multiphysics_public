@@ -1,0 +1,17 @@
+{
+ "T_max": -12259.576171875,
+ "T_ad_book": 4119.0,
+ "T_ad_window": [
+  3950.0,
+  4200.0
+ ],
+ "total_mass": 63.99999730815458,
+ "total_mass_book": 64.0,
+ "H2_left": 0.2363683134317398,
+ "H2O_made": 0.1306704729795456,
+ "H_element_drift": 1.612374812864914e-05,
+ "O_element_drift": 1.6940427577605277e-05,
+ "finite": true,
+ "above_old_clamp": false,
+ "pass": false
+}

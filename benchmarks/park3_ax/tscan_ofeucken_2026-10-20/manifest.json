@@ -1,0 +1,66 @@
+{
+  "generator": "scripts/experiments/create_park_macro_m3_tscan_ofphysical.py",
+  "base": "benchmarks/park3_ax/ax_T736_park3.yaml",
+  "model": "eucken",
+  "prandtl": null,
+  "darcy": 2500000.0,
+  "of_constants": {
+    "sutherland_As": 1.67212e-06,
+    "sutherland_Ts": 170.672,
+    "R_specific": 296.8022803372672,
+    "cp_source": "OF janaf N2 rows / M_N2 (mass basis)",
+    "kappa_source": "modified Eucken (1.32 + 1.77 R/Cv)",
+    "alpha_route": "kappa/(rho_phys cp), kappa & cp evaluated in-kernel (Eucken + NASA7)",
+    "trange_fluid_K": [
+      305.0,
+      1200.0
+    ],
+    "p0_over_rs_K": 341.3888865168446,
+    "viscosity_route": "mixture + per-species dynamic Sutherland (OF As is dynamic)"
+  },
+  "fits": null,
+  "legs": [
+    {
+      "T_K": 633.0,
+      "end_time_s": 1500.0,
+      "dt_s": 0.005,
+      "config": "benchmarks/park3_ax/tscan_ofeucken_2026-10-20/ax_T633_park3_ofeucken.yaml",
+      "run_dir": "runs/benchmarks/park3_ax/tscan_ofeucken_2026-10-20/T633_park3_eucken"
+    },
+    {
+      "T_K": 688.0,
+      "end_time_s": 1200.0,
+      "dt_s": 0.005,
+      "config": "benchmarks/park3_ax/tscan_ofeucken_2026-10-20/ax_T688_park3_ofeucken.yaml",
+      "run_dir": "runs/benchmarks/park3_ax/tscan_ofeucken_2026-10-20/T688_park3_eucken"
+    },
+    {
+      "T_K": 736.0,
+      "end_time_s": 800.0,
+      "dt_s": 0.005,
+      "config": "benchmarks/park3_ax/tscan_ofeucken_2026-10-20/ax_T736_park3_ofeucken.yaml",
+      "run_dir": "runs/benchmarks/park3_ax/tscan_ofeucken_2026-10-20/T736_park3_eucken"
+    },
+    {
+      "T_K": 783.0,
+      "end_time_s": 600.0,
+      "dt_s": 0.005,
+      "config": "benchmarks/park3_ax/tscan_ofeucken_2026-10-20/ax_T783_park3_ofeucken.yaml",
+      "run_dir": "runs/benchmarks/park3_ax/tscan_ofeucken_2026-10-20/T783_park3_eucken"
+    },
+    {
+      "T_K": 831.0,
+      "end_time_s": 600.0,
+      "dt_s": 0.005,
+      "config": "benchmarks/park3_ax/tscan_ofeucken_2026-10-20/ax_T831_park3_ofeucken.yaml",
+      "run_dir": "runs/benchmarks/park3_ax/tscan_ofeucken_2026-10-20/T831_park3_eucken"
+    },
+    {
+      "T_K": 879.0,
+      "end_time_s": 500.0,
+      "dt_s": 0.005,
+      "config": "benchmarks/park3_ax/tscan_ofeucken_2026-10-20/ax_T879_park3_ofeucken.yaml",
+      "run_dir": "runs/benchmarks/park3_ax/tscan_ofeucken_2026-10-20/T879_park3_eucken"
+    }
+  ]
+}

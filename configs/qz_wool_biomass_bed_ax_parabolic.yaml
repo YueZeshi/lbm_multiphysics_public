@@ -1,0 +1,149 @@
+# =============================================================================
+# 石英棉 + 生物质颗粒堆积层 + 石英棉 —— 轴对称 (axisymmetric) LBM 版
+#
+# 与 configs/qz_wool_biomass_bed_2d.yaml 的对照实验:
+#   - 2D 版 = 方管 (两平板间), 完全发展泊肃叶 u_max/<u> = 1.5
+#   - 本 ax 版 = 圆管 (绕轴旋转), 完全发展泊肃叶 u_max/<u> = 2.0  (环形截面加权)
+#   其余参数 (DX, DT, ν, 入口速度, 三层 darcy/porosity, 几何长度) 完全一致,
+#   以便隔离"圆管 vs 方管"几何效应。
+#
+# ★ 本变体与 qz_wool_biomass_bed_ax.yaml 的唯一区别: 入口加 velocityProfile
+#   (2026-10-16 新增特性, 见 CONTRIBUTING.md velocityProfile 节):
+#     down.flow.velocityProfile: parabolic
+#   ax 的 parabolic = pipe 形式 1-(r/R)^2, 按**环权重**均值归一 —— 声明的
+#   0.01 m/s 是**体积速度** (bulk), 不是峰值; 入口剖面即圆管泊肃叶的精确
+#   离散形状, 流体从 z=0 起就是完全发展的, 上游 25mm 开放段不再有入口段。
+#   对照基线 (均匀入口) 需要 ~25mm 发展长度, 且发展段内的瞬时剖面偏离会
+#   穿过床层前缘——射流/多孔耦合研究需要入口状态已知, 这正是本特性的动机。
+#
+# 约定:
+#   - dimension: 2 + axisym: true  => LBM_ax 求解器
+#   - 坐标系 (r, z): r=径向(第一维, 轴在 r=0), z=轴向(第二维, 流向)
+#   - left=r=0 轴 (symmetric), right=r=R 外壁 (wall)
+#   - down=z=0 入口 (inlet, 轴向 0.01 m/s bulk), up=z=L 出口 (outlet_pressure)
+#   - 入口/出口各留 25mm 开放段供泊肃叶完整发展
+#   - box 几何: center=[r_c, z_c, 0], size=[r_size, z_size, 0.01]
+#     r 外缘取到 7.55mm (多 dx/2) 以封死壁面最后一圈径向格 (ax_jet_poro_bed 教训)
+# =============================================================================
+
+basic:
+  units: si
+  name: qz_wool_biomass_bed_ax_parabolic
+  author: Sylvain
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  pyroMassSourceEnthalpy: false
+
+module:
+  flow: true
+  porous_media: true          # 三层 box 的 Darcy 阻力
+  temperature: false
+  chemistry: false
+  radiation: false
+
+spaceControl:
+  # ⚠ AX 径向 +1 陷阱 (2026-10-16 实证): LBM_ax 的 nr = int(R/dx)+1, 墙落在
+  # 最后一格右面 => 有效管半径 = nr*dx = (int(geo[0]/dx)+1)*dx, 比声明的 geo[0]
+  # 大整整 1 格。要得到真正的 15mm 管 (R=7.5mm), 必须令 geo[0] = R - dx:
+  #   0.0070 / 0.0005 = 14 -> nr = 15 -> 管半径 = 15*0.5mm = 7.5mm (直径 15mm).
+  # 原值 0.0075 会得到 nr=16、管径 16mm (实测), 泊肃叶比 1.962 因与半径无关而未暴露。
+  # 轴向 nz 无 +1, 故 Lz 精确: 0.085 / 0.0005 = 170 格 = 85mm。
+  geometry:                   # 声明 Lr=7.0mm -> 真管 R=7.5mm (直径 15mm); L=85mm
+  - 0.0070
+  - 0.085
+  DX: 5e-4                    # 0.5 mm -> nr=15 (真 15mm 管), nz=170
+
+timeControl:
+  startTime: 0
+  endTime: 15.0               # 30000 步 × DT=5e-4 s
+  DT: 5e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+# -----------------------------------------------------------------------------
+# 几何: 三个 box 多孔区 (沿 z 方向的三明治), 占满管截面 (r 全高)
+#   qz_wool_left  : z in [25, 40] mm  (15mm)
+#   biomass_bed    : z in [40, 45] mm  (5mm, 薄化以削弱中间阻力)
+#   qz_wool_right  : z in [45, 60] mm  (15mm)
+#   box 的 r 维: center r=3.775mm, size r=7.55mm => r in [0, 7.55] (封死壁)
+# -----------------------------------------------------------------------------
+geometry:
+  qz_wool_left:
+    type: box
+    center: [0.003775, 0.0325, 0.0]
+    size: [0.00755, 0.015, 0.01]
+  biomass_bed:
+    type: box
+    center: [0.003775, 0.0425, 0.0]
+    size: [0.00755, 0.005, 0.01]
+  qz_wool_right:
+    type: box
+    center: [0.003775, 0.0525, 0.0]
+    size: [0.00755, 0.015, 0.01]
+
+initialCondition:
+  solid:
+    qz_left:
+      zone: qz_wool_left
+      type: poro
+      rho: 2200
+      porosity: 0.9
+      porousModel: darcy
+      darcy: 5.0e5
+    biomass:
+      zone: biomass_bed
+      type: poro
+      rho: 2200
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+    qz_right:
+      zone: qz_wool_right
+      type: poro
+      rho: 2200
+      porosity: 0.9
+      porousModel: darcy
+      darcy: 5.0e5
+  flow:
+    rho: 1.0
+    velocity: [0.0, 0.0, 0.0]
+
+boundaryCondition:
+  left:      # r=0 对称轴
+    flow:
+      type: symmetric
+  right:     # r=R 外壁 (无滑移)
+    flow:
+      type: wall
+  down:      # z=0 入口
+    flow:
+      type: inlet
+      velocity: [0.0, 0.01, 0.0]   # 轴向 (z) 0.01 m/s bulk; [v_r, v_z, v_θ]
+      velocityProfile: parabolic   # pipe 形式: 环权重均值 = 0.01, 入口即完全发展
+      rho: 1.0
+  up:        # z=L 出口 (质量守恒, 压降可信; outlet_convective 在 ax 不守恒质量)
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+
+outputControl:
+  vtk:
+    interval: 5.0
+    path: runs/vtk_qz_bed_ax_parabolic
+    LOD: 1
+    clear: true
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 100000
+    path: runs/snapshot_qz_bed_ax_parabolic.yaml

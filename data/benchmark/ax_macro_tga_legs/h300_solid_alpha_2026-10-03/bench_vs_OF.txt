@@ -1,0 +1,29 @@
+﻿ax h300 furnace sweep vs Park/OF -- te<p> = wood fallen to p% of m0 (= OF te_wood_0XX caliber); yields normalized by each leg's own m0;
+char_end = char+0.65*char1 and T_eff read at the matched instant.
+
+### furnace 688 K   (t_match = 1200 s)
+leg             te90    te50    te10  char_end       s   T_eff  dT_eff  TS_c_pk   expcl
+OF/of3d        180.6   262.9   369.7    0.2302  0.3541   613.3      --      --      --
+OF/ofax        148.5   252.9   361.7    0.2301  0.3540   613.4     0.1      --      --
+LBM/derk       112.8   236.3   383.7    0.2212  0.3403   619.5    31.3    690.3   0.981
+LBM/eq15post   130.5   233.6   344.6    0.2156  0.3317   623.5    35.3    692.9   0.981
+LBM/gassrc2    104.5   201.7   259.8    0.2003  0.3081   635.0    46.8    695.1   0.982
+LBM/matfin     140.9   236.8   299.0    0.2052  0.3156   631.3    43.0    696.9   0.981
+Park/exp          --      --      --    0.2700  0.4154   588.2      --      --      --
+LBM/178mm         --      --      --    0.2273  0.3497   615.3    27.0      --      --
+    LBM/derk: te10=383.7s vs of3d 369.7s = 1.038x   te50 ratio = 0.899x
+    LBM/eq15post: te10=344.6s vs of3d 369.7s = 0.932x   te50 ratio = 0.888x
+    LBM/gassrc2: te10=259.8s vs of3d 369.7s = 0.703x   te50 ratio = 0.767x
+    LBM/matfin: te10=299.0s vs of3d 369.7s = 0.809x   te50 ratio = 0.901x
+
+### dT_eff/dT_furnace
+    §25.2's claim (ours 0.2015 vs Park 0.368) is a fit over the four levels 688/736/783/879, so that set is printed as the comparable one. The six-level fit sits next to it because T_eff(T_furnace) is NOT linear -- it steepens below ~736 K -- and the two differ by ~0.04 K/K.
+  OF/of3d    4pt (n<3, not fittable)             
+  OF/ofax    4pt (n<3, not fittable)             
+  LBM/178mm  4pt (n<3, not fittable)             
+  LBM/base   4pt (n<3, not fittable)             
+  LBM/eq15   4pt (n<3, not fittable)             
+  Park/exp   4pt (n<3, not fittable)             
+
+### local dT_eff between neighbouring levels (curvature, no fit)
+  pair     OF/of3d     OF/ofax   LBM/178mm    Park/exp

@@ -1,0 +1,10 @@
+{
+  "tag": "kraw",
+  "purpose": "same but solid conductivity = OF raw 0.341/0.156 (alpha x1.667 at t=0)",
+  "config": "configs/park3_modelterm_probe_2026-10-28/T879_kraw.yaml",
+  "config_sha256": "b4c647947bab5dd7f0fd128c8707e3e015b77885e3c9b9fc833c0e8725b08e59",
+  "source_commit": "28a670f3",
+  "started_local": "2026-10-29T04:17:38+0800",
+  "returncode": 0,
+  "wall_seconds": 1020.758
+}

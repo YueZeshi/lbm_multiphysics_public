@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-12-04T23:10:00+08:00",
+  "gate": "tests/axisym/test_ax_format_hygiene.py after dropping duplicate SLBM trailing barrier",
+  "commit": "282502bc5",
+  "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 TI_CPU_MULTI_THREAD=0 .venv/Scripts/python.exe -X utf8 -m pytest -q -m 'not slow or slow' tests/axisym/test_ax_format_hygiene.py",
+  "result": "43 passed, 1 warning in 183.06s",
+  "note": "CPU backend numeric/format gate; bitwise field identity separately proven by lbm_ax_block_dim_bitwise_ab_20261204.json at the same commit."
+}

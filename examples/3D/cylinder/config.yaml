@@ -1,0 +1,88 @@
+basic:
+  name      : cylinder
+  author    : Sylvain
+  date      : 2025-12-21
+  dimension : 3
+  arch      : cuda
+  type      : configuration 
+
+module : 
+  flow : true
+
+
+spaceControl:
+  # NOTE (2026-08-02 postmortem): DX enlarged 1e-3→2e-3 to cut cells 500k→62.5k
+  # (200×50×50→100×25×25) while keeping physical size. Keeps 3D run + JIT inside
+  # a small memory budget. Do NOT shrink DX back until device memory is budgeted.
+  geometry : [0.2,0.05,0.05]
+  DX : 2e-3
+
+
+timeControl:
+  startTime : 0
+  endTime : 1000
+  DT : 1e-3
+
+flowProperties:
+  eos: compressible
+  viscosity : 
+    type : constant
+    value : 1e-5
+
+geometry:
+  zone1:
+    type : cylinder
+    center : [0.1,0.025,0.025]
+    radius : 0.01
+    height : 0.05
+  # zone2:
+  #   type : stl
+  #   path : stl/cylinder_test2.stl
+  #   scale : 1
+  #   translate : [0.2,0.05,0.05]
+  #   rotate : [0,90,0]
+
+initialCondition:
+  solid:
+    solid1:
+      zone : ALL
+      type : concrete
+  flow:
+    rho : 1
+    velocity : [0,0,0]
+
+boundaryCondition:
+  left:
+    flow:
+      type: inlet
+      velocity : [0.01,0,0]
+  right:
+    flow:
+      type: outlet
+      rho: 1
+  down:
+    flow:
+      type: wall
+  up:
+    flow:
+      type : wall
+  forward : 
+    flow:
+      type: wall
+  back : 
+    flow:
+      type: wall
+
+
+outputControl:
+  vtk:
+    interval : 10
+    path : vtk
+    LOD : 1
+    clear : false
+  log:
+    interval : 0.1
+    LOD : 1
+  snapshot:
+    interval : 100
+    path : snapshot

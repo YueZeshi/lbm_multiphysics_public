@@ -1,0 +1,176 @@
+﻿# Packed Bed Biomass Pyrolysis - Phase 2: Heat Transfer (No Reaction)
+# Multi-zone reactor: Quartz wool supports + Wood bed reaction zone
+# Key metric: Validate conduction+radiation heating profiles before chemistry
+
+basic:
+  units: si
+  name: packed_bed_heat_ramp
+  author: Biomass Pyrolysis Sim  
+  date: 2026-10
+  
+  dimension: 2
+  axisym: true
+  arch: cpu
+  streaming: ab
+  collision: bgk
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true        # Enable TF/TS for heating
+  chemistry: false         # NO chemistry yet
+  radiation: true          # Enable surface radiation
+
+spaceControl:
+  geometry:
+  - 0.015
+  - 0.850
+  DX: 0.0002
+  DT: 0.005
+
+timeControl:
+  startTime: 0
+  endTime: 3000.0          # Full ramp (2080s to 800K) + hold period
+  DT: 0.005
+  exportInterval: 10.0
+
+flowProperties:
+  eos: ideal_gas
+  gasState:
+    referencePressure: 101325.0
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+porousMedia:
+  model: darcy
+
+initialCondition:
+  solid:
+    particle:
+      zone: ALL
+      rho: 630
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+    
+  thermal:
+    T: 305.0
+    TF: 305.0
+    TS: 305.0
+
+boundaryCondition:
+  left:
+    flow: {type: symmetric}
+    thermalFluid: {type: zeroGradient}
+    thermalSolid: {type: zeroGradient}
+    chemical: {type: zeroGradient}
+      
+  right:
+    flow: {type: wall}
+    thermalFluid: {type: fixedValue, value: 300.0}  # Will be ramped in runner
+    thermalSolid: {type: none}
+    chemical: {type: zeroGradient}
+      
+  down:
+    flow: {type: inlet, velocity: [-0.0, -0.01]}
+    thermalFluid: {type: fixedValue, value: 300.0}
+    thermalSolid: {type: none}
+    chemical: {type: fixedValue, N2: 1.0}
+      
+  up:
+    flow: {type: outlet_pressure, rho: 1.0}
+    thermalFluid: {type: zeroGradient}
+    thermalSolid: {type: none}
+    chemical: {type: zeroGradient}
+
+geometry:
+  cylinder_zone:
+    type: cylinder
+    axis: [0, 0, 1]
+    center: [0, 0, 0.425]
+    radius: 0.015
+    solidVolumeFraction: 0.6
+
+thermalPropertiesFluid:
+  normalize:
+    Trange:
+    - 300.0
+    - 1000.0
+  thermalDiff:
+    type: derived
+  conductivity:
+    type: polynomial
+    data:
+    - -5.169808e-03
+    - 3.701805e-05
+    - 2.364851e-07
+    - -5.761062e-11
+    - 0.0
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange:
+    - 300.0
+    - 1000.0
+  # 本腿 module.chemistry: false 且全文件无 chemicalProperties.species ⇒ mixture
+  # 没有可加权的固相物种，无法求值。固相热物性取 wood 的常数值：这两个数与本段的
+  # thermalDiff = 0.341/(630*1800) = 3.0070546737213404e-07 自洽（630 = 表观密度）。
+  # 开化学后必须改回 mixture + species.<name>.thermal（solidCp/solidCond 已退役）。
+  thermalDiff:
+    type: constant
+    value: 3.0070546737213404e-07
+  conductivity:
+    type: constant
+    value: 0.341
+  capacity:
+    type: constant
+    value: 1800.0
+
+radiationProperties:
+  active: true
+  surfaceAreaMode: volumetricSV
+  meanTemp: 688.0
+  surfaceSV: 100.0
+  emissivityUdf: "0.6 + 0.32*min(max((T-450)/100,0),1)"
+
+outputControl:
+  vtk:
+    enabled: true
+    interval: 10.0
+    path: runs/packed_bed_heat_ramp
+    LOD: 1
+    clear: true
+    
+  checkpoint:
+    enabled: true
+    interval: 500.0
+    path: runs/ckpt_packed_bed_heat
+    
+  log:
+    interval: 100
+        
+sampling:
+  output_dir: runs/sampling_packed_bed_heat
+  interval: 10.0
+  clear: true
+  items:
+  - type: point
+    field: TF.S
+    name: center_temp_F
+    location: [0.0, 0.425]
+  - type: point
+    field: TS.S
+    name: center_temp_S
+    location: [0.0, 0.425]
+  - type: point
+    field: TF.S
+    name: wall_temp
+    location: [0.015, 0.425]

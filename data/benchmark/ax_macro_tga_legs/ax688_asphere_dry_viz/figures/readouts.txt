@@ -1,0 +1,11 @@
+ax 688K macro-TGA 锚点对照（判据同源 of_macro_tga_anchors.py）
+m0: LBM=5.4056e-03 kg, OF=5.4261e-03 kg（各自归一化比较）
+
+锚点                              LBM ax  OF full3D
+te (wood<=0.10*m0) [s]           526.3      369.7
+te (wood<=0.50*m0) [s]           351.5      262.9
+te (Y_solid<=0.90) [s]           256.6      199.5
+char_final (末时刻) [-]            0.1827     0.2302
+TS_center 峰值 [K]                 666.5      948.3
+TS_surface 峰值 [K]                599.3      817.3
+Park char_final ≈ 0.27（实验）；仿真窗口 LBM +1200s / OF +1200s

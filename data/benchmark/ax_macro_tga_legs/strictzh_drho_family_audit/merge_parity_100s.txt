@@ -1,0 +1,78 @@
+### merge re-check (gitee/develop @ ce5ea4ee -> b8ed0a6d)  09-25 13:25  tree=feat/ax-drho-mass-source@b8ed0a6d
+method: same as §28.2 — 100 s replica of each archived 600 s strict leg, compared against the archived sampling dir (21 common rows x 23 series)
+configs: _tmp/ax688_long_strictzh_chk100m.yaml / _tmp/ax688_long_strictzh_drho_chk100m.yaml (generated from the UNCHANGED production configs; git diff b8ed0a6d^1 b8ed0a6d -- configs/ax688_long_strictzh*.yaml = empty)
+
+=== verdict: 23/23 DRIFTED on BOTH legs (no longer bit-identical); magnitudes ulp-level, non-monotonic, wood bit-exact for 60 s
+
+--- control: sampling_ax688_long_strictzh_chk100m vs sampling_ax688_long_strictzh
+A = sampling_ax688_long_strictzh_chk100m
+B = sampling_ax688_long_strictzh
+
+char_S_global_integral.csv                   rows=   21  DRIFTED        worst rel=1.783e-05 (abs 5.274e-15) col=char_S  [rows: A=21 B=121]
+intermediate_S_global_integral.csv           rows=   21  DRIFTED        worst rel=7.073e-07 (abs 2.629e-12) col=intermediate_S  [rows: A=21 B=121]
+syngas_outlet_outlet_flux.csv                rows=   21  DRIFTED        worst rel=1.213e-05 (abs 3.277e-17) col="syngas_outlet_flux (kg/s  [rows: A=21 B=121]
+syngas_S_global_integral.csv                 rows=   21  DRIFTED        worst rel=2.365e-05 (abs 1.867e-15) col=syngas_S (rho-weighted)  [rows: A=21 B=121]
+tar_outlet_outlet_flux.csv                   rows=   21  DRIFTED        worst rel=1.202e-05 (abs 5.440e-13) col="tar_outlet_flux (kg/s  [rows: A=21 B=121]
+tar_S_global_integral.csv                    rows=   21  DRIFTED        worst rel=1.035e-05 (abs 9.834e-12) col=tar_S (rho-weighted)  [rows: A=21 B=121]
+TF_center_point.csv                          rows=   21  DRIFTED        worst rel=3.321e-07 (abs 1.229e-04) col=TF_center (K)  [rows: A=21 B=121]
+TF_surface_point.csv                         rows=   21  DRIFTED        worst rel=9.847e-07 (abs 4.470e-04) col=TF_surface (K)  [rows: A=21 B=121]
+Tg_r11mm_point.csv                           rows=   21  DRIFTED        worst rel=1.302e-06 (abs 6.855e-04) col=Tg_r11mm (K)  [rows: A=21 B=121]
+Tg_r12_2mm_point.csv                         rows=   21  DRIFTED        worst rel=1.128e-06 (abs 6.259e-04) col=Tg_r12_2mm (K)  [rows: A=21 B=121]
+Tg_r2mm_point.csv                            rows=   21  DRIFTED        worst rel=1.110e-06 (abs 4.172e-04) col=Tg_r2mm (K)  [rows: A=21 B=121]
+Tg_r4mm_point.csv                            rows=   21  DRIFTED        worst rel=1.087e-06 (abs 4.247e-04) col=Tg_r4mm (K)  [rows: A=21 B=121]
+Tg_r6_25mm_point.csv                         rows=   21  DRIFTED        worst rel=1.166e-06 (abs 4.843e-04) col=Tg_r6_25mm (K)  [rows: A=21 B=121]
+Tg_r9mm_point.csv                            rows=   21  DRIFTED        worst rel=1.101e-06 (abs 5.215e-04) col=Tg_r9mm (K)  [rows: A=21 B=121]
+TS_center_point.csv                          rows=   21  DRIFTED        worst rel=4.548e-07 (abs 1.676e-04) col=TS_center (K)  [rows: A=21 B=121]
+Ts_r11mm_point.csv                           rows=   21  DRIFTED        worst rel=1.164e-06 (abs 6.110e-04) col=Ts_r11mm (K)  [rows: A=21 B=121]
+Ts_r12_2mm_point.csv                         rows=   21  DRIFTED        worst rel=2.199e-06 (abs 1.222e-03) col=Ts_r12_2mm (K)  [rows: A=21 B=121]
+Ts_r2mm_point.csv                            rows=   21  DRIFTED        worst rel=1.713e-06 (abs 6.408e-04) col=Ts_r2mm (K)  [rows: A=21 B=121]
+Ts_r4mm_point.csv                            rows=   21  DRIFTED        worst rel=1.303e-06 (abs 5.066e-04) col=Ts_r4mm (K)  [rows: A=21 B=121]
+Ts_r6_25mm_point.csv                         rows=   21  DRIFTED        worst rel=1.639e-06 (abs 6.780e-04) col=Ts_r6_25mm (K)  [rows: A=21 B=121]
+Ts_r9mm_point.csv                            rows=   21  DRIFTED        worst rel=1.547e-06 (abs 7.302e-04) col=Ts_r9mm (K)  [rows: A=21 B=121]
+TS_surface_point.csv                         rows=   21  DRIFTED        worst rel=1.769e-06 (abs 8.792e-04) col=TS_surface (K)  [rows: A=21 B=121]
+wood_S_global_integral.csv                   rows=   21  DRIFTED        worst rel=1.767e-07 (abs 9.314e-10) col=wood_S  [rows: A=21 B=121]
+
+--- drho: sampling_ax688_long_strictzh_drho_chk100m vs sampling_ax688_long_strictzh_drho
+A = sampling_ax688_long_strictzh_drho_chk100m
+B = sampling_ax688_long_strictzh_drho
+
+char_S_global_integral.csv                   rows=   21  DRIFTED        worst rel=8.592e-07 (abs 2.498e-16) col=char_S  [rows: A=21 B=121]
+intermediate_S_global_integral.csv           rows=   21  DRIFTED        worst rel=5.038e-06 (abs 1.864e-11) col=intermediate_S  [rows: A=21 B=121]
+syngas_outlet_outlet_flux.csv                rows=   21  DRIFTED        worst rel=4.556e-06 (abs 1.274e-17) col="syngas_outlet_flux (kg/s  [rows: A=21 B=121]
+syngas_S_global_integral.csv                 rows=   21  DRIFTED        worst rel=3.509e-06 (abs 2.671e-16) col=syngas_S (rho-weighted)  [rows: A=21 B=121]
+tar_outlet_outlet_flux.csv                   rows=   21  DRIFTED        worst rel=1.146e-05 (abs 5.393e-13) col="tar_outlet_flux (kg/s  [rows: A=21 B=121]
+tar_S_global_integral.csv                    rows=   21  DRIFTED        worst rel=4.531e-06 (abs 4.178e-12) col=tar_S (rho-weighted)  [rows: A=21 B=121]
+TF_center_point.csv                          rows=   21  DRIFTED        worst rel=6.844e-07 (abs 2.533e-04) col=TF_center (K)  [rows: A=21 B=121]
+TF_surface_point.csv                         rows=   21  DRIFTED        worst rel=1.017e-06 (abs 4.619e-04) col=TF_surface (K)  [rows: A=21 B=121]
+Tg_r11mm_point.csv                           rows=   21  DRIFTED        worst rel=1.190e-06 (abs 6.259e-04) col=Tg_r11mm (K)  [rows: A=21 B=121]
+Tg_r12_2mm_point.csv                         rows=   21  DRIFTED        worst rel=1.263e-06 (abs 7.003e-04) col=Tg_r12_2mm (K)  [rows: A=21 B=121]
+Tg_r2mm_point.csv                            rows=   21  DRIFTED        worst rel=2.578e-07 (abs 9.686e-05) col=Tg_r2mm (K)  [rows: A=21 B=121]
+Tg_r4mm_point.csv                            rows=   21  DRIFTED        worst rel=4.006e-07 (abs 1.565e-04) col=Tg_r4mm (K)  [rows: A=21 B=121]
+Tg_r6_25mm_point.csv                         rows=   21  DRIFTED        worst rel=5.739e-07 (abs 2.384e-04) col=Tg_r6_25mm (K)  [rows: A=21 B=121]
+Tg_r9mm_point.csv                            rows=   21  DRIFTED        worst rel=1.259e-06 (abs 5.960e-04) col=Tg_r9mm (K)  [rows: A=21 B=121]
+TS_center_point.csv                          rows=   21  DRIFTED        worst rel=5.761e-07 (abs 2.123e-04) col=TS_center (K)  [rows: A=21 B=121]
+Ts_r11mm_point.csv                           rows=   21  DRIFTED        worst rel=1.902e-06 (abs 9.984e-04) col=Ts_r11mm (K)  [rows: A=21 B=121]
+Ts_r12_2mm_point.csv                         rows=   21  DRIFTED        worst rel=2.361e-06 (abs 1.311e-03) col=Ts_r12_2mm (K)  [rows: A=21 B=121]
+Ts_r2mm_point.csv                            rows=   21  DRIFTED        worst rel=4.480e-07 (abs 1.676e-04) col=Ts_r2mm (K)  [rows: A=21 B=121]
+Ts_r4mm_point.csv                            rows=   21  DRIFTED        worst rel=8.238e-07 (abs 3.204e-04) col=Ts_r4mm (K)  [rows: A=21 B=121]
+Ts_r6_25mm_point.csv                         rows=   21  DRIFTED        worst rel=1.188e-06 (abs 4.917e-04) col=Ts_r6_25mm (K)  [rows: A=21 B=121]
+Ts_r9mm_point.csv                            rows=   21  DRIFTED        worst rel=1.737e-06 (abs 8.196e-04) col=Ts_r9mm (K)  [rows: A=21 B=121]
+TS_surface_point.csv                         rows=   21  DRIFTED        worst rel=1.649e-06 (abs 8.196e-04) col=TS_surface (K)  [rows: A=21 B=121]
+wood_S_global_integral.csv                   rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [rows: A=21 B=121]
+
+--- per-frame growth profile (rel gap, frames t=0,5,...,55 s)
+### ax688_long_strictzh
+  TF_center_point.csv          0.0e+00 3.3e-08 3.9e-08 1.5e-08 2.6e-08 0.0e+00 5.0e-09 7.5e-08 7.3e-08 6.8e-08 1.5e-08 3.0e-08
+  TS_center_point.csv          0.0e+00 2.8e-08 5.1e-08 8.5e-08 4.5e-08 1.1e-08 9.7e-08 1.2e-07 8.6e-08 3.3e-08 5.6e-08 2.0e-08
+  wood_S_global_integral.csv   0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00
+  char_S_global_integral.csv   0.0e+00 1.8e-31 6.7e-29 1.0e-26 2.3e-26 7.3e-25 5.7e-24 3.7e-22 8.5e-22 5.6e-21 2.2e-20 7.8e-20
+### ax688_long_strictzh_drho
+  TF_center_point.csv          0.0e+00 3.3e-08 3.9e-08 5.0e-09 2.5e-09 1.0e-08 4.8e-08 1.8e-08 1.8e-08 7.6e-09 4.3e-08 1.7e-07
+  TS_center_point.csv          0.0e+00 2.8e-08 5.1e-08 5.3e-08 6.3e-09 6.1e-08 4.9e-08 1.5e-08 1.8e-08 4.0e-08 1.3e-07 2.4e-07
+  wood_S_global_integral.csv   0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00 0.0e+00
+  char_S_global_integral.csv   0.0e+00 1.8e-31 6.7e-29 5.7e-27 3.1e-25 8.0e-24 4.5e-23 2.9e-22 4.1e-21 2.8e-20 9.5e-20 2.8e-19
+
+--- inertness proof for the new branch (cf6de46a adds solid>=1 gate + halfway bounce-back to ab_step_fluid):
+    configs/ax688_long_strictzh.yaml geometry = ONE zone wood_particle with porosity: 0.4 => solid = 0.6 inside, 0 outside;
+    no cell satisfies solid >= 1 => the new branch cannot be entered on this fixture; what remains is the
+    statement-sequence/LLVM fp-contraction effect (AGENTS: same phenomenon as the A19 injection block and wall_pair_probe).

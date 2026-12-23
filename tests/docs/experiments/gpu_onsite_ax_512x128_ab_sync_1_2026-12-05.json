@@ -1,0 +1,62 @@
+{
+  "timestamp": "2026-12-05T16:49:43+08:00",
+  "arch_requested": "cuda",
+  "arch_resolved": "Arch.cuda",
+  "gpu_available": true,
+  "taichi_version": [
+    1,
+    7,
+    4
+  ],
+  "format": "ax",
+  "streaming": "ab",
+  "seed_gradient": true,
+  "grid": {
+    "nx": 512,
+    "ny": 128,
+    "nz": 1,
+    "cells": 65536
+  },
+  "liveness": {
+    "peak_u": 0.01552165,
+    "rho_dev": 0.0173766,
+    "finite": true
+  },
+  "steps_per_repeat": 200,
+  "warmup_steps": 50,
+  "repeats": 3,
+  "thermal": {
+    "summary": "gpu 41°C 0% mem 129MB/8188MB; cpu load 8% temp n/a",
+    "gpu_temp_c": 41.0,
+    "cpu_temp_c": null,
+    "gpu_util_pct": 0.0,
+    "exit_code": 0,
+    "verdict": "PASS",
+    "reasons": [
+      "thermal headroom OK (gpu 41°C 0% mem 129MB/8188MB; cpu load 8% temp n/a)",
+      "note: CPU temperature not exposed by this platform"
+    ],
+    "suggestions": []
+  },
+  "measurements": [
+    {
+      "elapsed_s": 0.297754,
+      "ms_per_step": 1.4888,
+      "mlups": 44.02
+    },
+    {
+      "elapsed_s": 0.280815,
+      "ms_per_step": 1.4041,
+      "mlups": 46.68
+    },
+    {
+      "elapsed_s": 0.295421,
+      "ms_per_step": 1.4771,
+      "mlups": 44.37
+    }
+  ],
+  "mlups_median": 44.37,
+  "mlups_min": 44.02,
+  "mlups_max": 46.68,
+  "note": "GPU run; keep hardware/temperature provenance with this JSON."
+}

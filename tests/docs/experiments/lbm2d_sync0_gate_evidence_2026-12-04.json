@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-04T22:58:00+08:00",
+  "gate": "lbm2d_conservation_gates with LBM_STEP_SYNC_INTERVAL=0",
+  "commit": "d86f97a25",
+  "command": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 TI_CPU_MULTI_THREAD=0 LBM_STEP_SYNC_INTERVAL=0 .venv/Scripts/python.exe -X utf8 -m pytest -q -m 'not slow or slow' tests/flow/test_lbm2d_conservation_gates.py",
+  "result": "4 passed, 3 warnings in 34.84s",
+  "warnings": "D_lu=3e-05 < 3.33333e-05 diffusion floor (pre-existing RuntimeWarning from src/LBM/LBM2D/_scalarField.py:110)",
+  "note": "CPU backend: verifies the opt-in no-per-step-sync path keeps conservation gates green. Not a GPU speedup measurement."
+}

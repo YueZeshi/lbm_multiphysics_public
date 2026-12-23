@@ -1,0 +1,26 @@
+A = sampling_ax688_long_cleanout_derivedK
+B = data\benchmark\ax_macro_tga_legs\ax688_long_cleanout
+
+char_S_global_integral.csv                   rows=  121  DRIFTED        worst rel=1.252e-04 (abs 1.274e-07) col=char_S
+intermediate_S_global_integral.csv           rows=  121  DRIFTED        worst rel=1.636e-04 (abs 2.063e-07) col=intermediate_S
+syngas_outlet_outlet_flux.csv                rows=  121  DRIFTED        worst rel=4.156e-04 (abs 1.355e-09) col="syngas_outlet_flux (kg/s
+syngas_S_global_integral.csv                 rows=  121  DRIFTED        worst rel=4.048e-04 (abs 3.557e-09) col=syngas_S (rho-weighted)
+tar_outlet_outlet_flux.csv                   rows=  121  DRIFTED        worst rel=1.453e-04 (abs 3.083e-09) col="tar_outlet_flux (kg/s
+tar_S_global_integral.csv                    rows=  121  DRIFTED        worst rel=1.634e-04 (abs 9.000e-09) col=tar_S (rho-weighted)
+TF_center_point.csv                          rows=  121  DRIFTED        worst rel=5.949e-05 (abs 4.461e-02) col=TF_center (K)
+TF_surface_point.csv                         rows=  121  DRIFTED        worst rel=1.535e-05 (abs 9.686e-03) col=TF_surface (K)
+Tg_r11mm_point.csv                           rows=  121  DRIFTED        worst rel=7.729e-06 (abs 5.394e-03) col=Tg_r11mm (K)
+Tg_r12_2mm_point.csv                         rows=  121  DRIFTED        worst rel=1.274e-05 (abs 8.836e-03) col=Tg_r12_2mm (K)
+Tg_r2mm_point.csv                            rows=  121  DRIFTED        worst rel=5.297e-05 (abs 3.955e-02) col=Tg_r2mm (K)
+Tg_r4mm_point.csv                            rows=  121  DRIFTED        worst rel=3.860e-05 (abs 2.849e-02) col=Tg_r4mm (K)
+Tg_r6_25mm_point.csv                         rows=  121  DRIFTED        worst rel=2.697e-05 (abs 1.961e-02) col=Tg_r6_25mm (K)
+Tg_r9mm_point.csv                            rows=  121  DRIFTED        worst rel=1.446e-05 (abs 1.025e-02) col=Tg_r9mm (K)
+TS_center_point.csv                          rows=  121  DRIFTED        worst rel=6.065e-05 (abs 4.557e-02) col=TS_center (K)
+Ts_r11mm_point.csv                           rows=  121  DRIFTED        worst rel=8.367e-06 (abs 5.841e-03) col=Ts_r11mm (K)
+Ts_r12_2mm_point.csv                         rows=  121  DRIFTED        worst rel=1.594e-05 (abs 1.104e-02) col=Ts_r12_2mm (K)
+Ts_r2mm_point.csv                            rows=  121  DRIFTED        worst rel=5.440e-05 (abs 4.068e-02) col=Ts_r2mm (K)
+Ts_r4mm_point.csv                            rows=  121  DRIFTED        worst rel=4.027e-05 (abs 2.977e-02) col=Ts_r4mm (K)
+Ts_r6_25mm_point.csv                         rows=  121  DRIFTED        worst rel=2.801e-05 (abs 2.038e-02) col=Ts_r6_25mm (K)
+Ts_r9mm_point.csv                            rows=  121  DRIFTED        worst rel=1.479e-05 (abs 1.049e-02) col=Ts_r9mm (K)
+TS_surface_point.csv                         rows=  121  DRIFTED        worst rel=1.900e-05 (abs 1.270e-02) col=TS_surface (K)
+wood_S_global_integral.csv                   rows=  121  DRIFTED        worst rel=5.453e-05 (abs 2.874e-07) col=wood_S

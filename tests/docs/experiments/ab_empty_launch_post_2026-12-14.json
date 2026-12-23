@@ -1,0 +1,51 @@
+{
+  "tree": "D:\\yzs\\lbm_multiphysics\\src",
+  "result": {
+    "3d_periodic": {
+      "fields": {
+        "rho": "de6012db061a6e139eaa8e2905bd548e5de6b5745f0f10051e2edba10c1dd308",
+        "v": "f5ddf56feff51b0417f6fa9e98682802ec98d3a932503f6578ad657ea44f782a",
+        "f_comp_0": "87af92ffa23512b1ae5957dd4681a41c9c004ac4221069ecb0a69874a2f93533",
+        "f_comp_3": "bdb90d8ea9636173e7941e0bd0375eeccdeb4bca74e9c4961f06c3b0fa2c9015",
+        "f_comp_8": "41a2702e6cd0a40889bcef00890837d203907bd2566c93481d9634676b492f17",
+        "f_comp_18": "1233f029441c828623be8cf0ef52824fdfe2aef46a63cf478a9039d30e431e08"
+      },
+      "peak_u": 0.0028999999999974103,
+      "finite": true
+    },
+    "3d_wall": {
+      "fields": {
+        "rho": "d0f4f83a8f83c2c02c48caaa7fb97ce2380eebfd3dae52799a4ad1baa96d7d68",
+        "v": "26f3fce39789db427a977a0d52c940e9e32fee0a6a792ea3cd3bd3b9cb2dc63c",
+        "f_comp_0": "7b0e13d92fd30bb192514624b8b5466824e47c3fc70116af6b1e9fe2608243b7",
+        "f_comp_3": "12ada3add069eeb78fd4ccbbb64c777948f56696efb8b581302ed65a9fbd410d",
+        "f_comp_8": "4eb2d2b6346af82675df487e955beec32db5efec9847351384c137a18dcb110c",
+        "f_comp_18": "9a70db243a4d61a0a9dc993d90ef745067ac066b08f43abcaa2fece9409fa762"
+      },
+      "peak_u": 0.002817766405917545,
+      "finite": true
+    },
+    "2d_periodic": {
+      "fields": {
+        "rho": "eff0da2bf898ba20b36ea437111722d7688cd573e829d33d88feaebcc22859ab",
+        "v": "4c51eaab9248895f4ae767d0d6b4c5d4283cc9f4c9a6d5c15d59dff0883df212",
+        "f_comp_0": "72c9a5fa62ef7a07a57e9fd4da62ef454e66e02ad8c051139bddb9a670efa832",
+        "f_comp_3": "421513ee98bfb83b5bb3c73df004d65eca9fe33328054a088573e82be138dbbe",
+        "f_comp_8": "65bdc2a95dc8028bbcb879e0048093ac98ffd6e9feb126beac935c5948218746"
+      },
+      "peak_u": 0.00300000000047127,
+      "finite": true
+    },
+    "2d_wall": {
+      "fields": {
+        "rho": "92f3243c327a37c6ed90dcd688285f1fb96b95f3c2cf535b222db5ef03a780c4",
+        "v": "ea5df14985b8669a78fd7b7921037fbe1b1431e02a23150d717128adb330177a",
+        "f_comp_0": "b423058da70fab74b2dc602ee8fc5d56891906f8a825fd87503e2893a60cec67",
+        "f_comp_3": "900b7a48f08faa3b2a1b94b3894bf4381f0ed21d40785e1b5e53bb8d43a8dbea",
+        "f_comp_8": "369020dafa188939def081fb2b4c663cab92e457c4ea989d32f9a98e45b47543"
+      },
+      "peak_u": 0.0029779019113876817,
+      "finite": true
+    }
+  }
+}

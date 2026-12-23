@@ -1,0 +1,25 @@
+{
+  "kind": "nee_sync_fold_aae_regression_fix",
+  "timestamp_utc": "2026-12-06T11:08:01.809702+00:00",
+  "regression_introduced_by": "29237b229",
+  "regression": "29237b229 folded a _sync_macro_faces(self._buf_f) call into boundary_condition_nee_aa/_et, but pre-fold AA/ET NEE had NO separate sync_macro_from_f (only AB's apply_boundary_model did), and _buf_f is created only for AB in _core.py:676. 2D AA/ET + NEE + non-periodic wall crashed at Taichi trace time: AttributeError: 'LBM2DSolver' object has no attribute '_buf_f'.",
+  "why_missed": "The equivalence check for 29237b229 covered only AB (64x32 moving-lid, 40 steps). test_lbm2d_wall_bc_regression.py exercises AB for NEE; test_s20_aa_nee_corners.py uses the 3D solver. The only 2D ET+NEE+wall gate (test_lbm2d_et.py) is slow-only, so the fast 13-gate run stayed green.",
+  "fix": "Removed the two bogus sync lines from boundary_condition_nee_aa/_et (src/LBM/LBM2D/_boundary.py), restoring pre-fold behavior exactly. AB's folded sync in boundary_condition_nee(f_cur) is untouched.",
+  "verification": {
+    "slow_et_gate": "test_lbm2d_et.py -m slow: before fix 5 FAILED (AttributeError _buf_f); after fix 5 passed",
+    "structural_gate": "test_nee_sync_in_kernel.py: 4 passed (AB folds; AA/ET must not reference _sync_macro_faces/_buf_f; _buf_f AB-only)",
+    "mutation": "reintroduce the crashing pattern into AA/ET -> test_only_ab_nee_variant_refreshes_the_macros_in_line FAILED; byte-restored -> green",
+    "bitwise_vs_prefold": {
+      "probe": "_tmp/nee_fold_bitwise_probe.py (64x32, x-periodic/y-wall, NEE, BGK, f64, 40 steps, seeded field; fields rho/v/f0..f8)",
+      "trees": "pre-fold = worktree aba088116; fixed = current tree",
+      "result": {
+        "aa": "BITWISE_EQUAL",
+        "et": "BITWISE_EQUAL",
+        "ab": "BITWISE_EQUAL"
+      }
+    },
+    "serialized_fast_gates": "PASS 3 / SKIP 1 / FAIL 0 (nee_sync, sync_macro_boundary_only, wall_bc_regression; nee_wall_second_order no-tests)",
+    "lint": "check_syntax OK; ruff All checks passed; check_doc_links OK (70 known missing)"
+  },
+  "scope": "bugfix only; no performance claim; GPU still locked by external packed-bed run"
+}

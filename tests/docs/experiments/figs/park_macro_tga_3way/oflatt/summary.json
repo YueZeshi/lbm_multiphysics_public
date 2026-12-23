@@ -1,0 +1,157 @@
+{
+  "figures": {
+    "633": {
+      "pdf": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\oflatt\\park_macro_tga_3way_T633K.pdf",
+      "pdf_bytes": 45010,
+      "pixels": [
+        1600,
+        1920
+      ],
+      "png": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\oflatt\\park_macro_tga_3way_T633K.png",
+      "png_bytes": 293258,
+      "png_grey_std": 38.48
+    },
+    "688": {
+      "pdf": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\oflatt\\park_macro_tga_3way_T688K.pdf",
+      "pdf_bytes": 43051,
+      "pixels": [
+        1600,
+        1920
+      ],
+      "png": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\oflatt\\park_macro_tga_3way_T688K.png",
+      "png_bytes": 277833,
+      "png_grey_std": 38.71
+    },
+    "736": {
+      "pdf": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\oflatt\\park_macro_tga_3way_T736K.pdf",
+      "pdf_bytes": 41764,
+      "pixels": [
+        1600,
+        1920
+      ],
+      "png": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\oflatt\\park_macro_tga_3way_T736K.png",
+      "png_bytes": 260032,
+      "png_grey_std": 37.99
+    },
+    "783": {
+      "pdf": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\oflatt\\park_macro_tga_3way_T783K.pdf",
+      "pdf_bytes": 38217,
+      "pixels": [
+        1600,
+        1920
+      ],
+      "png": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\oflatt\\park_macro_tga_3way_T783K.png",
+      "png_bytes": 268927,
+      "png_grey_std": 37.64
+    },
+    "831": {
+      "pdf": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\oflatt\\park_macro_tga_3way_T831K.pdf",
+      "pdf_bytes": 36867,
+      "pixels": [
+        1600,
+        1920
+      ],
+      "png": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\oflatt\\park_macro_tga_3way_T831K.png",
+      "png_bytes": 260231,
+      "png_grey_std": 37.16
+    },
+    "879": {
+      "pdf": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\oflatt\\park_macro_tga_3way_T879K.pdf",
+      "pdf_bytes": 46270,
+      "pixels": [
+        1600,
+        1920
+      ],
+      "png": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\oflatt\\park_macro_tga_3way_T879K.png",
+      "png_bytes": 275046,
+      "png_grey_std": 36.64
+    }
+  },
+  "generated_utc": "2026-10-19T18:48:42+00:00",
+  "lbm_root": "runs\\benchmarks\\park3_ax\\tscan_oflatt_2026-10-20",
+  "legs": {
+    "633": {
+      "expected_end_s": 1500.0,
+      "origin": "glob",
+      "samples": 213,
+      "sampling_dir": "runs\\benchmarks\\park3_ax\\tscan_oflatt_2026-10-20\\T633_park3_oflatt\\sampling",
+      "t_end_s": 1060.0,
+      "truncated": true
+    },
+    "688": {
+      "expected_end_s": 1200.0,
+      "origin": "glob",
+      "samples": 241,
+      "sampling_dir": "runs\\benchmarks\\park3_ax\\tscan_oflatt_2026-10-20\\T688_park3_oflatt\\sampling",
+      "t_end_s": 1200.0,
+      "truncated": false
+    },
+    "736": {
+      "expected_end_s": 800.0,
+      "origin": "glob",
+      "samples": 161,
+      "sampling_dir": "runs\\benchmarks\\park3_ax\\tscan_oflatt_2026-10-20\\T736_park3_oflatt\\sampling",
+      "t_end_s": 800.0,
+      "truncated": false
+    },
+    "783": {
+      "expected_end_s": 600.0,
+      "origin": "glob",
+      "samples": 121,
+      "sampling_dir": "runs\\benchmarks\\park3_ax\\tscan_oflatt_2026-10-20\\T783_park3_oflatt\\sampling",
+      "t_end_s": 600.0,
+      "truncated": false
+    },
+    "831": {
+      "expected_end_s": 600.0,
+      "origin": "glob",
+      "samples": 121,
+      "sampling_dir": "runs\\benchmarks\\park3_ax\\tscan_oflatt_2026-10-20\\T831_park3_oflatt\\sampling",
+      "t_end_s": 600.0,
+      "truncated": false
+    },
+    "879": {
+      "error": "D:\\yzs\\lbm_multiphysics\\runs\\benchmarks\\park3_ax\\tscan_oflatt_2026-10-20\\T879_park3_oflatt\\sampling: non-finite TS_center at t=30.0 s (24 of 30 samples); leg treated as invalid",
+      "expected_end_s": 600.0,
+      "origin": "invalid",
+      "samples": 0,
+      "sampling_dir": null,
+      "t_end_s": null,
+      "truncated": true
+    }
+  },
+  "metrics_csv": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\oflatt\\metrics.csv",
+  "missing": [
+    "T879"
+  ],
+  "ok": false,
+  "quantities": [
+    "conversion_end_pct",
+    "conversion_at_200s",
+    "conversion_at_300s",
+    "char_frac_end",
+    "m0_kg",
+    "te_Ys_090",
+    "te_Ys_075",
+    "te_Ys_050",
+    "T_center_peak_K",
+    "T_center_peak_t_s",
+    "T_center_at_250s",
+    "T_center_at_300s",
+    "T_center_at_400s",
+    "T_center_at_600s",
+    "T_surface_peak_K",
+    "T_surface_peak_t_s",
+    "T_surface_at_300s",
+    "Tgas_center_peak_K"
+  ],
+  "reference_csv": "tests\\docs\\experiments\\data\\park_macro_tga_reference.csv",
+  "temperatures": [
+    633,
+    688,
+    736,
+    783,
+    831,
+    879
+  ]
+}

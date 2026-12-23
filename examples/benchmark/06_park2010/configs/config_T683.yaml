@@ -1,0 +1,294 @@
+basic:
+  name: Park_T683_LBM
+  author: Park (2010) model — temperature scan
+  date: 2026-06-08
+  dimension: 2
+  arch: cpu
+  type: configuration
+  collisionModel: BGK
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: true
+
+flowProperties:
+  eos: compressible
+  viscosity:
+    type: sutherland
+    As: 1.6e-6
+    Ts: 170
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: derived
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2e-5
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+radiationProperties:
+  type: mean_temp
+  Tambient: 683
+
+chemicalProperties:
+  type: input
+  inertSpecie: N2
+  species:
+    N2:
+      composition: {N: 2}
+      state: fluid
+      molemass: 28
+      viscosity:
+        type: constant
+        value: 3e-5
+      thermodynamic:
+        type: constant
+        enthalpy: 100
+        capacity: 742
+        unit: mass-based
+      diffusitivity:
+        type: constant
+        value: 1e-5
+      conductivity:
+        type: constant
+        value: 0.0258
+    wood:
+      state: solid
+      molemass: 28
+      thermodynamic:
+        type: polynomial
+        data: [1500, 1, 0, 0, 0]
+        unit: mass-based
+      conductivity:
+        type: constant
+        value: 0.20487
+    tar:
+      state: fluid
+      molemass: 28
+      viscosity:
+        type: constant
+        value: 3e-5
+      thermodynamic:
+        type: polynomial
+        data: [-100, 4.4, -1.57e-3, 0, 0]
+        unit: mass-based
+      diffusitivity:
+        type: constant
+        value: 1e-5
+      conductivity:
+        type: constant
+        value: 0.0258
+    syngas:
+      state: fluid
+      molemass: 28
+      viscosity:
+        type: constant
+        value: 3e-5
+      thermodynamic:
+        type: polynomial
+        data: [770, 0.629, -1.91e-4, 0, 0]
+        unit: mass-based
+      diffusitivity:
+        type: constant
+        value: 3e-5
+      conductivity:
+        type: constant
+        value: 0.0258
+    char:
+      state: solid
+      molemass: 28
+      thermodynamic:
+        type: constant
+        enthalpy: 100
+        capacity: 1000
+        unit: mass-based
+      conductivity:
+        type: constant
+        value: 0.0937
+    intermediate:
+      state: solid
+      molemass: 28
+      thermodynamic:
+        type: polynomial
+        data: [1500, 1, 0, 0, 0]
+        unit: mass-based
+      conductivity:
+        type: constant
+        value: 0.20487
+  reactions:
+  - name: R1_tar_formation
+    equation: wood => tar
+    rate-constant: {A: 1.08e10, b: 0.0, Ea: 148000.0}
+    deltaH: 80000
+    unit: mass-based
+  - name: R2_syngas_formation_1
+    equation: wood => syngas
+    rate-constant: {A: 4.38e9, b: 0.0, Ea: 152700.0}
+    deltaH: 80000
+    unit: mass-based
+  - name: R3_intermediate_formation
+    equation: wood => intermediate
+    rate-constant: {A: 3.75e6, b: 0.0, Ea: 111700.0}
+    deltaH: 80000
+    unit: mass-based
+  - name: R4_char_from_intermediate
+    equation: intermediate => char
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+    deltaH: -300000
+    unit: mass-based
+  - name: R5_char_from_tar
+    equation: tar => char
+    rate-constant: {A: 1.0e5, b: 0.0, Ea: 108000.0}
+    deltaH: -42000
+    unit: mass-based
+  - name: R6_syngas_from_tar
+    equation: tar => syngas
+    rate-constant: {A: 4.28e6, b: 0.0, Ea: 108000.0}
+    deltaH: -42000
+    unit: mass-based
+
+geometry:
+  wood_cylinder:
+    type: cylinder
+    center: [0.15, 0.05, 0]
+    radius: 0.013
+    height: 0.005
+
+initialCondition:
+  solid:
+    solid1:
+      zone: wood_cylinder
+      type: poro
+      rho: 400
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 100
+      exchangeCoef: 1000
+      emissivity: 0.6
+  flow:
+    rho: 1
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+    TS: 300
+    TF: 300
+  chemical:
+    N2:
+      zone: ALL
+      value: 1.0
+    wood:
+      zone: wood_cylinder
+      value: 400
+
+boundaryCondition:
+  left:
+    flow:
+      type: inlet
+      velocity: [0.01, 0, 0]
+    thermalFluid:
+      type: fixedValue
+      value: 683
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  right:
+    flow:
+      type: outlet_pressure
+      rho: 1
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 683
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  up:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 683
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+spaceControl:
+  geometry: [0.3, 0.1]
+  DX: 1e-3
+
+timeControl:
+  startTime: 0
+  endTime: 60
+  DT: 1e-3
+
+outputControl:
+  vtk:
+    interval: 2
+    path: vtk
+    LOD: 1
+    clear: true
+  log:
+    interval: 1
+    LOD: 1
+  snapshot:
+    interval: 100
+    path: snapshot
+
+sampling:
+  output_dir: sampling
+  interval: 1
+  clear: true
+  items:
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: intermediate.S
+  - type: point
+    field: TS.S
+    location: [0.15, 0.05]
+  - type: point
+    field: TF.S
+    location: [0.15, 0.05]
+  - type: outlet_flux
+    field: tar.S
+  - type: outlet_flux
+    field: syngas.S

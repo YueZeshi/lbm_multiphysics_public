@@ -1,0 +1,80 @@
+basic:
+  units: si
+  name      : vv_creeping_sphere_ax
+  author    : V&V — creeping flow past an on-axis sphere in a cylinder (Haberman-Sayre drag)
+  date      : 2026-09
+  dimension : 2
+  axisym    : true
+  arch      : cpu
+  type      : configuration
+  collision : bgk
+  streaming : ab
+  pyroMassSourceEnthalpy: true  # same: the birth-enthalpy companion of the mass source
+  # Re = U*2a/nu ~ 0.02 (creeping); lambda = a/R_duct = 0.2 (HS wall factor K=1.679)
+
+module:
+  flow         : true
+  porous_media : true
+  temperature  : false
+  chemistry    : false
+  radiation    : false
+
+spaceControl:
+  geometry : [2.0e-4, 8.0e-4]   # R_duct = 0.2 mm (20dx), L_z = 0.8 mm (80dx)
+  DX       : 1.0e-5
+
+timeControl:
+  startTime : 0
+  endTime   : 0.6               # 60000 steps at DT=1e-5 (6 duct viscous times)
+  DT        : 1.0e-5
+
+geometry:
+  sphere:
+    type: sphere
+    center: [0, 4.0e-4, 0]      # z mid-domain
+    radius: 4.0e-5              # a = 4dx -> lambda = 0.2
+
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  solid:
+    sphere:
+      type: poro
+      zone: sphere
+      rho: 1000
+      porosity: 0.05            # near-impermeable: Darcy drag kills interior flow
+      porousModel: darcy
+      darcy: 5.0e10    # D_lu=50 -> beta=eps*nu*D_lu*dt~0.5 (explicit-Guo stability ceiling;
+                       # sphere is ~30% permeable at this ceiling - documented caveat)
+      exchangeSurface: 0
+      exchangeCoef: 0
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.0e-6               # nu_lu = 1e-6*1e-5/(1e-5)^2 = 0.1
+
+boundaryCondition:
+  left:        # r=0 axis
+    flow:
+      type: axis
+  right:       # r=R duct wall
+    flow:
+      type: wall
+  down:        # z=0
+    flow:
+      type: periodic
+  up:          # z=L
+    flow:
+      type: periodic
+
+outputControl:
+  log:
+    interval: 0.05
+  vtk:
+    interval: 1.0e10
+    path: runs/output_vv_sphere
+  snapshot:
+    interval: 1.0e10

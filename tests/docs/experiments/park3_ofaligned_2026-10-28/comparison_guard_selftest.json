@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "checks": [
+    "nonfinite",
+    "duplicate_solver_time",
+    "backward_solver_time",
+    "empty_input",
+    "digitized_sort_and_duplicate_mean",
+    "common_window_and_known_rmse",
+    "no_common_window",
+    "interpolated_and_unreached_t50",
+    "mismatched_temperature_timeline",
+    "nonempty_mass_normalization"
+  ],
+  "scope": "Synthetic postprocessing guards only; not a solver physics test."
+}

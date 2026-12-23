@@ -1,0 +1,68 @@
+# 同树 100 s 复本对：代码树地板 vs 口径效应（§29.8 判决证据，2026-09-25）
+
+三支 100 s 复本（`outputControl`/探针与 600 s 母腿逐字相同，只改 `endTime: 100.`
+与算例名；复本 yaml 在 `_tmp/`、属临时夹具不入库）：
+
+  R_c = `ax688_long_cleanout_chk100`            constant α   口径，tree `b8ed0a6d`(+docs `f8944b8e`)
+  R_d = `ax688_long_cleanout_derivedK_chk100`   derivedK     口径，tree `b8ed0a6d`(+docs `f8944b8e`)
+  ARCH = `ax688_long_cleanout`（本仓库归档 600 s 腿）constant α 口径，tree `gitee/develop@29e11cd1`
+
+判读：
+  (a) R_c vs ARCH  = 代码树地板        -> 23/23 bit-identical（§30 的 ulp 地板是 strict 专属；
+                                         本家族跑 legacy，不经 `ab_step_fluid`）
+  (b) R_d vs R_c   = 口径本身的效应    -> 23/23 DRIFTED，温度 abs<=1.492e-02 K、存量 abs<=2.794e-09
+                                         成长谱首帧=0、探针中位数 1.15-1.20、表面探针差在收缩
+  ⇒ 600 s 腿对 ARCH 的 23/23 DRIFTED 全部归 (b)（地板为 0），量级 ulp、判据级中性。
+
+工具：scripts/experiments/ax_leg_parity_check.py + ax_leg_drift_profile.py
+
+=== (a) code-tree floor: replica-constant (tree b8ed0a6d/f8944b8e) vs archived cleanout (tree develop@29e11cd1); 21 common rows (t<=100 s)
+A = sampling_ax688_long_cleanout_chk100
+B = data\benchmark\ax_macro_tga_legs\ax688_long_cleanout
+
+char_S_global_integral.csv                   rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+intermediate_S_global_integral.csv           rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+syngas_outlet_outlet_flux.csv                rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+syngas_S_global_integral.csv                 rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+tar_outlet_outlet_flux.csv                   rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+tar_S_global_integral.csv                    rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+TF_center_point.csv                          rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+TF_surface_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r11mm_point.csv                           rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r12_2mm_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r2mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r4mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r6_25mm_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Tg_r9mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+TS_center_point.csv                          rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r11mm_point.csv                           rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r12_2mm_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r2mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r4mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r6_25mm_point.csv                         rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+Ts_r9mm_point.csv                            rows=   21  bit-identical  worst rel=0.000e+00 (abs 0.000e+00) col=—  [截断: A=21 B=121]
+
+=== (b) growth profile（修正版：成长比值只在分母非零帧上取）
+char_S_global_integral.csv                   first=0.00e+00 mid=2.29e-18 last=2.62e-15  growth/frame median=2.7310 max=346.3253 (n=19)
+intermediate_S_global_integral.csv           first=0.00e+00 mid=1.91e-13 last=1.48e-11  growth/frame median=1.7338 max=9.9932 (n=19)
+syngas_outlet_outlet_flux.csv                first=0.00e+00 mid=5.17e-19 last=1.11e-15  growth/frame median=3.2616 max=347.1024 (n=19)
+syngas_S_global_integral.csv                 first=0.00e+00 mid=9.71e-19 last=6.55e-16  growth/frame median=2.5228 max=345.4370 (n=19)
+tar_outlet_outlet_flux.csv                   first=0.00e+00 mid=6.56e-14 last=1.39e-11  growth/frame median=1.9785 max=19.7354 (n=19)
+tar_S_global_integral.csv                    first=0.00e+00 mid=5.28e-14 last=4.03e-12  growth/frame median=1.6667 max=15.2992 (n=19)
+TF_center_point.csv                          first=0.00e+00 mid=1.39e-05 last=4.00e-05  growth/frame median=1.1557 max=4.0985 (n=19)
+TF_surface_point.csv                         first=0.00e+00 mid=1.74e-05 last=9.12e-06  growth/frame median=0.9961 max=2.1144 (n=19)
+Tg_r11mm_point.csv                           first=0.00e+00 mid=6.94e-06 last=8.89e-06  growth/frame median=1.0845 max=3.1296 (n=19)
+Tg_r12_2mm_point.csv                         first=0.00e+00 mid=1.37e-05 last=1.39e-05  growth/frame median=1.0534 max=1.5635 (n=19)
+Tg_r2mm_point.csv                            first=0.00e+00 mid=1.53e-05 last=3.81e-05  growth/frame median=1.2039 max=5.0434 (n=19)
+Tg_r4mm_point.csv                            first=0.00e+00 mid=1.79e-05 last=3.29e-05  growth/frame median=1.1571 max=8.1741 (n=19)
+Tg_r6_25mm_point.csv                         first=0.00e+00 mid=1.88e-05 last=2.53e-05  growth/frame median=1.0946 max=24.3742 (n=19)
+Tg_r9mm_point.csv                            first=0.00e+00 mid=9.31e-06 last=6.28e-06  growth/frame median=0.9882 max=3.4238 (n=19)
+TS_center_point.csv                          first=0.00e+00 mid=1.35e-05 last=4.05e-05  growth/frame median=1.1476 max=11.4447 (n=19)
+Ts_r11mm_point.csv                           first=0.00e+00 mid=6.42e-06 last=9.16e-06  growth/frame median=1.0598 max=5.2568 (n=19)
+Ts_r12_2mm_point.csv                         first=0.00e+00 mid=1.72e-05 last=1.78e-05  growth/frame median=1.0480 max=1.3116 (n=19)
+Ts_r2mm_point.csv                            first=0.00e+00 mid=1.49e-05 last=3.85e-05  growth/frame median=1.1860 max=7.3902 (n=19)
+Ts_r4mm_point.csv                            first=0.00e+00 mid=1.81e-05 last=3.34e-05  growth/frame median=1.1434 max=11.2991 (n=19)
+Ts_r6_25mm_point.csv                         first=0.00e+00 mid=1.90e-05 last=2.64e-05  growth/frame median=1.0993 max=12.5501 (n=19)
+Ts_r9mm_point.csv                            first=0.00e+00 mid=1.00e-05 last=7.44e-06  growth/frame median=0.9984 max=4.1504 (n=19)
+TS_surface_point.csv                         first=0.00e+00 mid=1.87e-05 last=8.44e-06  growth/frame median=1.0430 max=1.6385 (n=19)
+wood_S_global_integral.csv                   first=0.00e+00 mid=0.00e+00 last=2.79e-11  growth/frame median=1.8999 max=2.8337 (n=3)

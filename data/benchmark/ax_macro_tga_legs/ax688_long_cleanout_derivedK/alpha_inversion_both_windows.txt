@@ -1,0 +1,36 @@
+# 加热段反演 α：两窗口 × 两口径（§29.8，2026-09-25）
+
+工具 `scripts/experiments/ax_ts_alpha_inversion.py`（Dirichlet 边界 r=12.2 mm、初值 305 K）。
+`leg=sampling_ax688_long_cleanout_derivedK` = 本目录的 derivedK 600 s 腿；
+`leg=ax688_long_cleanout` = 归档 constant α 基线。
+
+判决：α_best **四位不变**（t<=150: 2.123e-07；t<=600: 1.984e-07），RMS 与 RMS_mid 不变，
+RMS_c 在 t<=150 窗口 0.90 -> 0.89（拟合第三位有效数字挪动，非判据级）。
+即 §29.2 的「固相 α 口径」解释不成立——derivedK 在本家族是**口径等价改写**
+（`porosityEvolution` 下 solid/solid0 == rhos/rhos0 精确，故 α 恒等于 t=0 值）。
+
+### window t<=150  leg=data/benchmark/ax_macro_tga_legs/ax688_long_cleanout
+反演窗口 t<= 150 s，Dirichlet 边界 r=12.2 mm，初值 305 K
+序列                                      α_best [m2/s]    ±%      RMS    RMS_c  RMS_mid  备注
+OF of3d                                     2.272e-07   2.3     2.17     1.41     1.66  参考：源码合并 α=(0.2046+0.044)/1.134e6=2.20e-7
+OF ofax                                     2.661e-07   2.3     4.26     2.72     3.28  OF 轴对称腿（同物性）
+ax688_long_cleanout                         2.123e-07   2.3     1.23     0.90     0.84  配置算术值见报告 §5(d)
+### window t<=150  leg=sampling_ax688_long_cleanout_derivedK
+反演窗口 t<= 150 s，Dirichlet 边界 r=12.2 mm，初值 305 K
+序列                                      α_best [m2/s]    ±%      RMS    RMS_c  RMS_mid  备注
+OF of3d                                     2.272e-07   2.3     2.17     1.41     1.66  参考：源码合并 α=(0.2046+0.044)/1.134e6=2.20e-7
+OF ofax                                     2.661e-07   2.3     4.26     2.72     3.28  OF 轴对称腿（同物性）
+sampling_ax688_long_cleanout_derivedK       2.123e-07   2.3     1.23     0.89     0.84  配置算术值见报告 §5(d)
+### window t<=600  leg=data/benchmark/ax_macro_tga_legs/ax688_long_cleanout
+反演窗口 t<= 600 s，Dirichlet 边界 r=12.2 mm，初值 305 K
+序列                                      α_best [m2/s]    ±%      RMS    RMS_c  RMS_mid  备注
+OF of3d                                     2.172e-07   2.3    53.86    44.00    31.06  参考：源码合并 α=(0.2046+0.044)/1.134e6=2.20e-7
+OF ofax                                     2.661e-07   2.3    54.51    44.16    31.97  OF 轴对称腿（同物性）
+ax688_long_cleanout                         1.984e-07   2.3    29.99    24.84    16.80  配置算术值见报告 §5(d)
+### window t<=600  leg=sampling_ax688_long_cleanout_derivedK
+反演窗口 t<= 600 s，Dirichlet 边界 r=12.2 mm，初值 305 K
+序列                                      α_best [m2/s]    ±%      RMS    RMS_c  RMS_mid  备注
+OF of3d                                     2.172e-07   2.3    53.86    44.00    31.06  参考：源码合并 α=(0.2046+0.044)/1.134e6=2.20e-7
+OF ofax                                     2.661e-07   2.3    54.51    44.16    31.97  OF 轴对称腿（同物性）
+sampling_ax688_long_cleanout_derivedK       1.984e-07   2.3    29.99    24.84    16.80  配置算术值见报告 §5(d)
+ALPHA_DONE

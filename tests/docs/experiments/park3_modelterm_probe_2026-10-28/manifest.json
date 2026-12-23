@@ -1,0 +1,38 @@
+{
+  "source_commit": "28a670f3",
+  "end_time_s": 100.0,
+  "ckpt_interval_s": 10.0,
+  "sample_interval_s": 2.0,
+  "legs": {
+    "base": {
+      "tag": "base",
+      "purpose": "aligned T879, radiation + frozen capacity book + born-gas enthalpy",
+      "config": "configs/park3_modelterm_probe_2026-10-28/T879_base.yaml",
+      "config_sha256": "6631d0fb2972d3df5e74e32c8e30a4fc3a512a3d7f23db28cb364758d97d068c",
+      "source_commit": "28a670f3",
+      "started_local": "2026-10-29T04:01:15+0800",
+      "returncode": 0,
+      "wall_seconds": 983.374
+    },
+    "kraw": {
+      "tag": "kraw",
+      "purpose": "same but solid conductivity = OF raw 0.341/0.156 (alpha x1.667 at t=0)",
+      "config": "configs/park3_modelterm_probe_2026-10-28/T879_kraw.yaml",
+      "config_sha256": "b4c647947bab5dd7f0fd128c8707e3e015b77885e3c9b9fc833c0e8725b08e59",
+      "source_commit": "28a670f3",
+      "started_local": "2026-10-29T04:17:38+0800",
+      "returncode": 0,
+      "wall_seconds": 1020.758
+    },
+    "nobirth": {
+      "tag": "nobirth",
+      "purpose": "same but pyroMassSourceEnthalpy: false (born-gas enthalpy off)",
+      "config": "configs/park3_modelterm_probe_2026-10-28/T879_nobirth.yaml",
+      "config_sha256": "bb1bb7c59327e0a2fa9f39e6f96774f383fd4b3ed735d09d045dba7336f3ff1c",
+      "source_commit": "28a670f3",
+      "started_local": "2026-10-29T04:34:39+0800",
+      "returncode": 0,
+      "wall_seconds": 988.601
+    }
+  }
+}

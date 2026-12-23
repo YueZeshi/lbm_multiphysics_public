@@ -1,0 +1,60 @@
+{
+  "level_K": 688,
+  "experiment_final_mass_over_m0": 0.242,
+  "rows": [
+    {
+      "leg": "Park experiment",
+      "mass_left_over_m0": 0.242,
+      "ratio_to_experiment": 1.0,
+      "T_surface_peak_K": 677.0,
+      "T_center_peak_K": 722.0,
+      "core_minus_surface_K": 45.0,
+      "lbm_exported_over_m0": 0.0
+    },
+    {
+      "leg": "OF/of3d",
+      "mass_left_over_m0": 0.23017748375076946,
+      "ratio_to_experiment": 0.9511466270692953,
+      "T_surface_peak_K": 697.0707,
+      "T_center_peak_K": 948.2575,
+      "core_minus_surface_K": 251.18680000000006,
+      "lbm_exported_over_m0": 0.0
+    },
+    {
+      "leg": "OF/ofax",
+      "mass_left_over_m0": 0.23009253203054997,
+      "ratio_to_experiment": 0.9507955869030991,
+      "T_surface_peak_K": 700.8465,
+      "T_center_peak_K": 993.9463,
+      "core_minus_surface_K": 293.09979999999996,
+      "lbm_exported_over_m0": 0.0
+    },
+    {
+      "leg": "LBM gas-state (6e10)",
+      "mass_left_over_m0": 0.2003339894223755,
+      "ratio_to_experiment": 0.8278264025717996,
+      "T_surface_peak_K": 691.79857671,
+      "T_center_peak_K": 695.13334259,
+      "core_minus_surface_K": 3.3347658799999635,
+      "lbm_exported_over_m0": 0.7848929943584474
+    },
+    {
+      "leg": "LBM TCalib305 (old)",
+      "mass_left_over_m0": 0.22151508331000647,
+      "ratio_to_experiment": 0.9153515839256465,
+      "T_surface_peak_K": 690.26867226,
+      "T_center_peak_K": 690.26867226,
+      "core_minus_surface_K": 0.0,
+      "lbm_exported_over_m0": 0.7639724090984962
+    },
+    {
+      "leg": "LBM 2.5e6 (old prod)",
+      "mass_left_over_m0": 0.2157550074438779,
+      "ratio_to_experiment": 0.8915496175366856,
+      "T_surface_peak_K": 692.94718876,
+      "T_center_peak_K": 692.94718876,
+      "core_minus_surface_K": 0.0,
+      "lbm_exported_over_m0": 0.769002894645196
+    }
+  ]
+}

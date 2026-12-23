@@ -1,0 +1,24 @@
+{
+  "timestamp_utc": "2026-12-05T11:00:47Z",
+  "arch": "cuda",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU, driver 591.86",
+  "taichi_version": [1, 7, 4],
+  "spec": {
+    "cuda_cores": 3072,
+    "memory_bus_bits": 128,
+    "memory_gbps": 16.0,
+    "peak_bandwidth_gbs": 256.0,
+    "peak_fp32_tflops": 19.08
+  },
+  "measured": {
+    "copy_gbs": 216.2,
+    "fill_gbs": 218.4,
+    "fma_gflops": 6649.4,
+    "sm_clock_mhz": 3105.0
+  },
+  "fraction_of_peak": {
+    "copy": 0.844,
+    "fma": 0.349
+  },
+  "note": "fill = pure write stream; copy = 1 read + 1 write; fma = 8-chain register loop. Measured by scripts/bench/gpu_roofline.py on 2026-12-05; hardware reading, re-run on a different device."
+}

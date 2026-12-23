@@ -1,0 +1,32 @@
+{
+  "case": "40x20 coarse, r=2, nested patch(10:30,4:16)->(4:36,4:20), Gaussian pulse, 30 coarse steps",
+  "levels": [
+    {
+      "depth": 0,
+      "nx": 40,
+      "ny": 20,
+      "dx_mm": 1.0,
+      "cells": 800
+    },
+    {
+      "depth": 1,
+      "nx": 42,
+      "ny": 26,
+      "dx_mm": 0.5,
+      "cells": 1092
+    },
+    {
+      "depth": 2,
+      "nx": 66,
+      "ny": 34,
+      "dx_mm": 0.25,
+      "cells": 2244
+    }
+  ],
+  "mass_initial": 0.0008019315872192382,
+  "mass_final": 0.0008019229202270506,
+  "relative_mass_drift": -1.0807645347369743e-05,
+  "finite": true,
+  "elapsed_steps": 30,
+  "notes": "readings from CPU single-thread Taichi 1.7.4"
+}

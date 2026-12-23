@@ -1,0 +1,268 @@
+basic:
+  units: si
+  name: park_open_ax_12p7mm
+  author: LBM cross-format comparison - thermally-thick single particle (R=12.7mm / 0.5in)
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  pyroMassSourceEnthalpy: true  # same: the birth-enthalpy companion of the mass source
+  streaming: ab
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: true
+
+spaceControl:
+  geometry:                   # radial extent 25 mm, axial extent 100 mm
+  - 0.025
+  - 0.1
+  DX: 5e-4
+
+timeControl:
+  startTime: 0
+  endTime: 300.0              # thermally-thick R=12.7mm: thermal time ~R^2/alpha ~ 474 s, so 300 s captures the propagating front + ~85% conversion
+  DT: 1e-3
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 3.4e-7           # k/(rho_s*cp) = 0.20487/(400*1500)
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+  reactions:
+  - name: R1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 1.08e10, b: 0.0, Ea: 148000.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R2_wood_to_syngas
+    equation: wood => syngas
+    rate-constant: {A: 4.38e9, b: 0.0, Ea: 152700.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R3_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 3.75e6, b: 0.0, Ea: 111700.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R4_intermediate_to_char
+    equation: intermediate => char
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+    deltaH: -300000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R5_tar_to_char
+    equation: tar => char
+    rate-constant: {A: 1.0e5, b: 0.0, Ea: 108000.0}
+    deltaH: -42000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R6_tar_to_syngas
+    equation: tar => syngas
+    rate-constant: {A: 214000.0, b: 0.0, Ea: 108000.0}
+    deltaH: -42000
+    unit: mass-based
+    kinetics: mass-based
+
+geometry:
+  wood_particle:
+    type: sphere            # sphere centered ON the r=0 axis -> ax sphere cross-section
+    center:
+    - 0
+    - 0.05                  # recentered for the 100 mm axial domain
+    radius: 0.0127          # R = 12.7 mm (0.5 inch) = 25.4 cells @ DX=5e-4 -> thermally-thick
+    volumeFraction: true    # analytic cut-cell occupancy: solid volume is grid invariant
+
+initialCondition:
+  solid:
+    particle:
+      zone: wood_particle
+      type: poro
+      rho: 400
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 100
+      exchangeCoef: 1000
+      emissivityUdf: "0.7 + 0.22*min(max((T-450)/100,0),1)"
+      # Park Table 7 + Eq.15: eps 0.7 (Ts<450K) -> 0.92 (Ts>550K); was an unsourced 0.6 / a 0.6-anchored ramp
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+  chemical:
+    wood:
+      zone: wood_particle
+      value: 400
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:      # r=0 symmetry axis
+    flow:
+      type: symmetric       # mapped to the solver's axis BC (u_r=0, fold-back)
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:     # r=R outer wall
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 879.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:      # z=0 wall
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.01  # Zuk 2022 Table 10 measured carrier-gas inlet (was the halved 0.005)
+    thermalFluid:
+      type: fixedValue
+      value: 879.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  up:        # z=L wall
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 10
+    path: runs/vtk_ax_12p7mm
+    LOD: 1
+    clear: true
+  log:
+    interval: 500
+    LOD: 1
+  snapshot:
+    interval: 100000
+    path: runs/snapshot_ax_12p7mm.yaml
+
+sampling:
+  output_dir: runs/sampling_12p7mm
+  interval: 0.5
+  clear: true
+  items:
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: intermediate.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  # 出口挥发物通量 (开炉核算: 逃逸 tar/gas 并入产率, 2026-10)
+  # ax 非 FIX 用 S (sp_S 为分数, S·rho=phi 同 2D): 乘 rho 约定。
+  - type: outlet_flux
+    field: tar.S
+    name: tar_outlet
+    interval: 0.5
+  - type: outlet_flux
+    field: syngas.S
+    name: syngas_outlet
+    interval: 0.5
+  - type: point
+    field: TS.S
+    name: TS_center
+    location: [0.0, 0.05]
+  - type: point
+    field: TF.S
+    name: TF_center
+    location: [0.0, 0.05]
+
+
+
+radiationProperties:
+  type: mean_temp
+  Tambient: 879.0
+  surfaceAreaMode: analyticSphere

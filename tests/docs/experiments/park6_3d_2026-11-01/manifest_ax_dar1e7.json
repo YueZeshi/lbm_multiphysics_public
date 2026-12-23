@@ -1,0 +1,220 @@
+{
+  "kind": "ax-matched darcy=1e7",
+  "darcy": 10000000.0,
+  "end": 50.0,
+  "legs": [
+    {
+      "temp": 633,
+      "config": "configs\\park6_ax_2026-11-02_dar1e7\\T633_park6_dar1e7_e50.yaml",
+      "darcy": 10000000.0,
+      "end": 50.0,
+      "returncode": 0,
+      "wall_seconds": 304.1,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T633_dar1e7.log",
+      "finished_at": "2026-11-02T00:09:39+0800"
+    },
+    {
+      "temp": 688,
+      "config": "configs\\park6_ax_2026-11-02_dar1e7\\T688_park6_dar1e7_e50.yaml",
+      "darcy": 10000000.0,
+      "end": 50.0,
+      "returncode": 0,
+      "wall_seconds": 251.7,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T688_dar1e7.log",
+      "finished_at": "2026-11-02T00:13:51+0800"
+    },
+    {
+      "temp": 736,
+      "config": "configs\\park6_ax_2026-11-02_dar1e7\\T736_park6_dar1e7_e50.yaml",
+      "darcy": 10000000.0,
+      "end": 50.0,
+      "returncode": 0,
+      "wall_seconds": 252.6,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T736_dar1e7.log",
+      "finished_at": "2026-11-02T00:18:03+0800"
+    },
+    {
+      "temp": 783,
+      "config": "configs\\park6_ax_2026-11-02_dar1e7\\T783_park6_dar1e7_e50.yaml",
+      "darcy": 10000000.0,
+      "end": 50.0,
+      "returncode": 0,
+      "wall_seconds": 255.7,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T783_dar1e7.log",
+      "finished_at": "2026-11-02T00:22:19+0800"
+    },
+    {
+      "temp": 831,
+      "config": "configs\\park6_ax_2026-11-02_dar1e7\\T831_park6_dar1e7_e50.yaml",
+      "darcy": 10000000.0,
+      "end": 50.0,
+      "returncode": 0,
+      "wall_seconds": 254.0,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T831_dar1e7.log",
+      "finished_at": "2026-11-02T00:26:33+0800"
+    },
+    {
+      "temp": 879,
+      "config": "configs\\park6_ax_2026-11-02_dar1e7\\T879_park6_dar1e7_e50.yaml",
+      "darcy": 10000000.0,
+      "end": 50.0,
+      "returncode": 0,
+      "wall_seconds": 254.3,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T879_dar1e7.log",
+      "finished_at": "2026-11-02T00:30:47+0800"
+    },
+    {
+      "temp": 879,
+      "config": "configs\\park6_ax_dar1e7_2026-11-02\\T879_park6_dar1e7_e150.yaml",
+      "darcy": 10000000.0,
+      "end": 150.0,
+      "returncode": 0,
+      "wall_seconds": 622.9,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T879_dar1e7.log",
+      "finished_at": "2026-11-02T21:40:05+0800"
+    },
+    {
+      "temp": 879,
+      "config": "configs\\park6_ax_dar1e7_2026-11-02\\T879_park6_dar1e7_e150_narrow.yaml",
+      "darcy": 10000000.0,
+      "radial_extent": 0.0265,
+      "end": 150.0,
+      "returncode": 0,
+      "wall_seconds": 593.3,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T879_dar1e7_narrow.log",
+      "finished_at": "2026-11-02T21:52:10+0800"
+    },
+    {
+      "temp": 633,
+      "config": "configs\\park6_ax_dar1e7_2026-11-02\\T633_park6_dar1e7_e150_narrow.yaml",
+      "darcy": 10000000.0,
+      "radial_extent": 0.0265,
+      "end": 150.0,
+      "returncode": 0,
+      "wall_seconds": 478.5,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T633_dar1e7_narrow.log",
+      "finished_at": "2026-11-03T04:57:59+0800"
+    },
+    {
+      "temp": 879,
+      "config": "configs\\park6_ax_dar1e7_2026-11-02\\T879_park6_dar1e7_e150_area.yaml",
+      "darcy": 10000000.0,
+      "radial_extent": 0.034,
+      "end": 150.0,
+      "returncode": 0,
+      "wall_seconds": 601.7,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T879_dar1e7_area.log",
+      "finished_at": "2026-11-02T22:35:04+0800"
+    },
+    {
+      "temp": 831,
+      "config": "configs\\park6_ax_dar1e7_2026-11-02\\T831_park6_dar1e7_e150.yaml",
+      "darcy": 10000000.0,
+      "radial_extent": 0.053,
+      "end": 150.0,
+      "returncode": 0,
+      "wall_seconds": 569.9,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T831_dar1e7.log",
+      "finished_at": "2026-11-03T03:50:14+0800"
+    },
+    {
+      "temp": 831,
+      "config": "configs\\park6_ax_dar1e7_2026-11-02\\T831_park6_dar1e7_e150_narrow.yaml",
+      "darcy": 10000000.0,
+      "radial_extent": 0.0265,
+      "end": 150.0,
+      "returncode": 0,
+      "wall_seconds": 450.9,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T831_dar1e7_narrow.log",
+      "finished_at": "2026-11-03T04:19:30+0800"
+    },
+    {
+      "temp": 831,
+      "config": "configs\\park6_ax_dar1e7_2026-11-02\\T831_park6_dar1e7_e150_area.yaml",
+      "darcy": 10000000.0,
+      "radial_extent": 0.034,
+      "end": 150.0,
+      "returncode": 0,
+      "wall_seconds": 507.2,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T831_dar1e7_area.log",
+      "finished_at": "2026-11-03T04:07:12+0800"
+    },
+    {
+      "temp": 783,
+      "config": "configs\\park6_ax_dar1e7_2026-11-02\\T783_park6_dar1e7_e150_narrow.yaml",
+      "darcy": 10000000.0,
+      "radial_extent": 0.0265,
+      "end": 150.0,
+      "returncode": 0,
+      "wall_seconds": 474.0,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T783_dar1e7_narrow.log",
+      "finished_at": "2026-11-03T04:32:44+0800"
+    },
+    {
+      "temp": 736,
+      "config": "configs\\park6_ax_dar1e7_2026-11-02\\T736_park6_dar1e7_e150_narrow.yaml",
+      "darcy": 10000000.0,
+      "radial_extent": 0.0265,
+      "end": 150.0,
+      "returncode": 0,
+      "wall_seconds": 510.2,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T736_dar1e7_narrow.log",
+      "finished_at": "2026-11-03T04:41:15+0800"
+    },
+    {
+      "temp": 688,
+      "config": "configs\\park6_ax_dar1e7_2026-11-02\\T688_park6_dar1e7_e150_narrow.yaml",
+      "darcy": 10000000.0,
+      "radial_extent": 0.0265,
+      "end": 150.0,
+      "returncode": 0,
+      "wall_seconds": 526.1,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T688_dar1e7_narrow.log",
+      "finished_at": "2026-11-03T04:50:01+0800"
+    },
+    {
+      "temp": 879,
+      "config": "configs\\park6_ax_dar1e7_2026-11-02\\T879_park6_dar1e7_e300_narrow.yaml",
+      "darcy": 10000000.0,
+      "radial_extent": 0.0265,
+      "end": 300.0,
+      "returncode": 0,
+      "wall_seconds": 888.6,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T879_dar1e7_narrow.log",
+      "finished_at": "2026-11-03T13:08:05+0800"
+    },
+    {
+      "temp": 831,
+      "config": "configs\\park6_ax_dar1e7_2026-11-02\\T831_park6_dar1e7_e300_narrow.yaml",
+      "darcy": 10000000.0,
+      "radial_extent": 0.0265,
+      "end": 300.0,
+      "returncode": 0,
+      "wall_seconds": 852.1,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T831_dar1e7_narrow.log",
+      "finished_at": "2026-11-03T13:22:17+0800"
+    },
+    {
+      "temp": 783,
+      "config": "configs\\park6_ax_dar1e7_2026-11-02\\T783_park6_dar1e7_e300_narrow.yaml",
+      "darcy": 10000000.0,
+      "radial_extent": 0.0265,
+      "end": 300.0,
+      "returncode": 0,
+      "wall_seconds": 1018.1,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T783_dar1e7_narrow.log",
+      "finished_at": "2026-11-03T13:39:15+0800"
+    },
+    {
+      "temp": 879,
+      "config": "configs\\park6_ax_dar1e7_2026-11-02\\T879_park6_dar1e7_e50_area67.yaml",
+      "darcy": 10000000.0,
+      "radial_extent": 0.067,
+      "end": 50.0,
+      "returncode": 0,
+      "wall_seconds": 897.0,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T879_dar1e7_area67.log",
+      "finished_at": "2026-11-03T14:32:11+0800"
+    }
+  ]
+}

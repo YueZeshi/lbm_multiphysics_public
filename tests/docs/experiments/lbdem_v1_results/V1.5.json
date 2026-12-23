@@ -1,0 +1,42 @@
+{
+  "case_id": "V1.5",
+  "created_utc": "2026-11-30T08:39:03+00:00",
+  "floor": {
+    "dT_vs_inert_K": 0.37520716760184314
+  },
+  "legs": [
+    {
+      "metrics": {
+        "dT_vs_inert_K": -140.7919808990854,
+        "energy_closure_rel": 2.8001657235476896e-15
+      },
+      "name": "endo",
+      "params": {
+        "deltaH_kJ_per_kg": 500.0,
+        "dt_s": 0.5,
+        "n_cells": 40,
+        "t_end_s": 300.0
+      }
+    },
+    {
+      "metrics": {
+        "dT_vs_inert_K": 78.91470865009535,
+        "energy_closure_rel": 5.1096825434521205e-14
+      },
+      "name": "exo",
+      "params": {
+        "deltaH_kJ_per_kg": -500.0,
+        "dt_s": 0.5,
+        "n_cells": 40,
+        "t_end_s": 300.0
+      }
+    }
+  ],
+  "metrics": {},
+  "reference": {},
+  "registry_version": "lbdem-2026-11-30-r4",
+  "runner": "scripts/experiments/lbdem_reference.py",
+  "schema": 1,
+  "tree": "develop@ab930d0ad+dirty",
+  "wall_s": 27.9
+}

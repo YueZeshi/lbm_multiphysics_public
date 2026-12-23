@@ -1,0 +1,111 @@
+# =============================================================================
+# jet_2d_line_2mm_slot_15mm_chan_window.yaml
+#   与 jet_2d_line_2mm_slot_15mm_chan.yaml **同物理**的对照算例, 唯一区别:
+#     入口非均匀性从"两块 concrete 孔板封死非缝区"改为 velocityProfile 顶帽窗
+#     —— 无几何、无固体, 入口速度场本身就是缝型分布.
+#
+#   velocityProfile 机制 (2026-10-16 新增, 见 CONTRIBUTING.md velocityProfile 节):
+#     boundaryCondition.left.flow.velocityProfile = {type: window, ...}
+#     乘子场落在求解器既有的 v_bc_profile[face] 上, 逐格盖章; 无需几何打孔.
+#
+#   缝口径对照 (ny=30, DX=0.5mm, full-way 墙在格心):
+#     板版:   板间留 y∈[6.5, 8.5]mm 的 4 个流格 (缝心 7.5mm)
+#     窗版:   节点口径 t=j/(ny-1), 窗 [0.5±1/15] -> j=13..16
+#             => y∈[6.5, 8.0]mm 的 4 个节点 (缝心 7.25mm, 与板版差半格,
+#             两种几何约定固有的半格偏移, 非数值误差)
+#     两版入流 bulk 相同: u_slot × 4/30 = 0.094 × 0.1333 = 0.01253 m/s
+#     (window 是字面乘子: 缝内 u=0.094, 缝外 u=0)
+#
+#   物理 (SI) 与板版逐字相同:
+#     nu = 1.5e-5, DX=DT=5e-4 -> nu_lu=0.03 (tau=0.59), u_slot=0.094
+#     Re_jet = u*D_j/nu = 12.5; Lx=120mm = 8 通道高; 缝/通道面积比 2/15
+#
+#   运行:
+#     .venv/Scripts/python.exe scripts/experiments/run_jet_2d_line.py \
+#         --config configs/jet_2d_line_2mm_slot_15mm_chan_window.yaml \
+#         --out output_jet_2d_line_window --steps 20000
+# =============================================================================
+
+basic:
+  units: si
+  name: jet_2d_line_2mm_slot_15mm_chan_window
+  author: confined 2D line jet via velocityProfile window inlet (no plates), Re≈12.5
+  date: 2026-10
+  dimension: 2
+  axisym: false
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+
+module:
+  flow: true
+  porous_media: false         # 无几何无固体, 多孔模块整机关闭
+  temperature: false
+  chemistry: false
+  radiation: false
+
+spaceControl:
+  geometry: [0.120, 0.015]    # Lx=120mm (流向), Ly=15mm (通道缝高)
+  DX: 5e-4                    # 0.5mm -> nx=240, ny=30; 窗宽 2/15 -> 4 节点
+
+timeControl:
+  startTime: 0
+  endTime: 15.0               # 由 --steps 覆盖; 10s ≈ 8 次射流穿越
+  DT: 5e-4                    # nu_lu=0.03, u_lu=0.094
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0.0, 0.0, 0.0]   # 环境静止, 射流从缝侵入
+
+boundaryCondition:
+  left:                         # x=0 入口: 顶帽窗 = 2mm 缝射流, 无孔板
+    flow:
+      type: inlet
+      velocity: [0.094, 0.0, 0.0]   # SI m/s, Re_jet=u*D_j/nu=12.5
+      velocityProfile:
+        type: window
+        center: 0.5             # 通道中面
+        width: 0.13333333333333333   # 2mm / 15mm
+        edge: 0.0               # 硬边 (缝口速度阶跃); 平滑可用 0.01-0.02
+      rho: 1.0
+    thermalFluid: {type: none}
+    thermalSolid: {type: none}
+    chemical: {type: none}
+  right:                        # x=Lx 出口 (零梯度, 与 2D 三明治同款 BC)
+    flow:
+      type: outlet
+      rho: 1.0
+    thermalFluid: {type: none}
+    thermalSolid: {type: none}
+    chemical: {type: none}
+  down:                         # y=0 无滑移壁
+    flow: {type: wall}
+    thermalFluid: {type: none}
+    thermalSolid: {type: none}
+    chemical: {type: none}
+  up:                           # y=15mm 无滑移壁
+    flow: {type: wall}
+    thermalFluid: {type: none}
+    thermalSolid: {type: none}
+    chemical: {type: none}
+
+outputControl:
+  vtk:
+    interval: 1.0e9
+    path: runs/vtk_jet_2d_line_window
+    LOD: 1
+    clear: true
+  snapshot:
+    interval: 1.0e9
+    path: runs/snapshot_jet_2d_line_window.yaml
+  log:
+    interval: 1000
+    LOD: 1

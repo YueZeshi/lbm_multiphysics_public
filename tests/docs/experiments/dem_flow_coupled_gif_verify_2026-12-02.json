@@ -1,0 +1,127 @@
+{
+  "kind": "dem-flow-coupled-gif-verification",
+  "verdict": "PASS",
+  "config": "configs/dem_flow_coupled_2d.yaml",
+  "gif": "docs/figures/dem_flow_coupled_2d.gif",
+  "meta": "tests/docs/experiments/dem_flow_coupled_gif_2026-12-02.json",
+  "gif_info": {
+    "format": "GIF",
+    "n_frames": 64,
+    "size_px": [
+      1056,
+      572
+    ],
+    "sampled_frames": {
+      "0": {
+        "white_px": 179299,
+        "lum_std": 93.83,
+        "distinct_lum_bins8": 32
+      },
+      "32": {
+        "white_px": 178948,
+        "lum_std": 72.107,
+        "distinct_lum_bins8": 19
+      },
+      "63": {
+        "white_px": 179047,
+        "lum_std": 65.368,
+        "distinct_lum_bins8": 22
+      }
+    }
+  },
+  "json_checks": {
+    "gif_sha256_matches_file": true,
+    "config_sha256_matches_file": true,
+    "frames_field_matches_gif": true,
+    "frame_table_len_matches": true,
+    "frame_steps_contiguous": true,
+    "all_frames_finite": true,
+    "coupling_non_off": true,
+    "one_way_ledger_zero": true,
+    "img_paths_recorded": true
+  },
+  "json_readings": {
+    "n_active_set": [
+      12
+    ],
+    "u_max_si_range": [
+      0.2,
+      0.433582
+    ],
+    "rho_range": [
+      0.972838,
+      1.038179
+    ],
+    "coupling_mode": "one-way",
+    "two_way": false,
+    "steps": 2000,
+    "frame_every": 32
+  },
+  "drag_checks": {
+    "coupled_particle_gains_positive_vx": true,
+    "coupled_drag_exceeds_control": true,
+    "coupled_flow_field_non_uniform": true,
+    "one_way_no_reaction_impulse": true,
+    "control_has_no_fluid_drag": true
+  },
+  "drag_readings": {
+    "coupled_dvx_si": 1.14e-06,
+    "control_dvx_si": 0.0,
+    "coupled_field_speed_std_si": 0.06977186,
+    "control_field_speed_std_si": 0.06977186,
+    "coupled_exchange_impulse_si": 0.0,
+    "drag_note": "drag term is active but magnitude is small: rho_p/rho_f ~= 2083 and t=0.02 s << particle response time, so the GIF particle motion is driven mainly by injection velocity (0.2 m/s) + gravity, not by drag"
+  },
+  "live_probes": {
+    "coupled": {
+      "mode": "one-way",
+      "two_way": false,
+      "steps": 600,
+      "start": {
+        "n": 12,
+        "field_speed_mean_si": 0.002375,
+        "field_speed_std_si": 0.0216647,
+        "field_speed_max_si": 0.2,
+        "particle_mean_x_m": 0.00124578,
+        "particle_mean_y_m": 0.002304,
+        "particle_mean_vx_si": 0.0,
+        "exchange_impulse_si": 0.0
+      },
+      "end": {
+        "n": 12,
+        "field_speed_mean_si": 0.10168371,
+        "field_speed_std_si": 0.06977186,
+        "field_speed_max_si": 0.22121152,
+        "particle_mean_x_m": 0.00124578,
+        "particle_mean_y_m": 0.00212742,
+        "particle_mean_vx_si": 1.14e-06,
+        "exchange_impulse_si": 0.0
+      }
+    },
+    "control_off": {
+      "mode": "off",
+      "two_way": false,
+      "steps": 600,
+      "start": {
+        "n": 12,
+        "field_speed_mean_si": 0.002375,
+        "field_speed_std_si": 0.0216647,
+        "field_speed_max_si": 0.2,
+        "particle_mean_x_m": 0.00124578,
+        "particle_mean_y_m": 0.002304,
+        "particle_mean_vx_si": 0.0,
+        "exchange_impulse_si": 0.0
+      },
+      "end": {
+        "n": 12,
+        "field_speed_mean_si": 0.10168371,
+        "field_speed_std_si": 0.06977186,
+        "field_speed_max_si": 0.22121152,
+        "particle_mean_x_m": 0.00124578,
+        "particle_mean_y_m": 0.00212742,
+        "particle_mean_vx_si": 0.0,
+        "exchange_impulse_si": 0.0
+      }
+    }
+  }
+}

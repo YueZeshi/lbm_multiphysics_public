@@ -1,0 +1,22 @@
+### 16:13:13 alpha inversion t<=150 (sampling_ax688_long1200_ofEa_solidconst 自有窗口)
+反演窗口 t<= 150 s，Dirichlet 边界 r=12.2 mm，初值 305 K
+序列                                      α_best [m2/s]    ±%      RMS    RMS_c  RMS_mid  备注
+OF of3d                                     2.272e-07   2.3     2.17     1.41     1.66  参考：源码合并 α=(0.2046+0.044)/1.134e6=2.20e-7
+OF ofax                                     2.661e-07   2.3     4.26     2.72     3.28  OF 轴对称腿（同物性）
+sampling_ax688_long1200_ofEa_solidconst      2.123e-07   2.3     1.25     0.87     0.89  配置算术值见报告 §5(d)
+
+### 16:13:57 alpha inversion tmax=1200 (sampling_ax688_long1200_ofEa_solidconst vs sampling_ax688_long_oftransport)
+反演窗口 t<= 1200 s，Dirichlet 边界 r=12.2 mm，初值 305 K
+序列                                      α_best [m2/s]    ±%      RMS    RMS_c  RMS_mid  备注
+OF of3d                                     2.172e-07   2.3    39.78    32.57    22.84  参考：源码合并 α=(0.2046+0.044)/1.134e6=2.20e-7
+OF ofax                                     2.661e-07   2.3    40.28    32.68    23.54  OF 轴对称腿（同物性）
+sampling_ax688_long1200_ofEa_solidconst      2.076e-07   2.3    30.55    25.21    17.25  配置算术值见报告 §5(d)
+sampling_ax688_long_oftransport             2.030e-07   2.3    41.51    34.27    23.42  配置算术值见报告 §5(d)
+
+### 16:20:45 alpha inversion tmax=600 (sampling_ax688_long1200_ofEa_solidconst vs sampling_ax688_long_oftransport)
+反演窗口 t<= 600 s，Dirichlet 边界 r=12.2 mm，初值 305 K
+序列                                      α_best [m2/s]    ±%      RMS    RMS_c  RMS_mid  备注
+OF of3d                                     2.172e-07   2.3    53.86    44.00    31.06  参考：源码合并 α=(0.2046+0.044)/1.134e6=2.20e-7
+OF ofax                                     2.661e-07   2.3    54.51    44.16    31.97  OF 轴对称腿（同物性）
+sampling_ax688_long1200_ofEa_solidconst      2.076e-07   2.3    43.13    35.61    24.34  配置算术值见报告 §5(d)
+sampling_ax688_long_oftransport             2.030e-07   2.3    41.51    34.27    23.42  配置算术值见报告 §5(d)

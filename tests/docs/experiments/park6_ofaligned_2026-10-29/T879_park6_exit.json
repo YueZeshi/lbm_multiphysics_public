@@ -1,0 +1,13 @@
+{
+  "leg": "park6",
+  "temp": "879",
+  "purpose": "Park 2010 Table 10 six reactions, published A (tar->syngas 4.28e6)",
+  "config": "configs/park6_ofaligned_2026-10-29/T879_park6.yaml",
+  "config_sha256": "27ce6a53821fba581d39b5790f12a43f3158280e9d64ef4caa7ea6358321eb18",
+  "source": "current checkout src (no pin)",
+  "git_head": "e85c1df8fefae05dd4a66a5a1a15349ba9239287",
+  "git_dirty": true,
+  "started_local": "2026-10-30T00:01:25+08:00",
+  "returncode": 0,
+  "wall_seconds": 4759.697
+}

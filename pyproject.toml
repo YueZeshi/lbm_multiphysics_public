@@ -1,0 +1,226 @@
+[build-system]
+# setuptools>=77 is required for PEP 639 licence metadata: `license` takes an
+# SPDX expression (`license = "MIT"`) and `license-files` is a `[project]` key.
+# The floor was raised from 61 on 2026-10-30 together with the licence fix and
+# verified with `setuptools.build_meta.prepare_metadata_for_build_wheel`
+# (setuptools 84.2.1): the generated METADATA carries `License-Expression: MIT`
+# and `License-File: LICENSE`, and `dist-info/licenses/LICENSE` is populated.
+# See `docs/devlog/2026-10/2026-10-30.md` e-2026-10-30-02.
+requires = ["setuptools>=77.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "LBM"
+version = "0.2.0"
+description = "Taichi-based multi-physics LBM for biomass pyrolysis simulation"
+authors = [
+    {name = "Zeshi Yue", email = "609190542@qq.com"},
+]
+readme = "README.md"
+requires-python = "==3.12.*"
+license = "MIT"
+license-files = ["LICENSE"]
+# Version floors/ceilings are the *verified* envelope, not arbitrary pins.
+# Rationale (2026-09-10 dependency audit):
+#   numpy  <2.6  -> cadquery pulls numba, and numba 0.67 declares numpy<2.6.
+#                   scipy 1.18 (<2.8) and cantera (<3) are looser, so numba is
+#                   the binding constraint. Raise the ceiling only after numba
+#                   gains numpy 2.6 support.
+#   vtk    <9.8  -> pyvista 0.49 requires vtk>=9.3.1,<9.8 (and excludes 9.4.0/9.4.1).
+#   scipy  <2.0 / pandas <4.0 / matplotlib <4.0 -> next major may break API.
+dependencies = [
+    "click>=8.3",
+    "numpy>=2.3,<2.6",
+    "taichi>=1.7.4,<2.0",
+    "scipy>=1.17,<2.0",
+    "matplotlib>=3.10,<4.0",
+    "pyevtk>=1.6.0",
+    # ruamel-yaml-clib: optional C speed-up for ruamel-yaml's parser. Config
+    # round-trip (YAML load/dump) sits on the hot path of every run, so the
+    # compiled fast path is declared explicitly instead of relying on the
+    # wheel being present by accident.
+    "ruamel-yaml>=0.18.16",
+    "ruamel-yaml-clib>=0.2.15; platform_python_implementation == 'CPython'",
+    "cantera>=3.2.0,<4.0",
+    "pyvista>=0.49,<0.50",
+    "cadquery>=2.8,<3.0",
+    "vtk>=9.3.1,<9.8",
+    "pandas>=3.0.5,<4.0",
+    "typing-extensions>=4.15.0",
+]
+
+[project.scripts]
+lbm = "cli:run"
+paraLbm = "cli:paralbm"
+pvlbm = "cli:pvlbm"
+ck2yaml = "cantera_tool.ck2yaml:main"
+cti2yaml = "cantera_tool.cti2yaml:main"
+ctml2yaml = "cantera_tool.ctml2yaml:main"
+json2yaml = "LBM.config._config_codec:cli_json2yaml"
+yaml2json = "LBM.config._config_codec:cli_yaml2json"
+
+[project.urls]
+Repository = "https://gitee.com/yuezeshi/lbm_multiphysics"
+Mirror = "https://github.com/YueZeshi/LBM_porousChem"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-timeout>=2.4",
+    "ipykernel>=7.1.0",
+    "ruff>=0.16.6",
+    "mypy>=2.3.1",
+    "radon>=6.0.1",
+    "vulture>=2.16",
+    "pre-commit>=4.0",
+]
+# LBM Console (frontend/) backend dependencies. Formerly installed out-of-band via
+# `pip install -r frontend/requirements.txt`, which made them invisible to uv and
+# liable to be wiped by a bare `uv sync` (see frontend/DEVELOPMENT.md #12).
+# Now first-class, and listed in `[tool.uv] default-groups` below so a plain
+# `uv sync` keeps them installed. Numeric upper bounds must match the solver
+# envelope -- see docs/dev/dependency-envelope.md.
+frontend = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "python-multipart>=0.0.9",   # STL upload (FastAPI raises without it)
+    "ruamel-yaml>=0.18",
+    "numpy>=2.3,<2.6",           # STL parsing + slice downsampling
+    "pyvista>=0.49,<0.50",       # VTK frame reading for the slice endpoint
+    "matplotlib>=3.10,<4.0",     # contour isolines for the overlay endpoint
+    # FastAPI's TestClient needs httpx.  Without it the console API tests skip
+    # at import and the suite quietly reports green while the HTTP robustness
+    # layer (5xx handling, path traversal, malformed payloads, response_model
+    # enforcement) is never exercised at all.
+    # Measured 2026-10-23 on develop+b1d965e0, `.venv` WITHOUT httpx:
+    #   `pytest frontend/server/tests/` -> 25 passed, 117 skipped (142 total).
+    "httpx>=0.27",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: marks tests as slow (CPU mode may take >30s to compile+run)",
+    "sweep: multi-point ladders / convergence-order / full-grid sweeps, kept out of the daily slow lane (make test-sweep and test-all still run them). Rationale: wall time in the slow lane is paid per module (process + Taichi JIT), not per test; the current item/module counts are whatever `scripts/run_tests_serialized.py` prints on the last run, so do not hardcode them here.",
+    "config_validation: config-only tests (no Taichi kernel compilation)",
+    "flow: flow solver tests (LBM2D+LBM3D)",
+    "scalar: scalar transport tests (chemistry, temperature, D2Q5/D3Q7)",
+    "regression: regression tests (MRT chemistry, reference data, Taichi kernels)",
+    "slbm: simplified LBM tests (SLBM solver, LBM2D+LBM3D)",
+]
+testpaths = ["tests"]
+# NOTE: `--basetemp=<dir>` is deliberately NOT set here.  pytest creates the
+# basetemp with mode 0o700, and on this machine a 0o700-created directory
+# cannot be written to, listed or removed -- so pointing it at the workspace
+# relocates the unusable directory instead of fixing it (measured:
+# `--basetemp=_tmp/pyt2` still errored, and the result could not be removed
+# afterwards).  `tempfile.mkdtemp()` uses the same 0o700, which is why the
+# whole %TEMP% family failed in SETUP -- 20 of the 26 module failures
+# attributed in fe2e7389 were exactly that.
+#
+# The real fix is in tests/conftest.py + tests/_workspace_tmp.py: the
+# tmp_path / tmp_path_factory fixtures are overridden with workspace-local
+# implementations that create directories with DEFAULT permissions, and
+# TMPDIR/TEMP/TMP are redirected there as well.  See tests/_workspace_tmp.py
+# for the measurement that pinned 0o700 as the cause.
+addopts = "-p no:xdist -m 'not slow'"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N"]
+ignore = [
+    "E501",    # line-too-long (handled by formatter)
+    "E741",    # ambiguous-variable-name (Taichi kernels use single-letter loop vars)
+    "E701",    # multiple-statements-on-one-line (Taichi if cond: stmt idiom)
+    "E702",    # semicolon-multiple-statements (Taichi kernel inline idiom)
+    "E711",    # comparison-to-None (!= None works, style preference)
+    "N806",    # variable-in-function-should-be-lowercase (Taichi vars use caps)
+    "N801",    # invalid-class-name (LBM2D_BASE etc. are intentional)
+    "N802",    # invalid-function-name (updateBC etc. — API surface)
+    "N803",    # invalid-argument-name (isThermal etc. — API surface)
+    "N813",    # camelcase-imported-as-lowercase
+    "N811",    # constant-imported-as-non-constant (BC as ScalarBC convention)
+    "N815",    # mixed-case-variable-in-class-scope
+    "N816",    # mixed-case-variable-in-global-scope
+    "N999",    # invalid-module-name
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["N802", "N803", "N806", "E402"]
+"scripts/*.py" = ["N802", "N803", "N806", "E402"]
+# P1″ triage (2026-08): examples are terse user-facing demos —
+# star imports (F403/F405), short camelcase aliases (N814) and
+# post-path-bootstrap imports (E402) are deliberate readability choices.
+"examples/**/*.py" = ["F403", "F405", "N814", "E402"]
+
+[tool.setuptools]
+py-modules = ["cli"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+disallow_untyped_defs = false
+ignore_missing_imports = true
+warn_unused_ignores = true
+no_implicit_optional = true
+
+[[tool.mypy.overrides]]
+module = [
+    "src.LBM.run.runner",
+    "src.LBM._shared_io",
+    "src.LBM.run.*",
+]
+disallow_untyped_defs = true
+
+# Taichi template parameters (`u: ti.template()`) are a Taichi-specific
+# annotation idiom that mypy's `valid-type` rejects; the shared equilibrium
+# and reaction-base kernels use it heavily.  Suppress only that error code
+# for these Taichi-hot files (2026-08-26, audit O5).
+[[tool.mypy.overrides]]
+module = [
+    "src.LBM.common._eq",
+    "src.LBM.common._reaction_base",
+]
+disable_error_code = ["valid-type"]
+
+# casadi >=3.8 ships a generated .pyi with duplicate `INOUT` parameter names
+# (e.g. Sparsity.dfs), which aborts the whole mypy run. casadi is only a
+# transitive dependency of cadquery; skip its stubs instead of pinning it.
+[[tool.mypy.overrides]]
+module = [
+    "casadi",
+    "casadi.*",
+]
+follow_imports = "skip"
+follow_imports_for_stubs = true
+ignore_errors = true
+
+[tool.uv]
+index-url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+# uv cache and this repo live on different drives, so hardlinking always
+# fails; copy outright and silence the per-run fallback warning.
+link-mode = "copy"
+# Every group is a default group, so the whole install is one command:
+#
+#     uv sync
+#
+# That single command yields a complete, lock-pinned environment: the solver
+# stack, the LBM Console backend (`frontend`), and the dev tooling (`dev`).
+# There is no second step and no `--inexact`/`--all-groups` flag to remember.
+#
+# Why `frontend` must be listed: without it, a plain `uv sync` uninstalls
+# fastapi/uvicorn/pydantic and reproduces the venv-wiping incident recorded in
+# frontend/DEVELOPMENT.md #12.
+# For a slim solver-only environment, use `uv sync --no-default-groups`.
+default-groups = ["dev", "frontend"]

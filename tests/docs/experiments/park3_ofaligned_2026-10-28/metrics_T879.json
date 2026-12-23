@@ -1,0 +1,94 @@
+[
+  {
+    "furnace_K": 879,
+    "series": "aligned",
+    "experiment_mass_K": 879,
+    "experiment_temperature_K": 879,
+    "t50_s": 115.92977357004071,
+    "X200_pct": 76.79774461965899,
+    "mass_rmse_exp_pct": 5.880945708551549,
+    "mass_window": [
+      0.0,
+      360.0,
+      10
+    ],
+    "centre_rmse_exp_K": 35.01066108044258,
+    "temperature_window": [
+      1.02,
+      310.0,
+      308
+    ],
+    "OF_constant_tail_start_s": 310.0,
+    "centre_peak_K": 878.90604734,
+    "last_time_s": 500.0
+  },
+  {
+    "furnace_K": 879,
+    "series": "previous",
+    "experiment_mass_K": 879,
+    "experiment_temperature_K": 879,
+    "t50_s": 118.74622554642036,
+    "X200_pct": 77.45662720382722,
+    "mass_rmse_exp_pct": 5.437206696587144,
+    "mass_window": [
+      0.0,
+      360.0,
+      10
+    ],
+    "centre_rmse_exp_K": 36.904349838031635,
+    "temperature_window": [
+      1.02,
+      310.0,
+      308
+    ],
+    "OF_constant_tail_start_s": 310.0,
+    "centre_peak_K": 878.85442227,
+    "last_time_s": 500.0
+  },
+  {
+    "furnace_K": 879,
+    "series": "OF",
+    "experiment_mass_K": 879,
+    "experiment_temperature_K": 879,
+    "t50_s": 128.4667430566923,
+    "X200_pct": 71.8745,
+    "mass_rmse_exp_pct": 3.786255597288699,
+    "mass_window": [
+      0.0,
+      360.0,
+      10
+    ],
+    "centre_rmse_exp_K": 23.69297454539005,
+    "temperature_window": [
+      1.02,
+      310.0,
+      308
+    ],
+    "OF_constant_tail_start_s": 310.0,
+    "centre_peak_K": 865.1107,
+    "last_time_s": 800.0
+  },
+  {
+    "furnace_K": 879,
+    "series": "experiment",
+    "experiment_mass_K": 879,
+    "experiment_temperature_K": 879,
+    "t50_s": 139.86928104575162,
+    "X200_pct": 70.39999999999999,
+    "mass_rmse_exp_pct": 0.0,
+    "mass_window": [
+      0.0,
+      360.0,
+      10
+    ],
+    "centre_rmse_exp_K": 0.0,
+    "temperature_window": [
+      1.02,
+      310.0,
+      308
+    ],
+    "OF_constant_tail_start_s": 310.0,
+    "centre_peak_K": 862.581,
+    "last_time_s": 360.0
+  }
+]

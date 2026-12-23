@@ -1,0 +1,35 @@
+# Park, Atreya & Baum (2010), Combustion and Flame 157:481-494
+# "Experimental and theoretical investigation of heat and mass transfer processes
+#  during wood pyrolysis" (doi:10.1016/j.combustflame.2009.10.006)
+# Kinetics extracted from paper layout text (pypdf layout mode, verified column order).
+# --- model-1 (Table 3) ---
+# columns: c (wood->char), t (wood->tar), g (wood->gas), c2 (tar->char), g2 (tar->gas)
+model,reaction,A_per_s,Ea_J_per_mol,dH_kJ_per_kg,ref
+model-1,wood->char,3.27e6,111700,64,Table3
+model-1,wood->tar,1.08e10,148000,64,Table3
+model-1,wood->gas,4.38e9,152700,64,Table3
+model-1,tar->char,1.00e5,108000,-42,Table3
+model-1,tar->gas,4.28e6,108000,-42,Table3
+# --- model-3 (Table 9): wood ->(k1) tar ; wood ->(k2) char1(intermediate) ; char1 ->(k3) c*char+(1-c)gas ---
+model,reaction,A_per_s,Ea_J_per_mol,dH_kJ_per_kg,char_yield,ref
+model-3,wood->tar,2.00e10,148000,110,,Table9
+model-3,wood->char1,2.51e7,117000,0,,Table9
+model-3,char1->char+gas,1.38e10,161000,-210,0.65,Table9
+# --- proposed model (Table 10): two-step char, gas from virgin wood directly ---
+# columns: t (wood->tar), g (wood->gas), is (wood->intermediate), c (intermediate->char), c2 (tar->char), g2 (tar->gas)
+model,reaction,A_per_s,Ea_J_per_mol,dH_kJ_per_kg,ref
+proposed,wood->tar,1.08e10,148000,80,Table10
+proposed,wood->gas,4.38e9,152700,80,Table10
+proposed,wood->intermediate,3.75e6,111700,80,Table10
+proposed,intermediate->char,1.38e10,161000,-300,Table10
+proposed,tar->char,1.0e5,108000,-42,Table10
+proposed,tar->gas,4.28e6,108000,-42,Table10
+# Notes:
+# - proposed.is A=3.75e6 is model-1.c A=3.27e6 adjusted to fit this work's mass loss
+#   ("except for A_is which is adjusted by experimental mass loss data").
+# - proposed.c comes from model-3 reaction 3 (A=1.38e10, E=161000).
+# - proposed.t/g/c2/g2 identical to model-1.t/g/c2/g2.
+# - LBM configs park_open_{2d,ax,3d}.yaml map: R1=proposed.t, R2=proposed.g,
+#   R3=proposed.is, R4=proposed.c, R5=proposed.c2, R6=proposed.g2.
+#   R6 was calibrated x0.05 (4.28e6 -> 2.14e5) for the 3mm/45s particle residence
+#   time (see tests/docs/experiments/park_open_calibration_2026-10.md).

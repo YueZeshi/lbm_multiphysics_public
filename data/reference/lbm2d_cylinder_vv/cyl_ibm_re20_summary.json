@@ -1,0 +1,22 @@
+{
+  "re": 20,
+  "method": "ibm",
+  "steps": 15000,
+  "nu": 0.1,
+  "tau": 0.8,
+  "D_norm": 20.0,
+  "force_weight": 1.0,
+  "umax": 0.12059636414051056,
+  "slip_ratio": 0.06082640960812569,
+  "wall_s": 291.7,
+  "cd_mean": 2.2973488693333337,
+  "cd_std": 0.001807794835407555,
+  "cd_drift_rel": 3.5027041128917324e-05,
+  "cl_rms_late": 0.00011262542067640095,
+  "literature_cd": [
+    2.0,
+    2.2
+  ],
+  "pass": true,
+  "vorticity_png": "cyl_ibm_re20_vorticity.png"
+}

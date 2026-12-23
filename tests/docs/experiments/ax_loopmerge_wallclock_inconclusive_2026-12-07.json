@@ -1,0 +1,117 @@
+{
+  "kind": "ax_loopmerge_wallclock_inconclusive",
+  "tree": "HEAD at 05f7dbaf0 (develop)",
+  "grid": [
+    512,
+    128
+  ],
+  "format": "ax",
+  "streaming": "ab",
+  "steps": 200,
+  "warmup": 50,
+  "repeats": 3,
+  "seed_gradient": true,
+  "swap_fold_flag": "0",
+  "method": "verbatim git archive HEAD vs same tree with wall struct-for folded into main loop; identical probe, both arms idle-gated + GpuWatch + post-arm idle; swap-fold off to isolate loop-merge",
+  "runs": {
+    "run1": {
+      "speedup": 1.0668,
+      "before_mlups": 66.72,
+      "after_mlups": 71.18,
+      "thermal": [
+        "PASS",
+        "PASS"
+      ],
+      "foreign": [
+        [],
+        []
+      ],
+      "post_arm_idle": [
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true
+      ],
+      "peak_u": [
+        0.01552165,
+        0.01552158
+      ]
+    },
+    "run2": {
+      "speedup": 1.0064,
+      "before_mlups": 70.54,
+      "after_mlups": 70.99,
+      "thermal": [
+        "PASS",
+        "PASS"
+      ],
+      "foreign": [
+        [],
+        []
+      ],
+      "post_arm_idle": [
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true
+      ],
+      "peak_u": [
+        0.01552165,
+        0.01552158
+      ]
+    },
+    "control": {
+      "speedup": 0.9259,
+      "before_mlups": 70.6,
+      "after_mlups": 65.37,
+      "thermal": [
+        "PASS",
+        "PASS"
+      ],
+      "foreign": [
+        [],
+        []
+      ],
+      "post_arm_idle": [
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true
+      ],
+      "peak_u": [
+        0.01552165,
+        0.01552165
+      ]
+    }
+  },
+  "noise_floor_abs": 0.0741,
+  "real_speedups": [
+    1.0668,
+    1.0064
+  ],
+  "verdict": "INCONCLUSIVE_HOST_CONTENTION",
+  "note": "NO speedup claim. The noise-floor control (identical before/after trees) gave speedup 0.9259 -- a 7.4% swing with ZERO code change. The two real loop-merge runs (1.0668, 1.0064) sit inside that band. ax is host-bound (~0.727 ms host gap of ~0.915 ms step), so wall-clock is swamped by the concurrent slow-lane CPU load (single core busy, host orchestration jitter). GPU-side readings (thermal PASS, no foreign PID, finite, live gradient) are clean, but they cannot make a host-bound wall-clock ratio resolvable. The 3->1 launch reduction is a separate instrumented kernel-profile observation (ax_loopmerge_launch_count_*), NOT a wall-clock speedup. Decisive wall-clock A/B must wait for a free CPU host (slow lane ended). Do NOT cherry-pick run1.",
+  "significance": {
+    "verdict": "UNRESOLVED",
+    "noise_floor": 0.0741,
+    "k": 1.5,
+    "required_effect": 0.11115,
+    "smallest_real_effect": 0.0064,
+    "same_side": true,
+    "direction": "faster",
+    "reals": [
+      1.0668,
+      1.0064
+    ],
+    "controls": [
+      0.9259
+    ]
+  },
+  "significance_tool": "scripts/experiments/ab_significance.py"
+}

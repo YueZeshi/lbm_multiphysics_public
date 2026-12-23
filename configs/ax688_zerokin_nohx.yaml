@@ -1,0 +1,367 @@
+basic:
+  units: si
+  name: ax688_proposed_nohx
+  author: LBM vs Park macro-TGA 688K experiment — Park PROPOSED model (Table 10)
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: gpu
+  type: configuration
+  collision: bgk
+  pyroMassSourceEnthalpy: true  # same: the birth-enthalpy companion of the mass source
+  streaming: ab
+
+# ============================================================================
+# OF 对标配置 (Zuk 2022 porousGasificationFoam §5.5 macro-TGA):
+#   - 颗粒: Park 2010 的 25.4 mm 干木球 (db=25.4mm), 管式炉 df=106mm/hf=300mm。
+#   - 机理: **Park PROPOSED model 六反应** (Park 2010 Table 10), 逐值取自
+#     data/reference/park2010_kinetics.csv, 未加任何标定因子:
+#       R1 wood -> tar            A=1.08e10 Ea=148000 dH=+80  kJ/kg
+#       R2 wood -> gas            A=4.38e9  Ea=152700 dH=+80
+#       R3 wood -> intermediate   A=3.75e6  Ea=111700 dH=+80
+#       R4 intermediate -> char   A=1.38e10 Ea=161000 dH=-300
+#       R5 tar -> char            A=1.0e5   Ea=108000 dH=-42
+#       R6 tar -> gas             A=4.28e6  Ea=108000 dH=-42
+#     切换动机 (tests/docs/experiments/of_macro_tga_benchmark_2026-10.md §8A):
+#     model-3 的净焓变 +25.3 kJ/kg (净吸热), 物理上不可能产生 Park 实验的
+#     "中心反超表面 10-70 K" 放热峰; proposed model 的 R4 dH=-300 使净效应
+#     放热 (−10.8 kJ/kg), 正是论文为复现该峰而设计的"两步 char 反应"。
+#   - 初始: T=305K (Zuk Table 10), wood 表观密度 630 kg/m3 (Zuk Table 6,
+#     eps=0.4 -> 固态基质 1050), 炉温壁 879K 或 688K (本文件默认 688 (879K 版: park_macro_ax_m3.yaml))。
+#   - 目标 (OF porGasiFoam 688K 实跑锚点，判据分档: wood<=10%·m0 = 346s(wedge)/370s(3D),
+#     Y_solid<=0.5 = 292/320s, char 达 90% 终值 = 432/453s; 论文 "首个 Y_char=1" 的
+#     591s 是图读数、879K 盘内无结果 —— 重算 scripts/cases/of_macro_tga_anchors.py):
+#     char 终态 0.17@879K / 0.27@688K (Park Fig.2 实验；OF 实跑 char/m0@end = 0.2275/0.2302)。
+#   - 简化说明: LBM 单一固体物性 (不能区分 wood/char1/char 的 k/cp), 取折中:
+#     k_s=0.20487, cp=1500, rho_s=630 -> thermalDiff=0.20487/(630*1500)=2.17e-7。
+#     Zuk Table 6: wood k=0.25/cp=2400, char k=0.2/cp=1500 (扩散率 1.65e-7..2.12e-7)。
+# ============================================================================
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: true
+
+spaceControl:
+  geometry:                   # radial 20 mm, axial 34 mm
+  - 0.02
+  - 0.3
+  DX: 5e-4                    # 41 x 69 cells (ax 2D, cheap)
+
+timeControl:
+  startTime: 0
+  endTime: 250.0              # 900000 steps x DT=1e-3 s: 688K 实验的中心超表面峰在 t=620-800 s
+  DT: 1e-3
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2.17e-7          # k/(rho_s*cp) = 0.20487/(630*1500)
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+  # Park proposed model (Table 10), verbatim from
+  # data/reference/park2010_kinetics.csv — NO calibration factor is applied.
+  # R6 keeps the PAPER value 4.28e6: the x0.05 calibration in
+  # park_open_{2d,ax,3d}.yaml was fitted for the 3 mm / 45 s particle, not for
+  # this 25.4 mm / 600 s macro-TGA leg (see tests/docs/experiments/
+  # park_open_calibration_2026-10.md).
+  reactions:
+  - name: R1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 0.0, b: 0.0, Ea: 148000.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R2_wood_to_syngas
+    equation: wood => syngas
+    rate-constant: {A: 0.0, b: 0.0, Ea: 152700.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R3_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 0.0, b: 0.0, Ea: 111700.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R4_intermediate_to_char
+    equation: intermediate => char
+    rate-constant: {A: 0.0, b: 0.0, Ea: 161000.0}
+    deltaH: -300000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R5_tar_to_char
+    equation: tar => char
+    rate-constant: {A: 0.0, b: 0.0, Ea: 108000.0}
+    deltaH: -42000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R6_tar_to_syngas
+    equation: tar => syngas
+    rate-constant: {A: 0.0, b: 0.0, Ea: 108000.0}
+    deltaH: -42000
+    unit: mass-based
+    kinetics: mass-based
+
+geometry:
+  wood_particle:
+    type: sphere            # Park 25.4mm sphere centered ON the r=0 axis
+    center:                 # ax sphere cross-section, z centered
+    - 0
+    - 0.15
+    radius: 0.0127          # R = 12.7 mm (25.4 cells)
+
+initialCondition:
+  solid:
+    particle:
+      zone: wood_particle
+      type: poro
+      rho: 630              # Zuk Table 6 wood 表观密度 (eps=0.4 -> 固态 1050)
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 100
+      # Multi-physics evolution (2026-09-21): pore opening (Zuk Eq.24,
+  #     eps 0.4->~0.84), emissivity charring UDF (Park Eq.15) and
+  #     permeability UDF (Park B=(1-X)Bw+X*Bc in the Zuk Dc convention).
+
+      porosityEvolution: true
+
+      emissivityUdf: "0.7 + 0.22*min(max((T-450)/100,0),1)"
+      # Park Table 7 + Eq.15: eps 0.7 (Ts<450K) -> 0.92 (Ts>550K); was an unsourced 0.6 / a 0.6-anchored ramp
+      darcyUdf: "1/((1-X)/2.5e6 + X/1.25e4)"  # Dc(X): X=1 -> Dc_wood/200 (Bc=200*Bw)
+      exchangeCoef: 0          # ISOLATION LEG: no gas/solid exchange, so the only internal heat path is solid conduction
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 305                  # Zuk Table 10: 颗粒初始 305K
+    TF: 305
+    TS: 305
+  chemical:
+    wood:
+      zone: wood_particle
+      value: 630            # 表观密度 (含孔隙), 与 rho 一致
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:      # r=0 symmetry axis
+    flow:
+      type: symmetric       # mapped to the solver's axis BC (u_r=0, fold-back)
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:     # r=R outer wall
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 688.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:      # z=0 wall
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.01  # Zuk 2022 Table 10 measured carrier-gas inlet (was the halved 0.005)
+    thermalFluid:
+      type: fixedValue
+      value: 688.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  up:        # z=L wall
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 30.0          # 秒（exportInterval = interval/dt）；20000 对 600 s 算例永不出图
+    path: runs/vtk_ax688_long_analyticSphere
+    LOD: 1
+    clear: true
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 100000
+    path: runs/snapshot_ax_zukrad_sep.yaml
+
+sampling:
+  output_dir: runs/sampling_ax688_long_analyticSphere
+  interval: 5.0
+  clear: true
+  items:
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: intermediate.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  - type: outlet_flux
+    field: tar.S
+    name: tar_outlet
+    interval: 5.0
+  - type: outlet_flux
+    field: syngas.S
+    name: syngas_outlet
+    interval: 5.0
+  - type: point
+    field: TS.S
+    name: TS_center
+    location: [0.0, 0.15]
+  - type: point
+    field: TF.S
+    name: TF_center
+    location: [0.0, 0.15]
+  # INSTRUMENTATION FIX (was [0.0, 0.15] == the axis cell, i.e. a verbatim
+  # duplicate of TS_center): the particle surface on the cell-centre radial
+  # grid is the OUTERMOST SOLID cell, whose centre sits at r=(i+0.5)*dx.
+  # For R=12.7 mm and dx=0.5 mm that is i=24 -> r=12.25 mm, so 0.0122 lands in
+  # it.  Any r>12.7 mm is fluid and would read TF, not TS.
+  - type: point
+    field: TS.S
+    name: TS_surface
+    location: [0.0122, 0.15]
+  - type: point
+    field: TF.S
+    name: TF_surface
+    location: [0.0122, 0.15]
+  - type: point
+    field: TS.S
+    name: Ts_r2mm
+    location: [0.002, 0.15]
+  - type: point
+    field: TF.S
+    name: Tg_r2mm
+    location: [0.002, 0.15]
+  - type: point
+    field: TS.S
+    name: Ts_r4mm
+    location: [0.004, 0.15]
+  - type: point
+    field: TF.S
+    name: Tg_r4mm
+    location: [0.004, 0.15]
+  - type: point
+    field: TS.S
+    name: Ts_r6.25mm
+    location: [0.00625, 0.15]
+  - type: point
+    field: TF.S
+    name: Tg_r6.25mm
+    location: [0.00625, 0.15]
+  - type: point
+    field: TS.S
+    name: Ts_r9mm
+    location: [0.009, 0.15]
+  - type: point
+    field: TF.S
+    name: Tg_r9mm
+    location: [0.009, 0.15]
+  - type: point
+    field: TS.S
+    name: Ts_r11mm
+    location: [0.011, 0.15]
+  - type: point
+    field: TF.S
+    name: Tg_r11mm
+    location: [0.011, 0.15]
+  - type: point
+    field: TS.S
+    name: Ts_r12.2mm
+    location: [0.0122, 0.15]
+  - type: point
+    field: TF.S
+    name: Tg_r12.2mm
+    location: [0.0122, 0.15]
+
+radiationProperties:
+  surfaceAreaMode: analyticSphere   # 钉住历史标定语义（S/V 作用于全部多孔格，报告数字按此归档）；新默认为表面辐射（PLIC strict/analyticSphere），删除此行即启用
+  absorptionCoeff: 0                # Zuk/OF faithful: NO bulk radiation, only a 1.5 mm
+                                      # surface layer with ab=180 1/m exponential decay
+                                      # (int ab*exp(-ab*x) dx = 1 -> total = eps*sigma*A*(Tamb^4-T^4),
+                                      # exact surface radiation, zero free parameters).
+  type: mean_temp
+  Tambient: 688.0

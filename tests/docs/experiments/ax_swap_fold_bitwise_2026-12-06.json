@@ -1,0 +1,94 @@
+{
+  "kind": "ax_swap_fold_cpu_bitwise_ab",
+  "date": "2026-12-06",
+  "streaming": "AB",
+  "collision": "BGK",
+  "grid": [
+    16,
+    16
+  ],
+  "steps": 30,
+  "fp": "f64",
+  "flag_env": "LBM_AX_SWAP_FOLD",
+  "arms": [
+    {
+      "flag": "0",
+      "stdout": "[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13\n[Taichi] Starting on arch=x64\nsaved C:\\Users\\qsymz\\AppData\\Local\\Temp\\tmpmymz4vgc\\off.npz steps 30"
+    },
+    {
+      "flag": "1",
+      "stdout": "[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13\n[Taichi] Starting on arch=x64\nsaved C:\\Users\\qsymz\\AppData\\Local\\Temp\\tmpmymz4vgc\\on.npz steps 30"
+    }
+  ],
+  "verdict": "BITWISE_POPULATION_1ULP_READOUT",
+  "population_bitwise_identical": true,
+  "readout_within_1ulp": true,
+  "live_gradient": true,
+  "per_field": {
+    "G_comp": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        17,
+        16,
+        9
+      ],
+      "dtype": "float64",
+      "finite": true
+    },
+    "G_buffer": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        17,
+        16,
+        9
+      ],
+      "dtype": "float64",
+      "finite": true
+    },
+    "rho": {
+      "bitwise_equal": false,
+      "max_abs_diff": 2.220446049250313e-16,
+      "shape": [
+        17,
+        16
+      ],
+      "dtype": "float64",
+      "finite": true
+    },
+    "v": {
+      "bitwise_equal": false,
+      "max_abs_diff": 7.930261265373661e-17,
+      "shape": [
+        17,
+        16,
+        3
+      ],
+      "dtype": "float64",
+      "finite": true
+    },
+    "v_raw": {
+      "bitwise_equal": false,
+      "max_abs_diff": 7.930261265373661e-17,
+      "shape": [
+        17,
+        16,
+        3
+      ],
+      "dtype": "float64",
+      "finite": true
+    },
+    "drho": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "shape": [
+        17,
+        16
+      ],
+      "dtype": "float64",
+      "finite": true
+    }
+  },
+  "note": "Population state bit-identical; rho/v/v_raw readout <=1 ulp (fp-contraction, R34). CPU-only: no GPU timing, no speedup claim."
+}

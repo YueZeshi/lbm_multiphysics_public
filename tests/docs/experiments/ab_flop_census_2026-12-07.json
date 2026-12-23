@@ -1,0 +1,36 @@
+{
+  "kind": "ab_flop_census",
+  "note": "Source-derived LOWER BOUND on scalar arithmetic (FLOP/cell) for the 2D AB hot kernels. NOT a measured FLOP/s or instruction count: FMA fusion and vector ops are counted conservatively. Compile-time-exclusive branches take the cheaper arm. No MLUPS restated unless --mlups/--roofline given (AGENTS R63/R68/R72).",
+  "census": {
+    "source": "src\\LBM\\LBM2D\\_flow.py",
+    "vector_width": 3,
+    "dot_flop": 5,
+    "per_kernel": {
+      "ab_step_fluid_bgk": {
+        "role": "collide",
+        "flop_per_cell_lower_bound": 331,
+        "dot_calls": 4
+      },
+      "ab_step_fluid_mrt": {
+        "role": "collide",
+        "flop_per_cell_lower_bound": 208,
+        "dot_calls": 3
+      },
+      "ab_macro_flow_kernel": {
+        "role": "macro",
+        "flop_per_cell_lower_bound": 9,
+        "dot_calls": 0
+      }
+    },
+    "ab_bgk_flop_per_cell": 340,
+    "ab_mrt_flop_per_cell": 217
+  },
+  "compute_speed": {
+    "mlups": 389.92,
+    "flop_per_cell": 340,
+    "actual_gflops": 132.57,
+    "measured_fma_peak_gflops": 6649.4,
+    "fraction_of_fma_peak": 0.019938,
+    "roofline_source": "tests\\docs\\experiments\\gpu_roofline_2026-12-05.json"
+  }
+}

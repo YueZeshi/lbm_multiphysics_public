@@ -1,0 +1,222 @@
+{
+  "kind": "ax_swap_fold_longrun_cpu_ab",
+  "date": "2026-12-07",
+  "grid": [
+    16,
+    16
+  ],
+  "steps": 600,
+  "interval": 100,
+  "fp": "f64",
+  "streaming": "AB",
+  "collision": "BGK",
+  "bc": "axis + wall + periodic-z (wall re-stamps rho/v each step)",
+  "population_bitwise_all_checkpoints": true,
+  "readout_bounded": true,
+  "readout_growth": {
+    "rho": {
+      "first": 3.3306690738754696e-16,
+      "last": 3.3306690738754696e-16,
+      "ratio": 1.0
+    },
+    "v": {
+      "first": 3.965088281039468e-17,
+      "last": 7.930164464562477e-17,
+      "ratio": 1.999996948991901
+    },
+    "v_raw": {
+      "first": 3.965088281039468e-17,
+      "last": 7.930164464562477e-17,
+      "ratio": 1.999996948991901
+    }
+  },
+  "checkpoints": [
+    {
+      "step": 100,
+      "fields": {
+        "G_comp": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        },
+        "G_buffer": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        },
+        "rho": {
+          "bitwise_equal": false,
+          "max_abs_diff": 3.3306690738754696e-16
+        },
+        "v": {
+          "bitwise_equal": false,
+          "max_abs_diff": 3.965088281039468e-17
+        },
+        "v_raw": {
+          "bitwise_equal": false,
+          "max_abs_diff": 3.965088281039468e-17
+        },
+        "drho": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        }
+      }
+    },
+    {
+      "step": 200,
+      "fields": {
+        "G_comp": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        },
+        "G_buffer": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        },
+        "rho": {
+          "bitwise_equal": false,
+          "max_abs_diff": 3.3306690738754696e-16
+        },
+        "v": {
+          "bitwise_equal": false,
+          "max_abs_diff": 3.965082987083548e-17
+        },
+        "v_raw": {
+          "bitwise_equal": false,
+          "max_abs_diff": 3.965082987083548e-17
+        },
+        "drho": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        }
+      }
+    },
+    {
+      "step": 300,
+      "fields": {
+        "G_comp": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        },
+        "G_buffer": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        },
+        "rho": {
+          "bitwise_equal": false,
+          "max_abs_diff": 2.220446049250313e-16
+        },
+        "v": {
+          "bitwise_equal": false,
+          "max_abs_diff": 7.930164650678115e-17
+        },
+        "v_raw": {
+          "bitwise_equal": false,
+          "max_abs_diff": 7.930164650678115e-17
+        },
+        "drho": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        }
+      }
+    },
+    {
+      "step": 400,
+      "fields": {
+        "G_comp": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        },
+        "G_buffer": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        },
+        "rho": {
+          "bitwise_equal": false,
+          "max_abs_diff": 3.3306690738754696e-16
+        },
+        "v": {
+          "bitwise_equal": false,
+          "max_abs_diff": 7.930164485241993e-17
+        },
+        "v_raw": {
+          "bitwise_equal": false,
+          "max_abs_diff": 7.930164485241993e-17
+        },
+        "drho": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        }
+      }
+    },
+    {
+      "step": 500,
+      "fields": {
+        "G_comp": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        },
+        "G_buffer": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        },
+        "rho": {
+          "bitwise_equal": false,
+          "max_abs_diff": 3.3306690738754696e-16
+        },
+        "v": {
+          "bitwise_equal": false,
+          "max_abs_diff": 3.965082232281239e-17
+        },
+        "v_raw": {
+          "bitwise_equal": false,
+          "max_abs_diff": 3.965082232281239e-17
+        },
+        "drho": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        }
+      }
+    },
+    {
+      "step": 600,
+      "fields": {
+        "G_comp": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        },
+        "G_buffer": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        },
+        "rho": {
+          "bitwise_equal": false,
+          "max_abs_diff": 3.3306690738754696e-16
+        },
+        "v": {
+          "bitwise_equal": false,
+          "max_abs_diff": 7.930164464562477e-17
+        },
+        "v_raw": {
+          "bitwise_equal": false,
+          "max_abs_diff": 7.930164464562477e-17
+        },
+        "drho": {
+          "bitwise_equal": true,
+          "max_abs_diff": 0.0
+        }
+      }
+    }
+  ],
+  "live_gradient": true,
+  "verdict": "R34_READOUT_BOUNDED_POPULATION_BITWISE",
+  "arms": [
+    {
+      "flag": "0",
+      "stdout": "[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13\n[Taichi] Starting on arch=x64\nsaved C:\\Users\\qsymz\\AppData\\Local\\Temp\\tmpu2y3c2m4\\off.npz steps 600 checkpoints ['100', '200', '300', '400', '500', '600']"
+    },
+    {
+      "flag": "1",
+      "stdout": "[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13\n[Taichi] Starting on arch=x64\nsaved C:\\Users\\qsymz\\AppData\\Local\\Temp\\tmpu2y3c2m4\\on.npz steps 600 checkpoints ['100', '200', '300', '400', '500', '600']"
+    }
+  ],
+  "note": "Tests whether the <=1 ulp rho/v readout diff from the fp-contraction of the rollover fold feeds back and amplifies. Collision recomputes rho/u from population (ab_step_fluid), so the stored readout is off the dynamics path in pure flow. CPU-only, no GPU timing."
+}

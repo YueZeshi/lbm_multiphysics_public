@@ -1,0 +1,24 @@
+{
+  "gate": "G3-arch-ast",
+  "commit_scope": "develop @ 35779c276",
+  "expect_files": 10,
+  "files_scanned": 11,
+  "kernels": 2,
+  "serialize_sites": [
+    {
+      "file": "_contact.py",
+      "line": 69,
+      "cpu_gated": false,
+      "cell_list_exempt": true
+    },
+    {
+      "file": "_core.py",
+      "line": 415,
+      "cpu_gated": true,
+      "cell_list_exempt": false
+    }
+  ],
+  "teeth": true,
+  "errors": [],
+  "verdict": "PASS"
+}

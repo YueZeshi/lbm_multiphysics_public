@@ -1,0 +1,351 @@
+basic:
+  units: si
+  name: park_macro_ax_m3_879_asphere_dry
+  author: LBM vs porousGasificationFoam macro-TGA benchmark — Park model-3 scheme
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  pyroMassSourceEnthalpy: true  # same: the birth-enthalpy companion of the mass source
+  streaming: ab
+  # Axis scalar closure: MUST be mode 20 on this family. Default 16 lost the
+  # axis-row solid-gas exchange in the 2026-09-14 mode-19/20/21 refactor
+  # (in-cell went to 19/20, mirror stayed on 21, 16 fell through) -> the axis
+  # column was adiabatic and the R4/R5 exotherm drove it unboundedly hot --
+  # Trange is an affine map with no ceiling, so nothing limited it (measured:
+  # TF (0,4) -> 1300 K by t=6 s). mode 20 = the accepted thick_particle
+  # production recipe (radial-FV substep auto-arms at this DT).
+
+
+# ============================================================================
+# OF 对标配置 (Zuk 2022 porousGasificationFoam §5.5 macro-TGA):
+#   - 颗粒: Park 2010 的 25.4 mm 干木球 (db=25.4mm), 管式炉 df=106mm/hf=300mm。
+#   - 机理: Park model-3 三反应 (Zuk Table 5, 与 Park Table 9 一致):
+#       k1 wood -> tar            A=2.0e10  Ea=148000  dH=+110 kJ/kg
+#       k2 wood -> char1(inter.)  A=2.51e7  Ea=117000  dH=0
+#       k3 char1 -> 0.65char+0.35gas A=1.38e10 Ea=161000 dH=-210 kJ/kg, γ=0.65
+#     注: Zuk 用 Park model-3 (不是 proposed model 六反应); LBM 的
+#     park_open_{2d,ax,3d}.yaml 是 proposed model, 两者机理不同, 勿混用。
+#   - 初始: T=305K (Zuk Table 10), wood 表观密度 630 kg/m3 (Zuk Table 6,
+#     eps=0.4 -> 固态基质 1050), 炉温壁 879K（本文件；688K 版 = park_macro_ax_m3_688_plic_dry.yaml）。
+#   - 目标 (Zuk Fig.9/10): te=280s@879K / 591s@688K (首个 Y_char=1 时刻),
+#     char 终态 0.17@879K / 0.27@688K (Park Fig.2 实验)。
+#   - 固相物性口径: 单一 wood 常数 = Zuk Table 6 的 wood 行 k=0.25, cp=2400,
+#     rho_s=630 -> thermalDiff = 0.25/(630*2400) = 1.6534e-7 m2/s。
+#     （此前此行误写为「折中 k=0.20487/cp=1500」——那是 paper 腿更早年代的注释，
+#     与 §17.1 统一后的实际值不符; 组分加权腿见 *_drymix。）
+# ============================================================================
+
+# ============================================================================
+# 忠实腿（干木，879 K）= 688 K dry 腿换炉温/环境温度，其余逐字段相同。
+# Zuk Table 9 的 macro-TGA 初值 = porosity 0.40 / **moisture 0** / wood 1.0，
+# §5.5 亦称 "dry wood sphere"；10 % 含水是 micro-TGA 口径，此前被搬进 macro 腿，
+# 使固相总质量 693 而非论文的 630，且开头 ~50 s 被干燥吸热占住。
+# 目标 (Zuk Fig.9/10 + Park Fig.2): te=280 s、char 终态 0.17。
+# ============================================================================
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: true
+
+spaceControl:
+  geometry:                   # radial 20 mm, axial 34 mm
+  - 0.02
+  - 0.3
+  DX: 5e-4                    # 41 x 69 cells (ax 2D, cheap)
+
+timeControl:
+  startTime: 0
+  endTime: 600.0              # 600000 steps x DT=1e-3 s (覆盖 OF te=280s@879K)
+  DT: 1e-3
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange:
+    - 250.0
+    - 2300.0
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange:
+    - 250.0
+    - 2300.0
+  thermalDiff:
+    type: constant
+    value: 1.6534391534391534e-07 # k/(rho_s*cp) = 0.25/(630*2400)
+  conductivity:
+    type: constant
+    value: 0.25
+  capacity:
+    type: constant
+    value: 2400.0
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+    moisture:
+      molemass: 18.0
+      state: solid
+    H2O:                        # 2026-10-09: 干燥产物 = 水汽自己的组分（不再倒进 N2/syngas）.
+      type: fluid
+      molemass: 18              # 与固相 moisture 同为 18 ⇒ 质量 1:1，潜热仍由 D0 的 deltaH 承担.
+      diffusitivity:
+        type: constant
+        value: 1.15e-4          # Fuller-Schettler-Giddings, H2O-N2 @688 K/1 atm.
+  reactions:
+  - name: M1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 2.0e10, b: 0.0, Ea: 148000.0}
+    deltaH: 110000
+    unit: mass-based
+    kinetics: mass-based
+  - name: M2_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 2.51e7, b: 0.0, Ea: 117000.0}
+    deltaH: 0
+    unit: mass-based
+    kinetics: mass-based
+  - name: M3_intermediate_to_char_gas
+    equation: intermediate => 0.65 char + 0.35 syngas
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+    deltaH: -210000
+    unit: mass-based
+    kinetics: mass-based
+
+  - name: D0_drying
+    equation: moisture => H2O
+    rate-constant:
+      A: 13.6
+      b: 0.0
+      Ea: 24100.0
+    deltaH: 2260000.0
+    unit: mass-based
+    kinetics: mass-based
+geometry:
+  wood_particle:
+    type: sphere            # Park 25.4mm sphere centered ON the r=0 axis
+    center:                 # ax sphere cross-section, z centered
+    - 0
+    - 0.15
+    radius: 0.0127          # R = 12.7 mm (25.4 cells)
+
+    volumeFraction: true
+initialCondition:
+  solid:
+    particle:
+      zone: wood_particle
+      type: poro
+      rho: 630              # Zuk Table 6 wood 表观密度 (eps=0.4 -> 固态 1050)
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 100000.0
+      exchangeCoef: 2.0
+      emissivityUdf: "0.7 + 0.22*min(max((T-450)/100,0),1)"
+      # Park Table 7 + Eq.15: eps 0.7 (Ts<450K) -> 0.92 (Ts>550K); was an unsourced 0.6 / a 0.6-anchored ramp
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 305                  # Zuk Table 10: 颗粒初始 305K
+    TF: 305
+    TS: 305
+  chemical:
+    wood:
+      zone: wood_particle
+      value: 630            # 表观密度 (含孔隙), 与 rho 一致
+    N2:
+      zone: ALL
+      value: 1.0
+
+    # Zuk Table 9 macro-TGA：porosity 0.40、**moisture 0**、wood 1.0（干木球）。
+    # 置 0 后干燥反应 D0 无底物、自然失活；固相总质量回到论文的 630
+    # （paper 腿的 wood 630 + moisture 63 = 693 是 micro-TGA 口径误搬）。
+    moisture:
+      zone: wood_particle
+      value: 0.0
+boundaryCondition:
+  left:      # r=0 symmetry axis
+    flow:
+      type: symmetric       # mapped to the solver's axis BC (u_r=0, fold-back)
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:     # r=R outer wall
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 879.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:      # z=0 wall
+    flow:
+      type: inlet
+      # units: si ⇒ 本腿入口物理速度 0.01 m/s（DX=0.0005, DT=0.001 ⇒ loader 换算 u_lu = u·dt/dx = 0.02）.
+      # 本腿已是实测入口风速 0.01 m/s（Zuk 2022 Table 10；P5 2026-10-01 落地）；
+      # 忠实值 = 本文件的值 ⇒ 这一项没有欠账。
+      # 旧块讲的是本文件之外的口径或别的腿的读数——SI 单位制迁移（2026-09-27）与 P5（2026-10-01）之后没人回头改注释；
+      # 现按本文件自己的 units/DX/DT 重写注释，velocity 数值一个没动。
+      velocity:
+      - 0.0
+      - 0.01  # Zuk 2022 Table 10 measured carrier-gas inlet (was the halved 0.005)
+    thermalFluid:
+      type: fixedValue
+      value: 879.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  up:        # z=L wall
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    # 20000 是从 dt=1 时代继承的**步数**口径：在 DT=1e-3 的腿上 = 20000 s ≫ endTime
+    # ⇒ 除 step 0 外永不落场（报告 §25.7，全家族曾无一留终态场）。interval 口径 = **物理秒**。
+    interval: 20.0
+    path: runs/vtk_ax_879_asphere_dry
+    LOD: 1
+    clear: true
+  checkpoint:
+    # #19 重跑要事后复核 D1（p(T_转化) 宽度 + ⟨d/R⟩ 空间权重，§25.7.13），
+    # 故与 688 _ab 腿同口径落 checkpoint（60 s ≈ 每 60000 步一帧）。
+    enabled: true
+    interval: 60.0
+    path: runs/ckpt_ax_879_asphere_dry
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 100000
+    path: runs/snap_ax_879_asphere_dry.yaml
+
+sampling:
+  output_dir: runs/sampling_ax_879_asphere_dry
+  interval: 5.0
+  clear: true
+  items:
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: intermediate.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  - type: outlet_flux
+    field: tar.S
+    name: tar_outlet
+    interval: 5.0
+  - type: outlet_flux
+    field: syngas.S
+    name: syngas_outlet
+    interval: 5.0
+  - type: point
+    field: TS.S
+    name: TS_center
+    location: [0.0, 0.15]
+  - type: point
+    field: TF.S
+    name: TF_center
+    location: [0.0, 0.15]
+  # 论文的 te =「颗粒中心固相 Y_char 首次达到 1」(Zuk 2022 §5.5 / Fig.10 用 t'=t/te 归一)，
+  # 是中心点的局部量；global_integral 只有全域存量，取不到它 -> 加中心组分探针。
+  - type: point
+    field: wood.S
+    name: wood_center
+    location: [0.0, 0.15]
+  - type: point
+    field: intermediate.S
+    name: inter_center
+    location: [0.0, 0.15]
+  - type: point
+    field: char.S
+    name: char_center
+    location: [0.0, 0.15]
+  - type: point
+    field: TS.S
+    name: TS_surface
+    location: [0.0, 0.15]     # particle surface border solid cell (cell-centre grid: j=58, z=58*dx=0.029; 0.0295 falls OUTSIDE the sphere)
+  - type: point
+    field: TF.S
+    name: TF_surface
+    location: [0.0, 0.15]
+
+radiationProperties:
+  # analyticSphere: exact 4*pi*R^2 spread over WHOLE border cells.  Chosen over
+  # strictGeometry because the PLIC cut cells carry a 106x heat-capacity contrast
+  # (rhos 6..630 kg/m3), and the D2Q5 source is shared with the neighbours in the
+  # same step -- so the temperature anomaly of a near-empty sliver is re-weighted
+  # by full-cell capacity and the measured solid energy runs 1.30x (step 1) to
+  # 2.22x (step 300) above the radiated power.  analyticSphere measures 0.91-1.00.
+  # Attribution: tests/docs/experiments/of_macro_tga_benchmark_2026-10.md Sec.21.
+  surfaceAreaMode: analyticSphere
+  type: mean_temp
+  Tambient: 879.0

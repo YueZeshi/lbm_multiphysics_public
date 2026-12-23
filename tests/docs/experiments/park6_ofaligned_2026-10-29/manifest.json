@@ -1,0 +1,89 @@
+{
+  "campaign": "park6_ofaligned_2026-10-29",
+  "generated_by": "scripts/experiments/build_park6_ofaligned.py",
+  "driver": "scripts/experiments/run_park6_ofaligned.py",
+  "note": "six-reaction (Park 2010 Table 10 published) vs model-3, properties fixed",
+  "git_head": "ed9236038909d4b0adf743d57616b69052fff169",
+  "git_branch": "release/v0.2.0-paper",
+  "git_dirty": true,
+  "legs": {
+    "T879_park6": {
+      "leg": "park6",
+      "temp": "879",
+      "purpose": "Park 2010 Table 10 six reactions, published A (tar->syngas 4.28e6)",
+      "config": "configs/park6_ofaligned_2026-10-29/T879_park6.yaml",
+      "config_sha256": "27ce6a53821fba581d39b5790f12a43f3158280e9d64ef4caa7ea6358321eb18",
+      "source": "current checkout src (no pin)",
+      "git_head": "e85c1df8fefae05dd4a66a5a1a15349ba9239287",
+      "git_dirty": true,
+      "started_local": "2026-10-30T00:01:25+08:00",
+      "returncode": 0,
+      "wall_seconds": 4759.697
+    },
+    "T879_m3latest": {
+      "leg": "m3latest",
+      "temp": "879",
+      "purpose": "OF-aligned model-3 three reactions, same tree (baseline)",
+      "config": "configs/park6_ofaligned_2026-10-29/T879_m3latest.yaml",
+      "config_sha256": "9d03825c0f26081b6209b9e25c8a859a218fdf68c1bad6ce91799b71a8a62c80",
+      "source": "current checkout src (no pin)",
+      "git_head": "e85c1df8fefae05dd4a66a5a1a15349ba9239287",
+      "git_dirty": true,
+      "started_local": "2026-10-30T01:20:45+08:00",
+      "returncode": 0,
+      "wall_seconds": 4765.521
+    },
+    "T633_park6": {
+      "leg": "park6",
+      "temp": "633",
+      "purpose": "Park 2010 Table 10 six reactions, published A (tar->syngas 4.28e6)",
+      "config": "configs/park6_ofaligned_2026-10-29/T633_park6.yaml",
+      "config_sha256": "f028fe6df9cc6482b2e05d44b95f8449d5824663e1848465e48cdec4d33a3cb7",
+      "source": "current checkout src (no pin)",
+      "git_head": "7abc29719f0830099ae73122d71c0287cccf7854",
+      "git_dirty": false,
+      "started_local": "2026-10-30T02:53:03+08:00",
+      "returncode": 0,
+      "wall_seconds": 14121.653
+    },
+    "T736_park6": {
+      "leg": "park6",
+      "temp": "736",
+      "purpose": "Park 2010 Table 10 six reactions, published A (tar->syngas 4.28e6)",
+      "config": "configs/park6_ofaligned_2026-10-29/T736_park6.yaml",
+      "config_sha256": "405fee85becf78ce7a6a103d9afa458b915d51d36bc940f01c18855adf37ae5d",
+      "source": "current checkout src (no pin)",
+      "git_head": "7abc29719f0830099ae73122d71c0287cccf7854",
+      "git_dirty": true,
+      "started_local": "2026-10-30T08:27:55+08:00",
+      "returncode": 0,
+      "wall_seconds": 7398.406
+    },
+    "T783_park6": {
+      "leg": "park6",
+      "temp": "783",
+      "purpose": "Park 2010 Table 10 six reactions, published A (tar->syngas 4.28e6)",
+      "config": "configs/park6_ofaligned_2026-10-29/T783_park6.yaml",
+      "config_sha256": "0b6d423c187a3899b54e846061383a49e93190c5d6a93f37969fbdfd2759e9c2",
+      "source": "current checkout src (no pin)",
+      "git_head": "ed9236038909d4b0adf743d57616b69052fff169",
+      "git_dirty": true,
+      "started_local": "2026-10-30T10:38:23+08:00",
+      "returncode": 0,
+      "wall_seconds": 7940.833
+    },
+    "T831_park6": {
+      "leg": "park6",
+      "temp": "831",
+      "purpose": "Park 2010 Table 10 six reactions, published A (tar->syngas 4.28e6)",
+      "config": "configs/park6_ofaligned_2026-10-29/T831_park6.yaml",
+      "config_sha256": "c283f4cd52c59e906a4fff25bd9a1211e66078038bcd72d8de30798113268d63",
+      "source": "current checkout src (no pin)",
+      "git_head": "ed9236038909d4b0adf743d57616b69052fff169",
+      "git_dirty": true,
+      "started_local": "2026-10-30T14:29:15+08:00",
+      "returncode": 0,
+      "wall_seconds": 8032.722
+    }
+  }
+}

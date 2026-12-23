@@ -1,0 +1,10 @@
+879 K, corrected baseline (OF solid k/Cp), darcy 6e10, NASA-7 gas cp, inlet 0.010 m/s
+OpenFOAM P1 border equivalent emissivity = 1 - exp(-180*1.5e-3) = 0.2366
+reference: experiment te50 139.9 s, OpenFOAM te50 128.5 s
+
+corner                                              te75    te50    te25   X_end%  Ts@100  Ts@150
+$\varepsilon$ ramp 0.70→0.92, birth enth. OFF  (baseline)  54.5   107.2   182.7   82.69   498.3   596.4
+$\varepsilon$ 0.2366 (OF P1), birth enth. OFF        147.9   206.8   300.1   80.38   407.1   520.5
+$\varepsilon$ 0.2366 (OF P1), birth enth. ON         146.4   204.6   297.6   80.44   407.1   520.9
+$\varepsilon$ ramp 0.70→0.92, birth enth. ON          52.5   105.5   180.8   82.77   500.9   597.3
+figure tests\docs\experiments\figs\ax_T879_rad_ab_2x2_2026-10-23.png

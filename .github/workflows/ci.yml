@@ -1,0 +1,38 @@
+# Static-only CI. This workflow is NOT the project gate: it runs stdlib-only
+# checks (byte-compile, R17 annotations ban, R73 doc paths) with no dependencies
+# installed, because Taichi + solver deps are heavy and this runner is CPU-only.
+# Full gate lives locally: `make lint` (syntax + ruff + doc-links) and
+# `make test-fast` / `make test-slow` / `make test-all` (CONTRIBUTING.md 7.1).
+name: LBM Static Checks
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+env:
+  PYTHON_VERSION: '3.12'
+
+jobs:
+  static:
+    name: Static checks (no dependencies)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Byte-compile src + scripts
+        run: python -m compileall -q src scripts
+
+      - name: Reject from __future__ import annotations in Taichi files (R17)
+        run: |
+          files=$(git diff --name-only HEAD~1 HEAD -- '*.py' || true)
+          python scripts/no_future_annotations.py $files
+
+      - name: Check repository paths in docs (R73)
+        run: python scripts/check_doc_links.py

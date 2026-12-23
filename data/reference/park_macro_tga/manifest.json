@@ -1,0 +1,478 @@
+{
+  "dataset": "park_macro_tga",
+  "description": "Park 25.4 mm 木球 macro-TGA 实验 + porousGasificationFoam 仿真的六温度（633-879 K）对标数据集。**ofax 已于 2026-10-22 用上游原版 a9da3e5 / OpenFOAM-v2606 重跑替换（endTime 统一 800 s）；of3d 仍为 2026-09 旧构建，二者不可同表比较。**",
+  "generated_utc": "2026-10-22T04:30:00Z",
+  "generator": "scripts/cases/import_park_macro_tga_benchmark.py",
+  "source_untracked": {
+    "directory": "park_macroTGA_benchmark/",
+    "tarball": "park_macroTGA_benchmark.tar.gz",
+    "tarball_sha256": "3a2afcb699864fde85afe0e684cc9667dc4a897404fa508773e276bdb5e10cb1",
+    "tarball_bytes": 12588404,
+    "of_case_home": "~/dev/benchmarks/of8/macroTGA_<T>K-{3D,ax}/ （WSL，见 REPORT.md §7）"
+  },
+  "criteria_source": "scripts/cases/of_macro_tga_anchors.py（crossing = 线性插值首穿越）；2026-10-22 由 docs/audit/tools/regen_anchors.py 重算 ofax 行",
+  "probe_resample_stride_s": 1.0,
+  "levels": {
+    "633": {
+      "wall_temperature_K": 633,
+      "endTime_s": "1500",
+      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
+      "files": {
+        "massdrop_633K_column.csv": {
+          "bytes": 320
+        },
+        "temperature_park.csv": {
+          "bytes": 811
+        },
+        "of3d": {
+          "n_cells": 18132,
+          "m0_kg": 0.005426059616,
+          "theta_scale_for_extensive_quantities": 1,
+          "wall_time_s": 29830.82,
+          "probe_rows_source": 150009,
+          "probe_rows_distilled": 1501
+        },
+        "ofax": {
+          "n_cells": 4180,
+          "m0_kg": 4.451175e-05,
+          "theta_scale_for_extensive_quantities": 120,
+          "wall_time_s": 29303.41,
+          "probe_rows_source": 161,
+          "probe_rows_distilled": 801,
+          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606",
+          "endTime_s": "800",
+          "regenerated": "2026-10-22",
+          "supersedes": "porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only"
+        }
+      }
+    },
+    "688": {
+      "wall_temperature_K": 688,
+      "endTime_s": "1200",
+      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
+      "files": {
+        "688K_temperature_errors.dat": {
+          "bytes": 124
+        },
+        "massdrop_688K_column.csv": {
+          "bytes": 400
+        },
+        "temperature_park.csv": {
+          "bytes": 811
+        },
+        "of3d": {
+          "n_cells": 18132,
+          "m0_kg": 0.005426059616,
+          "theta_scale_for_extensive_quantities": 1,
+          "wall_time_s": 28759.46,
+          "probe_rows_source": 120342,
+          "probe_rows_distilled": 1201
+        },
+        "ofax": {
+          "n_cells": 4180,
+          "m0_kg": 4.451175e-05,
+          "theta_scale_for_extensive_quantities": 120,
+          "wall_time_s": 10603.38,
+          "probe_rows_source": 161,
+          "probe_rows_distilled": 801,
+          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606",
+          "endTime_s": "800",
+          "regenerated": "2026-10-22",
+          "supersedes": "porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only"
+        }
+      }
+    },
+    "736": {
+      "wall_temperature_K": 736,
+      "endTime_s": "800",
+      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
+      "files": {
+        "massdrop_736K_column.csv": {
+          "bytes": 222
+        },
+        "of3d": {
+          "n_cells": 18132,
+          "m0_kg": 0.005426059616,
+          "theta_scale_for_extensive_quantities": 1,
+          "wall_time_s": 17405.39,
+          "probe_rows_source": 80302,
+          "probe_rows_distilled": 801
+        },
+        "ofax": {
+          "n_cells": 4180,
+          "m0_kg": 4.451175e-05,
+          "theta_scale_for_extensive_quantities": 120,
+          "wall_time_s": 16126.2,
+          "probe_rows_source": 161,
+          "probe_rows_distilled": 801,
+          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606",
+          "endTime_s": "800",
+          "regenerated": "2026-10-22",
+          "supersedes": "porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only"
+        }
+      }
+    },
+    "783": {
+      "wall_temperature_K": 783,
+      "endTime_s": "600",
+      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
+      "files": {
+        "massdrop_783K_column.csv": {
+          "bytes": 153
+        },
+        "of3d": {
+          "n_cells": 18132,
+          "m0_kg": 0.005426059616,
+          "theta_scale_for_extensive_quantities": 1,
+          "wall_time_s": 13416.82,
+          "probe_rows_source": 60179,
+          "probe_rows_distilled": 601
+        },
+        "ofax": {
+          "n_cells": 4180,
+          "m0_kg": 4.451175e-05,
+          "theta_scale_for_extensive_quantities": 120,
+          "wall_time_s": 11650.73,
+          "probe_rows_source": 161,
+          "probe_rows_distilled": 801,
+          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606",
+          "endTime_s": "800",
+          "regenerated": "2026-10-22",
+          "supersedes": "porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only"
+        }
+      }
+    },
+    "831": {
+      "wall_temperature_K": 831,
+      "endTime_s": "600",
+      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
+      "files": {
+        "massdrop_831K_column.csv": {
+          "bytes": 152
+        },
+        "of3d": {
+          "n_cells": 18132,
+          "m0_kg": 0.005426059616,
+          "theta_scale_for_extensive_quantities": 1,
+          "wall_time_s": 10952.99,
+          "probe_rows_source": 60179,
+          "probe_rows_distilled": 601
+        },
+        "ofax": {
+          "n_cells": 4180,
+          "m0_kg": 4.451175e-05,
+          "theta_scale_for_extensive_quantities": 120,
+          "wall_time_s": 11768.98,
+          "probe_rows_source": 161,
+          "probe_rows_distilled": 801,
+          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606",
+          "endTime_s": "800",
+          "regenerated": "2026-10-22",
+          "supersedes": "porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only"
+        }
+      }
+    },
+    "879": {
+      "wall_temperature_K": 879,
+      "endTime_s": "500",
+      "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606 (ofax) / porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only (of3d)",
+      "files": {
+        "879K_temperatura_errors.dat": {
+          "bytes": 96
+        },
+        "massdrop_879K_column.csv": {
+          "bytes": 163
+        },
+        "temperature_park.csv": {
+          "bytes": 928
+        },
+        "of3d": {
+          "n_cells": 18132,
+          "m0_kg": 0.005426059616,
+          "theta_scale_for_extensive_quantities": 1,
+          "wall_time_s": 9678.68,
+          "probe_rows_source": 50915,
+          "probe_rows_distilled": 501
+        },
+        "ofax": {
+          "n_cells": 4180,
+          "m0_kg": 4.451175e-05,
+          "theta_scale_for_extensive_quantities": 120,
+          "wall_time_s": 10532.03,
+          "probe_rows_source": 161,
+          "probe_rows_distilled": 801,
+          "solver": "porousGasificationFoam (pjzuk/porousGasificationFoam @ a9da3e5, origin/main) built against OpenFOAM-v2606",
+          "endTime_s": "800",
+          "regenerated": "2026-10-22",
+          "supersedes": "porousGasificationFoam @ OpenFOAM 8 (Foundation, official deb) — 2026-09 build WITH REGRESSIONS (Srho cache R1, RRg(i) R2); kept in of3d only"
+        }
+      }
+    }
+  },
+  "caveats": [
+    "ofax 的广延量（kg）已乘 360/3 = 120 还原完整轴对称体；归一量与温度不受影响",
+    "模型中心温度在热解段过冲远超炉温（688K ~1000 K @450 s），是该求解器成焦放热 + P1 辐射耦合的固有行为；以温度场对标时需知其存在",
+    "仿真 t50 比实验快 10-25 %（低温端偏差更大）——新求解器先复现该偏差基线再评估改进",
+    "根目录 massdrop_errors.txt 与主失重列数值不一致（疑为其他工况），未入库；按级别归档的 *_temperature_errors.dat 是温度误差，已保留",
+    "实验记录不完整/偏短的级别（633K 温度与失重不同炉次；783K/831K 失重止于 320 s 尚未走平）终点值只可作参考",
+    "ofax 于 2026-10-22 由上游原版重跑（A=800 s）；of3d 仍是 2026-09 带 R1/R2 回归的旧构建。两者的 3D/ax 一致性声明（旧 README 的「晚期温度 <=0.1 K」）在新树上不再成立，不得混用。",
+    "experiment 行的 Park 温度曲线峰列（Ts_center_peak_K/Ts_center_peak_t_s/Ts_surface_peak_K）已于 2026-11-01 补回：2026-10-22 的 ofax 重算把它们清空了；数值由 <level>K/experiment/temperature_park.csv 重算（688K: 722 K @ 720 s），与 ofax 替换前的表逐值一致。anchors.csv 的 sha256 随之更新。"
+  ],
+  "files": [
+    {
+      "path": "633K/experiment/massdrop_633K_column.csv",
+      "bytes": 320,
+      "sha256": "32e907704c74f18e58749a9fe0203ac17d52cccba625c9bd7b6e8eec98e0cad7"
+    },
+    {
+      "path": "633K/experiment/temperature_park.csv",
+      "bytes": 811,
+      "sha256": "85745d8f4951e840261e17fc51f7be6873dc06e92387da930e8f726b9aee842f"
+    },
+    {
+      "path": "633K/of3d/mass_yields.csv",
+      "bytes": 32965,
+      "sha256": "9e8787e99e3a117f947b9396d2315021674df34bd2686136bff1982da0795731"
+    },
+    {
+      "path": "633K/of3d/meta.json",
+      "bytes": 740,
+      "sha256": "1e80a15231850db6e63ce69b8bb9639d546a86185194588d7cb813144c20f9cc"
+    },
+    {
+      "path": "633K/of3d/temperature_probes_1s.csv",
+      "bytes": 87828,
+      "sha256": "04cbf4d9a54f2083331dd0d81522141ce588ca618516ac4600214127505d4818"
+    },
+    {
+      "path": "633K/ofax/mass_yields.csv",
+      "bytes": 32965,
+      "sha256": "6a11ea2a0af5f62f42b4bbc1f134e165e544095ca88f02da1447ed2c18cf7801"
+    },
+    {
+      "path": "633K/ofax/meta.json",
+      "bytes": 795,
+      "sha256": "5efc0f40cec3b3abe5a3e9081890549ddf7597f0e5228d2f78dc8c85f56d3ce8"
+    },
+    {
+      "path": "633K/ofax/temperature_probes_1s.csv",
+      "bytes": 87828,
+      "sha256": "b4108aa40ecfab63aa99cd687e729b3cb6dc8a3ebe0a336caf9df0e09325616f"
+    },
+    {
+      "path": "688K/experiment/688K_temperature_errors.dat",
+      "bytes": 124,
+      "sha256": "8e4785597a3195945cf6a17e2811632865e3dcefdf93db204c049a31e0932245"
+    },
+    {
+      "path": "688K/experiment/massdrop_688K_column.csv",
+      "bytes": 400,
+      "sha256": "6e1b77ade16802f6d6cbd74026c56455f17981d9c1f4470e7c891772a9988f74"
+    },
+    {
+      "path": "688K/experiment/temperature_park.csv",
+      "bytes": 811,
+      "sha256": "c952690da00cd8486ee0cc4f440fcc456288fcae8b90f558a672795980cbb9e6"
+    },
+    {
+      "path": "688K/of3d/mass_yields.csv",
+      "bytes": 26365,
+      "sha256": "67947538b75a9ba63b662cd792ef05449eee6ca04b15d19404df5958284a915b"
+    },
+    {
+      "path": "688K/of3d/meta.json",
+      "bytes": 740,
+      "sha256": "350e6277508b22c12312d51b4f4e10c89deb01ad519f2564b28d17fbfb1edc21"
+    },
+    {
+      "path": "688K/of3d/temperature_probes_1s.csv",
+      "bytes": 70128,
+      "sha256": "863e0f708c9649686a7186b602544f6ddebc8c6c5ac59f0f3e10a3c1f93a2278"
+    },
+    {
+      "path": "688K/ofax/mass_yields.csv",
+      "bytes": 26365,
+      "sha256": "6b48c6d89000e652544e5bcdf243cccfa3ccff8f21ad6eb67c4c5cebb3f04452"
+    },
+    {
+      "path": "688K/ofax/meta.json",
+      "bytes": 795,
+      "sha256": "751c6b38661242992d9ce853c12d66265455b1000e79dd08945716d3370500dd"
+    },
+    {
+      "path": "688K/ofax/temperature_probes_1s.csv",
+      "bytes": 70128,
+      "sha256": "c85af6aab6a4ca9ff604db8545967fa012d76b8b041781b55b01e41478f702d5"
+    },
+    {
+      "path": "736K/experiment/massdrop_736K_column.csv",
+      "bytes": 222,
+      "sha256": "35ce3b19937037b3b9014acf6070d23da34b1beb233b1f89f6a46ffd6746fdc2"
+    },
+    {
+      "path": "736K/of3d/mass_yields.csv",
+      "bytes": 17663,
+      "sha256": "3d1f47bc042736d8d2e862620811415f30c24dbe082a0cbf9be805c24e916c3b"
+    },
+    {
+      "path": "736K/of3d/meta.json",
+      "bytes": 739,
+      "sha256": "0a286bb14179b3a45792e7233c517350a40f8eaa0c3660304975bc34d2b519c5"
+    },
+    {
+      "path": "736K/of3d/temperature_probes_1s.csv",
+      "bytes": 46726,
+      "sha256": "6c5940a99693fed393844d83b026f503e2b6b7a8fde8a39bb85d7bc07e974e27"
+    },
+    {
+      "path": "736K/ofax/mass_yields.csv",
+      "bytes": 17664,
+      "sha256": "5663d85028328508ccf858b9200a9255d44d999d5dd058046ea8fe966f90db4f"
+    },
+    {
+      "path": "736K/ofax/meta.json",
+      "bytes": 793,
+      "sha256": "d64b0cad8d0a4d475f44f9a26766fd636e6721b769c03947099ba11f81d0ea57"
+    },
+    {
+      "path": "736K/ofax/temperature_probes_1s.csv",
+      "bytes": 46726,
+      "sha256": "740f1912b9ac3ddab339747b08e6e247000a3fdcf3f2e250dc221b8ef201f2b0"
+    },
+    {
+      "path": "783K/experiment/massdrop_783K_column.csv",
+      "bytes": 153,
+      "sha256": "2c5e4e2bf5b080641e296cd83da944635c035f5f60ead107d24045c78991674c"
+    },
+    {
+      "path": "783K/of3d/mass_yields.csv",
+      "bytes": 13294,
+      "sha256": "2ce21169cee727681d089a9d2fe547f72f9716cf9d6407d1c3d253a2e271a57b"
+    },
+    {
+      "path": "783K/of3d/meta.json",
+      "bytes": 739,
+      "sha256": "edda6fc6757ca34df2c3391a97569a404c5a113de2d98ddb35dd92f4252fd39e"
+    },
+    {
+      "path": "783K/of3d/temperature_probes_1s.csv",
+      "bytes": 35126,
+      "sha256": "23b66b3649cf124764dd6636df00741ff46a8c41226fa1638501f72c7fb28c02"
+    },
+    {
+      "path": "783K/ofax/mass_yields.csv",
+      "bytes": 13293,
+      "sha256": "547a07b52f42e66d31c9326a03d02b161d79f52202c12cf4e8666e65c94df5ab"
+    },
+    {
+      "path": "783K/ofax/meta.json",
+      "bytes": 794,
+      "sha256": "f3546453fe832c7dc3ed002ba51eed909701dc264d71a56f85fd4dc1e7581457"
+    },
+    {
+      "path": "783K/ofax/temperature_probes_1s.csv",
+      "bytes": 35126,
+      "sha256": "8f6e592c6fcbbf184aa74e3c0d5a1c49a2b2c48643c4771d944913d8573c1f27"
+    },
+    {
+      "path": "831K/experiment/massdrop_831K_column.csv",
+      "bytes": 152,
+      "sha256": "57899739933b9fe7977610a65e76eacaf299a3376f099fbacfec820725d74640"
+    },
+    {
+      "path": "831K/of3d/mass_yields.csv",
+      "bytes": 13316,
+      "sha256": "7843848d7b1e9711401dab738c22285900f07efa160d312eb0701b23b4cb1015"
+    },
+    {
+      "path": "831K/of3d/meta.json",
+      "bytes": 739,
+      "sha256": "2985e242215ab3de9ca4c3fc2f934d38380d345b959e44d9ebf6cc38363c356e"
+    },
+    {
+      "path": "831K/of3d/temperature_probes_1s.csv",
+      "bytes": 35126,
+      "sha256": "5f2ede2e92f1c84948eed2222bb0328de8669352e5f7f173b01c79d281463a03"
+    },
+    {
+      "path": "831K/ofax/mass_yields.csv",
+      "bytes": 13315,
+      "sha256": "647a1cb63b9df319dfa489c00253a18f79f8610629bf7d09cd45e3ab8c206391"
+    },
+    {
+      "path": "831K/ofax/meta.json",
+      "bytes": 794,
+      "sha256": "bc7f24553f1b32afbbfda2bd2ad0097a84df1af33e650cea7e58de7bc65ac57a"
+    },
+    {
+      "path": "831K/ofax/temperature_probes_1s.csv",
+      "bytes": 35126,
+      "sha256": "cca21af5dbefc4bc3eab2ad847e3a2ecc378c6ff2127a86e607e53b944903a5c"
+    },
+    {
+      "path": "879K/experiment/879K_temperatura_errors.dat",
+      "bytes": 96,
+      "sha256": "c67c5184981123e36f7cab8a079a273b1882c5216c2257b2fa120c1f4274a0ac"
+    },
+    {
+      "path": "879K/experiment/massdrop_879K_column.csv",
+      "bytes": 163,
+      "sha256": "c5a5d0fbf2ac83a3a49ae2dbca89bb232b90aaf13a7dd115d948a7f59d43e3f3"
+    },
+    {
+      "path": "879K/experiment/temperature_park.csv",
+      "bytes": 928,
+      "sha256": "6c42d77b3a9cc5c5a1db09fd8ef1e941ecaec37e8c19e5a5840d6a218d1b8103"
+    },
+    {
+      "path": "879K/of3d/mass_yields.csv",
+      "bytes": 11133,
+      "sha256": "db403d653770a463dd049df379d13f8733b8e193d5ee81920d00bc1952865261"
+    },
+    {
+      "path": "879K/of3d/meta.json",
+      "bytes": 738,
+      "sha256": "34d4e1afbaca80120f05f29b0155b98f679e1716519b97ec0a4385d830fd4a81"
+    },
+    {
+      "path": "879K/of3d/temperature_probes_1s.csv",
+      "bytes": 29326,
+      "sha256": "870a72d8f9c2c33e454a87ffb8a441990f216ca9362c868eee3d3b926891af0d"
+    },
+    {
+      "path": "879K/ofax/mass_yields.csv",
+      "bytes": 11132,
+      "sha256": "76601c91517c482ada4fd6d6b81aecae0650c9ab56b52d89d08d2eb68db6b4c2"
+    },
+    {
+      "path": "879K/ofax/meta.json",
+      "bytes": 794,
+      "sha256": "0300b7458a6b7f84fbe196fbee7a4074fe45e42b6db5b94ef78cd5eec7540094"
+    },
+    {
+      "path": "879K/ofax/temperature_probes_1s.csv",
+      "bytes": 29326,
+      "sha256": "f5eaf4a3862aeed8f0567cae7bf662d18779d245d3a32331725181888871ea56"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5175,
+      "sha256": "bf4b1b0b988a6dd896b817d8550649cafab5fecfdde2a955cf1219861030a87a"
+    },
+    {
+      "path": "REPORT.md",
+      "bytes": 7704,
+      "sha256": "0efec2fc7b4d61bd4e3dd8824c68fa355a39e9a52b10010817b6209f688caf6a"
+    },
+    {
+      "path": "anchors.csv",
+      "bytes": 3209,
+      "sha256": "c64c74846d5c16e30a2fd07bf24285f80cd022b85785c69daef69e722a066065"
+    },
+    {
+      "path": "summary_yields.csv",
+      "bytes": 1134,
+      "sha256": "f1092f75f1e7d6966a79831aa8d62f1596a0cbd55eb87c8a5889d42c1011e788"
+    }
+  ]
+}

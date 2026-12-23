@@ -1,0 +1,113 @@
+{
+  "metric_unit_checks": "passed",
+  "references": [
+    {
+      "T": 633,
+      "baseline_samples": 151,
+      "OF_mass_samples": 161,
+      "OF_temperature_samples": 801,
+      "experiment_mass_samples": 26,
+      "experiment_temperature_samples": 999,
+      "mass_window": [
+        0.0,
+        800.0,
+        21
+      ],
+      "temperature_window": [
+        1.02,
+        800.0,
+        700
+      ]
+    },
+    {
+      "T": 688,
+      "baseline_samples": 121,
+      "OF_mass_samples": 161,
+      "OF_temperature_samples": 801,
+      "experiment_mass_samples": 26,
+      "experiment_temperature_samples": 1118,
+      "mass_window": [
+        0.0,
+        800.0,
+        21
+      ],
+      "temperature_window": [
+        1.02,
+        800.0,
+        760
+      ]
+    },
+    {
+      "T": 736,
+      "baseline_samples": 81,
+      "OF_mass_samples": 161,
+      "OF_temperature_samples": 801,
+      "experiment_mass_samples": 16,
+      "experiment_temperature_samples": 943,
+      "mass_window": [
+        0.0,
+        600.0,
+        16
+      ],
+      "temperature_window": [
+        1.02,
+        800.0,
+        762
+      ]
+    },
+    {
+      "T": 783,
+      "baseline_samples": 81,
+      "OF_mass_samples": 161,
+      "OF_temperature_samples": 801,
+      "experiment_mass_samples": 9,
+      "experiment_temperature_samples": 497,
+      "mass_window": [
+        0.0,
+        320.0,
+        9
+      ],
+      "temperature_window": [
+        1.02,
+        516.98,
+        497
+      ]
+    },
+    {
+      "T": 831,
+      "baseline_samples": 61,
+      "OF_mass_samples": 161,
+      "OF_temperature_samples": 801,
+      "experiment_mass_samples": 9,
+      "experiment_temperature_samples": 387,
+      "mass_window": [
+        0.0,
+        320.0,
+        9
+      ],
+      "temperature_window": [
+        1.02,
+        401.14,
+        387
+      ]
+    },
+    {
+      "T": 879,
+      "baseline_samples": 51,
+      "OF_mass_samples": 161,
+      "OF_temperature_samples": 801,
+      "experiment_mass_samples": 10,
+      "experiment_temperature_samples": 346,
+      "mass_window": [
+        0.0,
+        360.0,
+        10
+      ],
+      "temperature_window": [
+        1.02,
+        356.99,
+        346
+      ]
+    }
+  ]
+}

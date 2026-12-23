@@ -1,0 +1,487 @@
+# OpenFOAM (porousGasificationFoam) reference-case parameter snapshot
+#
+# Purpose: a machine-readable record of the parameters of the OpenFOAM run that
+# this repository benchmarks against. Transcribed verbatim from the WSL case
+# directory on 2026-10-12; nothing here is inferred or fitted.
+#
+# Read the companion note for provenance, caveats and how to re-derive:
+#   docs/of/of_reference_case_parameters_2026-10-12.md
+#
+# Units are OpenFOAM/SI as written in the source dicts. Where a value is a
+# "口径" choice discussed in the repo docs, the comment says which.
+
+snapshot:
+  date: 2026-10-12
+  host_os: Windows + WSL2 (Ubuntu 22.04)
+  case_dir: //wsl.localhost/Ubuntu2204/home/yzs/dev/benchmarks/of8/macroTGA_688K-ax-L4loc
+  solver_source: /home/yzs/dev/porousGasificationFoam-openFoam8
+  solver_commit: 0b267eee4ff32a277e5c2ea5376a95a803c54fe9
+  solver_commit_subject: "perf H1 preset: PBiCGStab + nNonOrthogonalCorrectors 0 for macroTGA production cases"
+  openfoam_version: 8
+  note: >-
+    This is the newest macroTGA run on disk (yields.csv mtime 2026-09-25 08:10).
+    The repo's own anchor script scripts/cases/of_macro_tga_anchors.py instead
+    reads macroTGA_688K-{wedge,full3D}; both sets are recorded below.
+
+# ---------------------------------------------------------------- run control
+controlDict:
+  application: porousGasificationFoam
+  startFrom: latestTime
+  startTime: 0
+  stopAt: endTime
+  endTime: 1200          # s
+  deltaT: 0.001          # s, initial only — adjustable
+  adjustTimeStep: yes
+  maxCo: 0.2             # Courant cap; this is what actually sets dt during the run
+  maxDi: 5000
+  maxDeltaT: 0.01        # s
+  writeControl: adjustableRunTime
+  writeInterval: 5       # s
+  purgeWrite: 0
+  writeFormat: ascii
+  writePrecision: 10
+  writeCompression: uncompressed
+  timeFormat: general
+  timePrecision: 6
+  runTimeModifiable: yes
+  functions:
+    - residuals(p, U, Ts)
+    - probes
+
+decomposeParDict:
+  numberOfSubdomains: 4
+  method: simple
+  simpleCoeffs:
+    n: [2, 2, 1]
+    delta: 0.001
+
+# ---------------------------------------------------------------- discretisation
+fvSchemes:
+  ddtSchemes:
+    default: CrankNicolson 0.3
+  gradSchemes:
+    default: leastSquares
+  divSchemes:
+    default: none
+    div(phi,U): Gauss linearUpwindV default
+    div(phi,Yi): Gauss limitedLinear01 1
+    div(phi,h): Gauss limitedLinear 1
+    div(phi,K): Gauss linearUpwind default
+    div(((rho*nuEff)*dev2(T(grad(U)))): Gauss linear
+  laplacianSchemes:
+    default: Gauss linear limited 1
+  interpolationSchemes:
+    default: linear
+  snGradSchemes:
+    default: limited 1
+
+fvSolution:
+  solvers:
+    "(rho|rhoFinal)": { solver: diagonal }
+    p: { solver: PCG, preconditioner: DIC, tolerance: 1.0e-6, relTol: 1.0e-2 }
+    pFinal: { $p, relTol: 0.0 }
+    "(U|h|Yi|Ys|porosity)": { solver: PBiCG, preconditioner: DILU, tolerance: 1.0e-6, relTol: 0.01 }
+    "(U|h|Yi|Ys|porosity)Final": { $U, relTol: 0 }
+    Ts: { solver: PCG, preconditioner: DIC, tolerance: 1.0e-6, relTol: 0 }
+    rhos: { solver: PCG, preconditioner: DIC, tolerance: 1.0e-6, relTol: 0 }
+    G: { $p, tolerance: 1.0e-5, relTol: 1.0e-2 }
+    GFinal: { $G, relTol: 0 }
+  PIMPLE:
+    momentumPredictor: yes
+    nOuterCorrectors: 1
+    nCorrectors: 2
+    nNonOrthogonalCorrectors: 1   # NOTE: the L4loc *case dict* still says 1,
+                                  # even though the solver commit subject claims
+                                  # "nNonOrthogonalCorrectors 0". Transcribed as
+                                  # found; do not assume the preset was applied.
+  relaxationFactors: {}
+
+# ---------------------------------------------------------------- mesh / geometry
+mesh:
+  type: axisymmetric wedge, single block stack
+  convertToMeters: 0.001        # dict vertices are in mm
+  wedge_half_angle_deg: 1.5     # full angle 3 deg; from vertices (12.995545, +-0.340300)
+  n_cells: 7884
+  checkMesh: "Mesh OK."
+  domain_mm:
+    radial: 0 .. 52.981838      # extends past the 12.7 mm particle radius
+    axial_z: -150 .. 150
+  particle:
+    centre_mm: [0.0, 0.0, 0.0]
+    radius_mm: 12.7             # 25.4 mm diameter biomass sphere (Park/Zuk)
+  local_refinement:
+    comment: >-
+      radial 0-13 (52 x 0.25 mm), 13-18 (10 x 0.5), 18-26 (8 x 1.0), 26-53 (3 x 9);
+      axial -150..-30 (16 x 7.5), -30..-14 (8 x 2), -14..14 (56 x 0.5),
+      14..30 (8 x 2), 30..150 (20 x 6)
+    radial_blocks: [[52, 0.25], [10, 0.5], [8, 1.0], [3, 9.0]]
+    axial_blocks: [[16, 7.5], [8, 2.0], [56, 0.5], [8, 2.0], [20, 6.0]]
+    grading: simpleGrading (1 1 1) on every block
+  patches: [wall, inlet, outlet, axis(empty), back(wedge), front(wedge)]
+
+# ---------------------------------------------------------------- initial / BC
+setFieldsDict:
+  defaultFieldValues: []
+  regions:
+    - name: sphereToCell
+      centre: [0.0, 0.0, 0.0]
+      radius: 0.0127          # m
+      fieldValues:
+        porosityF: 0.4
+        porosityF0: 0.4
+        T: 305                # K, particle initial temperature
+
+field_0:
+  T:                          # gas temperature: uniform 688, 305 inside the sphere
+    internal: "uniform 688 outside sphere; 305 inside"
+    wall: fixedValue 688
+    inlet: fixedValue 688
+    outlet: zeroGradient
+  Ts:                         # solid temperature
+    internalField: uniform 305
+    wall: zeroGradient
+    inlet: zeroGradient
+    outlet: zeroGradient
+  U:
+    internalField: uniform (0 0 0)
+    wall: fixedValue (0 0 0)
+    inlet: fixedValue (0 0 0.01)      # m/s — the "inlet 0.01" leg
+    outlet: inletOutlet, inletValue (0 0 0), value (0 0 0)
+  p:
+    internalField: uniform 100000     # Pa
+    wall: zeroGradient
+    inlet: zeroGradient
+    outlet: fixedValue 100000
+  Ywood:  { internal: uniform 1, wall/inlet/outlet: zeroGradient }
+  Ychar1: { internal: uniform 0, wall/inlet/outlet: zeroGradient }
+  Ychar:  { internal: uniform 0, wall/inlet/outlet: zeroGradient }
+  N2:     { internal: uniform 1, inlet: fixedValue 1, outlet: inletOutlet inletValue 1 }
+  targas: { internal: uniform 0, inlet: fixedValue 0, outlet: inletOutlet inletValue 0 }
+  gas:    { internal: uniform 0, inlet: fixedValue 0, outlet: inletOutlet inletValue 0 }
+  porosityF:  { internal: 1 outside sphere (setFields sets 0.4 inside) }
+  porosityF0: { internal: 1 outside sphere (setFields sets 0.4 inside) }
+  G: { internal: uniform 0, wall/inlet/outlet: MarshakRadiation, T T, emissivity lookup uniform 1 }
+  Df: { internal: uniform (6e10 0 0 0 6e10 0 0 0 6e10), boundaries: calculated 0 }
+
+probes:
+  locations:
+    - [0.0004, 0.0, 1.0e-6]    # near-axis, first cell interior (axis face findCell unreliable)
+    - [0.00625, 0.0, 1.0e-6]
+    - [0.0122, 0.0, 1.0e-6]
+  fields: [p, Ts, T, N2, targas, gas, Ywood, Ychar, Ychar1, porosityF, rhos,
+           Msolidtotal, Ytarsolid, Srho]
+
+# ---------------------------------------------------------------- physics
+pyrolysisProperties:
+  active: true
+  heterogeneousPyrolysisModel: volPyrolysis
+  pyrolysisCoeffs:
+    subintegrateHeatTransfer: true
+  infoOutput: true
+
+chemistryProperties:
+  chemistry: on
+  chemistrySolver: ode
+  solidChemistrySolver: solidOde
+  solidChemistryType:
+    solver: solidOde
+    method: ODESolidHeterogeneousChemistryModel
+    solidThermoType: const<constRad<constThermo<constRho>>>
+  initialChemicalTimeStep: 1.0e-1
+  turbulentReaction: off
+  solidReactionEnergyFromEnthalpy: false
+  stoichiometricReactions: false
+  showRelativeReactionRates: false
+  solidChemistryTimeStepControl: true
+  odeCoeffs: { solver: seulex }
+  solidOdeCoeffs: { solver: seulex }
+  gas_species: [targas, gas, N2]
+  solid_species: [targas, gas, N2]
+  solidReactions:
+    # irreversibleSolidArrheniusHeterogeneousReaction
+    #   species_from = species_to = (A, Ea, Tref, H, order)
+    - { from: wood,   to: targas, coeff: [2.0e10, 1.78e4, 300, 1.10e5, 1] }
+    - { from: wood,   to: char1,  coeff: [2.51e7,  1.4e4, 300, 0.0,   1] }
+    - { from: char1,  to: "0.65 char + 0.35 gas", coeff: [1.38e10, 1.9e4, 300, -2.1e5, 1] }
+  commented_out_reaction:
+    text: "wood = targas (1.36e1 6.0e3 301 2.256e6 1)"
+    state: disabled in the case dict
+
+reactions:
+  species: [targas, gas, N2]
+  reactions: []
+
+heatTransferProperties:
+  heatTransferModel: constCONV
+  h: 2.0        # W/(m2 K); dict comment says "era 5"
+  SAV: 1.0e5   # 1/m; dict comment says "order of magnitude from Wu2020"
+
+radiationProperties:
+  radiation: on
+  heterogeneousRadiationModel: heterogeneousP1
+  solverFreq: 1
+  heterogeneousAbsorptionEmissionModel: heterogeneousConstantAbsorptionEmission
+  heterogeneousConstantAbsorptionEmissionCoeffs:
+    a: 0.0
+    as: 0.0
+    borderAs: 180.0
+    E: 0.0
+    borderL: 1.5e-3
+  scatterModel: constant
+  sigma: 1.0
+  C: 1.0
+
+turbulenceProperties:
+  simulationType: laminar
+
+g:
+  dimensions: [0, 1, -2, 0, 0, 0, 0]
+  value: [0.0, 0.0, 0.0]        # gravity OFF
+
+# ---------------------------------------------------------------- solid properties
+solidThermophysicalProperties:
+  thermoType: solidMixtureThermo<constHeterogeneous>
+  solidComponents: [wood, char1, char]
+  wood:
+    K: 0.341      # W/(m K), (0.1046+0.255+0.255)/3/0.6 — Park2010, Asako2002
+    Cp: 1800      # J/(kg K), Park2010 at 300 K
+    Hf: -1.04e6   # J/kg
+    rho: 1050     # kg/m3, 630/0.6 — Park2010
+  char1:
+    K: 0.156
+    Cp: 1054
+    Hf: -2.12e4
+    rho: 1050
+  char:
+    K: 0.156
+    Cp: 1054
+    Hf: -2.12e4
+    rho: 1050
+
+# ---------------------------------------------------------------- gas properties
+thermophysicalProperties:
+  thermoType:
+    type: hePsiThermo
+    mixture: multiComponentMixture
+    transport: sutherland
+    thermo: janaf
+    energy: sensibleEnthalpy
+    equationOfState: perfectGas
+    specie: specie
+  inertSpecie: N2
+  solveEnergy: true
+  include: thermo.compressibleGas
+
+thermo.compressibleGas:
+  species: [gas, targas, N2]
+  # All three species share the same (N2-like) coefficients — this is a
+  # lumped-gas model, not a real multi-component gas.
+  gas:
+    nMoles: 1
+    molWeight: 28.0134
+    Tlow: 200
+    Thigh: 5000
+    Tcommon: 1000
+    highCpCoeffs: [2.92664, 0.00148798, -5.68476e-07, 1.0097e-10, -6.75335e-15, -922.798, 5.98053]
+    lowCpCoeffs: [3.29868, 0.00140824, -3.96322e-06, 5.64152e-09, -2.44486e-12, -1020.9, 3.95037]
+    transport: { As: 1.67212e-06, Ts: 170.672 }
+  targas:
+    # identical to gas
+  N2:
+    # identical to gas
+
+# ---------------------------------------------------------------- results
+results:
+  yields_csv_columns: [t, m_total, m_wood, m_char1, m_char, Ts_avg]
+  yields_csv_cadence_s: 5
+  yields_csv_rows: 241
+  runtime_txt: "WALL=81912.91 s MAXRSS=152528 KB"
+  final_residuals_at_t1200:
+    p: 2.0799913897e-05
+    pFinal: 4.1079116348e-09
+    U: 8.0731744371e-06
+    U_final: 1.3750607567e-10
+    Ts: 8.5588026356e-07
+
+# ---------------------------------------------------------------- anchors
+# Recomputed 2026-10-12 from yields.csv using the SAME criteria table as
+# scripts/cases/of_macro_tga_anchors.py (linear interpolation on a 5 s grid).
+# te_* are seconds. "null" = the threshold was never crossed in 0..1200 s.
+anchors:
+  macroTGA_688K-ax-L4loc:      # newest run on disk (this snapshot's primary case)
+    m0_kg: 5.421400e-03
+    char_final_frac: 0.2320
+    Ts_avg_end_K: 697.1
+    te_Ys90: 191.0
+    te_Ys75: 243.0
+    te_Ys50: 324.1
+    te_Ys25: 454.3
+    te_wood50: 262.9
+    te_wood10: 373.6
+    te_wood01: 437.6
+    te_wood001: 454.0
+    te_char90: 456.5
+    char_purity_99_s: 525.8
+    char_purity_999_s: 671.1
+  macroTGA_688K-ax-L4:
+    m0_kg: 5.418379e-03
+    char_final_frac: 0.2319
+    Ts_avg_end_K: 699.7
+    te_Ys90: 177.5
+    te_Ys50: 317.1
+    te_wood10: 369.5
+    te_wood001: 450.7
+    te_char90: 453.2
+    char_purity_99_s: 520.7
+    char_purity_999_s: 659.1
+  macroTGA_688K-ax-L3:
+    m0_kg: 5.450877e-03
+    char_final_frac: 0.2306
+    Ts_avg_end_K: 695.6
+    te_Ys90: 171.4
+    te_Ys50: 309.5
+    te_wood10: 360.7
+    te_wood001: 442.1
+    te_char90: 443.8
+    char_purity_99_s: 516.9
+    char_purity_999_s: 665.4
+  macroTGA_688K-wedge:        # the "wedge" leg the repo's anchor script reads
+    m0_kg: 5.728060e-03
+    char_final_frac: 0.2275   # matches the 0.2275 already quoted in the repo
+    Ts_avg_end_K: 692.8
+    te_Ys90: 156.0
+    te_Ys50: 292.2
+    te_wood10: 345.8
+    te_wood001: 429.6
+    te_char90: 431.5
+    char_purity_99_s: 523.0
+    char_purity_999_s: 678.8
+  macroTGA_688K-wedge-fine:
+    m0_kg: 5.341410e-03
+    char_final_frac: 0.2301
+    Ts_avg_end_K: 692.9
+    te_Ys90: 171.5
+    te_Ys50: 310.7
+    te_wood10: 361.7
+    te_wood001: 442.6
+    te_char90: 443.9
+    char_purity_99_s: 521.5
+    char_purity_999_s: 675.8
+  macroTGA_688K-full3D:       # the "full3D" leg the repo's anchor script reads
+    m0_kg: 5.426060e-03
+    char_final_frac: 0.2302   # matches the 0.2302 already quoted in the repo
+    Ts_avg_end_K: 692.8
+    te_Ys90: 199.5
+    te_Ys50: 320.0
+    te_wood10: 369.7
+    te_wood001: 451.5
+    te_char90: 453.3
+    char_purity_99_s: 547.8
+    char_purity_999_s: 703.3
+
+# ---------------------------------------------------------------- furnace-T sweep
+# Same physical setup; only the furnace temperature and endTime change.
+# inlet Uz is 0.01 m/s everywhere. Read on 2026-10-12: all twelve legs exist on
+# disk with a populated yields.csv (101-301 rows each), including 879 K.
+# nCells: ax legs 4180, 3D legs 6400.
+#
+# te_* in seconds, same criteria table as scripts/cases/of_macro_tga_anchors.py.
+# "null" = threshold never crossed inside the run's endTime.
+sweep:
+  633K:
+    ax:  { t_end: 1500, m0_kg: 5.341410e-03, char_final_frac: 0.1813, Ts_avg_end_K: 634.3,
+           te_Ys90: 304.9, te_Ys50: 582.8, te_wood10: 646.9, te_wood001: 996.4,
+           te_char90: 1351.7, char_purity_999_s: null }
+    threeD: { t_end: 1500, m0_kg: 5.426060e-03, char_final_frac: 0.1723, Ts_avg_end_K: 631.7,
+              te_Ys90: 336.3, te_Ys50: 603.1, te_wood10: 662.5, te_wood001: 1015.1,
+              te_char90: 1353.1, char_purity_999_s: null }
+  688K:
+    # the 688 K legs on disk carry mesh-refinement suffixes (-ax-L3/-L4/-L4loc,
+    # -wedge, -wedge-fine, -full3D); see the anchors block above. No bare
+    # "macroTGA_688K-ax" / "-3D" directory exists.
+    note: "see anchors block; no bare macroTGA_688K-ax or -3D directory on disk"
+  736K:
+    ax:  { t_end: 800, m0_kg: 5.341410e-03, char_final_frac: 0.2128, Ts_avg_end_K: 740.3,
+           te_Ys90: 107.8, te_Ys50: 221.1, te_wood10: 270.7, te_wood001: 323.4,
+           te_char90: 313.6, char_purity_999_s: 329.2 }
+    threeD: { t_end: 800, m0_kg: 5.426060e-03, char_final_frac: 0.2124, Ts_avg_end_K: 740.3,
+              te_Ys90: 132.4, te_Ys50: 221.3, te_wood10: 273.3, te_wood001: 327.9,
+              te_char90: 317.1, char_purity_999_s: 334.6 }
+  783K:
+    ax:  { t_end: 600, m0_kg: 5.341410e-03, char_final_frac: 0.2008, Ts_avg_end_K: 787.1,
+           te_Ys90: 70.4, te_Ys50: 171.0, te_wood10: 220.3, te_wood001: 266.4,
+           te_char90: 253.0, char_purity_999_s: 269.8 }
+    threeD: { t_end: 600, m0_kg: 5.426060e-03, char_final_frac: 0.2000, Ts_avg_end_K: 786.8,
+              te_Ys90: 91.0, te_Ys50: 168.4, te_wood10: 220.0, te_wood001: 267.5,
+              te_char90: 252.8, char_purity_999_s: 274.2 }
+  831K:
+    ax:  { t_end: 600, m0_kg: 5.341410e-03, char_final_frac: 0.1913, Ts_avg_end_K: 827.7,
+           te_Ys90: 47.8, te_Ys50: 137.6, te_wood10: 186.8, te_wood001: 229.0,
+           te_char90: 213.8, char_purity_999_s: 234.5 }
+    threeD: { t_end: 600, m0_kg: 5.426060e-03, char_final_frac: 0.1900, Ts_avg_end_K: 828.1,
+              te_Ys90: 63.7, te_Ys50: 132.8, te_wood10: 184.7, te_wood001: 228.3,
+              te_char90: 211.1, char_purity_999_s: 234.4 }
+  879K:
+    ax:  { t_end: 500, m0_kg: 5.341410e-03, char_final_frac: 0.1836, Ts_avg_end_K: 875.2,
+           te_Ys90: 33.9, te_Ys50: 114.1, te_wood10: 163.2, te_wood001: 202.9,
+           te_char90: 186.1, char_purity_999_s: 206.7 }
+    threeD: { t_end: 500, m0_kg: 5.426060e-03, char_final_frac: 0.1817, Ts_avg_end_K: 875.3,
+              te_Ys90: 46.0, te_Ys50: 107.4, te_wood10: 159.9, te_wood001: 199.9,
+              te_char90: 182.4, char_purity_999_s: 204.8 }
+  # Paper-quoted te for 879 K is 280 s; the on-disk legs give te_Ys90 = 33.9-46.0 s
+  # and te_char90 = 182-186 s. The two are not the same criterion; the 280 s
+  # figure is a figure-read and is NOT reproducible from these curves.
+
+# ---------------------------------------------------------------- provenance
+# Verified 2026-10-12 by byte-level diff of macroTGA_633K-3D vs macroTGA_688K-ax-L4loc.
+# ALL TEN constant/ files are byte-identical between the two cases, so the whole
+# macroTGA furnace-temperature sweep (633/688/736/783/831/879 K) shares ONE set of
+# physical properties. The furnace temperature enters only via 0/T (internal field
+# + wall/inlet fixedValue) and via controlDict endTime.
+constants_identity_vs_633K_3D:
+  constant_identical:
+    - chemistryProperties
+    - g
+    - heatTransferProperties
+    - pyrolysisProperties
+    - radiationProperties
+    - reactions
+    - solidThermophysicalProperties
+    - thermo.compressibleGas
+    - thermophysicalProperties
+    - turbulenceProperties
+  system_identical: [decomposeParDict, fvSchemes, fvSolution, setFieldsDict]
+  system_differs:
+    controlDict: "endTime 1500 vs 1200 (only difference)"
+    blockMeshDict: "full 3D rounded-square cavity vs axisymmetric wedge sector"
+    probes: "probe line along +y (3D) vs +x (wedge)"
+
+# The 633 K 3D case additionally carries a two-level refineHexMesh chain that the
+# 688 K wedge case does not have. Cell arithmetic closes exactly, and the final
+# count is independently confirmed by the 0/T field header.
+mesh_chain_633K_3D:
+  blockMesh: 6400
+  refine0:
+    cellSet: c0
+    boxToCell_mm: [[-28, -28, -28], [28, 28, 34]]
+    cells_refined: 576
+    after: 10432            # 6400 + 576*7, matches log.refine0
+  refine1:
+    cellSet: c1
+    boxToCell_mm: [[-18, -18, -18], [18, 18, 24]]
+    cells_refined: 1100
+    after: 18132            # 10432 + 1100*7, matches log.refine1 and 0/T header
+  final_cells: 18132
+  renumber: CuthillMcKee
+  domain_mm:
+    cross_section: 106 x 106, rounded square (4 arc edges, radius 53 mm)
+    axial_z: -150 .. 150
+  base_blocks:
+    - { cells: [8, 8, 40], region: centre 26 mm cube }
+    - { cells: [3, 8, 40], region: four surrounding ring blocks }
+  patches: [wall, inlet, outlet]   # 3D case: no axis/wedge patches
+
+# ---------------------------------------------------------------- other cases on disk
+other_runs:
+  microTGA:  { furnace_T_K: 300, endTime_s: 400, inlet_Uz: 0.01, maxCo: 0.5 }
+  gasifier:  { furnace_T_K: 468, endTime_s: 30..150, inlet_Uz: 0.1, maxCo: 5 }

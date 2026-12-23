@@ -1,0 +1,222 @@
+basic:
+  units: si
+  name      : biomass_gasifier_2d
+  author    : >-
+             biomass gasification feasibility case on LBM2D -- the format that
+             actually implements elementary multi-reactant kinetics. Same physics
+             as configs/studies/biomass_gasifier_ax.yaml, which CANNOT run:
+             LBM_ax refuses elementary kinetics by design.
+  date      : 2026-10
+  dimension : 2
+  axisym    : false
+  arch      : cpu
+  type      : configuration
+  collision : bgk
+  streaming: ab
+
+module:
+  flow         : true
+  porous_media : true
+  temperature  : true
+  chemistry    : true
+  radiation    : false
+
+spaceControl:
+  geometry : [0.008, 0.048]    # channel 8 x 48 mm
+  DX       : 5e-4              # 16 x 96 = 1536 cells
+
+timeControl:
+  startTime : 0
+  endTime   : 60.0             # 120000 steps x DT = 5e-4 s
+  DT        : 5e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1500]
+  thermalDiff:
+    type: constant
+    value: 4.0e-5
+  conductivity:
+    type: constant
+    value: 0.044
+  capacity:
+    type: constant
+    value: 1100
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1500]
+  # OF solid K 0.15 / (663 * 2810) = 8.05e-8 m2/s.  At DT/DX^2 = 2 this maps
+  # to a lattice diffusivity 1.61e-4, i.e. 26.5x BELOW the D2Q5 representability
+  # floor 4.2735e-3, so the loader inflates it and warns.  Biomass's solid
+  # conductivity is simply too small for a lattice thermal field at a
+  # resolution that also carries a 0.1 m/s airflow -- see the report.
+  thermalDiff:
+    type: constant
+    value: 8.05e-8
+  conductivity:
+    type: constant
+    value: 0.15
+  capacity:
+    type: constant
+    value: 2810
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    # ORDER IS LOAD-BEHAVING: `first_reactant_idx` is the lowest-indexed
+    # reactant and is the species the analytical integration consumes, so every
+    # solid carbon must precede every gas.
+    wood:   {type: solid, molemass: 100}
+    char:   {type: solid, molemass: 100}
+    ash:    {type: solid, molemass: 100}
+    O2:     {type: fluid, molemass: 32, diffusitivity: {type: constant, value: 1e-5}}
+    CO:     {type: fluid, molemass: 28, diffusitivity: {type: constant, value: 1e-5}}
+    CO2:    {type: fluid, molemass: 44, diffusitivity: {type: constant, value: 1e-5}}
+    H2O:    {type: fluid, molemass: 18, diffusitivity: {type: constant, value: 1e-5}}
+    H2:     {type: fluid, molemass: 2,  diffusitivity: {type: constant, value: 1e-5}}
+    N2:     {type: fluid, molemass: 28, diffusitivity: {type: constant, value: 1e-5}}
+  reactions:
+    # All four are gas-solid (char/wood + gas) => they NEED `elementary`.
+    # Without it the shared path degrades a multi-reactant reaction to first
+    # order on the FIRST reactant only and distributes products by mass
+    # fraction (common/_reaction_base.py:120-135 warns; ax has no warning at
+    # all -- it just does the wrong thing).
+    #
+    # A in (m3/mol)^(n-1)/s against this engine's normalised concentration
+    # (rho = 1, S in kg/m3); Ea in J/mol; deltaH in J/kg of the FIRST REACTANT
+    # CONSUMED, because dH = deltaH * consumed on the analytical path.
+    - name: R_ox_wood
+      equation: wood + 1.25 O2 => 0.5 ash + 1.75 CO
+      rate-constant: {A: 440.0, b: 0.0, Ea: 80000.0}
+      deltaH: -4.95e7
+      unit: mass-based
+      kinetics: elementary
+    - name: R_ox_char
+      equation: char + 1.25 O2 => 0.5 ash + 1.75 CO
+      rate-constant: {A: 440.0, b: 0.0, Ea: 80000.0}
+      deltaH: -4.95e7
+      unit: mass-based
+      kinetics: elementary
+    - name: R_water_gas
+      equation: char + 1.0 H2O => 1.0 CO + 1.0 H2
+      rate-constant: {A: 2440.0, b: 0.0, Ea: 135000.0}
+      deltaH: 1.09e7
+      unit: mass-based
+      kinetics: elementary
+    - name: R_boudouard
+      equation: char + 1.0 CO2 => 2.0 CO
+      rate-constant: {A: 2.6e5, b: 0.0, Ea: 170000.0}
+      deltaH: 1.43e7
+      unit: mass-based
+      kinetics: elementary
+
+geometry:
+  biomass_bed:
+    type: box
+    center: [0.004, 0.023, 0.0]
+    size: [0.008, 0.022, 0.01]
+
+initialCondition:
+  solid:
+    bed:
+      zone: biomass_bed
+      type: poro
+      rho: 663
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 468.0
+      exchangeCoef: 8.0
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    # Isothermal 900 K start.  A fixed bed lit from a single hot face needs
+    # ~300 s of simulated time to heat 22 mm of biomass through the solid/gas
+    # exchange coefficient (h*SAV = 3744 W/m3K against a bed heat capacity of
+    # 1.12e6 J/m3K => ~1.7 K/s), which is longer than this feasibility run.
+    # Starting hot isolates the CHEMISTRY: the oxidation front, the char
+    # inventory and the product-gas split are all measurable in 60 s.
+    # Reaching the same state from 300 K is a runtime decision, not a
+    # capability one.
+    T: 900
+    TF: 900
+    TS: 900
+  chemical:
+    wood: {zone: biomass_bed, value: 398.0}
+    O2:   {zone: ALL, value: 0.233}
+    N2:   {zone: ALL, value: 0.767}
+
+boundaryCondition:
+  # NOTE on the wall type: `wall` on left/right together with a 0.1 LU `inlet`
+  # at the bottom NaN'd at step 400 in cell (0,0) -- and it did so with
+  # `module.chemistry: false` as well, so the corner, not the chemistry, is
+  # what fails.  Slip walls + a 0.02 LU inlet run clean (isolated legs:
+  # _tmp/p1_nochem.yaml and _tmp/p2_slip.yaml).  The bed spans the full
+  # cross-section, so the wall friction is not what this case is about.
+  left:
+    flow: {type: symmetric}
+    thermalFluid: {type: zeroGradient}
+    thermalSolid: {type: zeroGradient}
+    chemical: {type: zeroGradient}
+  right:
+    flow: {type: symmetric}
+    thermalFluid: {type: zeroGradient}
+    thermalSolid: {type: none}
+    chemical: {type: zeroGradient}
+  down:
+    flow:
+      type: inlet
+      velocity: [0.0, 0.02, 0]   # lattice units, as the LBM2D loader reads it
+      rho: 1.0
+    thermalFluid: {type: fixedValue, value: 900}
+    thermalSolid: {type: none}
+    chemical: {type: fixedValue, N2: 0.767, O2: 0.233}
+  up:
+    flow: {type: outlet, rho: 1.0}
+    thermalFluid: {type: zeroGradient}
+    thermalSolid: {type: none}
+    chemical: {type: zeroGradient}
+
+outputControl:
+  vtk:
+    interval: 20.0
+    path: runs/vtk_2d_gasifier
+    LOD: 1
+    clear: true
+  log:
+    interval: 10
+    LOD: 1
+  checkpoint:
+    enabled: true
+    interval: 20
+    path: runs/ckpt_2d_gasifier
+  snapshot:
+    interval: 100000000
+    path: runs/snapshot_2d_gasifier.yaml
+
+sampling:
+  output_dir: runs/sampling_2d_gasifier
+  interval: 2.0
+  clear: true
+  items:
+    - {type: global_integral, field: wood.S}
+    - {type: global_integral, field: char.S}
+    - {type: global_integral, field: ash.S}
+    - {type: global_integral, field: O2.S}
+    - {type: global_integral, field: CO.S}
+    - {type: global_integral, field: CO2.S}
+    - {type: global_integral, field: H2.S}
+    - {type: point, field: TS.S, name: TS_bed_inlet,  location: [0.0, 0.013]}
+    - {type: point, field: TS.S, name: TS_bed_mid,    location: [0.0, 0.023]}
+    - {type: point, field: TS.S, name: TS_bed_outlet, location: [0.0, 0.033]}
+    - {type: point, field: TF.S, name: TF_bed_mid,    location: [0.0, 0.023]}

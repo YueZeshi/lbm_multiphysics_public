@@ -1,0 +1,210 @@
+# =============================================================================
+# ax_bed_850mm_leg2_heat.yaml -- leg 2 of the handoff ladder: + temperature.
+#
+# Base: configs/ax_bed_850mm_full.yaml (leg 1, flow + porous, already verified).
+# This leg adds the thermal field with NO chemistry, per the handoff ladder
+# ("每加一个物理场都核验一下计算是否正确" -- add one field at a time and check).
+#
+# WHAT IS ADDED vs leg 1
+#   module.temperature: true, module.radiation: true
+#   thermalPropertiesFluid / thermalPropertiesSolid  (constant properties)
+#   initialCondition.thermal: the whole bed starts at 300 K
+#   boundaryCondition: the INLET carrier gas is held at 300 K (fixedValue);
+#     the tube WALL is ramped 300 -> 800 K at 15 K/min, which is the handoff
+#     document's own ramp ("15 K/min from 300K to 800K").
+#   The wall is the heat source: the gas enters cold, the wall heats it, the
+#   bed warms from the wall side inward.  That is the standard packed-bed
+#   furnace arrangement and it needs no reaction to be a meaningful check.
+#
+# WHY THE RUN IS SHORTENED (this is the one deliberate deviation from the
+# handoff's ~3000 s target, and it is a cost argument, not a physics one)
+#   DT is fixed by leg 1's lattice: nu_LU = 0.0761 must hold, so DT stays
+#   2.62808e-4 s.  3000 s of ramp = 1.14e7 steps x 246510 cells.  At the
+#   measured ~12 ms/step that is ~38 h for the ramp ALONE, and the handoff
+#   itself asked for a 15 K/min ramp over ~2080 s.
+#   So this leg runs 300 s of wall ramp (300 -> 375 K, i.e. +75 K) plus
+#   enough hold time for the front to travel a measurable distance.  The
+#   check is then "does the heat front move at the predicted speed", which
+#   is scale-free and does not need the ramp to finish.
+#
+# ANALYTIC CHECK (pre-registered, written before the run)
+#   The bed is a 1-D slab in z (full cross-section) with the wall heating
+#   from the OUTSIDE of the tube, so the dominant path is radial.  The
+#   radial diffusion time across the tube radius is
+#       t_diff = R^2 / alpha_s,   alpha_s = k_s / (rho_s * cp_s)
+#   and the front position after a step change is x_f ~ sqrt(alpha * t).
+#   The run must show TS rising first at r = R and last on the axis, with
+#   the axis lag consistent with t_diff.  Both are computed in the runner.
+# =============================================================================
+
+basic:
+  units: si
+  name: ax_bed_850mm_leg2_heat
+  author: handoff ladder leg 2 -- add the thermal field, no chemistry
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  pyroMassSourceEnthalpy: false
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true            # <-- leg 2
+  chemistry: false             # leg 3
+  radiation: true              # wall <-> bed radiative exchange, no reaction
+
+spaceControl:
+  geometry:
+  - 0.015                     # Lr = 15 mm -> built radius nr*dx = 15.02 mm
+  - 0.850                     # Lz = 850 mm
+  DX: 2.276e-4
+
+timeControl:
+  startTime: 0
+  endTime: 300.0              # 1.14e6 steps x DT; see the WHY SHORTENED note
+  DT: 2.62808e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]        # must span 300 (inlet) .. 800 (wall)
+  thermalDiff:
+    type: constant
+    value: 2.58e-5            # air: k 0.0258 / (rho 1.0 * cp 1000)
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2.17e-7            # k 0.20487 / (630 * 1500), the Zuk/Park wood
+  conductivity:                 # value; quartz wool uses the same order
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+geometry:
+  # radius 0.016 deliberately overshoots the 15.02 mm built radius -- the ax
+  # rasteriser misses the outermost radial row otherwise (an annular leak).
+  qz_up:
+    type: cylinder
+    center: [0, 0.415]
+    radius: 0.016
+    height: 0.015
+  bio:
+    type: cylinder
+    center: [0, 0.425]
+    radius: 0.016
+    height: 0.005
+  qz_dn:
+    type: cylinder
+    center: [0, 0.435]
+    radius: 0.016
+    height: 0.015
+
+initialCondition:
+  solid:
+    qz_up:
+      zone: qz_up
+      type: poro
+      rho: 2200               # quartz
+      porosity: 0.95
+      porousModel: darcy-high
+      darcy: 3.7e5
+    bio:
+      zone: bio
+      type: poro
+      rho: 600                # biomass apparent density
+      porosity: 0.40
+      porousModel: darcy-high
+      darcy: 3.2e6
+    qz_dn:
+      zone: qz_dn
+      type: poro
+      rho: 2200
+      porosity: 0.95
+      porousModel: darcy-high
+      darcy: 3.7e5
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300                    # the whole bed starts cold
+    TF: 300
+    TS: 300
+
+boundaryCondition:
+  left:                       # r = 0 symmetry axis
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+  right:                      # r = 15 mm tube wall -- THE HEAT SOURCE
+    flow:
+      type: wall
+    thermalFluid:
+      type: ramp
+      start: 300.0
+      rate: 15.0
+      unit: K/min
+      end: 800.0
+    thermalSolid:
+      type: none              # the solid sees the wall through the gas +
+                              # radiation, not through a Dirichlet face
+  down:                       # z = 0 inlet
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.02
+    thermalFluid:
+      type: fixedValue
+      value: 300.0            # cold carrier gas in, always
+    thermalSolid:
+      type: none
+  up:                         # z = 850 mm outlet
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+
+radiationProperties:
+  surfaceAreaMode: volumetricSV
+  type: mean_temp
+  Tambient: 300.0             # the furnace wall is at the ramp temperature;
+                              # mean_temp keeps the exchange two-body with the
+                              # wall-side gas/solid rather than a fixed sink
+
+outputControl:
+  vtk:
+    interval: 1000000000      # off: the run is read out from .npz dumps
+    path: runs/vtk_ax_bed850_leg2
+    LOD: 1
+    clear: true
+  snapshot:
+    interval: 1000000000
+  log:
+    interval: 1.0
+    LOD: 1

@@ -1,0 +1,35 @@
+{
+  "kind": "step_device_read_audit",
+  "verdict": "OK",
+  "formats": {
+    "2d": {
+      "fields_parsed": 54,
+      "methods_scanned": [
+        "_step_aa",
+        "_step_ab",
+        "_step_et",
+        "_step_slbm",
+        "step"
+      ],
+      "device_reads": []
+    },
+    "3d": {
+      "fields_parsed": 74,
+      "methods_scanned": [
+        "_step_aa",
+        "step"
+      ],
+      "device_reads": []
+    },
+    "ax": {
+      "fields_parsed": 85,
+      "methods_scanned": [
+        "_step_aa",
+        "_step_ab",
+        "_step_slbm",
+        "step"
+      ],
+      "device_reads": []
+    }
+  }
+}

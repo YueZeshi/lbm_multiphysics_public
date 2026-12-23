@@ -1,0 +1,12 @@
+{
+  "tag": "dhigh",
+  "purpose": "species D multiplied by 6.375 (the 879 K end of D ~ T^1.75)",
+  "kind": "diffusion",
+  "config": "configs/park3_modelterm_probe2_2026-10-29/T879_dhigh.yaml",
+  "config_sha256": "22f96f313c2dc8cc0ed433a80563263d64e4cb6368160de978961dd73836ce02",
+  "source_commit": "28a670f3",
+  "started_local": "2026-10-29T05:23:48+0800",
+  "diffusivity_m2_s": 0.0006904131624116578,
+  "returncode": 0,
+  "wall_seconds": 1196.429
+}

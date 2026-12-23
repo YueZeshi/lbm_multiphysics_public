@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-12-04T22:03:00+08:00",
+  "commit": "58e43e94d",
+  "gate": "lbm2d_block_dim_targeted_pytest",
+  "environment": {
+    "gpu": "none available (nvidia-smi not found)",
+    "backend": "taichi x64 CPU, default_fp=ti.f32",
+    "env": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 TI_CPU_MULTI_THREAD=0",
+    "note": "Machine under concurrent load from other agents during earlier full-suite attempts; those attempts were cancelled, not failed. Final targeted runs below completed to verdict."
+  },
+  "runs": [
+    {
+      "command": ".venv/Scripts/python.exe -X utf8 -m pytest tests/flow/test_lbm2d_et.py -q -m slow",
+      "result": "5 passed, 1 warning in 148.60s",
+      "exit_code": 0,
+      "covers": "AA/ET step kernels in src/LBM/LBM2D/_evolution.py where ti.loop_config(block_dim) was added"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -X utf8 -m pytest tests/flow/test_lbm2d_conservation_gates.py -q -m 'not slow or slow'",
+      "result": "4 passed, 3 warnings in 317.06s",
+      "exit_code": 0,
+      "covers": "AB and AA mass/momentum/energy conservation incl. thermal blob on 2D timeseries"
+    }
+  ],
+  "verdict": "PASS (targeted)",
+  "limits": [
+    "Full make test-fast / make test-slow suites were NOT completed this round (cancelled due to >30 min under concurrent load); no claim of full-suite green.",
+    "No real GPU measurement; GPU benefit of LBM_GPU_BLOCK_DIM remains unmeasured and is not extrapolated from CPU."
+  ]
+}

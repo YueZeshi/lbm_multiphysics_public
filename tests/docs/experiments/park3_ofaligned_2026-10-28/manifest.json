@@ -1,0 +1,54 @@
+{
+  "R_J_mol_K": 8.314441,
+  "legs": [
+    {
+      "T": 879,
+      "config": "configs/park3_ofaligned_2026-10-28/T879.yaml",
+      "source_sha256": "d5944635431b47d95fd4f9b0a0d9a64af6490f66e72d3ddc74fd97632ec9b15f",
+      "config_sha256": "74b0f90cdff421e4a1ca7f413e7c2f71784f4f668443df44cca283f0efc7e7f7",
+      "endTime": 500.0
+    },
+    {
+      "T": 831,
+      "config": "configs/park3_ofaligned_2026-10-28/T831.yaml",
+      "source_sha256": "aacf93f0eec572318f1889cd5ef51c7a443c364aefbdcea6f613b8cd8752b8fd",
+      "config_sha256": "c9e75275482f0bed301703593ac5d51c047ccc9c83e9f456bf66861358c63f93",
+      "endTime": 600.0
+    },
+    {
+      "T": 783,
+      "config": "configs/park3_ofaligned_2026-10-28/T783.yaml",
+      "source_sha256": "28e054410f615800883835cf37b8fcca45f08588f7485a2297335b0a6cacf423",
+      "config_sha256": "36a7bfe57b1e13e397e9a3bdc53101f271b95ee625d0c53dea9e32f51caee183",
+      "endTime": 800.0
+    },
+    {
+      "T": 736,
+      "config": "configs/park3_ofaligned_2026-10-28/T736.yaml",
+      "source_sha256": "f8033bbda8946dfcae2415cd858bc9b6d1a6865f3a2cd141a1590bb06fea0a91",
+      "config_sha256": "6f62f1e17fd2b976de9650c6de5fc930cb1a75dcf9244e62a762a54e1caafd4a",
+      "endTime": 800.0
+    },
+    {
+      "T": 688,
+      "config": "configs/park3_ofaligned_2026-10-28/T688.yaml",
+      "source_sha256": "955c9ff22ae5d2d36a22d8b9500320969b4af9816c1a8ff486899ac3c4233163",
+      "config_sha256": "be52ded4e6bb94a18074c8786973932f3ca01bac8fc7487e734b0c288fd3c506",
+      "endTime": 1200.0
+    },
+    {
+      "T": 633,
+      "config": "configs/park3_ofaligned_2026-10-28/T633.yaml",
+      "source_sha256": "250f79450358a86f1c352b9473a4ca403a6ec94a3035ef1936cdb2a9c1bbf704",
+      "config_sha256": "a136cba02975d23c937bad4011a1f7cedfb318e62fe998ec1220a1c47a2529d6",
+      "endTime": 1500.0
+    }
+  ],
+  "residuals": [
+    "Radiation remains continuous-band equivalent, not a P1 equation.",
+    "Species D remains frozen at furnace temperature; local D is unsupported.",
+    "Solid bulk k retained: 0.6*K_OF, with frozen apparent reference rho=630.",
+    "Inlet and geometry retained to isolate material/source input changes.",
+    "Birth enthalpy enabled, but OF heatUpGas phase routing is not identical."
+  ]
+}

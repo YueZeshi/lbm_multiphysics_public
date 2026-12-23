@@ -1,0 +1,86 @@
+{
+  "generator": "scripts/experiments/create_park_macro_m3_tscan_ofphysical.py",
+  "base": "benchmarks/park3_ax/ax_T736_park3.yaml",
+  "model": "lattice",
+  "prandtl": null,
+  "darcy": 2500000.0,
+  "of_constants": {
+    "sutherland_As": 1.67212e-06,
+    "sutherland_Ts": 170.672,
+    "R_specific": 296.8022803372672,
+    "cp_source": "OF janaf N2 rows / M_N2 (mass basis)",
+    "kappa_source": "modified Eucken (1.32 + 1.77 R/Cv)",
+    "alpha_route": "k_eff/(rho_lattice cp) == kappa_Eucken/(rho_phys cp) (archived lattice basis)",
+    "trange_fluid_K": [
+      305.0,
+      950.0
+    ],
+    "p0_over_rs_K": 341.3888865168446
+  },
+  "fits": {
+    "fit_range_K": [
+      250.0,
+      1000.0
+    ],
+    "kappa_coef_ascending": [
+      -0.011461174739743224,
+      9.004657498835306e-05,
+      6.171285032031765e-08,
+      1.331231679172823e-10,
+      -5.104341579717365e-14
+    ],
+    "kappa_max_rel_err": 0.0033171235640867113,
+    "cp_coef_ascending": [
+      979.0557835510897,
+      0.4179687786326986,
+      -0.0011762925839431191,
+      1.6744157771996662e-06,
+      -7.256399215458647e-10
+    ],
+    "cp_max_rel_err": 1.68148423955204e-07
+  },
+  "legs": [
+    {
+      "T_K": 633.0,
+      "end_time_s": 1500.0,
+      "dt_s": 0.005,
+      "config": "benchmarks/park3_ax/tscan_oflatt_2026-10-20/ax_T633_park3_oflatt.yaml",
+      "run_dir": "runs/benchmarks/park3_ax/tscan_oflatt_2026-10-20/T633_park3_latt"
+    },
+    {
+      "T_K": 688.0,
+      "end_time_s": 1200.0,
+      "dt_s": 0.005,
+      "config": "benchmarks/park3_ax/tscan_oflatt_2026-10-20/ax_T688_park3_oflatt.yaml",
+      "run_dir": "runs/benchmarks/park3_ax/tscan_oflatt_2026-10-20/T688_park3_latt"
+    },
+    {
+      "T_K": 736.0,
+      "end_time_s": 800.0,
+      "dt_s": 0.005,
+      "config": "benchmarks/park3_ax/tscan_oflatt_2026-10-20/ax_T736_park3_oflatt.yaml",
+      "run_dir": "runs/benchmarks/park3_ax/tscan_oflatt_2026-10-20/T736_park3_latt"
+    },
+    {
+      "T_K": 783.0,
+      "end_time_s": 600.0,
+      "dt_s": 0.005,
+      "config": "benchmarks/park3_ax/tscan_oflatt_2026-10-20/ax_T783_park3_oflatt.yaml",
+      "run_dir": "runs/benchmarks/park3_ax/tscan_oflatt_2026-10-20/T783_park3_latt"
+    },
+    {
+      "T_K": 831.0,
+      "end_time_s": 600.0,
+      "dt_s": 0.005,
+      "config": "benchmarks/park3_ax/tscan_oflatt_2026-10-20/ax_T831_park3_oflatt.yaml",
+      "run_dir": "runs/benchmarks/park3_ax/tscan_oflatt_2026-10-20/T831_park3_latt"
+    },
+    {
+      "T_K": 879.0,
+      "end_time_s": 500.0,
+      "dt_s": 0.005,
+      "config": "benchmarks/park3_ax/tscan_oflatt_2026-10-20/ax_T879_park3_oflatt.yaml",
+      "run_dir": "runs/benchmarks/park3_ax/tscan_oflatt_2026-10-20/T879_park3_latt"
+    }
+  ]
+}

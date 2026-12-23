@@ -1,0 +1,63 @@
+# Pyrolysis Step 1: Pure flow (body-force-driven Poiseuille channel)
+# AB streaming + BGK collision, no thermal, no species, no chemistry
+# Physics:
+#   - Channel: 200×100 cells @ dx=2e-4 (4cm × 2cm × 0.2mm)
+#   - Periodic x, walls y (top/bottom)
+#   - Body force (Guo scheme) → parabolic velocity profile
+#   - 120000 warmup steps = 6.0 seconds physical time
+basic:
+  dimension: 2
+  arch: cpu
+  name: step1_flow
+  streaming: ab
+  collision: bgk
+  solver_type: lbm
+
+spaceControl:
+  geometry: [0.04, 0.02, 0.0002]
+  DX: 2e-4
+
+timeControl:
+  DT: 5e-5
+  endTime: 6.0                    # 120000 steps × 5e-5
+
+module:
+  temperature: false
+  chemistry: false
+  porous_media: false
+  radiation: false
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 3e-5                    # ν = 3e-5 m²/s (N₂ @ ~700K)
+  bodyForce:
+    x: 6.125e-6                    # F_lu corrected for Guo (1−ω/2) factor
+    y: 0.0                         # Target: u_cen ≈ 0.15 m/s → u_lu ≈ 0.0375
+    z: 0.0
+
+boundaryCondition:
+  left:
+    flow: {type: periodic}
+  right:
+    flow: {type: periodic}
+  down:
+    flow: {type: wall}
+  up:
+    flow: {type: wall}
+
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+
+outputControl:
+  log:
+    interval: 1.0                  # Log every 1.0 s (20000 steps)
+  vtk:
+    interval: 0
+  snapshot:
+    interval: 0
+  checkpoint:
+    enabled: false

@@ -1,0 +1,62 @@
+description: |-
+  no
+generator: none
+input-files: no
+cantera-version: no
+date: non-solid
+
+units: {length: cm, time: s, quantity: mol, activation-energy: cal/mol}
+
+phases:
+- name: gas
+  thermo: ideal-gas
+  elements: [C, H, O, N]
+  species: [WOOD(S), TAR, CHAR(S), N2]
+  kinetics: gas
+  state: {T: 300.0, P: 1 atm}
+
+species:
+- name: WOOD(S)
+  composition: {C: 2, H: 4, O: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [300.0, 1650.0, 3500.0]
+    data:
+    - [-0.0602932966, 0.0208133973, -1.34307871e-05, 4.60638323e-09,
+        -6.5168752e-13, 5511.51677, 21.0642174]
+    - [4.6040275, 9.50595291e-03, -3.15129224e-06, 4.5305197e-10,
+        -2.23949056e-14, 3972.2909, -3.77421075]
+
+- name: N2
+  composition: {N: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [300.0, 1800.0, 3500.0]
+    data:
+    - [-0.241778736, 0.025347571, -1.39645113e-05, 4.03257459e-09,
+        -4.87754402e-13, -1.10391121e+04, 21.9572626]
+    - [4.07959174, 0.0157445255, -5.9619734e-06, 1.06867166e-09,
+        -7.61012177e-14, -1.25948055e+04, -1.43089592]
+- name: TAR
+  composition: {C: 1, H: 4, O: 2}
+  thermo:
+    model: NASA7
+    temperature-ranges: [300.0, 1800.0, 3500.0]
+    data:
+    - [-0.241778736, 0.025347571, -1.39645113e-05, 4.03257459e-09,
+        -4.87754402e-13, -1.10391121e+04, 21.9572626]
+    - [4.07959174, 0.0157445255, -5.9619734e-06, 1.06867166e-09,
+        -7.61012177e-14, -1.25948055e+04, -1.43089592]
+- name: CHAR(S)
+  composition: {C: 1}
+  thermo:
+    model: NASA7
+    temperature-ranges: [200.0, 960.0, 3500.0]
+    data:
+    - [3.75723893, -2.14465251e-03, 5.42079022e-06, -4.17025975e-09,
+        1.1190113e-12, -1.4357553e+04, 2.79976793]
+    - [2.7925538, 1.87486885e-03, -8.59711924e-07, 1.91200058e-10,
+        -1.6785527e-14, -1.41723335e+04, 7.41443564]
+reactions:
+- equation: WOOD(S) => TAR + CHAR(S)
+  rate-constant: {A: 6.7e+12, b: 0.0, Ea: 3.75e+04}

@@ -1,0 +1,7 @@
+# six-temperature parity set (new caliber: gasState + pressureEvolution + capacityDensity + axial throughflow)
+configs/park6_3d_2026-11-01/parity/T633_park6_3d_parity.yaml
+configs/park6_3d_2026-11-01/parity/T688_park6_3d_parity.yaml
+configs/park6_3d_2026-11-01/parity/T736_park6_3d_parity.yaml
+configs/park6_3d_2026-11-01/parity/T783_park6_3d_parity.yaml
+configs/park6_3d_2026-11-01/parity/T831_park6_3d_parity.yaml
+configs/park6_3d_2026-11-01/parity/T879_park6_3d_parity.yaml

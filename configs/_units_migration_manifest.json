@@ -1,0 +1,1392 @@
+{
+ "configs\\_ax688_asphere_dry_viz.yaml": [
+  {
+   "line": 236,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\_vv_darcy_scan_base.yaml": [],
+ "configs\\ax688_diag_analyticSphere.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_cleangas.yaml": [
+  {
+   "line": 209,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_ofvel_legacy.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.02,
+   "si_new": 0.01,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_strict_parkdarcy.yaml": [
+  {
+   "line": 199,
+   "lu_old": 0.02,
+   "si_new": 0.01,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_surf_darcy.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_surf_dtr2p5e4.yaml": [
+  {
+   "line": 209,
+   "lu_old": 0.0025,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.00025,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_surf_dtr5e4.yaml": [],
+ "configs\\ax688_diag_surf_finedt.yaml": [],
+ "configs\\ax688_diag_surf_finedt2.yaml": [
+  {
+   "line": 209,
+   "lu_old": 0.01,
+   "si_new": 0.02,
+   "dx": 0.0005,
+   "dt": 0.00025,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_surf_offull.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_surf_offullgas.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.02,
+   "si_new": 0.01,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_surf_ofgas.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_surf_ofgasderived.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_surf_ofgaseps.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_surf_ofhx.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_surf_ofsolid.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_surf_oftransport.yaml": [
+  {
+   "line": 209,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_surf_slowdarcy.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.0001,
+   "si_new": 5e-05,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_surf_slowflow.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.0001,
+   "si_new": 5e-05,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_volumetricSV.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long1200_derivedk.yaml": [
+  {
+   "line": 210,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long1200_ofEa.yaml": [
+  {
+   "line": 225,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long1200_oftransport.yaml": [
+  {
+   "line": 209,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long1200_solidK.yaml": [
+  {
+   "line": 214,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_analyticSphere.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_cleangas.yaml": [
+  {
+   "line": 209,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_cleanout.yaml": [
+  {
+   "line": 211,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_cleanout_derivedK.yaml": [
+  {
+   "line": 212,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_derivedk.yaml": [
+  {
+   "line": 210,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_offull.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.02,
+   "si_new": 0.01,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_offullgas.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.02,
+   "si_new": 0.01,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_ofsolid.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_oftransport.yaml": [
+  {
+   "line": 209,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_ofvel.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.02,
+   "si_new": 0.01,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_solidK.yaml": [
+  {
+   "line": 214,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax_poi_comp.yaml": [
+  {
+   "line": 61,
+   "lu_old": 0.04,
+   "si_new": 0.01,
+   "dx": 0.00025,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax_poi_force.yaml": [
+  {
+   "line": 35,
+   "lu_old": 9.4e-05,
+   "si_new": 0.0235,
+   "dx": 0.00025,
+   "dt": 0.001,
+   "kind": "accel"
+  }
+ ],
+ "configs\\ax_poi_wrapcheck.yaml": [
+  {
+   "line": 61,
+   "lu_old": 0.04,
+   "si_new": 0.01,
+   "dx": 0.00025,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax_strict_conservation.yaml": [],
+ "configs\\ax_tf_maxprinciple_688.yaml": [
+  {
+   "line": 119,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\compare_3d_pyrolysis.yaml": [],
+ "configs\\compare_ax_pyrolysis.yaml": [],
+ "configs\\dpm_settling_2d.yaml": [],
+ "configs\\park_macro_2d_m3.yaml": [],
+ "configs\\park_macro_3d.yaml": [],
+ "configs\\park_macro_3d_688.yaml": [],
+ "configs\\park_macro_3d_688_parkphys.yaml": [],
+ "configs\\park_macro_3d_688_parkphys2.yaml": [],
+ "configs\\park_macro_3d_688_sep.yaml": [],
+ "configs\\park_macro_3d_688_sep_ext.yaml": [],
+ "configs\\park_macro_3d_688_zukref.yaml": [],
+ "configs\\park_macro_3d_sep.yaml": [],
+ "configs\\park_macro_ax_m3.yaml": [
+  {
+   "line": 196,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_638_asphere_dry.yaml": [
+  {
+   "line": 241,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688.yaml": [
+  {
+   "line": 190,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_asphere_dry.yaml": [
+  {
+   "line": 235,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_asphere_dry_ab.yaml": [
+  {
+   "line": 246,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_asphere_dry_ab_x1200.yaml": [
+  {
+   "line": 263,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_asphere_drymix.yaml": [
+  {
+   "line": 245,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_asphere_eq15.yaml": [
+  {
+   "line": 239,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_asphere_ofrho_dry.yaml": [
+  {
+   "line": 239,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_bl_dry.yaml": [
+  {
+   "line": 235,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_bl_e1_dry.yaml": [
+  {
+   "line": 237,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_cool5.yaml": [
+  {
+   "line": 190,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_cyl5.yaml": [
+  {
+   "line": 190,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_cyl7.yaml": [
+  {
+   "line": 190,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_plic.yaml": [
+  {
+   "line": 195,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_plic_dry.yaml": [
+  {
+   "line": 235,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_plic_dry_radoff.yaml": [
+  {
+   "line": 239,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_plic_drymix.yaml": [
+  {
+   "line": 239,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_plic_hx1300.yaml": [
+  {
+   "line": 193,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_plic_hx210.yaml": [
+  {
+   "line": 193,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_plic_hx210_cp2400.yaml": [
+  {
+   "line": 193,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_plic_hx6000.yaml": [
+  {
+   "line": 193,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_plic_mixevo.yaml": [
+  {
+   "line": 237,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_plic_mixture.yaml": [
+  {
+   "line": 232,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_plic_paper.yaml": [
+  {
+   "line": 213,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_plic_paperhb.yaml": [
+  {
+   "line": 229,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_plic_u02.yaml": [
+  {
+   "line": 218,
+   "lu_old": 0.02,
+   "si_new": 0.01,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_plic_zukhx.yaml": [
+  {
+   "line": 191,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_probehot.yaml": [
+  {
+   "line": 234,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_radstrict.yaml": [
+  {
+   "line": 199,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_sep.yaml": [
+  {
+   "line": 190,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_stronghx.yaml": [
+  {
+   "line": 190,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_volref.yaml": [
+  {
+   "line": 190,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_zukcp.yaml": [
+  {
+   "line": 197,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_zukfull.yaml": [
+  {
+   "line": 197,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_zuklayer.yaml": [
+  {
+   "line": 190,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_zukrad.yaml": [
+  {
+   "line": 190,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_zukrad_sep.yaml": [
+  {
+   "line": 209,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_688_zukrad_sep_cyl1.yaml": [
+  {
+   "line": 198,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_736_asphere_dry.yaml": [
+  {
+   "line": 236,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_736_plic_dry.yaml": [
+  {
+   "line": 236,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_783_asphere_dry.yaml": [
+  {
+   "line": 236,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_783_plic_dry.yaml": [
+  {
+   "line": 236,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_831_asphere_dry.yaml": [
+  {
+   "line": 236,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_831_plic_dry.yaml": [
+  {
+   "line": 236,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_879_asphere_dry.yaml": [
+  {
+   "line": 233,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_879_asphere_ofrho_dry.yaml": [
+  {
+   "line": 236,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_879_bl_dry.yaml": [
+  {
+   "line": 233,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_879_bl_e1_dry.yaml": [
+  {
+   "line": 235,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_879_plic.yaml": [
+  {
+   "line": 195,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_879_plic_dry.yaml": [
+  {
+   "line": 233,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_879_plic_drymix.yaml": [
+  {
+   "line": 237,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_879_zukrad.yaml": [
+  {
+   "line": 190,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_dx125.yaml": [
+  {
+   "line": 190,
+   "lu_old": 0.01,
+   "si_new": 0.00125,
+   "dx": 0.000125,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_dx25.yaml": [
+  {
+   "line": 190,
+   "lu_old": 0.01,
+   "si_new": 0.0025,
+   "dx": 0.00025,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_macro_ax_m3_radfix.yaml": [
+  {
+   "line": 190,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_micro_tga_ax.yaml": [
+  {
+   "line": 220,
+   "lu_old": 0.04,
+   "si_new": 0.01,
+   "dx": 0.00025,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_micro_tga_ax_v1leg.yaml": [
+  {
+   "line": 215,
+   "lu_old": 0.04,
+   "si_new": 0.01,
+   "dx": 0.00025,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_micro_tga_ax_v2clamp.yaml": [
+  {
+   "line": 207,
+   "lu_old": 0.04,
+   "si_new": 0.01,
+   "dx": 0.00025,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_micro_tga_ax_v3pvd.yaml": [
+  {
+   "line": 208,
+   "lu_old": 0.04,
+   "si_new": 0.01,
+   "dx": 0.00025,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_open_2d.yaml": [
+  {
+   "line": 168,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_open_3d.yaml": [
+  {
+   "line": 167,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_open_3d_fex.yaml": [
+  {
+   "line": 167,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_open_ax.yaml": [
+  {
+   "line": 189,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_open_paper_3d.yaml": [
+  {
+   "line": 166,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_open_paper_ax.yaml": [
+  {
+   "line": 188,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\park_open_paper_ax_mrt.yaml": [
+  {
+   "line": 188,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\pine_bed_3d_A_base.yaml": [
+  {
+   "line": 200,
+   "lu_old": 0.02,
+   "si_new": 0.004,
+   "dx": 0.001,
+   "dt": 0.005,
+   "kind": "vel"
+  }
+ ],
+ "configs\\pine_bed_3d_B_jet.yaml": [
+  {
+   "line": 200,
+   "lu_old": 0.1,
+   "si_new": 0.020000000000000004,
+   "dx": 0.001,
+   "dt": 0.005,
+   "kind": "vel"
+  }
+ ],
+ "configs\\pine_bed_3d_C_perm.yaml": [
+  {
+   "line": 201,
+   "lu_old": 0.02,
+   "si_new": 0.004,
+   "dx": 0.001,
+   "dt": 0.005,
+   "kind": "vel"
+  }
+ ],
+ "configs\\poi3d_comp.yaml": [
+  {
+   "line": 58,
+   "lu_old": 0.04,
+   "si_new": 0.01,
+   "dx": 0.00025,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\poi3d_force.yaml": [
+  {
+   "line": 35,
+   "lu_old": 9.4e-05,
+   "si_new": 0.0235,
+   "dx": 0.00025,
+   "dt": 0.001,
+   "kind": "accel"
+  }
+ ],
+ "configs\\poi3d_inc.yaml": [
+  {
+   "line": 58,
+   "lu_old": 0.04,
+   "si_new": 0.01,
+   "dx": 0.00025,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\sv3d_plic_radcheck.yaml": [],
+ "configs\\thick_particle_2d.yaml": [],
+ "configs\\thick_particle_3d.yaml": [],
+ "configs\\thick_particle_3d_cylinder.yaml": [],
+ "configs\\thick_particle_3d_dt5e4.yaml": [],
+ "configs\\thick_particle_3d_r13.yaml": [],
+ "configs\\thick_particle_ax.yaml": [],
+ "configs\\thick_particle_ax_dt5e4.yaml": [],
+ "configs\\thick_particle_ax_pipe.yaml": [],
+ "configs\\thick_particle_ax_r8.yaml": [],
+ "configs\\thin_layer_tube_ax.yaml": [
+  {
+   "line": 249,
+   "lu_old": 0.04,
+   "si_new": 0.1,
+   "dx": 0.00025,
+   "dt": 0.0001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\thin_layer_tube_ax_grid_base.yaml": [
+  {
+   "line": 249,
+   "lu_old": 0.04,
+   "si_new": 0.1,
+   "dx": 0.00025,
+   "dt": 0.0001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\thin_layer_tube_ax_r15.yaml": [
+  {
+   "line": 251,
+   "lu_old": 0.04,
+   "si_new": 0.1,
+   "dx": 0.00025,
+   "dt": 0.0001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\thin_layer_tube_ax_r15_diag.yaml": [
+  {
+   "line": 251,
+   "lu_old": 0.04,
+   "si_new": 0.1,
+   "dx": 0.00025,
+   "dt": 0.0001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\thin_layer_tube_ax_r15_diag_m20.yaml": [
+  {
+   "line": 251,
+   "lu_old": 0.04,
+   "si_new": 0.1,
+   "dx": 0.00025,
+   "dt": 0.0001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\thin_layer_tube_ax_udf_base.yaml": [
+  {
+   "line": 249,
+   "lu_old": 0.04,
+   "si_new": 0.1,
+   "dx": 0.00025,
+   "dt": 0.0001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\thin_layer_tube_ax_udf_darcy.yaml": [
+  {
+   "line": 250,
+   "lu_old": 0.04,
+   "si_new": 0.1,
+   "dx": 0.00025,
+   "dt": 0.0001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\thin_layer_tube_ax_udf_full.yaml": [
+  {
+   "line": 251,
+   "lu_old": 0.04,
+   "si_new": 0.1,
+   "dx": 0.00025,
+   "dt": 0.0001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\thin_layer_tube_ax_udf_poro.yaml": [
+  {
+   "line": 250,
+   "lu_old": 0.04,
+   "si_new": 0.1,
+   "dx": 0.00025,
+   "dt": 0.0001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\vv_creeping_sphere_ax.yaml": [],
+ "configs\\vv_poiseuille_inout.yaml": [],
+ "configs\\vv_sphere_flow_darcy_inlet.yaml": [],
+ "configs\\vv_sphere_flow_solid.yaml": [],
+ "configs\\vv_sphere_flow_solid_dxref.yaml": [
+  {
+   "line": 68,
+   "lu_old": 0.01125,
+   "si_new": 0.005625,
+   "dx": 5e-06,
+   "dt": 1e-05,
+   "kind": "vel"
+  }
+ ],
+ "configs\\vv_sphere_flow_solid_periodic.yaml": [
+  {
+   "line": 57,
+   "lu_old": 2e-06,
+   "si_new": 0.19999999999999996,
+   "dx": 1e-05,
+   "dt": 1e-05,
+   "kind": "accel"
+  }
+ ],
+ "configs\\vv_sphere_flow_viz.yaml": [
+  {
+   "line": 59,
+   "lu_old": 2e-07,
+   "si_new": 0.019999999999999997,
+   "dx": 1e-05,
+   "dt": 1e-05,
+   "kind": "accel"
+  }
+ ],
+ "configs\\ax688_diag_gaspole_t240.yaml": [
+  {
+   "line": 211,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_gaspole_t600.yaml": [
+  {
+   "line": 211,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_strictzh_ofvel.yaml": [
+  {
+   "line": 210,
+   "lu_old": 0.02,
+   "si_new": 0.01,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_diag_surf_strictzh.yaml": [
+  {
+   "line": 210,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long1200_ofEa_solidconst.yaml": [
+  {
+   "line": 230,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_cleangas_outflow.yaml": [
+  {
+   "line": 210,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_offullzh.yaml": [
+  {
+   "line": 210,
+   "lu_old": 0.02,
+   "si_new": 0.01,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_offullzh_scalaron.yaml": [
+  {
+   "line": 214,
+   "lu_old": 0.02,
+   "si_new": 0.01,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_strictzh.yaml": [
+  {
+   "line": 211,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_strictzh_drho.yaml": [
+  {
+   "line": 215,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_strictzh_drho_cap50.yaml": [
+  {
+   "line": 215,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_strictzh_drho_ent.yaml": [
+  {
+   "line": 213,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ],
+ "configs\\ax688_long_strictzh_drho_out.yaml": [
+  {
+   "line": 216,
+   "lu_old": 0.01,
+   "si_new": 0.005,
+   "dx": 0.0005,
+   "dt": 0.001,
+   "kind": "vel"
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+  "f01_lattice_velocity_sets": {
+    "title_zh": "离散速度模型：D2Q9 / D3Q19 / D3Q7 速度格子",
+    "title_en": "Discrete velocity sets D2Q9, D3Q19, D3Q7",
+    "category": "algorithm",
+    "intent": "Three-panel schematic of LBM velocity stencils: D2Q9 2D nine-neighbor arrows, D3Q19 3D nineteen-neighbor arrows on a cube lattice, D3Q7 octahedral scalar stencil.",
+    "model": "wan2.7-image-pro",
+    "size": "2K",
+    "seconds": 69.8,
+    "qc": {
+      "usable": true,
+      "score": 9,
+      "garbled_text": false,
+      "issues": "The D3Q19 panel is slightly cluttered with overlapping arrows, making specific vector directions hard to distinguish, but acceptable for a schematic. The D3Q7 shape is a bit ambiguous between a cube and octahedron projection but conveys the connectivity well.",
+      "fix_hint": "Simplify the D3Q19 arrow density or use transparency to prevent visual clutter where arrows overlap."
+    },
+    "status": "ok"
+  },
+  "f02_streaming_modes": {
+    "title_zh": "三种流布方案：AB 双缓冲 / AA 奇偶单缓冲 / 半拉格朗日",
+    "title_en": "Streaming modes: AB split (double buffer), AA even-odd (single buffer), semi-Lagrangian",
+    "category": "algorithm",
+    "intent": "Three-panel comparison of LBM streaming implementations: two-buffer collide-then-stream; single-buffer even-odd checkerboard half-steps; semi-Lagrangian backtracing with interpolation.",
+    "model": "wan2.7-image-pro",
+    "size": "2K",
+    "seconds": 45.4,
+    "qc": {
+      "usable": true,
+      "score": 9,
+      "garbled_text": false,
+      "issues": "None",
+      "fix_hint": ""
+    },
+    "status": "ok"
+  },
+  "f03_bgk_vs_mrt": {
+    "title_zh": "碰撞模型：BGK 单松弛 vs MRT 多松弛力矩空间",
+    "title_en": "Collision: BGK single relaxation vs MRT in moment space",
+    "category": "algorithm",
+    "intent": "Two-panel diagram: BGK relaxes f toward f_eq with one rate 1/tau; MRT transforms to moments, relaxes each moment with its own rate, transforms back.",
+    "model": "wan2.7-image-pro",
+    "size": "2K",
+    "seconds": 71.5,
+    "qc": {
+      "usable": true,
+      "score": 8,
+      "garbled_text": false,
+      "issues": "The label '1/tu' in the BGK funnel is likely a typo for '1/tau'. The moment indices in the orange box (s0...s8) have duplicates and are crowded.",
+      "fix_hint": "Replace '1/tu' with '1/\\tau' and ensure the moment labels in the orange box are a clean sequence (e.g., m0 to m8) without duplicates."
+    },
+    "status": "ok"
+  },
+  "f04_boundary_nee": {
+    "title_zh": "非平衡外推边界条件 NEE / NEBB",
+    "title_en": "Non-equilibrium extrapolation boundary (NEE/NEBB)",
+    "category": "algorithm",
+    "intent": "Wall boundary decomposition: solid wall row, corner node, and a fluid node whose populations are rebuilt as equilibrium part from the imposed wall velocity plus non-equilibrium part copied from the adjacent interior fluid node.",
+    "model": "wan2.7-image-pro",
+    "size": "2K",
+    "seconds": 65.1,
+    "qc": {
+      "usable": true,
+      "score": 9,
+      "garbled_text": false,
+      "issues": "The grid spacing in the upper fluid lattice becomes irregular/compressed on the right side, which looks slightly messy. The connection lines (dashed) are a bit cluttered.",
+      "fix_hint": "Make the grid spacing uniform across the top lattice and align the equation components more centrally."
+    },
+    "status": "ok"
+  },
+  "f05_solver_architecture": {
+    "title_zh": "多物理场架构总览：三格式 × 内核管线 × 物理模块",
+    "title_en": "Framework overview: three solver formats, fused kernel pipeline, physics modules",
+    "category": "algorithm",
+    "intent": "Layered architecture diagram: top row three solver-format tiles (LBM2D, LBM3D, LBM_ax), middle fused per-step pipeline of five stages, bottom row physics module icons thermal/species/porous/radiation/sparse grid.",
+    "model": "wan2.7-image-pro",
+    "size": "2K",
+    "seconds": 87.9,
+    "qc": {
+      "usable": true,
+      "score": 9,
+      "garbled_text": false,
+      "issues": "Bottom row icons are slightly generic; the double arrow and colored grid are ambiguous representations for radiation and sparse grid respectively.",
+      "fix_hint": "Replace the double arrow and colored grid icons with clearer symbols for radiation (e.g., waves) and sparse grids (e.g., hierarchical mesh)."
+    },
+    "status": "ok"
+  },
+  "f06_contraction_expansion": {
+    "title_zh": "突扩突缩通道 + 内嵌障碍物（复合格几何测试）",
+    "title_en": "Contraction–expansion channel with embedded obstacle",
+    "category": "geometry",
+    "intent": "Isometric cutaway of a duct that contracts then expands, with a rectangular obstacle block inside the wide section, parabolic inlet velocity profile and smooth streamlines through the throat.",
+    "model": "wan2.7-image-pro",
+    "size": "2K",
+    "seconds": 75.1,
+    "qc": {
+      "usable": true,
+      "score": 8,
+      "garbled_text": false,
+      "issues": "The duct geometry is wavy/S-shaped rather than a straight contraction-expansion; arrow directions are ambiguous as they appear to point out at both ends.",
+      "fix_hint": "Render a straight converging-diverging duct (Venturi shape) with consistent flow direction from inlet to outlet."
+    },
+    "status": "ok"
+  },
+  "f07_cylinder_wake": {
+    "title_zh": "方柱绕流与卡门涡街",
+    "title_en": "Flow around a square prism — vortex shedding",
+    "category": "geometry",
+    "intent": "Top view of uniform inflow around a square cylinder with a developing von Karman vortex street behind it, classic CFD colormap.",
+    "model": "wan2.7-image-pro",
+    "size": "2K",
+    "seconds": 64.0,
+    "qc": {
+      "usable": true,
+      "score": 8,
+      "garbled_text": false,
+      "issues": "The image is a 3D isometric view rather than a flat 2D top view, and the inflow arrows are stylized and slightly cluttered.",
+      "fix_hint": "Regenerate as a flat 2D top-down view with clean streamlines or a uniform vector field for the inflow to match standard CFD plotting styles."
+    },
+    "status": "ok"
+  },
+  "f08_closed_furnace_pyrolysis": {
+    "title_zh": "密闭炉内单颗粒热解（3D 封闭边界+质量源）",
+    "title_en": "Single pyrolyzing biomass particle in a closed furnace",
+    "category": "geometry",
+    "intent": "Isometric cutaway cube furnace containing one spherical wood particle converting to char, glowing reaction front, amber volatile plume accumulating under the closed top wall, thermal gradient on walls.",
+    "model": "wan2.7-image-pro",
+    "size": "2K",
+    "seconds": 52.8,
+    "qc": {
+      "usable": true,
+      "score": 9,
+      "garbled_text": false,
+      "issues": "The volatile plume is stylized as solid ribbons rather than a gas cloud, but works as a schematic representation.",
+      "fix_hint": "Render the volatile plume as a semi-transparent gas cloud or streamlines to better represent fluid dynamics."
+    },
+    "status": "ok"
+  },
+  "f09_open_furnace_park": {
+    "title_zh": "开口炉 Park 基准：热烟气冲刷与挥发分出口输运",
+    "title_en": "Open furnace (Park benchmark): hot gas stream carrying volatiles to the outlet",
+    "category": "geometry",
+    "intent": "Open-ended channel furnace: sphere with char shell on the floor, hot gas streamlines sweeping left to right, amber volatiles entrained and escaping through the outlet, heated top wall emitting radiation waves.",
+    "model": "wan2.7-image-pro",
+    "size": "2K",
+    "seconds": 57.9,
+    "qc": {
+      "usable": true,
+      "score": 8,
+      "garbled_text": false,
+      "issues": "Inlet streamlines on the bottom left have arrows pointing left, contradicting the 'left to right' flow description.",
+      "fix_hint": "Ensure all streamline arrows point consistently from left to right to indicate the gas flow direction."
+    },
+    "status": "ok"
+  },
+  "f10_axisymmetric_packed_bed": {
+    "title_zh": "轴对称填充床：3D 回转体 ↔ (r,z) 二维计算域",
+    "title_en": "Axisymmetric packed bed: revolved 3D cylinder and its 2D (r,z) computational plane",
+    "category": "geometry",
+    "intent": "Split composition: left an isometric cylinder filled with packed spheres and its central symmetry axis; right the 2D rectangular (r,z) mesh; a curved double arrow marked by a circular revolution symbol maps one to the other.",
+    "model": "wan2.7-image-pro",
+    "size": "2K",
+    "seconds": 79.7,
+    "qc": {
+      "usable": true,
+      "score": 8,
+      "garbled_text": false,
+      "issues": "Typo 'revole' instead of 'revolve'; central mapping arrow is straight rather than curved as requested, though the symbol is present.",
+      "fix_hint": "Correct the spelling of 'revolve' and ensure the central mapping arrow is curved."
+    },
+    "status": "ok"
+  }
+}

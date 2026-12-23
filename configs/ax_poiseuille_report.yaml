@@ -1,0 +1,89 @@
+# Poiseuille 流剖面对比算例（为中期报告第三章 3.2.1 配图）
+#
+# 轴对称圆管 Hagen–Poiseuille 流：径向 20 格、轴向 40 格，壁面无滑移、轴线对称、
+# 轴向周期，施加均匀轴向体力 F 驱动至定常。
+#
+# 解析解（半径 R，体力 F，动力黏度 mu = rho*nu）：
+#     u_z(r) = (F/(4*mu)) * (R^2 - r^2)
+#     u_max = F*R^2/(4*mu)，出现在 r = 0
+#     无量纲：u/u_max = 1 - (r/R)^2
+#
+# 参数对应正文 3.2.1 所述的物理量（nu = 3e-5 m2/s，F = 1e-4 N/m3），
+# 但格子尺度需另定：若取 DX=5e-5、DT=1e-3，则
+#     nu_lu = nu*DT/DX^2 = 12  ->  tau = 108.5
+# 远超 BGK 的 tau < 2 稳定上限，实跑在轴线上发散（NaN）。
+# 故取 DX=2e-4、DT=1e-4：
+#     nu_lu = 0.075  ->  tau = 1.175, omega = 0.851（落在稳定区中部）
+basic:
+  units: si
+  name      : ax_poiseuille_report
+  author    : axisymmetric Hagen-Poiseuille for thesis Fig (profile vs analytic)
+  date      : 2026-10
+  dimension : 2
+  axisym    : true
+  arch      : cpu
+  type      : configuration
+  collision : bgk
+  streaming : ab
+
+module:
+  flow         : true
+  porous_media : false
+  temperature  : false
+  chemistry    : false
+  radiation    : false
+
+spaceControl:
+  geometry : [4.0e-3, 8.0e-3]     # r = 4.0 mm (20 cells), z = 8.0 mm (40 cells)
+  DX       : 2.0e-4               # DX = 2e-4 m  ->  20 x 40
+
+timeControl:
+  startTime : 0
+  endTime   : 4.0                  # 40000 steps x DT=1e-4
+  DT        : 1.0e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 3.0e-5                 # nu = 3e-5 m2/s，rho = 1 -> mu = 3e-5 Pa.s
+  bodyForce:
+    x: 0.0
+    y: 1.0e-4                     # Guo 体积力 F = 1e-4 N/m3，沿 +z
+
+boundaryCondition:
+  left:                           # z = 0，周期
+    flow:
+      type: periodic
+  right:                          # z = L，周期
+    flow:
+      type: periodic
+  down:                           # r = 0，轴线
+    flow:
+      type: axis
+  up:                             # r = R，固壁无滑移
+    flow:
+      type: wall
+
+outputControl:
+  log:
+    interval: 0.2
+  vtk:
+    interval: 1.6
+    path: runs/vtk_poi_report
+    LOD: 1
+    clear: false
+  snapshot:
+    interval: 5.0e9
+    path: runs/poi_report_chk.yaml
+
+sampling:
+  output_dir: runs/sampling_poi_report
+  interval: 0.2
+  clear: true
+  items: []
+
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]

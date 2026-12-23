@@ -1,0 +1,65 @@
+basic:
+  units: si
+  name      : vv_poiseuille_inout
+  author    : velocity-inlet + pressure-outlet duct flow (Poiseuille dev.), strict
+  date      : 2026-09
+  dimension : 2
+  axisym    : true
+  arch      : cpu
+  type      : configuration
+  collision : bgk
+  streaming : ab
+  pyroMassSourceEnthalpy: true  # same: the birth-enthalpy companion of the mass source
+
+module:
+  flow         : true
+  porous_media : true
+  temperature  : false
+  chemistry    : false
+  radiation    : false
+
+spaceControl:
+  geometry : [4.0e-4, 3.2e-3]   # duct doubled: 160 LU upstream + 160 LU downstream of the sphere
+  DX       : 1.0e-5
+
+timeControl:
+  startTime : 0
+  endTime   : 0.40    # 40000 steps: longer duct, keep near-steady
+  DT        : 1.0e-5
+
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.0e-6               # nu_lu = 0.1; Re = U*2a/nu = 0.005*16/0.1 = 0.8
+
+boundaryCondition:
+  left:
+    flow:
+      type: axis
+  right:
+    flow:
+      type: wall
+  down:        # z=0 velocity inlet (Zou-He, strict-native since 6b0b886a)
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.005
+  up:          # z=L pressure outlet
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+
+outputControl:
+  log:
+    interval: 0.05
+  vtk:
+    interval: 1.0e10
+    path: runs/output_vv_sphere_solid
+  snapshot:
+    interval: 1.0e10

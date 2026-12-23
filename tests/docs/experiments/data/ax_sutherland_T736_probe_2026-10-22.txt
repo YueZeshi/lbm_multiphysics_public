@@ -1,0 +1,31 @@
+﻿[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13
+[Taichi] Starting on arch=x64
+LBM.__file__ = D:\yzs\lbm_multiphysics\src\LBM\__init__.py
+[Taichi] Starting on arch=x64
+config            = configs\park_macro_ax_m3_T736_asphere_dry_ofgeom_h300_kt_ngs_dh_nb.yaml
+viscosity_model   = 2   (SUTHERLAND=2, CONSTANT=1)
+sutherland_coef   = [1.67212e-06, 170.672]  [As, Ts]
+visco (host)      = 0.16666666666666666   <- sutherland 路径下没人读它
+dt/dx^2           = 5000.000000   (LU 换算因子)
+Trange map        = T = 250.0 + TF_S * 2050.0
+grid              = nr=54 nz=300
+
+[轴上/球心高度 (305 K 点)]  核内看到的 T = 305.0000 K
+   sutherland 臂  nu_lu = 0.09362237   手算 As*T^1.5/(T+Ts)*dt/dx^2 = 0.09362237   rel = 4.857e-08
+   constant 臂    nu_lu = 0.07500000   (ν=1.5e-05 m2/s)
+   τ_suth = 0.780867   τ_const = 0.725000   Δτ = +0.055867
+   ω_suth = 1.280628   ω_const = 1.379310   (BGK 上限 1.9996)
+   Δν_lu = +0.01862237  (1.2483×)
+
+[靠壁格点 (736 K 点)]  核内看到的 T = 736.0000 K
+   sutherland 臂  nu_lu = 0.18412128   手算 As*T^1.5/(T+Ts)*dt/dx^2 = 0.18412127   rel = 5.586e-08
+   constant 臂    nu_lu = 0.07500000   (ν=1.5e-05 m2/s)
+   τ_suth = 1.052364   τ_const = 0.725000   Δτ = +0.327364
+   ω_suth = 0.950242   ω_const = 1.379310   (BGK 上限 1.9996)
+   Δν_lu = +0.10912128  (2.4550×)
+
+Darcy 阻力系数 β = ε·ν_lu·coefDarcy   （粒子内部格点 ε=0.400, coefDarcy=2.5）
+   sutherland  β = 0.093622   （Padé 翻转阈值 2，崩掉的腿 β=74.6，干净对照 β=1.47）
+   constant    β = 0.075000   （Padé 翻转阈值 2，崩掉的腿 β=74.6，干净对照 β=1.47）
+
+VERDICT: PASS —— 核内读数与手算一致，两臂确实不同（分支是活的），ω 未触上限，β 未过 Padé 阈值。

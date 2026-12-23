@@ -1,0 +1,58 @@
+{
+  "kind": "ax_loopmerge_cpu_bitwise_ab",
+  "date": "2026-12-07",
+  "tree": "0fbca62899a4533b8d35482d61e34f4bc69ccf8a",
+  "streaming": "AB",
+  "collision": "BGK",
+  "grid": [
+    16,
+    16
+  ],
+  "steps": 40,
+  "fp": "f64",
+  "swap_fold_flag": "0 (isolated)",
+  "arms": {
+    "before_two_loops": {
+      "stdout": "[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13\n[Taichi] Starting on arch=x64\nsaved C:\\Users\\qsymz\\AppData\\Local\\Temp\\tmp1llavwrp\\before.npz steps 40"
+    },
+    "after_merged_loop": {
+      "stdout": "[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13\n[Taichi] Starting on arch=x64\nsaved C:\\Users\\qsymz\\AppData\\Local\\Temp\\tmp1llavwrp\\after.npz steps 40"
+    }
+  },
+  "verdict": "BITWISE_IDENTICAL",
+  "all_fields_bitwise_equal": true,
+  "live_gradient": true,
+  "per_field": {
+    "G_comp": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "finite": true
+    },
+    "G_buffer": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "finite": true
+    },
+    "rho": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "finite": true
+    },
+    "v": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "finite": true
+    },
+    "v_raw": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "finite": true
+    },
+    "drho": {
+      "bitwise_equal": true,
+      "max_abs_diff": 0.0,
+      "finite": true
+    }
+  },
+  "note": "Both arms read old G_comp only; wall closure writes G_buffer[iw][3/7/6] disjoint from main-loop inward/bounce writes => reorder race-free. CPU-only: NO speedup claim. GPU launch-count reduction is a separate instrumented observation (R59/R34)."
+}

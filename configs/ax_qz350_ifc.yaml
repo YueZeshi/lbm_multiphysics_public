@@ -1,0 +1,469 @@
+# 350 mm 轴对称石英-生物质示意反应器 —— **生产口径（canonical）**
+#
+# 用户 2026-11-01 裁决：「全掩膜配置」就按这个来。本文件是后续所有 qz350 工作的
+# 起点；`configs/ax_qz350_full_physics.yaml` 降为**冻结的归档基线**（1mm 薄壁 +
+# 无内边界，用于复现 runs/qz350_full 与四臂 A/B），新算例不要再用它当模板。
+#
+# 阻力车道（2026-11-07 定案）：四个 initialCondition.solid.* 区的 porousModel
+# 统一为 darcy-high。同配置严格 A/B（runs/qz350_full_ab.log，各 100000 步，
+# t=25 s 逐场对拍）实测：多孔床段 z=180..200 mm 轴线速度
+#   darcy-high = 1.32 mm/s   vs   default(darcy) = 13.24 mm/s
+# 即 default 在多孔床轴线放大出 **10× 的虚假轴心射流**，径向剖面呈轴心塌陷；
+# 全域 max 只差 2.4%（喉口 4 mm 的物理加速主导），rho 两腿都收敛在 1.0096
+# （outlet_pressure，无密度堆积）。图见
+# scripts/experiments/qz350_full_ab_compare.png。
+# 需要复现归档 default 行为时用 LBM_QZ_POROUS=darcy 覆盖，不要再改回 YAML。
+#
+# 相对归档基线只差两处，其余逐字相同：
+#
+#   1) geometry.outlet_cone 厚 1mm → 24mm（内表面仍在同一条壁面线上）
+#        壁面线  r(z) = 24.5 − 0.136667·(z−200) mm     半角 7.782°
+#        盒子    center [0.014745, 0.275068, 0] → [0.026140, 0.276625, 0]
+#                size   [0.155937, 0.001, 0.012] → [0.155937, 0.024, 0.012]
+#                rotate [0, -82.218, 0]（轴向旋转在 _io.load_stl 里重映射成面内倾角）
+#        效果：壁面线以外直到 r=24.5mm 全是固相石英，锥内只有喉口是气道。
+#        用户原话「不想看到区域外面的气相」。实测 solid>=1 由 567 → 5897 格，
+#        壁面线贴合设计线 ±0.5mm、锥带内 0 空行/0 断行、
+#        床层行 solid=0.000。
+#
+#        出口口径（用户 2026-11-01 定案）：**出口半径 r(350) = 4.0 mm**，即锥半角
+#        7.782°（不是 7.26°/r≈5.4mm 那个选项）。壁线端点就是 24.5−0.136667·150
+#        = 4.000 mm，几何侧无需改动。离散化读数：
+#          粗网格(DX=0.5mm) 阶梯开口 4.5mm —— 多一格 ⇒ 出口面积 63.6 vs 设计
+#                            50.3 mm² = **1.27×**，出口气流速度因此偏低 ~21%
+#          细网格(DX=0.25mm) 阶梯开口 4.0mm —— 与设计值逐格吻合
+#        所以**任何对喉口/出口面积敏感的量（出口速度、喉部停留时间、射流）一律以
+#        细网格孪生 ax_qz350_ifc_dx025.yaml 为准**；粗网格只用来跑长时程趋势。
+#        不要去挪锥盒子的位置来"凑"粗网格的 4.0mm：那会让两个网格的壁线不再
+#        是同一条几何，阶梯误差换成了几何失真（这条口径与 4mm 板被否掉的理由一致）。
+#
+#   2) 内边界气固界面（solid>=1 的锥/环隙）：wall + 界面热流已是标准路径，
+#      没有开关；只剩 flowProperties.solidInteriorTemperature 选内部固相温度口径
+#        wall: true              solid>=1 里没有气相：**TF 与全部物种**的分布
+#                                都不进/不出这些格，入流由气侧的 half-way 反弹
+#                                拦下（与流场 ab_step_fluid 的 solid>=1 反弹同款
+#                                语义），TF_S 在固相格镜像 TS_S（下游读 TF_S 的
+#                                物性/化学看到固相温度而不是惰性 0）。
+#                                物种也被挡是必须的：不挡时 N2 会沿整个收敛段
+#                                渗进石英、再从顶部抛出去，实测出口气相只剩
+#                                1.3% N2（应为 ~91%），全场 N2 库存丢 17%。
+#                                挡住后 solid>=1 内物种恒为 0（TF/TS/流场逐位
+#                                不变，见 cmp_qz350_species.py）。
+#        flux: auto              界面热流 q = h·A·(Tg−Ts)·dt 在气/固两侧各记一笔，
+#                                h = 2k_g/dx（气侧半格导热的共轭极限）
+#        solidTemperature: wallBC 内部固相（锥+环隙）温度 = r=R 面的热边界值，
+#                                含 ramp。1mm/24mm 石英靠自身导热响应要
+#                                L²/α_s ≈ 1800 s，而算例跑 100 s 量级 —— 不盖
+#                                这个值锥永远跟不上 ramp（实测 10s 时 316–401 K
+#                                而壁已 1000 K）。一条 ramp 同时驱动管壁与内部
+#                                固相，对齐用户口径「锥面温度 = 边界环境温度」。
+#
+# 温度/速度的 ramp 通道（脚本侧，见 scripts/experiments/run_qz350_full.py）：
+#   LBM_QZ_RAMP="start,rate,end[,s_i,r_i,e_i]"  壁面+辐射 Tambient（可选入口）
+#   LBM_QZ_RAMP_U="v0,rate,end"                 入口速度；必须走 v_bc_profile，
+#       因为 bc_v 是 Python list 被 ti.static 读成编译期常量，运行时改不动
+#   LBM_QZ_IFC_TS=none                          去掉固相盖章（复现归档四臂用）
+#
+# 两腿实测（同 BC，5000 步 = 2.5 s，壁 ramp 300→1000 K @280 K/s，入口 0→1 mm/s，
+# scripts/experiments/cmp_qz350_annulus.py）：
+#
+#                          1mm 壁 + off      本文件（24mm + 三臂全开）
+#     solid>=1 格点                567                        5897
+#     锥/环隙 TS mean            307.1 K                    999.9 K
+#     锥/环隙 TF mean（幽灵）     544.6 K                    998.9 K（=TS 镜像）
+#     床 TS mean/max (z=190)    301.0 / 330.9 K            301.0 / 330.9 K（逐位相同）
+#     喉部气相 TF mean (z=300)   515.8 K                    808.9 K
+#     出口气相 TF mean           521.4 K                    951.5 K
+#
+# ⚠ 2026-11-15 起掩膜规则会无条件补齐「贴壁不可透固相」的最外径向列（i=48，
+#   j=408–699，+292 格），**当前实到 solid>=1 = 6189 格**；表里 5897 是补列前的
+#   口径，保留作历史对拍。掩膜一变，本文件往下的所有历史读数都要重打。
+#
+# 细网格孪生文件：configs/ax_qz350_ifc_dx025.yaml（DX=0.25mm，其余逐键相同）。
+#
+# 归档 A/B 四臂仍可复现（scripts/experiments/run_qz350_full.py 的 LBM_QZ_IFC 覆盖，
+# 用 env 覆盖内边界界面臂）：
+#   LBM_QZ_IFC=off        : 归档行为（TF 直穿 solid=1，锥内 976-996K vs TS 956K）
+#   LBM_QZ_IFC=wall       : 只有壁（绝热界面）
+#   LBM_QZ_IFC=flux       : 只有面通量
+#   LBM_QZ_IFC=wall+flux  : 壁 + 面通量（= 本文件的墙+通量两臂）
+# =============================================================================
+# 350 mm 轴对称石英-生物质示意反应器 —— 全物理版（流场 + 温度 + 辐射 + 化学/热解）
+#
+# 几何沿用 REBUILT（configs/ax_qz_biomass_qz_350mm_schematic_REBUILT.yaml，已验证的
+# 单块旋转矩形收口锥，详见该文件头部）。本文件在其基础上按 handoff ladder 的
+# leg2（温度+辐射）/ leg3（化学+热解）模板新增热-化-辐射物理场。
+#
+# 模块启用：
+#   flow / porous_media / temperature / radiation / chemistry
+#   basic.pyroMassSource + pyroMassSourceEnthalpy（热解产气进连续方程并带生成焓）
+#
+# 化学：Park model-3（Zuk 2022 Table 5 == Park Table 9），与归档 OF 基准同一套，
+#   数字可对已有 anchor 而非在此编造：
+#     M1  wood       -> tar                      A=2.0e10  Ea=1.48e5  dH=+1.1e5
+#     M2  wood       -> intermediate(char前体)     A=2.51e7  Ea=1.17e5  dH=0
+#     M3  intermediate-> 0.65 char + 0.35 syngas  A=1.38e10 Ea=1.61e5  dH=-2.1e5
+#   只有 bio_bed 装 wood；qz_wool 两层保持惰性（夹层几何的本意）。
+#
+# 加热方式：管外壁（right 边界）气相 fixedValue 800 K —— 即等温炉。
+#   气体入口（down）恒 300 K、流速 0.001 m/s。
+#   生产若需 TGA 式升温，把 thermalFluid 改成 ramp（但 Tambient 是常数，
+#   锥/床的辐射环境温度跟不住 ramp，demo 用等温炉以保证有稳定锚点）。
+#
+# 固相怎么被加热（2026-10-31 实测结论，三者都必要）：
+#   1) 固相**不贴壁**：径向 trap 格 i=48 (r=24.25mm) 由构造恒为 solid=0（即使把
+#      几何盒子放到 100mm 也一样），所以 right.thermalSolid 设 fixedValue 只钉在
+#      无固体的那圈格上、对床层完全无效 → 保持 `none`，与 OF 同口径。
+#   2) 气相导热把壁面热量带进多孔区（D_f = 2.58e-5 m²/s，R²/D ≈ 23 s）。
+#   3) 气固换热 h·SAV = exchangeCoef*exchangeSurface = 2.0*1e5 = 2e5 W/(m³K)
+#      （对齐 OF Sigma_conv=1e5 / h=2）把气相热量交给固相；再加辐射
+#      εσ(S/V)(T⁴−Tamb⁴)（surfaceSV=720 1/m 为 5mm 颗粒几何 a_v）。
+#   ⚠ 缺省的 exchangeSurface/exchangeCoef = 1/1 等于关掉气固换热：实测 40k 步
+#     床层仍停在 300 K、wood 总量一点没动。
+#
+# 时间尺度（DX=0.5mm, DT=5e-4 ⇒ 1 步 = 0.5 ms）：床层近壁升温实测 ~4 K/s，
+#   到热解窗口（>600K）需 ~60-100 s ⇒ 120k-200k 步。整床均匀点火需 ~2800 s
+#   （径向导热穿过 24.5mm），那是生产时间尺度，不在本 demo 的算力窗口里。
+# =============================================================================
+
+basic:
+  units: si
+  name: ax_qz350_full_physics
+  author: full-physics port of REBUILT mask (flow+temp+rad+chem/pyro)
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  pyroMassSourceEnthalpy: true
+  # 阻力车道统一 darcy-high：β=ε·ν·DT·Dc≈0.015≪2 稳定；2026-11-07 同配置 A/B
+  # 证明 default(darcy) 车道在多孔床轴线放大出 10× 虚假射流（详见文件头）。
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: true
+
+spaceControl:
+  geometry:
+  - 0.024                     # Lr = 24 mm -> R_eff = 24.5 mm (nr=49)
+  # 床外缘恒 = R_eff − DX = 24.0 mm（最外一圈径向格被强制 solid=0，见下方"固相不贴壁"），
+  # 所以床到壁面的气隙 = DX：本文件 0.50 mm，细网格 0.25 mm。QC 实测（10 s）床 TS max
+  # 641.6 vs 684.6 K —— 粗网格系统性低估床温 ~7%，气隙随 DX 收敛，不是几何写错。
+  # 细节见 ax_qz350_ifc_dx025.yaml 的 spaceControl 注释。
+  - 0.350                     # Lz = 350 mm (nz=700)
+  DX: 5e-4                    # 0.5 mm -> nr=49, nz=700 (34,300 cells)
+
+timeControl:
+  startTime: 0
+  endTime: 2500.0             # 生产：~2000-3000 s 整床点火；验证用脚本临时改写
+  DT: 5e-4
+
+flowProperties:
+  # ── 内边界气固界面（收口锥 = solid>=1 的内部几何）──────────────────
+  # 缺省值等价于 off（下游脚本用 LBM_QZ_IFC 覆盖成 off/wall/flux/wall+flux）。
+  # wall: TF 分布不进/不出 solid>=1 格（壁面在热学上成为墙，而不是洞）；
+  #       TF_S 在固相格镜像 TS_S。
+  # flux: 界面热流 q=h·A·(Tg−Ts)·dt 在气/固两侧各记一笔；auto = 2k_g/dx
+  #       （气侧半格导热的共轭极限，1mm 石英壁固相热阻只占 ~2%）。
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2.58e-5            # air: k 0.0258 / (rho 1.0 * cp 1000)
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2.17e-7            # k 0.20487 / (630 * 1500)，Zuk/Park 木质/石英同量级
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+  reactions:
+  - name: M1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 2.0e10, b: 0.0, Ea: 147996.9}
+    deltaH: 110000
+    unit: mass-based
+    kinetics: mass-based
+  - name: M2_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 2.51e7, b: 0.0, Ea: 116402.5}
+    deltaH: 0
+    unit: mass-based
+    kinetics: mass-based
+  - name: M3_intermediate_to_char_gas
+    equation: intermediate => 0.65 char + 0.35 syngas
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 157975.3}
+    deltaH: -210000
+    unit: mass-based
+    kinetics: mass-based
+
+geometry:
+  # —— 三段多孔床层（README 实测）——
+  qz_wool_1:
+    type: box
+    center: [0.01225, 0.1845, 0.0]
+    size: [0.0245, 0.005, 0.01]      # r in [0, 24.5] mm, z in [182, 187] mm
+  bio_bed:
+    type: box
+    center: [0.01225, 0.1885, 0.0]
+    size: [0.0245, 0.003, 0.01]      # r in [0, 24.5] mm, z in [187, 190] mm
+  qz_wool_2:
+    type: box
+    center: [0.01225, 0.1925, 0.0]
+    size: [0.0245, 0.005, 0.01]      # r in [0, 24.5] mm, z in [190, 195] mm
+  # —— 出口圆锥（**长缓锥** z=200→350mm，轴向半角 7.782°）——
+  # 用户口径（2026-11-01）：收口段是 **200–350 mm**、角度比上一版缓得多。
+  # 上一版 310→350mm/26.565° 是陡锥，一直是错的。
+  #
+  # 壁线 r(z) = 24.5 - 0.136667*(z-200)  [mm]，即 z=200→r=24.5、z=350→r=4.0：
+  #   轴向半角 = atan(20.5/150) = 7.782°  ← 与用户最初说的 7.26° 同量级
+  #   （7.26° 对 150mm 给出 Δr=19.1mm，即出口 r≈5.4；这里按"出口留 4mm 半径"
+  #     的口径取 Δr=20.5mm，故 7.78°。若两个数要严格一致，只需给出唯一出口半径。）
+  # 成因：7.26° 曾被误读成"24→4mm 需要 157mm"（157mm 是 required length，不是
+  #   锥的 z 起止），于是错把锥做成 40mm 陡锥；正确的长锥就是 150mm。
+  #
+  # box 参数由壁线反解（板心 = 壁线中点 + 半厚×外法向，使**内壁贴合壁线**）：
+  #   壁线长 151.394 mm、外法向 (0.9908, 0.1354)
+  #   厚 1mm ⇒ 板心 (14.745, 275.068) mm（厚 4mm 时为 16.232/275.271）
+  #   长轴方向 = ±d，d = (-0.1354, 0.9908) ⇒ rotate_z = -82.218°
+  #   （config 的 rotate[1] 经 LBM_ax/_io.py:410 重映射成 reader 的 rotate_z，
+  #     即 (r,z) 面内旋转；长轴默认沿 r，故角度 = -(90° - 轴向半角)）
+  #   z 向范围 197.7–352.8 mm，床层顶 z=195 mm ⇒ 不叠床（上一版 1m 巨板就栽在这）
+  #
+  # 厚度取 1mm（DX=0.5mm ⇒ 板厚 2 格），这是 4/2/1.5/1/0.5mm 扫描的最优：
+  #   实测内壁偏差 ±0.80mm（均值 -0.09）、锥起于 z=201.8mm、出口开口半径 4.0mm、
+  #   壁带内**无空洞行**、仅有 z 200.25–201.25 三行未覆盖（距床顶还有 5mm 空档）；
+  #   4mm 板反而更差：锥起于 z=213.8mm，入口段 13.8mm 完全没墙（等截面空管段），
+  #   偏差 -2.62/+2.12mm，几何失真大于薄板的阶梯误差。
+  # 2026-11-01 追加（用户口径：「区域外面的气相不想要，全都变成固相」）：
+  # 板厚 1mm → **24 mm**。内表面仍然是同一条壁线（板心沿外法向再推 11.5mm：
+  #   1mm 时 板心 = 壁线中点 + 0.5·n = (14.745, 275.068)
+  #   24mm 时 板心 = 壁线中点 + 12·n  = (26.140, 276.625)
+  # 所以喉道几何逐格不变，只是把锥面外侧到 r=24.5 的**整个环隙填成石英固相**
+  # （垂直距离 ≤24mm > 环隙最宽 20.3mm）。z<200 的管段仍然是气相。
+  #
+  # 出口：壁线 r(350) = 24.5 − 0.136667×150 = **4.000 mm**（用户定案：出口 4.0mm，
+  # 即半角 7.782°，不取 7.26°/r≈5.4mm）。粗网格阶梯读到 4.5mm（多一格，出口
+  # 面积 1.27×），细网格读到正好 4.0mm —— 喉口敏感量走细网格，别挪盒子凑。
+  outlet_cone:
+    type: box
+    center: [0.026140, 0.276625, 0.0]
+    size: [0.155937, 0.024, 0.012]   # 长 155.94mm(+3% 余量) × 厚 24mm × θ向 12mm
+    rotate: [0, -82.218, 0]
+
+initialCondition:
+  solid:
+    # 气固换热口径与 OF/Zuk 一致（对齐 configs/_ofscale_ax_4180_dt1e3.yaml）：
+    #   exchangeSurface = 1e5 1/m  (OF Sigma_conv)
+    #   exchangeCoef    = 2.0 W/m2K (OF h)
+    #   => h*SAV = 2e5 W/(m3K)，气固耦合时间常数 cp_s*rhos/(h*SAV) ~ 4-5 s。
+    # ⚠ 默认值 1.0/1.0 会让 h*SAV = 1 W/(m3K)：40000 步内固相只被加热 1e-5 量级，
+    #   床层永远停在 300 K（本轮实测 TS 全床仍是 300，热解总量 wood 1.728e5 不变）。
+    #   这不是数值问题，是缺省值把气固换热关掉了。
+    # 注意几何掩膜在 r=24.25mm 的径向 trap 格上 solid=0，故固相**不贴壁**，
+    # 热量只能经「气相导热→气固换热」和「辐射」进入床层（与 OF 同一路径）。
+    qz1:
+      zone: qz_wool_1
+      type: poro
+      rho: 2200
+      porosity: 0.9
+      porousModel: darcy-high
+      darcy: 5.0e5
+      exchangeSurface: 100000.0
+      exchangeCoef: 2.0
+      emissivity: 0.6
+    bio:
+      zone: bio_bed
+      type: poro
+      rho: 600                    # biomass apparent density
+      porosity: 0.4
+      porousModel: darcy-high
+      darcy: 2.5e6
+      exchangeSurface: 100000.0
+      exchangeCoef: 2.0
+      emissivity: 0.6
+    qz2:
+      zone: qz_wool_2
+      type: poro
+      rho: 2200
+      porosity: 0.9
+      porousModel: darcy-high
+      darcy: 5.0e5
+      exchangeSurface: 100000.0
+      exchangeCoef: 2.0
+      emissivity: 0.6
+    cone:
+      zone: outlet_cone
+      type: poro
+      rho: 2200
+      # 收口锥 = 石英管壁的收口段，**不可透**（φ=0）——这是锥能挡住气流的唯一口径，
+      # 一旦给孔隙，气体会漏穿锥壁、喉部流动失稳（实测 φ=0.2 时 2000 步 rho→5e31，
+      # |v| 撞 VELOCITY_LIMIT=0.3；见 scripts/experiments/diag_qz350_first_field.py）。
+      # φ=0 曾经会因气相热容 0/0 打 NaN，那是内核 bug（已在 `_step_sources.py` /
+      # `_chemical.py` 三处除数加 tol 地板修掉），不是几何问题，勿再改孔隙率绕开。
+      porosity: 0.0
+      porousModel: darcy-high
+      darcy: 1.0e8
+      exchangeSurface: 100000.0
+      exchangeCoef: 2.0
+      emissivity: 0.6
+      # 锥的 mask 不触及轴心（内壁 r≈4–24.5mm 随 z 变），用不了全局的
+      # axialCylinderShell（该模式要求 zone 覆盖 row 0）。锥是一块 1mm 厚板，
+      # 体积沉积用 radiationProperties.surfaceSV=1000 (=1/厚度) 即几何正确
+      # （4mm 板时该值应为 250；换厚度必须同步改，否则辐射面积差 4×）。
+      radiationSurfaceAreaMode: volumetricSV
+  flow:
+    rho: 1.0
+    velocity: [0.0, 0.0, 0.0]
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+  chemical:
+    wood:
+      zone: bio_bed              # ONLY the biomass layer holds wood
+      value: 600                 # apparent density, consistent with rho 600
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:                          # r = 0 对称轴
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:                         # r = 24.5 mm 管外壁 —— 热源
+    flow:
+      type: wall
+    thermalFluid:
+      # 等温炉：整壁与锥的环境温度锚定到同一炉温 800 K（== Tambient）。
+      # 生产若需 TGA 式 15 K/min 升温，改回 ramp（但 Tambient 为常数，
+      # 内部锥无法跟踪 ramp，故 demo 用等温炉以保证锥面有温度锚点、不发散）。
+      type: fixedValue
+      value: 800.0
+    thermalSolid:
+      # 回到 OF 口径：固相不设 Dirichlet，靠「气相 → 气固换热」+「辐射」升温。
+      # （几何掩膜在径向 trap 格 i=48 上 solid=0，固相本来就不贴壁，因此
+      #   fixedValue 800 只作用在无固体的那圈格上，对床层无效——实测 TS 仍
+      #   只有 i=48 是 800 K、i=47 及以内全是 300 K，40k 步不动。）
+      type: none
+    chemical:
+      type: zeroGradient
+  down:                          # z = 0 入口
+    flow:
+      type: inlet
+      # 入口 0.01 m/s 时，24.5→4mm(37.5×)收缩把喉部 lattice 速度推到 ~0.375，
+      # 远超 LBM 可压性上限 0.05 → 长时程发散。降为 0.001 m/s（喉部 ~0.03）。
+      # 床层热解靠壁面导热，与流速几乎无关，慢流不影响结论。
+      velocity: [0.0, 0.001, 0.0]
+      rho: 1.0
+    thermalFluid:
+      type: fixedValue
+      value: 300.0                # 冷载气恒 300 K
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  up:                            # z = 350 mm 出口
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      # 锥固体一直伸到出口面；`none` 会在出口固体格留下未定义热流→NaN。
+      # 用 zeroGradient(绝热镜像)，物理上出口端固体绝热，热量经气固交换来。
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+
+radiationProperties:
+  # 床层用 axialCylinderShell：**只把侧表面面积分到最外一圈固格**（面积机器精确
+  #   = 2πR·L）。这是"床层充满轴对管"这个几何唯一正确的表面模式：
+  #   · volumetricSV 会把 S/V 加到**每个**多孔格上 —— 等于假设床心颗粒也直接看到
+  #     800K 炉膛。实测后果：整床被均匀烤到 450K、径向锋面完全消失（TS 沿 r 全平）。
+  #   · analyticSphere 只接受球；strictGeometry 对这些被裁剪的圆柱会 RAISE。
+  #   最外一圈 S/V = R_built/(r_c·dx) ≈ 2021 1/m ⇒ 表面格辐射源 ~30 K/s，
+  #   内部只靠固体/气体导热 ⇒ 恢复真实的径向加热锋面。
+  surfaceAreaMode: axialCylinderShell
+  type: mean_temp
+  Tambient: 800.0            # 锥/床辐射到的环境温度 == 炉温（与管壁一致）
+  # 仅给"锥"用的回落值（锥的 mask 不触及轴心，用不了 axialCylinderShell，
+  # 见 initialCondition.solid.cone.radiationSurfaceAreaMode）。1mm 厚石英壁的
+  # 几何 S/V = 1/0.001 = 1000 1/m（4mm 板时为 250，随厚度改）。**不要**留空：
+  # 缺省会回落到 exchangeSurface=1e5，把辐射源放大 100 倍。
+  surfaceSV: 1000.0
+
+outputControl:
+  vtk:
+    interval: 1000000000          # off: 读 npz / 末态场
+    path: runs/vtk_qz350_full
+    LOD: 1
+    clear: true
+  snapshot:
+    interval: 1000000000
+  log:
+    interval: 5.0
+    LOD: 1

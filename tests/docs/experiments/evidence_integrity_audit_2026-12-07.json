@@ -1,0 +1,48 @@
+{
+  "kind": "evidence_integrity_audit_all",
+  "root": "docs\\devlog",
+  "devlogs_with_refs": 5,
+  "total_refs": 41,
+  "missing": [
+    "docs\\devlog\\2026-12\\2026-12-06.md:tests/docs/experiments/launch_merge_nee_sync_gpu_ab_2d_1024x512_v3_2026-12-06.json",
+    "docs\\devlog\\2026-12\\2026-12-06.md:tests/docs/experiments/pending_gpu_abs_chain_2026-12-06.json"
+  ],
+  "broken": [],
+  "per_file": [
+    {
+      "devlog": "docs\\devlog\\2026-11\\2026-11-02.md",
+      "refs": 1,
+      "missing": [],
+      "broken": []
+    },
+    {
+      "devlog": "docs\\devlog\\2026-12\\2026-12-01.md",
+      "refs": 1,
+      "missing": [],
+      "broken": []
+    },
+    {
+      "devlog": "docs\\devlog\\2026-12\\2026-12-02.md",
+      "refs": 5,
+      "missing": [],
+      "broken": []
+    },
+    {
+      "devlog": "docs\\devlog\\2026-12\\2026-12-05.md",
+      "refs": 6,
+      "missing": [],
+      "broken": []
+    },
+    {
+      "devlog": "docs\\devlog\\2026-12\\2026-12-06.md",
+      "refs": 28,
+      "missing": [
+        "tests/docs/experiments/launch_merge_nee_sync_gpu_ab_2d_1024x512_v3_2026-12-06.json",
+        "tests/docs/experiments/pending_gpu_abs_chain_2026-12-06.json"
+      ],
+      "broken": []
+    }
+  ],
+  "verdict": "OK",
+  "note": "only canonical 'tests/docs/experiments/*.json' inline refs are scanned; bare filenames/directory citations are out of scope."
+}

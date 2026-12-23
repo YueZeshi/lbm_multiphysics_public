@@ -1,0 +1,10 @@
+{
+  "temp": 879,
+  "config": "configs\\park6_ax_dar1e7_2026-11-02\\T879_park6_dar1e7_e150.yaml",
+  "darcy": 10000000.0,
+  "end": 150.0,
+  "returncode": 0,
+  "wall_seconds": 622.9,
+  "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\ax_T879_dar1e7.log",
+  "finished_at": "2026-11-02T21:40:05+0800"
+}

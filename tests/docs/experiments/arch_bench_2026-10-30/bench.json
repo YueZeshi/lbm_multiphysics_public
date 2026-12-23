@@ -1,0 +1,47 @@
+{
+  "base_config": "configs\\park6_ofaligned_2026-10-29\\T879_park6.yaml",
+  "window_s": 10.0,
+  "steps_per_window": 4000,
+  "variants": [
+    {
+      "variant": "cpu1",
+      "arch": "cpu",
+      "note": "single thread",
+      "returncode": 0,
+      "wall_seconds": 112.11837315559387,
+      "steps": 4000,
+      "ms_per_step": 28.029593288898468,
+      "log": "runs\\arch_bench_2026-10-30\\cpu1\\run.log"
+    },
+    {
+      "variant": "cpuall",
+      "arch": "cpu",
+      "note": "Taichi CPU multithreading disabled (legacy record)",
+      "returncode": 0,
+      "wall_seconds": 141.34722185134888,
+      "steps": 4000,
+      "ms_per_step": 35.33680546283722,
+      "log": "runs\\arch_bench_2026-10-30\\cpuall\\run.log"
+    },
+    {
+      "variant": "cuda",
+      "arch": "cuda",
+      "note": "GPU, first pass",
+      "returncode": 0,
+      "wall_seconds": 138.33802247047424,
+      "steps": 4000,
+      "ms_per_step": 34.58450561761856,
+      "log": "runs\\arch_bench_2026-10-30\\cuda\\run.log"
+    },
+    {
+      "variant": "cuda_warm",
+      "arch": "cuda",
+      "note": "GPU, cached",
+      "returncode": 0,
+      "wall_seconds": 50.414849281311035,
+      "steps": 4000,
+      "ms_per_step": 12.603712320327759,
+      "log": "runs\\arch_bench_2026-10-30\\cuda_warm\\run.log"
+    }
+  ]
+}

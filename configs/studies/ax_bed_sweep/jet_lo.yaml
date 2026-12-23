@@ -1,0 +1,376 @@
+basic:
+  units: si
+  name: ax_bed_jet_lo
+  author: ax thin-layer pyrolysis sensitivity sweep — jet 0.02 LU = 0.05 m/s (0.5x); base configs/thin_layer_tube_ax_r15.yaml
+  date: '2026-10-06'
+  dimension: 2
+  axisym: true
+  arch: cpu                    # no dGPU on this machine; small grid -> CPU wins (AGENTS perf baseline)
+  type: configuration
+  collision: bgk
+  pyroMassSourceEnthalpy: true  # same: the birth-enthalpy companion of the mass source
+  streaming: ab
+
+  dragSeedCompensation: true
+  wallMassProjection: true
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: true
+
+spaceControl:
+  geometry: [0.017, 0.060]    # radial extent 17 mm (inner R=15 mm + 2 mm wall), axial 60 mm
+  DX: 2.5e-4                  # -> nr=68, nz=240 (16,320 cells)
+
+timeControl:
+  startTime: 0
+  endTime: 90.0               # 9e5 steps x DT=1e-4 s
+  DT: 1e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 1e-4              # alpha_g at ~873 K N2
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 3.4e-7            # global solid alpha (biomass skeleton value; shared by
+                             # wall/wool in this framework — documented compromise)
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+radiationProperties:
+  type: mean_temp
+  Tambient: 873              # furnace temperature (wall outer surface / ambient)
+  surfaceSV: 100             # effective radiating S/V for the surface-uniform model
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+  reactions:
+  - name: R1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 1.08e10, b: 0.0, Ea: 148000.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R2_wood_to_syngas
+    equation: wood => syngas
+    rate-constant: {A: 4.38e9, b: 0.0, Ea: 152700.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R3_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 3.75e6, b: 0.0, Ea: 111700.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R4_intermediate_to_char
+    equation: intermediate => char
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+    deltaH: -300000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R5_tar_to_char
+    equation: tar => char
+    rate-constant: {A: 1.0e5, b: 0.0, Ea: 108000.0}
+    deltaH: -42000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R6_tar_to_syngas
+    equation: tar => syngas
+    rate-constant: {A: 4.28e6, b: 0.0, Ea: 108000.0}
+    deltaH: -42000
+    unit: mass-based
+    kinetics: mass-based
+
+geometry:
+  # All zones are axisymmetric (r,z) rectangles via STL box voxelization.
+  # Layout (left z=0 -> right z=L): jet plate | cavity | quartz wool | biomass
+  # layer (5 mm) | quartz wool | cavity | outlet.
+  zone_wall:
+    type: box
+    center: [0.016, 0.030, 0.0]    # r in [15, 17] mm — tube wall ring
+    size: [0.002, 0.060, 0.01]     # (inner radius 15 mm, 2 mm thick)
+  zone_plate:
+    type: box
+    center: [0.01125, 0.0003, 0.0] # r in [7.5, 15] mm, z in [0, 0.6] mm — nozzle
+    size: [0.0075, 0.0006, 0.01]   # plate, jet orifice is r < 7.5 mm
+  zone_wool_in:
+    type: box
+    center: [0.0075, 0.0115, 0.0]  # r in [0, 15] mm, z in [10, 13] mm — upstream
+    size: [0.015, 0.003, 0.01]     # quartz wool plug (inert, no reaction)
+  zone_layer:
+    type: box
+    center: [0.0075, 0.0155, 0.0]  # r in [0, 15] mm, z in [13, 18] mm — biomass
+    size: [0.015, 0.005, 0.01]     # thin layer, 5 mm thick
+  zone_wool_out:
+    type: box
+    center: [0.0075, 0.0195, 0.0]  # r in [0, 15] mm, z in [18, 21] mm — downstream
+    size: [0.015, 0.003, 0.01]     # quartz wool plug
+
+initialCondition:
+  solid:
+    wall:
+      zone: zone_wall
+      type: poro
+      rho: 2200
+      porosity: 0.5           # modeled wall: conducts (TS) + couples to gas via exchange
+      porousModel: darcy      # strong drag (eps-scaled in the Guo source) seals the flow;
+      darcy: 2.5e8            # eps<0.2 leaves the wall cells under-damped and ringing
+      exchangeSurface: 4000   # ~1/dx interface area per wall volume
+      exchangeCoef: 50
+      emissivity: 0.9
+    plate:
+      zone: zone_plate
+      type: poro
+      rho: 2200
+      porosity: 0.0           # full solid: hard bounce-back, no flow
+      porousModel: darcy
+      darcy: 1.0e8
+      exchangeSurface: 0      # no volumetric ghost-gas exchange in the plate
+      exchangeCoef: 0
+      emissivity: 0.2
+    wool_in:
+      zone: zone_wool_in
+      type: poro
+      rho: 100
+      porosity: 0.95          # quartz wool: very open fibrous mat, inert
+      porousModel: darcy
+      darcy: 2.5e3
+      exchangeSurface: 2000
+      exchangeCoef: 50
+      emissivity: 0.8
+    biomass:
+      zone: zone_layer
+      type: poro
+      rho: 150.0              # apparent density at eps=0.9 (skeleton ~1500)
+      porosity: 0.9           # macroporous biomass
+      porousModel: darcy
+      darcy: 25000.0          # 100x more permeable than the thick-particle case (2.5e6)
+      exchangeSurface: 5000.0
+      exchangeCoef: 100
+      emissivity: 0.9
+    wool_out:
+      zone: zone_wool_out
+      type: poro
+      rho: 100
+      porosity: 0.95
+      porousModel: darcy
+      darcy: 2.5e3
+      exchangeSurface: 2000
+      exchangeCoef: 50
+      emissivity: 0.8
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+  chemical:
+    wood:
+      zone: zone_layer
+      value: 150.0
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:      # r=0 symmetry axis
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:     # r=R outer face — furnace side of the tube wall
+    flow:
+      type: wall
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: fixedValue
+      value: 873
+    chemical:
+      type: zeroGradient
+  down:      # z=0 — central jet inlet (orifice r<7.5 mm; nozzle plate is solid)
+    flow:
+      type: inlet
+      velocity:           # SI [m/s] under basic.units: si; equals the historic
+                             # 0.04 LU face value (dx=2.5e-4, DT=1e-4 ->
+                             # u_lu = u_si*dt/dx).  300 K N2 sweep jet.
+      - 0.0
+      - 0.05
+    thermalFluid:
+      type: fixedValue
+      value: 300
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  up:        # z=L — open outlet
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 10.0
+    path: runs/vtk_ax_bed_jet_lo
+    LOD: 1
+    clear: false
+  log:
+    interval: 1.0            # seconds (loader divides by DT)
+    LOD: 1
+  snapshot:
+    interval: 100000000
+    path: runs/snapshot_ax_bed_jet_lo.yaml
+
+sampling:
+  output_dir: runs/sampling_ax_bed_jet_lo
+  interval: 0.5
+  clear: false
+  items:
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: intermediate.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  - type: point
+    field: TS.S
+    name: TS_layer_axis
+    location: [0.0, 0.0155]
+  - type: point
+    field: TS.S
+    name: TS_layer_wall_side
+    location: [0.0145, 0.0155]
+  - type: point
+    field: TF.S
+    name: TF_layer_axis
+    location: [0.0, 0.0155]
+  - type: point
+    field: TF.S
+    name: TF_outlet_axis
+    location: [0.0, 0.058]
+  - type: outlet_flux
+    field: tar.S
+    name: tar_outlet
+  - type: outlet_flux
+    field: syngas.S
+    name: syngas_outlet
+  - type: point
+    field: TS.S
+    name: TS_wool_in_axis
+    location:
+    - 0.0
+    - 0.0115
+  - type: point
+    field: TS.S
+    name: TS_cavity_up_axis
+    location:
+    - 0.0
+    - 0.005
+  - type: point
+    field: TS.S
+    name: TS_wool_out_axis
+    location:
+    - 0.0
+    - 0.0195
+  - type: point
+    field: TF.S
+    name: TF_wool_out_axis
+    location:
+    - 0.0
+    - 0.0195
+  - type: point
+    field: TF.S
+    name: TF_cavity_up_axis
+    location:
+    - 0.0
+    - 0.005
+  - type: point
+    field: rho
+    name: rho_below_layer_axis
+    location:
+    - 0.0
+    - 0.0135
+  - type: point
+    field: rho
+    name: rho_above_layer_axis
+    location:
+    - 0.0
+    - 0.0175
+  - type: global_integral
+    field: rho
+    name: rho_domain
+  - type: outlet_flux
+    field: N2.S
+    name: N2_outlet

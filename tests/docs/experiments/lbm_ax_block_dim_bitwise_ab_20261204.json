@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-12-05T00:45:05+08:00",
+  "gate": "lbm_ax_block_dim_bitwise_ab",
+  "commit": "9aaa836c6",
+  "grid": {
+    "nr": 16,
+    "nz": 16
+  },
+  "steps": 6,
+  "arms": [
+    {
+      "block_dim": 0,
+      "sha256": "e39aceb6bba874290791b00cc2541a929851aadffd3ca58d3beeeca7aacfdfdf",
+      "peak_u": 0.0028445918578654528,
+      "finite": true,
+      "fields": 3
+    },
+    {
+      "block_dim": 64,
+      "sha256": "e39aceb6bba874290791b00cc2541a929851aadffd3ca58d3beeeca7aacfdfdf",
+      "peak_u": 0.0028445918578654528,
+      "finite": true,
+      "fields": 3
+    }
+  ],
+  "bitwise_identical": true,
+  "verdict": "PASS"
+}

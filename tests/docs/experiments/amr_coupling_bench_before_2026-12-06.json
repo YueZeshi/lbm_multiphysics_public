@@ -1,0 +1,21 @@
+{
+  "tree": "see git rev-parse HEAD",
+  "backend": "taichi.cpu, cpu_max_num_threads=1",
+  "coarse_grid": [
+    128,
+    64
+  ],
+  "patch": [
+    40,
+    80,
+    15,
+    49
+  ],
+  "r": 2,
+  "warmup_steps": 5,
+  "timed_coarse_steps": 20,
+  "wall_s": 23.915818,
+  "ms_per_coarse_step": 1195.7909,
+  "mass_drift": 5.9604642999033786e-08,
+  "finite": true
+}

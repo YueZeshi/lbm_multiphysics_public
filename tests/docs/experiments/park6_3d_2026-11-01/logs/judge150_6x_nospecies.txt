@@ -1,0 +1,96 @@
+﻿=== judge_tolerance_bench --times 150 --exclude-species (species out per L20) ===
+--- T633 ax=runs\park6_six\T633_ax150\T633 3d=runs\park6_six\T633_3d150\T633
+## tolerance bench — pair
+bands: surface +-20 K (converged grids only), centre/equal-depth +-10 K, conversion +-2 pp, species +-5 % (EXCLUDED: L20, ax species flux unusable)
+
+### t = 150 s
+| quantity | ax | 3d | delta | band | verdict |
+|---|---|---|---|---|
+| TS_center [K] | 384.2 | 390.8 | +6.651 | 10 K | PASS |
+| TS_surface [K] | 474.3 | 487.2 | +12.9 | 20 K | PASS |
+| char [kg] | 4.257e-11 | 6.758e-13 | -4.19e-11 | n/a (EXCLUDED, L20) | SKIP |
+| syngas [kg] | 9.337e-09 | 8.567e-10 | -8.48e-09 | n/a (EXCLUDED, L20) | SKIP |
+| tar [kg] | 6.202e-08 | 6.052e-09 | -5.6e-08 | n/a (EXCLUDED, L20) | SKIP |
+| conversion X [%] | 4.282e-05 | 0.0003013 | +0.0002584 | 2 pp | PASS |
+
+VERDICT: PASS
+--- T688 ax=runs\park6_six\T688_ax150\T688 3d=runs\park6_six\T688_3d150\T688
+## tolerance bench — pair
+bands: surface +-20 K (converged grids only), centre/equal-depth +-10 K, conversion +-2 pp, species +-5 % (EXCLUDED: L20, ax species flux unusable)
+
+### t = 150 s
+| quantity | ax | 3d | delta | band | verdict |
+|---|---|---|---|---|
+| TS_center [K] | 406.3 | 414.2 | +7.826 | 10 K | PASS |
+| TS_surface [K] | 521.9 | 537.4 | +15.58 | 20 K | PASS |
+| char [kg] | 4.432e-09 | 1.383e-08 | +9.39e-09 | n/a (EXCLUDED, L20) | SKIP |
+| syngas [kg] | 3.601e-07 | 5.524e-07 | +1.92e-07 | n/a (EXCLUDED, L20) | SKIP |
+| tar [kg] | 1.337e-06 | 2.031e-06 | +6.93e-07 | n/a (EXCLUDED, L20) | SKIP |
+| conversion X [%] | 0.0635 | 0.1518 | +0.08832 | 2 pp | PASS |
+
+VERDICT: PASS
+--- T736 ax=runs\park6_six\T736_ax150\T736 3d=runs\park6_six\T736_3d150\T736
+## tolerance bench — pair
+bands: surface +-20 K (converged grids only), centre/equal-depth +-10 K, conversion +-2 pp, species +-5 % (EXCLUDED: L20, ax species flux unusable)
+
+### t = 150 s
+| quantity | ax | 3d | delta | band | verdict |
+|---|---|---|---|---|
+| TS_center [K] | 428.4 | 437.2 | +8.807 | 10 K | PASS |
+| TS_surface [K] | 567.4 | 584.7 | +17.34 | 20 K | PASS |
+| char [kg] | 1.467e-07 | 4.836e-07 | +3.37e-07 | n/a (EXCLUDED, L20) | SKIP |
+| syngas [kg] | 7.957e-06 | 9.695e-06 | +1.74e-06 | n/a (EXCLUDED, L20) | SKIP |
+| tar [kg] | 1.304e-05 | 1.615e-05 | +3.11e-06 | n/a (EXCLUDED, L20) | SKIP |
+| conversion X [%] | 0.6752 | 1.535 | +0.86 | 2 pp | PASS |
+
+VERDICT: PASS
+--- T783 ax=runs\park6_six\T783_ax150\T783 3d=runs\park6_six\T783_3d150\T783
+## tolerance bench — pair
+bands: surface +-20 K (converged grids only), centre/equal-depth +-10 K, conversion +-2 pp, species +-5 % (EXCLUDED: L20, ax species flux unusable)
+
+### t = 150 s
+| quantity | ax | 3d | delta | band | verdict |
+|---|---|---|---|---|
+| TS_center [K] | 452.4 | 461.9 | +9.474 | 10 K | PASS |
+| TS_surface [K] | 610.4 | 627.4 | +17.06 | 20 K | PASS |
+| char [kg] | 2.221e-06 | 6.177e-06 | +3.96e-06 | n/a (EXCLUDED, L20) | SKIP |
+| syngas [kg] | 7.149e-05 | 5.593e-05 | -1.56e-05 | n/a (EXCLUDED, L20) | SKIP |
+| tar [kg] | 5.653e-05 | 4.807e-05 | -8.46e-06 | n/a (EXCLUDED, L20) | SKIP |
+| conversion X [%] | 4.576 | 8.691 | +4.115 | 2 pp | FAIL |
+
+VERDICT: FAIL
+  out of band: t=150s X +4.115 pp (band 2)
+--- T831 ax=runs\park6_six\T831_ax150\T831 3d=runs\park6_six\T831_3d150\T831
+## tolerance bench — pair
+bands: surface +-20 K (converged grids only), centre/equal-depth +-10 K, conversion +-2 pp, species +-5 % (EXCLUDED: L20, ax species flux unusable)
+
+### t = 150 s
+| quantity | ax | 3d | delta | band | verdict |
+|---|---|---|---|---|
+| TS_center [K] | 478.4 | 487.6 | +9.163 | 10 K | PASS |
+| TS_surface [K] | 642.4 | 666.6 | +24.21 | 20 K | FAIL |
+| char [kg] | 1.566e-05 | 4.785e-05 | +3.22e-05 | n/a (EXCLUDED, L20) | SKIP |
+| syngas [kg] | 0.0001776 | 0.0001241 | -5.36e-05 | n/a (EXCLUDED, L20) | SKIP |
+| tar [kg] | 9.306e-05 | 6.128e-05 | -3.18e-05 | n/a (EXCLUDED, L20) | SKIP |
+| conversion X [%] | 17.75 | 28.14 | +10.39 | 2 pp | FAIL |
+
+VERDICT: FAIL
+  out of band: t=150s TS_surface [K] +24.21 (band 20)
+  out of band: t=150s X +10.39 pp (band 2)
+--- T879 ax=runs\park6_six\T879_ax150\T879 3d=runs\park6_3d_2026-11-01_parity\park6_T879_3d_parity\T879
+## tolerance bench — pair
+bands: surface +-20 K (converged grids only), centre/equal-depth +-10 K, conversion +-2 pp, species +-5 % (EXCLUDED: L20, ax species flux unusable)
+
+### t = 150 s
+| quantity | ax | 3d | delta | band | verdict |
+|---|---|---|---|---|
+| TS_center [K] | 503.3 | 512.1 | +8.779 | 10 K | PASS |
+| TS_surface [K] | 676.3 | 824.3 | +148.1 | 20 K | FAIL |
+| char [kg] | 0.0001217 | 0.0003528 | +0.000231 | n/a (EXCLUDED, L20) | SKIP |
+| syngas [kg] | 0.0002938 | 0.0001892 | -0.000105 | n/a (EXCLUDED, L20) | SKIP |
+| tar [kg] | 8.533e-05 | 2.019e-05 | -6.51e-05 | n/a (EXCLUDED, L20) | SKIP |
+| conversion X [%] | 40.23 | 53.14 | +12.9 | 2 pp | FAIL |
+
+VERDICT: FAIL
+  out of band: t=150s TS_surface [K] +148.1 (band 20)
+  out of band: t=150s X +12.9 pp (band 2)

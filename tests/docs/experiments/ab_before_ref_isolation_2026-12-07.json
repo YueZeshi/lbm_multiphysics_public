@@ -1,0 +1,11 @@
+{
+  "before_ref": "364e47dd7",
+  "before_commit": "364e47dd7f8968cf28d1c12860fcddbcdceee817",
+  "fold_ref": "dd9d87b85",
+  "fold_commit": "dd9d87b8575ca767b677d017cebd9404a1d6945c",
+  "fold_parent": "364e47dd7f8968cf28d1c12860fcddbcdceee817",
+  "fold_subject": "perf(2d): fold the SLBM u-slbm sync into the scalar BC kernel",
+  "before_is_fold_parent": true,
+  "subject_matches_fold": true,
+  "isolated": true
+}

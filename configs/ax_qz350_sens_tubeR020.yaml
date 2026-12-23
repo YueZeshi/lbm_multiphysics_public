@@ -1,0 +1,299 @@
+basic:
+  units: si
+  name: ax_qz350_bed_ramp20_6rxn_coarse
+  author: bed-segment sub-case of qz350 (20 K/min TGA-like ramp, 6-reaction kinetics)
+  date: 2026-11
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  pyroMassSourceEnthalpy: true
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: true
+spaceControl:
+  geometry:
+  - 0.0195
+  - 0.035
+  DX: 0.0005
+timeControl:
+  startTime: 0
+  endTime: 2400.0
+  DT: 0.001
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-05
+thermalPropertiesFluid:
+  normalize:
+    Trange:
+    - 300
+    - 1300
+  thermalDiff:
+    type: constant
+    value: 2.58e-05
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+thermalPropertiesSolid:
+  normalize:
+    Trange:
+    - 300
+    - 1300
+  thermalDiff:
+    type: constant
+    value: 2.17e-07
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+  reactions:
+  - name: R1_wood_to_tar
+    equation: wood => tar
+    rate-constant:
+      A: 1.08e10
+      b: 0.0
+      Ea: 148000.0
+    deltaH: 50000.0
+    unit: mass-based
+    kinetics: mass-based
+  - name: R2_wood_to_gas
+    equation: wood => syngas
+    rate-constant:
+      A: 4.38e9
+      b: 0.0
+      Ea: 152700.0
+    deltaH: 50000.0
+    unit: mass-based
+    kinetics: mass-based
+  - name: R3_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant:
+      A: 1.0e7
+      b: 0.0
+      Ea: 111700.0
+    deltaH: 50000.0
+    unit: mass-based
+    kinetics: mass-based
+  - name: R4_intermediate_to_char
+    equation: intermediate => char
+    rate-constant:
+      A: 1.38e10
+      b: 0.0
+      Ea: 161000.0
+    deltaH: -200000.0
+    unit: mass-based
+    kinetics: mass-based
+  - name: R5_tar_to_char
+    equation: tar => char
+    rate-constant:
+      A: 1.00e5
+      b: 0.0
+      Ea: 108000.0
+    deltaH: -42000.0
+    unit: mass-based
+    kinetics: mass-based
+  - name: R6_tar_to_gas
+    equation: tar => syngas
+    rate-constant:
+      A: 4.28e6
+      b: 0.0
+      Ea: 108000.0
+    deltaH: -42000.0
+    unit: mass-based
+    kinetics: mass-based
+geometry:
+  qz_wool_1:
+    type: box
+    center:
+    - 0.01
+    - 0.0195
+    - 0.0
+    size:
+    - 0.02
+    - 0.005
+    - 0.01
+  bio_bed:
+    type: box
+    center:
+    - 0.01
+    - 0.0235
+    - 0.0
+    size:
+    - 0.02
+    - 0.003
+    - 0.01
+  qz_wool_2:
+    type: box
+    center:
+    - 0.01
+    - 0.0275
+    - 0.0
+    size:
+    - 0.02
+    - 0.005
+    - 0.01
+initialCondition:
+  solid:
+    qz1:
+      zone: qz_wool_1
+      type: poro
+      rho: 2200
+      porosity: 0.9
+      porousModel: darcy-high
+      darcy: 5.0e5
+      exchangeSurface: 100000.0
+      exchangeCoef: 2.0
+      emissivity: 0.6
+    bio:
+      zone: bio_bed
+      type: poro
+      rho: 600
+      porosity: 0.4
+      porousModel: darcy-high
+      darcy: 2.5e6
+      exchangeSurface: 100000.0
+      exchangeCoef: 2.0
+      emissivity: 0.6
+    qz2:
+      zone: qz_wool_2
+      type: poro
+      rho: 2200
+      porosity: 0.9
+      porousModel: darcy-high
+      darcy: 5.0e5
+      exchangeSurface: 100000.0
+      exchangeCoef: 2.0
+      emissivity: 0.6
+  flow:
+    rho: 1.0
+    velocity:
+    - 0.0
+    - 0.0
+    - 0.0
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+  chemical:
+    wood:
+      zone: bio_bed
+      value: 600
+    N2:
+      zone: ALL
+      value: 1.0
+boundaryCondition:
+  left:
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:
+    flow:
+      type: wall
+    thermalFluid:
+      type: ramp
+      start: 300.0
+      rate: 20.0
+      end: 1100.0
+      unit: K/min
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.001
+      - 0.0
+      rho: 1.0
+    thermalFluid:
+      type: ramp
+      start: 300.0
+      rate: 20.0
+      end: 1100.0
+      unit: K/min
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  up:
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+radiationProperties:
+  surfaceAreaMode: axialCylinderShell
+  type: ramp
+  start: 300.0
+  rate: 20.0
+  end: 1100.0
+  unit: K/min
+  Tambient: 300.0
+  surfaceSV: 1000.0
+outputControl:
+  vtk:
+    interval: 1000000000
+    path: runs/vtk_qz350_bed_ramp20_6rxn
+    LOD: 1
+    clear: true
+  snapshot:
+    interval: 1000000000
+  log:
+    interval: 5.0
+    LOD: 1

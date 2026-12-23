@@ -1,0 +1,146 @@
+﻿# Packed Bed Biomass Pyrolysis - Phase 1: Flow Only (Steady-State Darcy Flow)
+basic:
+  units: si
+  name: packed_bed_flow_only
+  author: Biomass Pyrolysis Sim  
+  date: 2026-10
+  
+  dimension: 2
+  axisym: true
+  arch: cpu
+  streaming: ab
+  collision: bgk
+
+module:
+  flow: true
+  porous_media: true
+  temperature: false
+  chemistry: true          
+  radiation: false
+
+spaceControl:
+  geometry:
+  - 0.015
+  - 0.850
+  DX: 0.0002
+  DT: 0.005
+
+timeControl:
+  startTime: 0
+  endTime: 10.0        
+  DT: 0.005
+  exportInterval: 1.0
+
+flowProperties:
+  eos: ideal_gas
+  gasState:
+    referencePressure: 101325.0
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+porousMedia:
+  model: darcy
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 162
+      
+initialCondition:
+  solid:
+    particle:
+      zone: ALL
+      type: poro              # Specify particle type
+      rho: 630
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+    
+  chemical:
+    wood:
+      zone: ALL
+      value: 630     
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:
+    flow: {type: symmetric}
+    thermalFluid: {type: zeroGradient}
+    thermalSolid: {type: zeroGradient}
+    chemical: {type: zeroGradient}
+      
+  right:
+    flow: {type: wall}
+    thermalFluid: {type: fixedValue, value: 300.0}
+    thermalSolid: {type: none}
+    chemical: {type: zeroGradient}
+      
+  down:
+    flow: {type: inlet, velocity: [-0.0, -0.01]}
+    thermalFluid: {type: fixedValue, value: 300.0}
+    thermalSolid: {type: none}
+    chemical:
+      type: fixedValue
+      N2: 1.0
+        
+  up:
+    flow: {type: outlet_pressure, rho: 1.0}
+    thermalFluid: {type: zeroGradient}
+    thermalSolid: {type: none}
+    chemical: {type: zeroGradient}
+
+geometry:
+  cylinder_zone:
+    type: cylinder
+    axis: [0, 0, 1]
+    center: [0, 0, 0.425]
+    radius: 0.015
+    solidVolumeFraction: 0.6
+
+outputControl:
+  vtk:
+    enabled: true
+    interval: 0.5
+    path: runs/packed_bed_flow_only
+    LOD: 1
+    clear: true
+    
+  checkpoint:
+    enabled: true
+    interval: 2.0
+    path: runs/ckpt_packed_bed_flow
+    
+  snapshot:
+    enabled: true
+    interval: 500
+    path: runs/snap_packed_bed_flow
+    
+  log:
+    interval: 10
+        
+sampling:
+  output_dir: runs/sampling_packed_bed_flow
+  interval: 0.5
+  clear: true
+  items:
+  - type: point
+    field: rho
+    name: center_rho
+    location: [0.0, 0.425]

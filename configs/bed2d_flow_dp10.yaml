@@ -1,0 +1,153 @@
+# =============================================================================
+# bed2d_flow_dp10.yaml
+#   2D 紧密堆积生物质床 · 粒径 Dp = 10 mm · 纯流场烟测 (stage 1)
+#
+# 用途: 「粒径对生物质床层热解行为」系列的 2D 成员之一。本文件只跑流场
+#       (temperature / chemistry / radiation 全关)，用来先回答一个问题:
+#       这套几何 + 周期边界在求解器里会不会崩、会不会被掩膜吃掉。
+#
+# 最小周期晶胞 (2D)
+#   正方排列 (square array)，横向周期内 1 个圆盘 —— 2D 单粒子周期晶胞的最小取值。
+#     周期 a        = 14 mm = 14 格
+#     粒径 Dp       = 10 mm = 10 格
+#     面内间隙 a-Dp = 4 mm = 4 格  (周期缝落在间隙正中)
+#     固体分数 phi  = pi*Dp^2/(4a^2) = 0.4007  =>  床层空隙率 eps = 0.5993
+#   三个粒径共用同一 eps: a/Dp = 7/5 严格恒定，粒径变化是同一张床的纯尺度放大。
+#   流向放 3 层 (间距 = a)，入口/出口各留约 1 个周期的空段。
+#
+# 边界
+#   左  = 速度入口 u = 0.01 m/s (x)
+#   右  = 压力出口
+#   下/上 = 周期  <- 除入口/出口外全部周期
+#   注意: 几何在域边界被体素化裁切，所以颗粒必须整颗落在域内 —— 这就是选「颗粒
+#         居中」正方排列而不是六角交错的原因 (交错颗粒必然跨过周期缝，被裁掉的那
+#         半颗会让床层不再周期)。
+#
+# solid 设计 (2D / 3D 同构，便于跨维对比)
+#   颗粒 = 多孔生物质: type: poro, porosity 0.4 (颗粒内孔), porousModel: darcy,
+#   darcy = 1.0e7 [1/m^2] (K = 1e-7 m^2)。solid 场 = (1-porosity)*占用 = 0.6，所以
+#   颗粒不是"全固"格 —— 流场仍可极少量渗入，与真实生物质一致。
+#   稳定判据 (2D 显式 darcy): beta = eps*nu_lu*darcy*dx^2 = 0.4*0.03*10 = 0.12 ✓
+#   (显式 lane 上限 beta < 2；本系列刻意停在 1e7 是为了六个粒径共用同一个 darcy，
+#    粒径是唯一变量。要真实木材 K 请换 porousModel: darcy-high —— 隐式 lane
+#    (2D: AB/AA/ET；3D: AB)，任意 darcy 无条件稳定，见下。)
+#
+#   几何占用用 volumeFraction: true (PLIC 解析切格，不是 0/1 体素)：裸体素在 Dp≈10 格
+#   时球体积会少 7~15%，而且小颗粒少得更多 —— 那会把「粒径效应」和「离散误差」搅在一起。
+#   PLIC 把每个颗粒的体积误差压到 <0.1%（构建日志会打 target/integrated 两个数）。
+#
+#   stage 2 (热解) 只需再加三处，solid 段不用动:
+#     1) module.temperature / chemistry: true，并补 thermalProperties* /
+#        chemicalProperties 两节 (模板: configs/park_2d_sphere_demo_683.yaml)
+#     2) initialCondition.thermal / chemical (wood 只在颗粒 zone 里种)
+#     3) boundaryCondition 每个面补 thermalFluid / thermalSolid / chemical
+#   注意: 真实木材 K~1e-13 m^2 (darcy=1e13) 在 2D 显式 darcy 里 beta≈1e5 -> 400 步内
+#   就 NaN（实测）。同一张网格上换成 porousModel: darcy-high 后 400 步全程有限
+#   （rho 仅 +4.2%，是被入口 1 mm/s 顶住的暂态鼓包，不是收敛压降；3D 同样条件下
+#   撑得更久就翻车，见 3D 文件头）。隐式 lane 只解决"稳定性"，不解决"约束"：
+#   1e-13 的床要过 1 mm/s 需要 dp/dx≈9e5 Pa/m，弱可压 carrier 撑不住 —— 真实 K
+#   的收敛腿要用体积力/压差驱动或 eos: incompressible。
+#
+# 网格 / 时间
+#   DX = 1 mm, DT = 2 ms, nu = 1.5e-05 m^2/s
+#     -> nu_lu = 0.030 (tau = 0.590)，u_lu = 0.020
+#   Re_Dp = u*Dp/nu = 6.7
+#   域 56 x 14 mm = 56 x 14 格
+#   endTime = 10 s = 5000 步 (烟测)；贯穿时间 Lx/u = 5.6 s，
+#   要看稳态压降请把 endTime 拉到 ~2 倍贯穿时间。
+# =============================================================================
+
+basic:
+  units: si
+  name: bed2d_flow_dp10
+  author: 2D packed-bed particle-size sweep (flow stage)
+  date: 2026-11
+  dimension: 2
+  axisym: false
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  fluidCapacityVolumetric: true
+module:
+  flow: true
+  porous_media: true
+  temperature: false
+  chemistry: false
+  radiation: false
+spaceControl:
+  geometry: [0.056, 0.014]
+  DX: 0.001
+timeControl:
+  startTime: 0
+  endTime: 10.0
+  DT: 0.002
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-05
+geometry:
+  p1:
+    type: cylinder
+    center: [0.014, 0.007, 0.0]
+    radius: 0.005
+    height: 0.002
+    axis: [0, 0, 1]
+    volumeFraction: true
+  p2:
+    type: cylinder
+    center: [0.028, 0.007, 0.0]
+    radius: 0.005
+    height: 0.002
+    axis: [0, 0, 1]
+    volumeFraction: true
+  p3:
+    type: cylinder
+    center: [0.042, 0.007, 0.0]
+    radius: 0.005
+    height: 0.002
+    axis: [0, 0, 1]
+    volumeFraction: true
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0.0, 0.0, 0.0]
+  solid:
+    bed:
+      type: poro
+      zone: [p1, p2, p3]
+      rho: 630.0
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 10000000.0
+      exchangeSurface: 1000.0
+      exchangeCoef: 100.0
+boundaryCondition:
+  left:
+    flow:
+      type: inlet
+      velocity: [0.01, 0.0, 0.0]
+      rho: 1.0
+  right:
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+  down:
+    flow:
+      type: periodic
+  up:
+    flow:
+      type: periodic
+outputControl:
+  log:
+    interval: 1.0
+    LOD: 1
+  vtk:
+    interval: 2.5
+    path: runs/bed2d_flow_dp10
+    LOD: 1
+    clear: false
+  snapshot:
+    interval: 1000000000.0
+    path: runs/bed2d_flow_dp10_snapshot.yaml

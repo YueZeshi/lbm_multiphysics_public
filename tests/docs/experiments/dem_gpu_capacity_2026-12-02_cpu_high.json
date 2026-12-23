@@ -1,0 +1,122 @@
+{
+  "commit": "35779c276",
+  "date": "2026-12-02",
+  "machine": "current workspace host, Windows, Python 3.12.12, Taichi 1.7.4",
+  "nvidia_smi": null,
+  "ti_arch_requested": "cpu",
+  "ti_arch_resolved": "Arch.x64",
+  "gpu_available": false,
+  "gpu_fps_30_ms": 33.333333333333336,
+  "gpu_fps_60_ms": 16.666666666666668,
+  "note": "CPU ladder is a control, NOT a GPU ceiling; GPU ceiling requires G5 PASS on a GPU host",
+  "rows": [
+    {
+      "n": 65536,
+      "active_particles": 65536,
+      "capacity": 65536,
+      "ndim": 2,
+      "layout": "sparse",
+      "spacing_over_diameter": 4.0,
+      "substeps": 1,
+      "ms_per_frame": {
+        "passes": [
+          15.355492000235245,
+          14.402372000040486,
+          13.778723999857903,
+          13.237474000779912,
+          15.876732000615448
+        ],
+        "median": 14.402372000040486
+      },
+      "finite": true,
+      "nan": false,
+      "vram_mb": null,
+      "gpu_temp_c": null,
+      "cpu_temp_c": null,
+      "thermal_verdict": "WARN(GPU temperature could not be read: not proven cool; note: nvidia-smi not found: GPU temperature unknown)",
+      "status": "PASS",
+      "stop_reason": ""
+    },
+    {
+      "n": 262144,
+      "active_particles": 262144,
+      "capacity": 262144,
+      "ndim": 2,
+      "layout": "sparse",
+      "spacing_over_diameter": 4.0,
+      "substeps": 1,
+      "ms_per_frame": {
+        "passes": [
+          62.74465200025588,
+          62.55079700029455,
+          62.301426000194624,
+          84.52957500005141,
+          69.37921599950641
+        ],
+        "median": 62.74465200025588
+      },
+      "finite": true,
+      "nan": false,
+      "vram_mb": null,
+      "gpu_temp_c": null,
+      "cpu_temp_c": null,
+      "thermal_verdict": "WARN(GPU temperature could not be read: not proven cool; note: nvidia-smi not found: GPU temperature unknown)",
+      "status": "PASS",
+      "stop_reason": ""
+    },
+    {
+      "n": 65536,
+      "active_particles": 65536,
+      "capacity": 65536,
+      "ndim": 2,
+      "layout": "contacting",
+      "spacing_over_diameter": 1.0,
+      "substeps": 1,
+      "ms_per_frame": {
+        "passes": [
+          23.84422400034964,
+          25.34573799930513,
+          27.269336000317708,
+          33.840486999833956,
+          30.71400500019081
+        ],
+        "median": 27.269336000317708
+      },
+      "finite": true,
+      "nan": false,
+      "vram_mb": null,
+      "gpu_temp_c": null,
+      "cpu_temp_c": null,
+      "thermal_verdict": "WARN(GPU temperature could not be read: not proven cool; note: nvidia-smi not found: GPU temperature unknown)",
+      "status": "PASS",
+      "stop_reason": ""
+    },
+    {
+      "n": 262144,
+      "active_particles": 262144,
+      "capacity": 262144,
+      "ndim": 2,
+      "layout": "contacting",
+      "spacing_over_diameter": 1.0,
+      "substeps": 1,
+      "ms_per_frame": {
+        "passes": [
+          83.3164449990727,
+          97.7283500006888,
+          108.49850700004026,
+          119.30185600067489,
+          117.40425499971025
+        ],
+        "median": 108.49850700004026
+      },
+      "finite": true,
+      "nan": false,
+      "vram_mb": null,
+      "gpu_temp_c": null,
+      "cpu_temp_c": null,
+      "thermal_verdict": "WARN(GPU temperature could not be read: not proven cool; note: nvidia-smi not found: GPU temperature unknown)",
+      "status": "PASS",
+      "stop_reason": ""
+    }
+  ]
+}

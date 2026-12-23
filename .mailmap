@@ -1,0 +1,12 @@
+# Canonical author identity for `git shortlog` and `git log --use-mailmap`.
+#
+# Every identity below is the same author, recorded under different local
+# machine / GitHub noreply addresses over the project history. The mapping only
+# changes how git *reports* authorship; it never rewrites commits.
+#
+# Intentionally NOT mapped: other contributors (rongxin, 王洪轩) and
+# machine-generated identities (session-bot, dsh, agent, dev, WorkBuddy).
+Zeshi Yue <609190542@qq.com>
+Zeshi Yue <609190542@qq.com> <yzs@yzs.dev>
+Zeshi Yue <609190542@qq.com> <yzs@example.com>
+Zeshi Yue <609190542@qq.com> <75084844+YueZeshi@users.noreply.github.com>

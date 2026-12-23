@@ -1,0 +1,26 @@
+{
+  "kind": "ab_pingpong_gpu_ab",
+  "format": "2d",
+  "arch_requested": "cuda",
+  "grid": [
+    1024,
+    512
+  ],
+  "streaming": "ab",
+  "steps": 200,
+  "warmup": 50,
+  "repeats": 3,
+  "arms": {
+    "fused": {
+      "mlups_median": 254.32,
+      "thermal": "WARN"
+    },
+    "pingpong": {
+      "mlups_median": 326.46,
+      "thermal": "WARN"
+    }
+  },
+  "speedup": 1.283658383139352,
+  "verdict": "GPU_ONSITE_EVIDENCE",
+  "note": "fused = shipped default (macro sum + write-back in one kernel); pingpong = LBM_AB_PINGPONG=1 (alternating buffers, write-back kernel skipped). Both arms keep identical macro codegen, so their arithmetic is comparable."
+}

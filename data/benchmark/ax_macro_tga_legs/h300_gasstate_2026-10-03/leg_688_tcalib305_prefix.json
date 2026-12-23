@@ -1,0 +1,24 @@
+{
+  "tag": "h300T688derk",
+  "tree": "D:\\yzs\\lbm\\src\\LBM\\__init__.py",
+  "config": "park_macro_ax_m3_688_asphere_dry_ofgeom_h300_ofalign.yaml",
+  "overrides": [
+    "initialCondition.solid.particle.porousModel=darcy-high",
+    "initialCondition.solid.particle.darcy=6.0e10",
+    "thermalPropertiesSolid.thermalDiff.type=derived"
+  ],
+  "seconds": 1200.0,
+  "sampling_dir": "D:\\yzs\\lbm\\_tmp\\sampling_matrix_h300T688derk",
+  "anchors": {
+    "wood_m0_kg": 0.0054055554792,
+    "te10_s": 383.68458315314956,
+    "te50_s": 236.34948363497028,
+    "te90_s": 112.78804476963136,
+    "char_final_kg": 0.0011932256166,
+    "intermediate_final_kg": 0.0014196895063,
+    "tar_final_kg": 0.00014492755872,
+    "TS_center_peak_K": 690.26867226,
+    "tar_outlet_cum_kg": 0.003498501046761614,
+    "syngas_outlet_cum_kg": 0.0006311618853310433
+  }
+}

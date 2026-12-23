@@ -1,0 +1,37 @@
+{
+  "re": 200,
+  "method": "solid",
+  "collision": "bgk",
+  "dscale": 2,
+  "steps": 35000,
+  "nu": 0.01,
+  "tau": 0.53,
+  "D_norm": 40.117,
+  "force_weight": 1.0,
+  "umax": 0.14370915293693542,
+  "slip_ratio": 0.08738380856812,
+  "wall_s": 1122.2,
+  "cd_mean": 1.4863063605555555,
+  "cd_amp": 0.03717893750000001,
+  "cl_mean": -0.009861716944444442,
+  "cl_amp": 0.6055586458333333,
+  "cl_rms": 0.3675502542328338,
+  "st_fft": 0.17266042811016963,
+  "st_zerocross": 0.17369727047146402,
+  "literature": {
+    "st": [
+      0.19,
+      0.2
+    ],
+    "cd": [
+      1.34,
+      1.54
+    ],
+    "cl_amp": [
+      0.55,
+      0.75
+    ]
+  },
+  "pass": false,
+  "vorticity_png": "cyl_solid_re200_vorticity.png"
+}

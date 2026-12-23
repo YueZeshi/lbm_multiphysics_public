@@ -1,0 +1,37 @@
+{
+  "kind": "gpu_cumulative_head_at_head_verdict",
+  "date": "2026-12-07",
+  "host_state": "fully idle: GPU ~41C/0% no compute PID, no competing process",
+  "real_arm": {
+    "before_ref": "288dc502d",
+    "after_ref": "5c91f0c9b",
+    "speedup": 1.2428928004149242,
+    "before_mlups": 308.49,
+    "after_mlups": 383.42,
+    "harness_verdict": "GPU_ONSITE_EVIDENCE"
+  },
+  "control_arm": {
+    "before_ref": "HEAD",
+    "after_ref": "5c91f0c9b",
+    "speedup": 0.9907055128565228,
+    "note": "identical HEAD trees (before=HEAD) -- noise floor on the same harness",
+    "harness_verdict": "GPU_ONSITE_EVIDENCE"
+  },
+  "significance": {
+    "verdict": "RESOLVED",
+    "noise_floor": 0.01,
+    "k": 1.5,
+    "required_effect": 0.015,
+    "smallest_real_effect": 0.242893,
+    "same_side": true,
+    "direction": "faster",
+    "reals": [
+      1.242893
+    ],
+    "controls": [
+      0.990706
+    ]
+  },
+  "verdict": "CUMULATIVE_GAIN_RESOLVED",
+  "conclusion": "The cumulative baseline(288dc502d)->HEAD 2D AB gain resolves above the same-harness identity-tree noise floor, now bound to the literal current HEAD (not an earlier after_ref). This is a re-binding of the evidence to the exact tree that ships; no kernel changed in the range, so it is not a new optimization claim."
+}

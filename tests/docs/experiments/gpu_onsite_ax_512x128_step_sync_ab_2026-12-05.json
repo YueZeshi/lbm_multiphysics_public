@@ -1,0 +1,27 @@
+{
+  "kind": "ax_step_sync_ab",
+  "file": "src/LBM/LBM_ax/_evolution.py",
+  "syncs_removed": 17,
+  "grid": [
+    512,
+    128
+  ],
+  "cells": 65536,
+  "steps": 200,
+  "warmup": 50,
+  "repeats": 3,
+  "arms": {
+    "before_with_syncs": {
+      "mlups_median": 44.48,
+      "ms_per_step": 1.4733812949640288,
+      "thermal": "PASS"
+    },
+    "after_no_syncs": {
+      "mlups_median": 47.08,
+      "ms_per_step": 1.3920135938827527,
+      "thermal": "PASS"
+    }
+  },
+  "speedup_x": 1.058453237410072,
+  "verdict": "GPU_ONSITE_EVIDENCE"
+}

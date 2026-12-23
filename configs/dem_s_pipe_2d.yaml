@@ -1,0 +1,108 @@
+# 2-D granular transport through an analytic S-shaped pipe wall.
+# The pipe centreline is yc(x) = A*sin(2*pi*(x-x0)/L); the two walls are
+# yc +/- halfWidth.  Particles are seeded in the straight inlet and pushed
+# through the bend by an initial +x velocity.  No fluid coupling (NullCoupler).
+basic:
+  units: si
+  name: dem_s_pipe_2d
+  author: lbm_multiphysics
+  date: 2026-12-02
+  dimension: 2
+  axisym: false
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+module:
+  flow: true
+  porous_media: false
+  temperature: false
+  chemistry: false
+  radiation: false
+spaceControl:
+  geometry: [0.01, 0.006]
+  DX: 2.0e-4
+timeControl:
+  startTime: 0.0
+  endTime: 0.01
+  DT: 1.0e-6
+geometry: {}
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.8e-5
+  bodyForce:
+    x: 0.0
+    y: 0.0
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0.0, 0.0, 0.0]
+boundaryCondition:
+  left:
+    flow:
+      type: wall
+  right:
+    flow:
+      type: wall
+  down:
+    flow:
+      type: wall
+  up:
+    flow:
+      type: wall
+outputControl:
+  log:
+    interval: 0.01
+  vtk:
+    interval: 10000000000.0
+    path: runs/dem_s_pipe_2d
+  snapshot:
+    interval: 10000000000.0
+demModel:
+  maxParticles: 64
+  seed: 20261202
+  material:
+    density: 2500.0
+    restitution: 0.3
+    friction: 0.3
+    rollingFriction: 0.0
+    normalStiffness: 5.0e4
+    tangentialStiffness: 2.0e4
+  gravity: [0.0, -9.81]
+  timeStep:
+    dt: 1.0e-6
+    substeps: 12
+  domain:
+    min: [0.0, -0.003]
+    max: [0.01, 0.003]
+  walls:
+    bc: project
+    boundary: auto
+    geometry:
+      type: pipe
+      pipe:
+        length: 0.01
+        amplitude: 8.0e-4
+        halfWidth: 1.8e-3
+        xRange: [0.0, 0.01]
+        closedEnds: false
+        friction: false
+  injection:
+    - count: 48
+      radius:
+        min: 6.0e-5
+        max: 8.0e-5
+      region:
+        min: [3.0e-4, -5.0e-4]
+        max: [2.2e-3, 5.0e-4]
+      velocity: [3.0, 0.0]
+      packing: lattice
+  coupling:
+    mode: off
+    fluidDensity: 1.2
+    fluidViscosity: 1.8e-5
+    sampleEvery: 1
+  output:
+    checkpoint: null

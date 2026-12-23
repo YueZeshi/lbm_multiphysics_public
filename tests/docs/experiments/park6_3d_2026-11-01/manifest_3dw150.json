@@ -1,0 +1,19 @@
+{
+  "legs": [
+    {
+      "temp": 879,
+      "config": "configs\\park6_3d_2026-11-01\\variants\\T879_park6_3d_end150_dar1e07_w150.yaml",
+      "end": 150.0,
+      "threads": 1,
+      "arch": "cuda",
+      "darcy": 10000000.0,
+      "returncode": 4294967295,
+      "wall_seconds": 4578.5,
+      "log": "tests\\docs\\experiments\\park6_3d_2026-11-01\\logs\\T879_park6_3dw150.log",
+      "finished_at": "2026-11-02T22:46:17+0800"
+    }
+  ],
+  "end": 150.0,
+  "tag": "w150",
+  "threads": 1
+}

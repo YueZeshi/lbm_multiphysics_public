@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-12-05T00:45:00+08:00",
+  "purpose": "smoke test of the extended perf probe and sweep driver on CPU (no GPU on this machine)",
+  "command_pattern": "--arch cpu --nx 16 --ny 16 --nz 16 --steps 3 --warmup 1 --repeats 1 --seed-gradient --block-dims 0,64",
+  "arch_resolved": "Arch.x64",
+  "formats": {
+    "2d": {"liveness_peak_u": 0.02800221, "finite": true, "sweep_verdict": "CPU_ONLY_NOT_GPU_EVIDENCE", "arms": "2/2"},
+    "3d": {"liveness_peak_u": 0.0298235, "finite": true, "sweep_verdict": "CPU_ONLY_NOT_GPU_EVIDENCE", "arms": "2/2"},
+    "ax": {"liveness_peak_u": 0.01000001, "finite": true, "sweep_verdict": "CPU_ONLY_NOT_GPU_EVIDENCE", "arms": "2/2"}
+  },
+  "note": "Proves the three-format measurement tooling runs with a live field. NOT a GPU speedup measurement and NOT a performance comparison; do not extrapolate from these CPU numbers."
+}

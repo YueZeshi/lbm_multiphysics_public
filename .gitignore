@@ -1,0 +1,219 @@
+# Sampling output directories
+sampling/
+sampling_*_backup/
+sampling_2d/
+sampling_*/
+vtk_2d/
+output/
+output_*/
+results/
+
+# Wood-sphere calibration legs: per-leg run outputs stay local.  The archived,
+# committed artefact is the FLAT csv copy + metrics.json + compare.png at the
+# leg root (scripts/experiments/wood_sphere_calib_sweep.py), mirroring
+# data/benchmark/ax_macro_tga_legs/<leg>/*.csv.
+data/benchmark/wood_sphere_legs/*/vtk/
+data/benchmark/wood_sphere_legs/*/ckpt/
+data/benchmark/wood_sphere_legs/*/snap.yaml
+data/benchmark/wood_sphere_legs/*/config.yaml
+
+# agent tmp files
+.dsh/
+.tmp_ref/
+.zcode/
+.workbuddy/
+**/node_modules/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv_wsl/
+.mypy_cache/
+.pytest_cache/
+pytest-cache-files-*/
+.ruff_cache/
+.coverage
+htmlcov/
+*.log
+
+# Taichi
+__ti_cache__/
+.taichi_cache2/
+.taichi_tmp/
+
+# Generated VTK output
+vtk/
+*.vts
+*.vtk
+*.vtp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors / IDE
+.vscode/
+.idea/
+
+# Build artifacts
+*.egg-info/
+dist/
+build/
+
+# Environment / secrets (keep working copy, never commit)
+.env
+
+# Diagnostic experiment scripts — disposable, not part of the codebase
+experiments/diag_*.py
+_debug_*.py
+_diag_*.py
+_tmp_*.py
+_update_*.py
+_cleanup_probe_test.py
+_probe_dsh_env_test.py
+probe_ax_dump.py
+probe_ax_flags.py
+scripts/test_*.py
+
+# Backup / scratch directories and generated VTK
+vtk_3d/
+configs/_probe_shell.txt
+configs/my_case.yaml
+
+# Standalone debug/diagnostic scripts in tests/ (not pytest tests)
+tests/_*.py
+tests/diag_*.py
+tests/trace_*.py
+tests/debug_*.py
+tests/test_mrt_aa_f64_fix.py
+
+# Scratch directories
+_scripts/
+_tmp/
+.pytest-tmp/
+.ti_cache/
+tmp/
+
+# Reference papers (not part of the codebase)
+ref/
+# Literature PDF/figures cache (kept local, not committed)
+data/reference/zotero/
+
+.taichi_cache/
+.uv-cache/
+
+# Diagnostic work area (kept local, not committed)
+tools_work/
+
+# Root-level probe dumps (bdy_dump_*.npz etc.)
+bdy_dump_*.npz
+
+# Generated architecture/algorithm diagram pages + visual-check byproducts
+docs/dev/lbm-algorithm*
+docs/dev/lbm-architecture*
+
+tests/correctness/run_ev/
+
+# AI paper-figure pipeline: disposable connectivity probes and rejected drafts
+scripts/figures/_probe/
+docs/figures/_rejected/
+
+# Solver ParaView snapshots in the benchmark notebook area
+notebook/res/
+
+# LBM Console 运行时状态（算例/运行记录/STL 上传/工作区注册表）——
+# 含机器相关绝对路径，不属于版本库；换机迁移时随 workspace 目录整体拷贝即可
+frontend/workspace/
+
+# Python 构建产物（setup/bdist）
+build/
+
+frontend/_canvas_*.png
+
+# personal scratch / run outputs (2026-09-19: swept into a commit by accident)
+.dsh-lark/
+baseline2d_now/
+vtk_3d_688/
+vtk_3d_688_ext/
+vtk_3d_688_zukref/
+# OF 复现对照的顶层可视化输出（PNG，无脚本/文档引用）
+viz_of_repro/
+cpp/aot_runner.exe
+
+# 运行输出目录族统一兜底（2026-09-22 清理：顶层曾散落 30+ 个 output_/sampling_/vtk_ 目录）
+vtk_*/
+result/
+ckpt_*/
+examples/**/vtk_*/
+examples/**/result/
+frontend/_*.png
+
+# 可视化任务产物（2026-10-10）：scripts/experiments/viz_*.py 的落盘目录，以及它们
+# 读的存档 checkpoint 源（34 MB，25 帧）。脚本入版本库、产物不入库；要留档用 git add -f。
+_viz_*/
+checkpoint_ofgeom/
+# 早期限额会话里 _tmp/viz_688kt_h300.py 被迫写到仓库根的图与场快照（见该文件 OUT 注释）
+/bench_vs_OF_688kt_h300.png
+/fields_snapshot_688kt_h300.png
+/flow_only_steady.png
+/flow_only_fields.npz
+/flow_only_fields_dc.npz
+
+# 第三方 OpenFOAM 对标原始数据包（63 MB 解包 / 13 MB tarball，不入库；换机时按
+# manifest.json 里的 sha256 校验重取的包）。入库的是提炼子集：
+#   data/reference/park_macro_tga/  ← scripts/cases/import_park_macro_tga_benchmark.py
+park_macroTGA_benchmark/
+park_macroTGA_benchmark.tar.gz
+# 超分（super-resolution）线程已废弃：2026-09-24 被顺带 add 进库的 ML 训练集，
+# 954 MB / 25 个等尺寸 npz，全仓零引用（src/tests/scripts/docs/examples/configs/notebook
+# 都不读它，提交信息里也没有一条提到）。分支尖端已删；历史 blob 需 filter-repo 重写才回收。
+# 备份：D:/sylvain/backup/lbm_porousChem_mirror_preSRremove_2026-09-27.git（含全部 blob）
+data/SRdataset/
+
+# ── 运行输出统一收纳（2026-10-17 整理：chore/run-outputs-under-runs）──────────
+# 所有 solver 运行产物（VTK / checkpoint / snapshot / sampling / 扫描探针）一律
+# 落在仓库根的 runs/ 下；configs/ 的 outputControl.*.path 与 sampling.output_dir
+# 已全部改写成 runs/<name>（scripts/experiments/migrate_config_outputs_to_runs.py）。
+# 因此 runs/ 整体不入库，需要留档的单趟产物用 git add -f。
+runs/
+
+# 上面这批历史散落目录里，凡已被 git 跟踪的产物已 git mv 进 runs/；其空白残骸
+# （0 字节目录 git 不记录，仅存在于工作树）与**新**探针落盘由这里兜底：
+jitprobe_*/
+_scan_cache/
+_stefan_out/
+publications/
+
+# 根级一次性探针脚本与性能记录（一次性脚本，不入库）
+tmp_*.py
+check_visualization_quality.py
+copy_validated_images.py
+CPU_PERFORMANCE_RESULTS.txt
+ax_perf_head_*.json
+
+# ax688 长跑 checkpoint 家族（36 MB / 99.5 MB，全仓零引用）
+checkpoint_ax688_run_openz_250s/
+checkpoint_ax688_run_surf_ofgas_20s/
+
+# Generated experiment artifacts: never commit (2026-10-19).
+# They were purged from history when this repository was rebuilt clean
+# (LBM_porousChem -> lbm_multiphysics); these rules keep them from returning.
+docs/archive/experiments/checkpoints/
+docs/archive/experiments/*.tar
+
+# 本机大件与工具产物（不入库）：2026-10-19 集成用的临时工作区（4.4 GB）+ DSH ACL 修复残留
+temp-data/
+_acl_recovery/
+# 本地派生配置（R75：_ 前缀为草稿；不由 git add -A 入库）
+configs/_*.yaml
+# 派生配置：按 README §8.50 的生成命令现生成，不入库
+configs/_heatpath/
+configs/_early/
+configs/**/_*.yaml
+configs/_*/
+*.err
+configs/_tube/
+
+# PPT 图件导出目录（PDF/PNG，2026-10-30 一次性素材；R84 不入库）
+/PPT_资料_park3三反应_vs_park6六反应_2026-10-30/

@@ -1,0 +1,219 @@
+# =============================================================================
+# FINAL REACTOR GEOMETRY -- full 850 mm length, three-layer porous stack.
+# PURE FLOW FIELD (leg 1 of the ladder): no temperature, no chemistry.
+# Temperature and chemistry are added in later legs, one field at a time.
+#
+# AXIAL LAYOUT (mm, z measured from the inlet face) -- as specified by the user
+#   0     -> 407.5   open transport                          (407.5 mm)
+#   407.5 -> 422.5   quartz wool, upstream                   ( 15.0 mm)
+#   422.5 -> 427.5   biomass layer, centred on z = 425 mm    (  5.0 mm)
+#   427.5 -> 442.5   quartz wool, downstream                 ( 15.0 mm)
+#   442.5 -> 850     open transport                          (407.5 mm)
+#   ---------------------------------------------------------------
+#   total porous stack 407.5 -> 442.5 = 35 mm; total length 850 mm.
+#
+# RADIAL LAYOUT
+#   r = 0 is the symmetry axis, tube radius R = 15 mm, no-slip wall at r = R.
+#   The porous zones are declared as CYLINDERS of radius 16 mm centred on the
+#   axis -- the deliberate 1 mm overshoot is the workaround for the ax geometry
+#   rasteriser's missing outermost radial row (see
+#   tests/docs/experiments/ax_geometry_missing_row_census_2026-10-17.md): the
+#   built radial extent is nr*dx = 15.02 mm, so an exactly-15 mm cylinder would
+#   leave the last radial row unporous, which is an annular leak path.
+#
+# INLET
+#   Distributed (uniform) velocity inlet over the whole face, 0.02 m/s =
+#   0.85 NL/min through the 30 mm tube.  There is NO jet / orifice plate here:
+#   the 225x area contraction of a 1 mm nozzle is unaffordable at this domain
+#   length (see configs/studies/jet_bed_ax_leg1.yaml JET NOTE and
+#   scripts/experiments/jet_bed_cost.py).  Same choice as jet_bed_ax_leg1.
+#
+# LATTICE -- every number derived, nothing fitted
+#   nu_phys = 1.5e-5 m^2/s (air ~300 K); u_in = 0.02 m/s
+#   DX      = 2.276e-4 m  -> nr = int(0.015/DX)+1 = 66, nz = 3735 (as built)
+#                            built radius 66*DX = 15.02 mm (see RADIAL LAYOUT)
+#   nu_LU   = 0.0761      -> tau = 3*0.0761 + 0.5 = 0.7283, omega = 1.3730
+#                            (inside the two-sided window [0.605, 1.75])
+#   DT      = nu_LU*DX^2/nu_phys = 0.0761*5.1802e-8/1.5e-5 = 2.62808e-4 s
+#   u_lu    = u_in*DT/DX = 0.02*2.62808e-4/2.276e-4 = 0.023094
+#   Ma      = u_lu*sqrt(3) = 0.040
+#   residence time L/u_in = 0.850/0.02 = 42.5 s = 161,700 steps
+#
+#   WHY THIS DX AND NOT A FINER ONE -- cost is O(DX^-4):
+#     cells ~ R*L/DX^2 and steps ~ (L/u)/DT ~ (L/u)*nu_phys/(nu_LU*DX^2), so
+#     halving DX costs 16x.  The rung below this one is DX = 1.138e-4 (the
+#     jet_bed_ax_leg1 lattice, Ma 0.02), which is 16x more expensive and was
+#     already estimated at ~5 h for a 265 mm domain; the 850 mm domain is 3.2x
+#     longer on top of that.  Ma 0.04 is the affordable compromise -- see
+#     configs/studies/jet_bed_ax_leg1.yaml MACH NUMBER ROUND for the table that
+#     links Ma to the representable density error.
+#
+# DARCY -- THE NUMBERS BELOW ARE NOT THE PHYSICAL ONES.  READ THIS.
+#   Blake-Kozeny from the packing gives (jet_bed_ax_leg1 DARCY note (a)):
+#       quartz wool : eps 0.95, d_fibre 20 um  -> k = 9.145e-10 m^2, Dc = 1.093e9
+#       biomass     : eps 0.40, d_pellet 0.3mm -> k = 1.067e-10 m^2, Dc = 9.375e9
+#   Those are NOT representable at any affordable lattice: they need ~100 Pa
+#   across the stack while the lattice's whole pressure scale is ~2 Pa, and the
+#   run NaNs at step 7 with them.  What is written below is the leg-1 rescaling
+#   (physical/3e3, keeping the 8.6x quartz:biomass ratio):
+#       quartz  Dc = 3.7e5 m^-2,  biomass Dc = 3.2e6 m^-2
+#   CONSEQUENCE: the pressure drop this run reports is NOT the physical one.
+#   It is a representable proxy that exercises the same machinery (zones,
+#   masks, the darcy-high implicit drag lane, the outlet closure).
+#   porousModel = `darcy-high` = the implicit drag lane, chosen because it is
+#   documented unconditionally stable (explicit `darcy` moved the failure from
+#   step 7 only to step 799 in leg 1).
+#
+# OUTLET
+#   `outlet_pressure` (= BC_FLOW 2, the same value `outlet` maps to).  It IS an
+#   open boundary -- flow leaves freely -- and it additionally holds the
+#   pressure reference, which is what makes the pressure drop measurable AND
+#   the run mass-conserving.  `outlet_convective` is NOT used: on ax it is not
+#   wired into the NEBB/Zou-He closure, so it makes mass (measured on the R15
+#   jet: Q/Q_in falls 0.995 -> 0.849 and the exit profile is dragged back into
+#   the inlet shape).  See open_items_inventory_2026-10-15.md 11.3.
+#
+# PREDICTION vs MEASUREMENT (prediction written BEFORE the run, so it can be
+# falsified rather than fitted; measurement is the 161,700-step run).
+#   Darcy   dP = mu*u*L/k,  mu_air = 1.8e-5 Pa.s, u = 0.02 m/s
+#     quartz 15 mm : 1.8e-5*0.02*0.015/2.7e-6 = 2.0e-3 Pa   (two layers)
+#     biomass 5 mm : 1.8e-5*0.02*0.005/3.1e-7 = 5.8e-3 Pa
+#     stack total  = 9.8e-3 Pa
+#   Poiseuille over the 850 mm open tube:
+#     dP = 32*mu*u*L/D^2 = 32*1.8e-5*0.02*0.85/0.03^2 = 1.09e-2 Pa
+#   Lattice pressure units: p_LU = rho/3, and
+#       p_phys = p_LU * rho_air * (DX/DT)^2,  DX/DT = 0.866 m/s
+#   so  d(rho) = 3*dP/(1.2*(DX/DT)^2) = dP/0.300:
+#                                    PREDICTED        MEASURED
+#     stack  d(rho)                    3.3e-2          2.64e-2
+#     whole domain d(rho)              6.9e-2          6.48e-2
+#     Poiseuille ratio u_cl/u_mean     2.0000          1.9993
+#   The two independent pressure routes agree with the run to ~20 % (stack) and
+#   ~7 % (whole domain) -- i.e. the darcy lane, the zone masks and the outlet
+#   closure are all doing what the closed form says.  The stack prediction being
+#   20 % high is expected: Darcy with u = 0.02 m/s ignores the fact that the
+#   superficial velocity is itself raised where rho is raised.
+#
+#   CONSERVATION -- read the MASS flux, not the volumetric one (2026-10-19):
+#     volumetric Q_out/Q_in = 1.067  (+6.7 %)   <-- NOT a leak
+#     mass       M_out/M_in = 1.0018 (+0.18 %)  <-- the conserved quantity
+#   The two differ because rho falls 6.5 % along the tube: the "incompressible"
+#   LBM still carries an O(Ma^2) density change, so at constant mass flux the
+#   volume flux MUST rise.  Judging this run on Q alone would report a 6.7 %
+#   leak that does not exist.  Downstream-half mass-flux spread = 0.082 %.
+# =============================================================================
+
+basic:
+  units: si
+  name: ax_bed_850mm_full
+  author: full-length 850 mm reactor, three-layer porous stack, flow only
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  pyroMassSourceEnthalpy: false
+
+module:
+  flow: true
+  porous_media: true
+  temperature: false          # later leg
+  chemistry: false            # later leg
+  radiation: false
+
+spaceControl:
+  geometry:
+  - 0.015                     # Lr = 15 mm -> built radius nr*dx = 15.02 mm
+  - 0.850                     # Lz = 850 mm
+  DX: 2.276e-4
+
+timeControl:
+  startTime: 0
+  endTime: 42.5               # 1.0 residence time = 161,700 steps x DT
+  DT: 2.62808e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+geometry:
+  # A cylinder centred on the axis = a full-cross-section disc in ax.
+  # radius 0.016 deliberately overshoots the 15.02 mm built radius -- see the
+  # RADIAL LAYOUT note at the top of this file.
+  qz_up:
+    type: cylinder
+    center: [0, 0.415]        # z in [0.4075, 0.4225]
+    radius: 0.016
+    height: 0.015
+  bio:
+    type: cylinder
+    center: [0, 0.425]        # z in [0.4225, 0.4275]
+    radius: 0.016
+    height: 0.005
+  qz_dn:
+    type: cylinder
+    center: [0, 0.435]        # z in [0.4275, 0.4425]
+    radius: 0.016
+    height: 0.015
+
+initialCondition:
+  solid:
+    qz_up:
+      zone: qz_up
+      type: poro
+      rho: 2200               # quartz
+      porosity: 0.95
+      porousModel: darcy-high
+      darcy: 3.7e5
+    bio:
+      zone: bio
+      type: poro
+      rho: 600                # biomass apparent density
+      porosity: 0.40
+      porousModel: darcy-high
+      darcy: 3.2e6
+    qz_dn:
+      zone: qz_dn
+      type: poro
+      rho: 2200
+      porosity: 0.95
+      porousModel: darcy-high
+      darcy: 3.7e5
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+
+boundaryCondition:
+  left:                       # r = 0 symmetry axis
+    flow:
+      type: symmetric
+  right:                      # r = 15 mm tube wall
+    flow:
+      type: wall
+  down:                       # z = 0 : uniform velocity inlet, 0.85 NL/min
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.02
+      - 0.0
+  up:                         # z = 850 mm : open, pressure-referenced outlet
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+
+outputControl:
+  vtk:
+    interval: 1000000000      # off: the run is read out from .npz dumps
+    path: runs/vtk_ax_bed_850
+    LOD: 1
+    clear: true
+  snapshot:
+    interval: 1000000000
+  log:
+    interval: 1.0
+    LOD: 1

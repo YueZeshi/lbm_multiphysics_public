@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LBM Console</title>
+    <script>
+      // 防止主题闪烁（FOUC）：在首帧前从 localStorage 读取主题并设置 data-theme。
+      // theme.ts 模块加载时会再次 apply（幂等），这里只是抢在 CSS 渲染前兜底。
+      (function () {
+        try {
+          var key = "lbm_console_theme";
+          var t = localStorage.getItem(key);
+          if (t !== "dark" && t !== "light") {
+            t = window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: light)").matches
+              ? "light"
+              : "dark";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+          document.documentElement.style.colorScheme = t;
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "kind": "clock_mirror_bitwise_ab",
+  "date": "2026-12-06",
+  "change": "f18f70b0f perf: host mirror for the lattice clock (default ON)",
+  "grid": [
+    40,
+    16
+  ],
+  "steps": 20,
+  "arms": {
+    "f32": {
+      "mirror": {
+        "sha256": "11f5e58603fcbc1e6325a5d85bda5cc67c42c9854ef38f86aa6198c8a2469b56",
+        "clock": 0.0009999996982514858,
+        "device_t": 0.0009999996982514858
+      },
+      "legacy": {
+        "sha256": "11f5e58603fcbc1e6325a5d85bda5cc67c42c9854ef38f86aa6198c8a2469b56",
+        "clock": 0.0009999996982514858,
+        "device_t": 0.0009999996982514858
+      }
+    },
+    "f64": {
+      "mirror": {
+        "sha256": "a1367802798e3088495496da62bfbe347d2c800a0a00bc57820f34260c0e9c0c",
+        "clock": 0.0010000000000000002,
+        "device_t": 0.0010000000000000002
+      },
+      "legacy": {
+        "sha256": "a1367802798e3088495496da62bfbe347d2c800a0a00bc57820f34260c0e9c0c",
+        "clock": 0.0010000000000000002,
+        "device_t": 0.0010000000000000002
+      }
+    }
+  },
+  "fields": [
+    "f_comp",
+    "rho",
+    "v"
+  ],
+  "verdict": "BITWISE_IDENTICAL",
+  "note": "f32 SHA 11f5e586..., f64 SHA a1367802... (both arms). Temperature case consumes the clock every step; the mirror is bit-identical to the old device read-modify-write in both run precisions. CPU, deterministic."
+}

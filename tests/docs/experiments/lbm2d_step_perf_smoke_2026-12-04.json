@@ -1,0 +1,50 @@
+{
+  "timestamp": "2026-12-04T19:48:36+08:00",
+  "arch_requested": "cpu",
+  "arch_resolved": "Arch.x64",
+  "gpu_available": false,
+  "taichi_version": [
+    1,
+    7,
+    4
+  ],
+  "streaming": "ab",
+  "grid": {
+    "nx": 64,
+    "ny": 32,
+    "cells": 2048
+  },
+  "steps_per_repeat": 20,
+  "warmup_steps": 5,
+  "repeats": 2,
+  "thermal": {
+    "summary": "gpu n/a n/a mem n/a/n/a; cpu load 44% temp n/a",
+    "gpu_temp_c": null,
+    "cpu_temp_c": null,
+    "gpu_util_pct": null,
+    "exit_code": 1,
+    "verdict": "WARN",
+    "reasons": [
+      "GPU temperature could not be read: not proven cool",
+      "note: nvidia-smi not found: GPU temperature unknown",
+      "note: CPU temperature not exposed by this platform"
+    ],
+    "suggestions": []
+  },
+  "measurements": [
+    {
+      "elapsed_s": 0.078861,
+      "ms_per_step": 3.943,
+      "mlups": 0.52
+    },
+    {
+      "elapsed_s": 0.069537,
+      "ms_per_step": 3.4769,
+      "mlups": 0.59
+    }
+  ],
+  "mlups_median": 0.55,
+  "mlups_min": 0.52,
+  "mlups_max": 0.59,
+  "note": "CPU baseline only; do NOT interpret as GPU performance. For GPU numbers rerun --arch cuda on a real card and keep this JSON."
+}

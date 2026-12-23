@@ -1,0 +1,13 @@
+application     laplacianFoam;
+startFrom       startTime;
+startTime       0;
+stopAt          endTime;
+endTime         3e-3;
+deltaT          1e-5;
+writeControl    adjustableRunTime;
+writeInterval   1e-3;
+purgeWrite      0;
+writeFormat     ascii;
+writePrecision  8;
+timeFormat      general;
+runTimeModifiable false;

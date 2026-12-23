@@ -1,0 +1,112 @@
+{
+  "timestamp": "2026-12-05T16:17:18+08:00",
+  "arch_requested": "cuda",
+  "arch_resolved": "Arch.cuda",
+  "taichi_version": [
+    1,
+    7,
+    4
+  ],
+  "format": "ax",
+  "streaming": "ab",
+  "grid": {
+    "nx": 512,
+    "ny": 128,
+    "nz": 1,
+    "cells": 65536
+  },
+  "steps_profiled": 50,
+  "warmup_steps": 10,
+  "instrumented": true,
+  "thermal": {
+    "summary": "gpu 42°C 0% mem 129MB/8188MB; cpu load 9% temp n/a",
+    "gpu_temp_c": 42.0,
+    "cpu_temp_c": null,
+    "gpu_util_pct": 0.0,
+    "exit_code": 0,
+    "verdict": "PASS",
+    "reasons": [
+      "thermal headroom OK (gpu 42°C 0% mem 129MB/8188MB; cpu load 9% temp n/a)",
+      "note: CPU temperature not exposed by this platform"
+    ],
+    "suggestions": []
+  },
+  "kernels": [
+    {
+      "name": "ab_step_fluid_c318_0_kernel_0_range_for",
+      "count": 50,
+      "avg_ms": 0.368,
+      "total_time_ms": 18.4,
+      "share_pct": 43.64
+    },
+    {
+      "name": "swap_flow_and_scalar_G_c412_0_kernel_0_range_for",
+      "count": 50,
+      "avg_ms": 0.211,
+      "total_time_ms": 10.549999999999999,
+      "share_pct": 25.05
+    },
+    {
+      "name": "ab_macro_from_G_c356_0_kernel_0_range_for",
+      "count": 50,
+      "avg_ms": 0.064,
+      "total_time_ms": 3.2,
+      "share_pct": 7.6
+    },
+    {
+      "name": "apply_flow_BC_c358_0_kernel_0_range_for",
+      "count": 50,
+      "avg_ms": 0.058,
+      "total_time_ms": 2.9000000000000004,
+      "share_pct": 6.85
+    },
+    {
+      "name": "pyro_inject_and_reset_scalar_G_c410_0_kernel_0_range_for",
+      "count": 50,
+      "avg_ms": 0.028,
+      "total_time_ms": 1.4000000000000001,
+      "share_pct": 3.31
+    },
+    {
+      "name": "refresh_evolution_fields_c414_0_kernel_0_range_for",
+      "count": 50,
+      "avg_ms": 0.027,
+      "total_time_ms": 1.35,
+      "share_pct": 3.18
+    },
+    {
+      "name": "ab_step_fluid_c318_0_kernel_2_range_for",
+      "count": 50,
+      "avg_ms": 0.025,
+      "total_time_ms": 1.25,
+      "share_pct": 2.93
+    },
+    {
+      "name": "ab_step_fluid_c318_0_kernel_1_serial",
+      "count": 50,
+      "avg_ms": 0.021,
+      "total_time_ms": 1.05,
+      "share_pct": 2.53
+    },
+    {
+      "name": "snode_writer_174_kernel_0_serial",
+      "count": 50,
+      "avg_ms": 0.021,
+      "total_time_ms": 1.05,
+      "share_pct": 2.52
+    },
+    {
+      "name": "snode_reader_174_kernel_0_serial",
+      "count": 50,
+      "avg_ms": 0.02,
+      "total_time_ms": 1.0,
+      "share_pct": 2.4
+    }
+  ],
+  "kernels_total_time_ms": 42.15,
+  "ms_per_step_instrumented": 0.843,
+  "mlups_instrumented": 77.74,
+  "raw_table": "============================================================================\nKernel Profiler(count, default) @ CUDA on NVIDIA GeForce RTX 4060 Laptop GPU\n============================================================================\n[      %     total   count |      min       avg       max   ] Kernel name\n----------------------------------------------------------------------------\n[ 43.64%   0.018 s     50x |    0.358     0.368     0.404 ms] ab_step_fluid_c318_0_kernel_0_range_for\n[ 25.05%   0.011 s     50x |    0.201     0.211     0.223 ms] swap_flow_and_scalar_G_c412_0_kernel_0_range_for\n[  7.60%   0.003 s     50x |    0.060     0.064     0.069 ms] ab_macro_from_G_c356_0_kernel_0_range_for\n[  6.85%   0.003 s     50x |    0.050     0.058     0.062 ms] apply_flow_BC_c358_0_kernel_0_range_for\n[  3.31%   0.001 s     50x |    0.020     0.028     0.045 ms] pyro_inject_and_reset_scalar_G_c410_0_kernel_0_range_for\n[  3.18%   0.001 s     50x |    0.019     0.027     0.038 ms] refresh_evolution_fields_c414_0_kernel_0_range_for\n[  2.93%   0.001 s     50x |    0.020     0.025     0.045 ms] ab_step_fluid_c318_0_kernel_2_range_for\n[  2.53%   0.001 s     50x |    0.015     0.021     0.043 ms] ab_step_fluid_c318_0_kernel_1_serial\n[  2.52%   0.001 s     50x |    0.013     0.021     0.050 ms] snode_writer_174_kernel_0_serial\n[  2.40%   0.001 s     50x |    0.017     0.020     0.027 ms] snode_reader_174_kernel_0_serial\n----------------------------------------------------------------------------\n[100.00%] Total execution time:   0.042 s   number of results: 10\n============================================================================\n",
+  "raw_trace": "",
+  "note": "kernel_profiler adds CUDA-event overhead per kernel; use share_pct for relative weight only, never as an absolute GPU speed number (R59/R34)."
+}

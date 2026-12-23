@@ -1,0 +1,86 @@
+ax h300 furnace sweep vs Park/OF -- te<p> = wood fallen to p% of m0 (= OF te_wood_0XX caliber); yields normalized by each leg's own m0;
+char_end = char+0.65*char1 and T_eff read at the matched instant.
+
+### furnace 633 K   (t_match = 1200 s)
+leg             te90    te50    te10  char_end       s   T_eff  dT_eff  TS_c_pk   expcl
+OF/of3d        296.5   443.0   662.5    0.2633  0.4051   592.2      --      --      --
+OF/ofax        263.7   417.0   646.9    0.2630  0.4047   592.4     0.2      --      --
+LBM/base       260.6   436.3   674.1    0.2462  0.3788   602.7    36.8    636.2   0.987
+LBM/eq15       225.5   379.6   594.0    0.2421  0.3725   605.4    39.4    635.9   0.988
+Park/exp          --      --      --    0.3100  0.4769   566.0      --      --      --
+    LBM/base: te10=674.1s vs of3d 662.5s = 1.018x   te50 ratio = 0.985x
+    LBM/eq15: te10=594.0s vs of3d 662.5s = 0.897x   te50 ratio = 0.857x
+
+### furnace 688 K   (t_match = 1200 s)
+leg             te90    te50    te10  char_end       s   T_eff  dT_eff  TS_c_pk   expcl
+OF/of3d        180.6   262.9   369.7    0.2302  0.3541   613.3      --      --      --
+OF/ofax        148.5   252.9   361.7    0.2301  0.3540   613.4     0.1      --      --
+LBM/base       156.3   276.5   403.0    0.2209  0.3399   619.7    31.5    693.2   0.989
+LBM/eq15       132.7   235.5   346.7    0.2158  0.3319   623.4    35.2    693.2   0.988
+Park/exp          --      --      --    0.2700  0.4154   588.2      --      --      --
+LBM/178mm         --      --      --    0.2273  0.3497   615.3    27.0      --      --
+    LBM/base: te10=403.0s vs of3d 369.7s = 1.090x   te50 ratio = 1.052x
+    LBM/eq15: te10=346.7s vs of3d 369.7s = 0.938x   te50 ratio = 0.896x
+
+### furnace 736 K   (t_match = 800 s)
+leg             te90    te50    te10  char_end       s   T_eff  dT_eff  TS_c_pk   expcl
+OF/of3d        121.3   185.3   273.3    0.2124  0.3267   625.9      --      --      --
+OF/ofax         92.9   182.8   270.7    0.2128  0.3273   625.6    -0.3      --      --
+LBM/base       107.9   206.8   300.2    0.2065  0.3176   630.3    16.9    736.7   0.988
+LBM/eq15        90.4   173.5   257.1    0.2008  0.3089   634.6    21.2    736.7   0.987
+Park/exp          --      --      --    0.2300  0.3538   613.4      --      --      --
+LBM/178mm         --      --      --    0.2092  0.3218   628.3    14.8      --      --
+    LBM/base: te10=300.2s vs of3d 273.3s = 1.098x   te50 ratio = 1.116x
+    LBM/eq15: te10=257.1s vs of3d 273.3s = 0.940x   te50 ratio = 0.936x
+
+### furnace 783 K   (t_match = 600 s)
+leg             te90    te50    te10  char_end       s   T_eff  dT_eff  TS_c_pk   expcl
+OF/of3d         84.2   138.7   220.0    0.2000  0.3077   635.3      --      --      --
+OF/ofax         61.4   140.3   220.3    0.2008  0.3089   634.6    -0.6      --      --
+LBM/base        79.3   163.0   240.2    0.1956  0.3010   638.7    11.1    782.1   0.986
+LBM/eq15        65.5   134.7   206.1    0.1897  0.2918   643.5    15.9    783.2   0.986
+Park/exp          --      --      --    0.2100  0.3231   627.6      --      --      --
+LBM/178mm         --      --      --    0.1960  0.3015   638.4    10.8      --      --
+    LBM/base: te10=240.2s vs of3d 220.0s = 1.092x   te50 ratio = 1.175x
+    LBM/eq15: te10=206.1s vs of3d 220.0s = 0.937x   te50 ratio = 0.971x
+
+### furnace 831 K   (t_match = 600 s)
+leg             te90    te50    te10  char_end       s   T_eff  dT_eff  TS_c_pk   expcl
+OF/of3d         59.5   107.3   184.7    0.1900  0.2923   643.3      --      --      --
+OF/ofax         42.1   111.2   186.8    0.1913  0.2943   642.2    -1.1      --      --
+LBM/base        60.2   131.3   199.4    0.1866  0.2871   646.1     2.8    830.9   0.985
+LBM/eq15        49.3   107.0   172.0    0.1805  0.2777   651.3     8.0    831.4   0.985
+Park/exp          --      --      --    0.1900  0.2923   643.3      --      --      --
+    LBM/base: te10=199.4s vs of3d 184.7s = 1.080x   te50 ratio = 1.223x
+    LBM/eq15: te10=172.0s vs of3d 184.7s = 0.931x   te50 ratio = 0.997x
+
+### furnace 879 K   (t_match = 500 s)
+leg             te90    te50    te10  char_end       s   T_eff  dT_eff  TS_c_pk   expcl
+OF/of3d         43.1    85.4   159.9    0.1817  0.2795   650.3      --      --      --
+OF/ofax         30.1    90.8   163.2    0.1836  0.2824   648.7    -1.7      --      --
+LBM/base        47.3   107.7   170.6    0.1790  0.2754   652.7    -8.1    877.2   0.984
+LBM/eq15        38.3    86.9   148.2    0.1729  0.2660   658.1    -2.7    878.8   0.983
+Park/exp          --      --      --    0.1700  0.2615   660.8      --      --      --
+LBM/178mm         --      --      --    0.1770  0.2723   654.4    -6.4      --      --
+    LBM/base: te10=170.6s vs of3d 159.9s = 1.067x   te50 ratio = 1.261x
+    LBM/eq15: te10=148.2s vs of3d 159.9s = 0.926x   te50 ratio = 1.017x
+
+### dT_eff/dT_furnace
+    §25.2's claim (ours 0.2015 vs Park 0.368) is a fit over the four levels 688/736/783/879, so that set is printed as the comparable one. The six-level fit sits next to it because T_eff(T_furnace) is NOT linear -- it steepens below ~736 K -- and the two differ by ~0.04 K/K.
+  OF/of3d    4pt slope=0.1900 int=484.6 n=4 resid<=2.0K   | all-level slope=0.2296 int=452.6 n=6 resid<=5.7K
+  OF/ofax    4pt slope=0.1810 int=490.9 n=4 resid<=2.1K   | all-level slope=0.2221 int=457.7 n=6 resid<=5.9K
+  LBM/178mm  4pt slope=0.2015 int=478.6 n=4 resid<=2.0K   | all-level slope=0.2015 int=478.6 n=4 resid<=2.0K
+  LBM/base   4pt slope=0.1699 int=504.3 n=4 resid<=1.4K   | all-level slope=0.1983 int=481.3 n=6 resid<=4.1K
+  LBM/eq15   4pt slope=0.1788 int=502.0 n=4 resid<=1.6K   | all-level slope=0.2096 int=477.1 n=6 resid<=4.4K
+  Park/exp   4pt slope=0.3695 int=337.4 n=4 resid<=4.0K   | all-level slope=0.3836 int=325.7 n=6 resid<=5.4K
+
+### local dT_eff between neighbouring levels (curvature, no fit)
+  pair     OF/of3d     OF/ofax   LBM/178mm    LBM/base    LBM/eq15    Park/exp
+  633->688       0.384       0.382     --       0.309       0.328       0.405
+  688->736       0.262       0.254       0.271       0.220       0.234       0.525
+  736->783       0.200       0.193       0.216       0.179       0.189       0.302
+  783->831       0.167       0.157     --       0.154       0.162       0.326
+  783->879       0.157       0.146       0.167       0.146       0.152       0.346
+  831->879       0.147       0.135     --       0.137       0.142       0.365
+
+wrote _tmp/h300_compare_full.json

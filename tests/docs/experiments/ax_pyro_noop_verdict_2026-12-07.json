@@ -1,0 +1,40 @@
+{
+  "kind": "ax_pyro_noop_verdict",
+  "date": "2026-12-07",
+  "candidate": "skip pyro_inject_and_reset_scalar_G (+ its ti.sync) in pure flow, where drho==0 makes it a structural no-op",
+  "transform": "_pyro_mass_source_strict True -> False (compile-time guard; only affects pure-flow cases with no chemistry/temperature/pyro projection)",
+  "bitwise": {
+    "evidence": "tests/docs/experiments/ax_pyro_noop_bitwise_2026-12-07.json",
+    "verdict": "BITWISE_IDENTICAL",
+    "note": "all six dynamic fields (G_comp/G_buffer/rho/v/v_raw/drho) cell-for-cell equal on a pure-flow ax AB channel, LBM_AX_SWAP_FOLD=0 isolated"
+  },
+  "real_arm": {
+    "evidence": "tests/docs/experiments/ax_pyro_noop_wallclock_real_2026-12-07.json",
+    "speedup": 1.111126961483595,
+    "before_mlups": 70.1,
+    "after_mlups": 77.89,
+    "thermal": "PASS/PASS",
+    "verdict": "GPU_ONSITE_EVIDENCE"
+  },
+  "control_arm": {
+    "evidence": "tests/docs/experiments/ax_pyro_noop_wallclock_control_2026-12-07.json",
+    "speedup": 1.1554828150572831,
+    "before_mlups": 61.1,
+    "after_mlups": 70.6,
+    "note": "identical trees (--control, zero code change); measures a 15.5% second-arm bias -- GPU/host warm-up and DVFS drift between arms, NOT a code effect"
+  },
+  "significance": {
+    "tool": "scripts/experiments/ab_significance.py",
+    "verdict": "UNRESOLVED",
+    "noise_floor": 0.155483,
+    "k": 1.5,
+    "required_effect": 0.233224,
+    "smallest_real_effect": 0.111127,
+    "same_side": true,
+    "direction": "faster",
+    "reals": [1.111127],
+    "controls": [1.155483]
+  },
+  "verdict": "NO_RESOLVABLE_WALLCLOCK_GAIN",
+  "conclusion": "The transform is provably bit-identical (no correctness risk), but its 1.111x real speedup is SMALLER than the 1.155x identical-tree control bias: after subtracting the second-arm warm-up drift the code change is neutral-to-slower. There is no resolvable wall-clock gain. DO NOT land the flag. This repeats the ax loop-merge finding (2 launches removed, no resolvable gain) and confirms that on this host-bound ax path a single-launch removal cannot clear the noise floor. The 1.138x ax improvement already captured is the swap-fold, a separate fold."
+}

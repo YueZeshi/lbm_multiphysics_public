@@ -1,0 +1,248 @@
+---
+basic:
+  units: si
+  name: thick_particle_ax_dt5e4_pyro_on
+  author: LBM cross-format comparison - thermally-thick single particle WITH pyrolysis source
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: gpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  # PROD version: pyroMassSource=True, Enthalpy=True
+  pyroMassSourceEnthalpy: true   # NEW: enable birth enthalpy term
+  dragSeedCompensation: true
+  wallMassProjection: true
+  
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: false
+
+spaceControl:
+  geometry:                   # radial extent 16 mm, axial extent 16 mm
+  - 0.016
+  - 0.3
+  DX: 5e-4
+
+timeControl:
+  startTime: 0
+  endTime: 20.0
+  DT: 5e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 2000]
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 2000]
+  thermalDiff:
+    type: constant
+    value: 3.4e-7           # k/(rho_s*cp) = 0.20487/(400*1500)
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+  reactions:
+  - name: R1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 1.08e10, b: 0.0, Ea: 148000.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R2_wood_to_syngas
+    equation: wood => syngas
+    rate-constant: {A: 4.38e9, b: 0.0, Ea: 152700.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R3_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 3.75e6, b: 0.0, Ea: 111700.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R4_intermediate_to_char
+    equation: intermediate => char
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+    deltaH: -300000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R5_tar_to_char
+    equation: tar => char
+    rate-constant: {A: 1.0e5, b: 0.0, Ea: 108000.0}
+    deltaH: -42000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R6_tar_to_syngas
+    equation: tar => syngas
+    rate-constant: {A: 4.28e6, b: 0.0, Ea: 108000.0}
+    deltaH: -42000
+    unit: mass-based
+    kinetics: mass-based
+
+geometry:
+  wood_particle:
+    type: sphere
+    center:
+    - 0
+    - 0.15
+    radius: 0.003
+    volumeFraction: true
+
+initialCondition:
+  solid:
+    particle:
+      zone: wood_particle
+      type: poro
+      rho: 400
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 100
+      exchangeCoef: 1000
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+  chemical:
+    wood:
+      zone: wood_particle
+      value: 400
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:      # z=0 inlet (OF convention)
+    flow:
+      type: inlet
+      velocity: [0, 0, 0.01]    # OF 真值 0.01 m/s = 20 mm/s（与 h300 benchmark 一致）
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  up:
+    flow:
+      type: outlet              # openz 出口用于气体排出
+    thermalFluid:
+      type: zeroGradient        # 开放边界条件（允许温度自由演化）
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 2
+    path: runs/vtk_ax
+    LOD: 1
+    clear: true
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 100000
+    path: runs/snapshot_ax.yaml
+
+sampling:
+  output_dir: runs/sampling_ax
+  interval: 0.5
+  clear: true
+  items:
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: intermediate.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  - type: point
+    field: TS.S
+    name: TS_center
+    location: [0.0, 0.15]
+  - type: point
+    field: TF.S
+    name: TF_center
+    location: [0.0, 0.15]

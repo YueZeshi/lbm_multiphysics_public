@@ -1,0 +1,118 @@
+basic:
+  name: bessel_transport_probe
+  date: 2026-09
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  solverType: lbm
+module:
+  flow: true
+  temperature: true
+  chemistry: false
+  porous_media: true
+  radiation: false
+spaceControl:
+  geometry:
+  - 0.01
+  - 0.01
+  DX: 0.0001
+timeControl:
+  startTime: 0
+  endTime: 5.0
+  DT: 0.001
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 2e-06
+thermalPropertiesFluid:
+  # Isothermal 300 K transport probe: the band must contain the physical
+  # temperature (AGENTS R24). Absent normalize = load-time ValueError since
+  # the [0, 1] default turned every config-driven thermal case into 1 K.
+  normalize:
+    Trange: [300, 1300]
+  capacity: &id001
+    type: constant
+    value: 500.0
+  conductivity: &id002
+    type: constant
+    value: 1e-07
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  capacity: *id001
+  conductivity: *id002
+geometry:
+  domain:
+    type: box
+    center:
+    - 0.005
+    - 0.005
+    - 0.0
+    size:
+    - 0.01
+    - 0.01
+    - 0.01
+initialCondition:
+  solid:
+    particle:
+      zone: domain
+      type: poro
+      rho: 100.0
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2500000.0
+      exchangeSurface: 0.0
+      exchangeCoef: 0.0
+      emissivity: 0.6
+  flow:
+    rho: 1.0
+    velocity:
+    - 0
+    - 0
+    - 0
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+boundaryCondition:
+  left:
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+  right:
+    flow:
+      type: wall
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+  down:
+    flow:
+      type: periodic
+    thermalFluid:
+      type: periodic
+    thermalSolid:
+      type: zeroGradient
+  up:
+    flow:
+      type: periodic
+    thermalFluid:
+      type: periodic
+    thermalSolid:
+      type: zeroGradient
+outputControl:
+  vtk:
+    interval: 1000000000
+    path: _tmp_bessel_vtk
+  snapshot:
+    interval: 1000000000
+    path: _tmp_bessel_snap.yaml
+  log:
+    interval: 1000000000

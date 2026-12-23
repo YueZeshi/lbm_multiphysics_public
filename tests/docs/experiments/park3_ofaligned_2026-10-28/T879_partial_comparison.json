@@ -1,0 +1,37 @@
+{
+  "T": 879,
+  "status": "879K complete only; not six-temperature verdict",
+  "mass_window": [
+    0.0,
+    360.0,
+    10
+  ],
+  "temperature_window": [
+    1.02,
+    310.0,
+    308
+  ],
+  "metrics": [
+    {
+      "series": "aligned",
+      "t50_s": 115.92977357004071,
+      "mass_rmse_pct": 5.880945708551549,
+      "centre_rmse_K": 35.01066108044258,
+      "centre_peak_K": 878.90604734
+    },
+    {
+      "series": "previous",
+      "t50_s": 118.74622554642036,
+      "mass_rmse_pct": 5.437206696587144,
+      "centre_rmse_K": 36.904349838031635,
+      "centre_peak_K": 878.85442227
+    },
+    {
+      "series": "OF",
+      "t50_s": 128.4667430566923,
+      "mass_rmse_pct": 3.786255597288699,
+      "centre_rmse_K": 23.69297454539005,
+      "centre_peak_K": 865.1107
+    }
+  ]
+}

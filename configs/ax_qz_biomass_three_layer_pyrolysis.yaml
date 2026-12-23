@@ -1,0 +1,109 @@
+# Short straight-tube three-layer biomass pyrolysis trial.
+# No jet/inlet contraction: uniform axial inlet and short clearance around the bed.
+basic:
+  units: si
+  name: ax_qz_biomass_three_layer_pyrolysis_no_drag
+  author: Derived from the existing axial biomass-bed case (zero-drag control)
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  flowFormat: strict
+  scalarStreamMode: 20
+  pyroMassSourceEnthalpy: true
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: false
+spaceControl:
+  geometry: [0.015, 0.070]
+  DX: 2.276e-4
+timeControl:
+  startTime: 0
+  endTime: 0.2
+  DT: 2.62808e-4
+flowProperties:
+  eos: incompressible
+  viscosity: {type: constant, value: 1.5e-5}
+thermalPropertiesFluid:
+  normalize: {Trange: [300, 1300]}
+  thermalDiff: {type: constant, value: 2.58e-5}
+  conductivity: {type: constant, value: 0.0258}
+  capacity: {type: constant, value: 1000}
+thermalPropertiesSolid:
+  normalize: {Trange: [300, 1300]}
+  thermalDiff: {type: constant, value: 2.17e-7}
+  conductivity: {type: constant, value: 0.20487}
+  capacity: {type: constant, value: 1500}
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2: {type: fluid, molemass: 28, diffusitivity: {type: constant, value: 1e-5}}
+    wood: {type: solid, molemass: 100}
+    intermediate: {type: solid, molemass: 100}
+    tar: {type: fluid, molemass: 100, diffusitivity: {type: constant, value: 1e-5}}
+    syngas: {type: fluid, molemass: 100, diffusitivity: {type: constant, value: 1e-5}}
+    char: {type: solid, molemass: 100}
+  reactions:
+    - {name: M1_wood_to_tar, equation: 'wood => tar', rate-constant: {A: 2.0e10, b: 0.0, Ea: 147996.9}, deltaH: 110000, unit: mass-based, kinetics: mass-based}
+    - {name: M2_wood_to_intermediate, equation: 'wood => intermediate', rate-constant: {A: 2.51e7, b: 0.0, Ea: 116402.5}, deltaH: 0, unit: mass-based, kinetics: mass-based}
+    - {name: M3_intermediate_to_char_gas, equation: 'intermediate => 0.65 char + 0.35 syngas', rate-constant: {A: 1.38e10, b: 0.0, Ea: 157975.3}, deltaH: -210000, unit: mass-based, kinetics: mass-based}
+# Axial layout: 28.5 mm lead-in + 5 mm wool + 3 mm biomass + 5 mm wool + 28.5 mm outlet.
+geometry:
+  wool_up: {type: cylinder, center: [0, 0.031], radius: 0.016, height: 0.005}
+  bio: {type: cylinder, center: [0, 0.035], radius: 0.016, height: 0.003}
+  wool_down: {type: cylinder, center: [0, 0.039], radius: 0.016, height: 0.005}
+initialCondition:
+  solid:
+    qz_up: {zone: wool_up, type: poro, rho: 2200, porosity: 0.95, porousModel: darcy, darcy: 0.0}
+    biomass: {zone: bio, type: poro, rho: 600, porosity: 0.40, porousModel: darcy, darcy: 0.0}
+    qz_down: {zone: wool_down, type: poro, rho: 2200, porosity: 0.95, porousModel: darcy, darcy: 0.0}
+  flow: {rho: 1.0, velocity: [0, 0, 0]}
+  thermal: {T: 688, TF: 688, TS: 688}
+  chemical:
+    wood: {zone: bio, value: 600}
+    N2: {zone: ALL, value: 1.0}
+boundaryCondition:
+  left:
+    flow: {type: symmetric}
+    thermalFluid: {type: zeroGradient}
+    thermalSolid: {type: zeroGradient}
+    chemical: {type: zeroGradient}
+  right:
+    flow: {type: wall}
+    thermalFluid: {type: fixedValue, value: 688.0}
+    thermalSolid: {type: none}
+    chemical: {type: zeroGradient}
+  down:
+    flow: {type: inlet, velocity: [0.0, 0.005, 0.0], rho: 1.0}
+    thermalFluid: {type: fixedValue, value: 688.0}
+    thermalSolid: {type: none}
+    chemical: {type: fixedValue, N2: 1.0, tar: 0.0, syngas: 0.0}
+  up:
+    flow: {type: outlet_pressure, rho: 1.0}
+    thermalFluid: {type: zeroGradient}
+    thermalSolid: {type: none}
+    chemical: {type: zeroGradient}
+outputControl:
+  vtk: {interval: 0.2, path: runs/vtk_ax_qz_three_layer_pyrolysis_no_drag, LOD: 1, clear: true}
+  snapshot: {interval: 0.2}
+  log: {interval: 0.05, LOD: 1}
+sampling:
+  output_dir: runs/sampling_ax_qz_three_layer_pyrolysis_no_drag
+  interval: 0.05
+  clear: true
+  items:
+    - {type: global_integral, field: wood.S}
+    - {type: global_integral, field: intermediate.S}
+    - {type: global_integral, field: char.S}
+    - {type: global_integral, field: tar.S}
+    - {type: global_integral, field: syngas.S}
+    - {type: global_integral, field: TF.S}
+    - {type: global_integral, field: TS.S}

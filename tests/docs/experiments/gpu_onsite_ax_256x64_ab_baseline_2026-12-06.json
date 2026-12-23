@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-12-06T06:22:05+08:00",
+  "arch_requested": "cuda",
+  "arch_resolved": "Arch.cuda",
+  "gpu_available": true,
+  "taichi_version": [
+    1,
+    7,
+    4
+  ],
+  "format": "ax",
+  "streaming": "ab",
+  "seed_gradient": true,
+  "grid": {
+    "nx": 256,
+    "ny": 64,
+    "nz": 1,
+    "cells": 16384
+  },
+  "liveness": {
+    "peak_u": 0.02126238,
+    "rho_dev": 0.01631963,
+    "finite": true
+  },
+  "steps_per_repeat": 100,
+  "warmup_steps": 20,
+  "repeats": 2,
+  "thermal": {
+    "summary": "gpu 66°C 53% mem 514MB/8188MB; cpu load 24% temp n/a",
+    "gpu_temp_c": 66.0,
+    "cpu_temp_c": null,
+    "gpu_util_pct": 53.0,
+    "exit_code": 1,
+    "verdict": "WARN",
+    "reasons": [
+      "GPU is already 53% busy before this leg starts: another leg is running and both will slow down",
+      "note: CPU temperature not exposed by this platform"
+    ],
+    "suggestions": [
+      "serialise legs: let the running one finish, or use a smaller case"
+    ]
+  },
+  "measurements": [
+    {
+      "elapsed_s": 0.20253,
+      "ms_per_step": 2.0253,
+      "mlups": 8.09
+    },
+    {
+      "elapsed_s": 0.206886,
+      "ms_per_step": 2.0689,
+      "mlups": 7.92
+    }
+  ],
+  "mlups_median": 8.0,
+  "mlups_min": 7.92,
+  "mlups_max": 8.09,
+  "note": "GPU run; keep hardware/temperature provenance with this JSON."
+}

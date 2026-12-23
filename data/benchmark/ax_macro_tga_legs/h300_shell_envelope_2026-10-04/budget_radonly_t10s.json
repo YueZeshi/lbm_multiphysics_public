@@ -1,0 +1,23 @@
+{
+  "window_s": 10.0,
+  "audit_steps": 200,
+  "overrides": [
+    "initialCondition.solid.particle.exchangeCoef=0",
+    "initialCondition.solid.particle.porousModel=darcy-high",
+    "initialCondition.solid.particle.darcy=6.0e10"
+  ],
+  "drops": [],
+  "dt": 0.005,
+  "dx": 0.001,
+  "n_solid": 281,
+  "tambient_K": 688.0,
+  "P_rad_closed_W": 15.359517916220373,
+  "area_identity_rel": 4.616708442819251e-08,
+  "dE_solid_J": 28.27931535544576,
+  "dE_solid_W": 28.27931535544576,
+  "src_TSdS_J": 15.30398645163772,
+  "src_TSdS_W": 15.30398645163772,
+  "ratio_dE_over_sources": 1.8478398059754892,
+  "per_step_dE_mean_J": 0.1413965767772288,
+  "per_step_dE_ptp_J": 0.0014878661113471026
+}

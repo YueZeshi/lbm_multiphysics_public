@@ -1,0 +1,54 @@
+{
+  "figures": {
+    "736": {
+      "pdf": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\baseline_current\\park_macro_tga_3way_T736K.pdf",
+      "pdf_bytes": 41621,
+      "pixels": [
+        1600,
+        1920
+      ],
+      "png": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\baseline_current\\park_macro_tga_3way_T736K.png",
+      "png_bytes": 260775,
+      "png_grey_std": 37.95
+    }
+  },
+  "generated_utc": "2026-10-19T18:08:25+00:00",
+  "lbm_root": "runs\\benchmarks\\park3_ax",
+  "legs": {
+    "736": {
+      "expected_end_s": 800.0,
+      "origin": "explicit",
+      "samples": 161,
+      "sampling_dir": "runs\\benchmarks\\park3_ax\\transfer_visc_sweep\\h2_mu1\\sampling",
+      "t_end_s": 800.0,
+      "truncated": false
+    }
+  },
+  "metrics_csv": "tests\\docs\\experiments\\figs\\park_macro_tga_3way\\baseline_current\\metrics.csv",
+  "missing": [],
+  "ok": true,
+  "quantities": [
+    "conversion_end_pct",
+    "conversion_at_200s",
+    "conversion_at_300s",
+    "char_frac_end",
+    "m0_kg",
+    "te_Ys_090",
+    "te_Ys_075",
+    "te_Ys_050",
+    "T_center_peak_K",
+    "T_center_peak_t_s",
+    "T_center_at_250s",
+    "T_center_at_300s",
+    "T_center_at_400s",
+    "T_center_at_600s",
+    "T_surface_peak_K",
+    "T_surface_peak_t_s",
+    "T_surface_at_300s",
+    "Tgas_center_peak_K"
+  ],
+  "reference_csv": "tests\\docs\\experiments\\data\\park_macro_tga_reference.csv",
+  "temperatures": [
+    736
+  ]
+}

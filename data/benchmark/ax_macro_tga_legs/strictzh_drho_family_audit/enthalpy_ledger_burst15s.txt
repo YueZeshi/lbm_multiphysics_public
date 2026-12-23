@@ -1,0 +1,55 @@
+# §27.6 判据① 的爆发放电分辨率重读 —— 窗口 180→210→240 s（15 s 帧）
+#
+# 复现命令：
+#   .venv/Scripts/python.exe scripts/experiments/ax_source_overdrive_audit.py \
+#     --cfg-a configs/ax688_long_strictzh.yaml --vtk-a vtk_ax688_long_strictzh \
+#     --smp-a sampling_ax688_long_strictzh \
+#     --cfg-b configs/ax688_long_strictzh_drho_ent.yaml --vtk-b vtk_ax688_long_strictzh_drho_ent \
+#     --smp-b sampling_ax688_long_strictzh_drho_ent --frames 180,210,240
+#
+# 结论（报告 §27.6）：把窗口压到爆发内，判据① 由「预登记的粗窗读数 1.400/0.052/
+# 0.004 W = 失败」翻为 **PASS**——booked 源焓 19.135 W 对包络面净焓外流增量 19.953 W
+# （1.04×），43.857 W 对 40.327 W（0.92×）；连续闭合 1.023 / 0.982。粗窗读数是端点帧
+# 平均伪影，不是「被冲刷上限」前提的否证。
+#
+# 同批副作用（判据③/密度口径，#22）：|u|max 0.016 → **0.216 LU**（13×），Darcy 中位比
+# 0.36 → 0.024 —— `drho → div(u)` 用的是 `rho_cfg = 1` 的不可压口径，而 OF 孔隙气 ~0.5
+# kg/m³。
+#
+# ⚠️ 本日志在 240→255 s 处截断：control 腿的 vtk 没有 255000 步帧（FileNotFoundError），
+# 故只读到两个窗口。
+#
+[ax688_long_strictzh] cfg=ax688_long_strictzh.yaml DX=0.0005 DT=0.001 nu_lu=0.06 Dc0_lu=0.625 rho_cfg=1 C_g=1000 J/m3K  C_s=1.134e+06 J/m3K  m0=5.271113e-03 kg
+[ax688_long_strictzh_drho_ent] cfg=ax688_long_strictzh_drho_ent.yaml DX=0.0005 DT=0.001 nu_lu=0.06 Dc0_lu=0.625 rho_cfg=1 C_g=1000 J/m3K  C_s=1.134e+06 J/m3K  m0=5.271113e-03 kg
+OF 孔隙气容量口径 = 207 J/m3K  ⇒ 容量倍率 4.831x
+
+颗粒包络：993 格，体积 8.3641e-06 m³ (解析 4/3πR³ = 8.5802e-06)
+
+         t窗口       腿     ṁ_prod       域净外流     连续闭合      包络净外流      (径向) |u|max_lu   Darcy中位    P90   Q_leak
+  180->  210s trictzh  1.414e-05 -1.914e-08   -0.001  5.033e-09 1.922e-07   0.02093     0.397   1.05    8.312
+  180->  210s rho_ent  3.085e-05  3.157e-05    1.023  3.024e-05 1.710e-05   0.08420     0.117   0.78   19.135
+                  差值 Δ域净外流= 3.159e-05 kg/s  (=ṁ_B 3.085e-05 的 1.024x)   Δ体积外流=3.173e-05 m³/s   Δ|u|max=+0.06327 lu
+                  焓账 包络面净焓外流 control   -0.036 W  drho   19.917 W  ⇒ Δ=  19.953 W  |  域面净焓外流 Δ=  17.262 W  |  无焓源预测漏   19.135 W
+                  差值 Δ域净外流= 3.159e-05 kg/s  (=ṁ_B 3.085e-05 的 1.024x)   Δ|u|max=+0.06327 lu
+                 能量账 ΔE(B-A)=   281.77 J  窗口增量=   195.47 J  | 窗内漏焓=   574.04 J  累计漏焓=   574.04 J  漏/欠账=2.04x
+                  指纹 包络内均值 ΔTs(B-A)= +25.86 K  ΔTf(B-A)= +32.48 K  比值 +1.256  (换热刚性耦合 ⇒ 两相同幅下跌 = 能量被抽走的签名，而非气相单独 artifact)
+                升温功率 control    7.599 W  drho   14.114 W  ⇒ 源令颗粒净热流减少   -6.516 W（漏焓读数   19.135 W，OF 容量口径下    3.961 W）
+
+  210->  240s trictzh  1.972e-05 -1.915e-08   -0.001  3.208e-09 -2.413e-07   0.01638     0.356   0.84   11.999
+  210->  240s rho_ent  6.004e-05  5.894e-05    0.982  5.792e-05 3.158e-05   0.21567     0.024   0.16   43.857
+                  差值 Δ域净外流= 5.896e-05 kg/s  (=ṁ_B 6.004e-05 的 0.982x)   Δ体积外流=5.928e-05 m³/s   Δ|u|max=+0.19929 lu
+                  焓账 包络面净焓外流 control   -0.068 W  drho   40.259 W  ⇒ Δ=  40.327 W  |  域面净焓外流 Δ=  35.969 W  |  无焓源预测漏   43.857 W
+                  差值 Δ域净外流= 5.896e-05 kg/s  (=ṁ_B 6.004e-05 的 0.982x)   Δ|u|max=+0.19929 lu
+                 能量账 ΔE(B-A)=  1093.70 J  窗口增量=   811.93 J  | 窗内漏焓=  1315.71 J  累计漏焓=  1889.75 J  漏/欠账=1.73x
+                  指纹 包络内均值 ΔTs(B-A)=+110.73 K  ΔTf(B-A)=+122.09 K  比值 +1.103  (换热刚性耦合 ⇒ 两相同幅下跌 = 能量被抽走的签名，而非气相单独 artifact)
+                升温功率 control    5.975 W  drho   33.039 W  ⇒ 源令颗粒净热流减少  -27.064 W（漏焓读数   43.857 W，OF 容量口径下    9.078 W）
+
+Traceback (most recent call last):
+  File "D:\YZS\lbm-wt-axdrho\scripts\experiments\ax_source_overdrive_audit.py", line 356, in <module>
+    main()
+  File "D:\YZS\lbm-wt-axdrho\scripts\experiments\ax_source_overdrive_audit.py", line 286, in main
+    f0, f1 = leg.frame(t0), leg.frame(t1)
+                            ^^^^^^^^^^^^^
+  File "D:\YZS\lbm-wt-axdrho\scripts\experiments\ax_source_overdrive_audit.py", line 92, in frame
+    raise FileNotFoundError(path)
+FileNotFoundError: vtk_ax688_long_strictzh\ax688_long_strictzh_255000.vts

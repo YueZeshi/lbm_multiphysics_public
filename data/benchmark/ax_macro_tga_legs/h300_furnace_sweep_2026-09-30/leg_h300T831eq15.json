@@ -1,0 +1,25 @@
+{
+  "tag": "h300T831eq15",
+  "tree": "D:\\yzs\\lbm\\src\\LBM\\__init__.py",
+  "config": "park_macro_ax_m3_688_asphere_dry_ofgeom_h300_ofalign.yaml",
+  "overrides": [
+    "boundaryCondition.right.thermalFluid.value=831.0",
+    "boundaryCondition.down.thermalFluid.value=831.0",
+    "radiationProperties.Tambient=831.0",
+    "initialCondition.solid.particle.emissivityUdf=0.7 + 0.22*min(max((T-450)/100,0),1)"
+  ],
+  "seconds": 1200.0,
+  "sampling_dir": "D:\\yzs\\lbm\\_tmp\\sampling_matrix_h300T831eq15",
+  "anchors": {
+    "wood_m0_kg": 0.0054055554792,
+    "te10_s": 171.97513839798538,
+    "te50_s": 106.9814268048261,
+    "te90_s": 49.27497220838783,
+    "char_final_kg": 0.00097587442724,
+    "intermediate_final_kg": 0.00066639424767,
+    "tar_final_kg": 0.00037464904017,
+    "TS_center_peak_K": 831.66770041,
+    "tar_outlet_cum_kg": 0.0038424487491103398,
+    "syngas_outlet_cum_kg": 0.0005187814150344147
+  }
+}

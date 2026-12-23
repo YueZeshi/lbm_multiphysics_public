@@ -1,0 +1,168 @@
+basic:
+  units: si
+  name: sv3d_plic_radcheck
+  author: 3D PLIC strictGeometry radiation end-to-end correctness check
+  date: 2026-09-22
+  dimension: 3
+  axisym: false
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+
+# 4 mm sphere (micro-TGA size), constant 1300 K ambient radiation, gas-solid
+# exchange DISABLED -> the only heat path is surface radiation. Analytic SB
+# ODE: dTs/dt = eps*sigma*(Tamb^4-Ts^4)*3/(rho_s*cp*R). With eps=0.7,
+# rho_s=472.5 (apparent incl. porosity), cp=1500, R=2 mm:
+# Ts(0)=300 -> dT/dt ~ 239 K/s initially (strong signal, ~10 s horizon).
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: false
+  radiation: true
+
+spaceControl:
+  geometry: [0.010, 0.010, 0.014]   # 10x10x14 mm -> 40x40x56 cells (89.6k)
+  DX: 2.5e-4
+
+timeControl:
+  startTime: 0
+  endTime: 10.0
+  DT: 1e-3
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2.89e-7
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+radiationProperties:
+  surfaceAreaMode: strictGeometry   # PLIC interface area, renormalized to 4*pi*R^2
+  type: mean_temp
+  Tambient: 1300.0
+
+geometry:
+  wood_sample:
+    type: sphere
+    volumeFraction: true
+    center: [0.005, 0.005, 0.007]
+    radius: 0.002
+
+initialCondition:
+  solid:
+    sample:
+      zone: wood_sample
+      type: poro
+      rho: 472.5
+      porosity: 0.55
+      porousModel: darcy
+      darcy: 6.0e6
+      emissivity: 0.7
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+
+boundaryCondition:
+  left:
+    flow:
+      type: periodic
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+  right:
+    flow:
+      type: periodic
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+  down:
+    flow:
+      type: periodic
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+  up:
+    flow:
+      type: periodic
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+  forward:
+    flow:
+      type: periodic
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+  back:
+    flow:
+      type: periodic
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+
+outputControl:
+  vtk:
+    interval: 100000000
+    path: runs/vtk_sv3d_radcheck
+    LOD: 1
+    clear: false
+  log:
+    interval: 10
+    LOD: 1
+  snapshot:
+    interval: 100000000
+    path: runs/snapshot_sv3d.yaml
+
+sampling:
+  output_dir: runs/sampling_sv3d_radcheck
+  interval: 0.2
+  clear: false
+  items:
+  - type: point
+    field: TS.S
+    name: TS_center
+    location: [0.005, 0.005, 0.007]
+  - type: point
+    field: TS.S
+    name: TS_surface
+    location: [0.005, 0.005, 0.009]
+  - type: global_integral
+    field: TS.S

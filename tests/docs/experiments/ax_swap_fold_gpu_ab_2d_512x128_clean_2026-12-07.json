@@ -1,0 +1,45 @@
+{
+  "kind": "ax_swap_fold_gpu_ab",
+  "after_ref": "3f06cb0d0",
+  "format": "ax",
+  "arch": "cuda",
+  "grid": [
+    512,
+    128
+  ],
+  "streaming": "ab",
+  "steps": 200,
+  "warmup": 50,
+  "repeats": 3,
+  "arms": {
+    "shipped": {
+      "mlups_median": 71.38,
+      "ms_per_step_median": 0.9181,
+      "thermal": "PASS",
+      "arch": "Arch.cuda",
+      "post_arm_idle": true,
+      "foreign_pids_during_arm": [],
+      "liveness": {
+        "peak_u": 0.01552165,
+        "rho_dev": 0.0173766,
+        "finite": true
+      }
+    },
+    "folded": {
+      "mlups_median": 81.22,
+      "ms_per_step_median": 0.8068,
+      "thermal": "PASS",
+      "arch": "Arch.cuda",
+      "post_arm_idle": true,
+      "foreign_pids_during_arm": [],
+      "liveness": {
+        "peak_u": 0.01552165,
+        "rho_dev": 0.0173766,
+        "finite": true
+      }
+    }
+  },
+  "speedup": 1.1378537405435696,
+  "verdict": "GPU_ONSITE_EVIDENCE",
+  "note": "shipped = LBM_AX_SWAP_FOLD unset (swap copies G_buffer->G_comp); folded = LBM_AX_SWAP_FOLD=1 (copy folded into ab_macro_from_G, swap flow copy skipped). Same tree, same probe, import-time flag only. Pure-flow ax fixture so the fold guard is live. Contention/WARN/foreign PID / non-finite or rest field (peak_u == 0 under --seed-gradient) invalidate the arm (R70)."
+}

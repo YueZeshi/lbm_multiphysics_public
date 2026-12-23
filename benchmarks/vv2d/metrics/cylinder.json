@@ -1,0 +1,10 @@
+{
+ "st": 0.17500000000000002,
+ "literature_band": [
+  0.164,
+  0.166
+ ],
+ "st_err_pct_vs_mid": 6.060606060606066,
+ "peak_amplitude": 6.083191166325587,
+ "sample_seconds": 48000.0
+}

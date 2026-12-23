@@ -1,0 +1,48 @@
+{
+  "kind": "ab_pingpong_equivalence_nee_wall",
+  "timestamp_utc": "2026-12-06T05:01:39+00:00",
+  "arch": "cpu",
+  "grid": [
+    64,
+    32
+  ],
+  "streaming": "ab",
+  "collision": "bgk",
+  "bc": "x periodic; y=0 and y=ny-1 NEE walls with opposite moving lids (+0.02 / -0.02)",
+  "wall_rho_relax": true,
+  "steps": [
+    1,
+    40
+  ],
+  "arm_definitions": {
+    "split_copy": "LBM_AB_PINGPONG=1 LBM_AB_PINGPONG_COPY=1 -- split macro kernels, copy-mode buffer order",
+    "split_pingpong": "LBM_AB_PINGPONG=1 -- split macro kernels, buffers alternate"
+  },
+  "results": {
+    "step_1": {
+      "bitwise_equal": false,
+      "f8_max_abs_diff": 3.725e-09,
+      "rho_max_abs_diff": 1.192e-07,
+      "v_max_abs_diff": 9.313e-09,
+      "fields_identical": [
+        "f0..f7"
+      ]
+    },
+    "step_40": {
+      "bitwise_equal": false,
+      "f8_max_abs_diff": 4.768e-07,
+      "rho_max_abs_diff": 1.311e-06,
+      "v_max_abs_diff": 6.333e-07,
+      "fields_identical": [
+        "f0..f7"
+      ]
+    }
+  },
+  "verdict": "NOT_BITWISE_CODEGEN_1ULP",
+  "root_cause": "The arms diverge already at step 1, when both buffers' wall cells still hold the same initial values, so this is not a carried-state difference. The boundary pass must write into the current (alternating) buffer, so its kernel is instantiated against a different field pair than in copy mode and LLVM re-associates the mass_b sum / the q=8 direction by one ulp. A periodic box has no boundary kernel and is bitwise identical (tests/docs/experiments/ab_pingpong_equivalence_periodic_2026-12-06.json).",
+  "limitations": [
+    "numerically negligible (1 ulp at step 1) but it cannot satisfy a bitwise A/B gate; a ping-pong step can only be validated against a numerical band.",
+    "no timing measured; the copy arm here is not the shipping baseline (it pays an extra launch), so speedups must be measured against the fused default structure."
+  ],
+  "reproduce": "_tmp/pp_couette2.py <out.npz> <steps> with LBM_AB_PINGPONG=1 and LBM_AB_PINGPONG_COPY=0|1, then scripts/experiments/ab_pingpong_equivalence_probe.py compare a.npz b.npz"
+}

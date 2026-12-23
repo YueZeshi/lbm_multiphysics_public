@@ -1,0 +1,106 @@
+{
+  "note": "Arrhenius rates at the furnace temperature only; not the pellet temperature. Wood rate sums every reaction consuming wood.",
+  "R_gas": 8.314441,
+  "park6": {
+    "R1_wood_to_tar": {
+      "A": 10800000000.0,
+      "Ea": 148000.0
+    },
+    "R2_wood_to_syngas": {
+      "A": 4380000000.0,
+      "Ea": 152700.0
+    },
+    "R3_wood_to_intermediate": {
+      "A": 3750000.0,
+      "Ea": 111700.0
+    },
+    "R4_intermediate_to_char": {
+      "A": 13800000000.0,
+      "Ea": 161000.0
+    },
+    "R5_tar_to_char": {
+      "A": 100000.0,
+      "Ea": 108000.0
+    },
+    "R6_tar_to_syngas": {
+      "A": 4280000.0,
+      "Ea": 108000.0
+    }
+  },
+  "model3": {
+    "M1_wood_to_tar": {
+      "A": 20000000000.0,
+      "Ea": 147997.0498
+    },
+    "M2_wood_to_intermediate": {
+      "A": 25100000.0,
+      "Ea": 116402.174
+    },
+    "M3_intermediate_to_char_syngas": {
+      "A": 13800000000.0,
+      "Ea": 157974.379
+    }
+  },
+  "rows": [
+    {
+      "furnace_K": 633.0,
+      "park6_wood_1_s": 0.009992046839542874,
+      "m3_wood_1_s": 0.018493359229362596,
+      "ratio_park6_over_m3": 0.5403045880208788,
+      "park6_intermediate_1_s": 0.000715346082727217,
+      "m3_intermediate_1_s": 0.0012711117608608764,
+      "park6_tar_1_s": 0.005364801619233182,
+      "ratio_intermediate_park6_over_m3": 0.5627719802094663
+    },
+    {
+      "furnace_K": 688.0,
+      "park6_wood_1_s": 0.08625761498326695,
+      "m3_wood_1_s": 0.15262363054970846,
+      "ratio_park6_over_m3": 0.5651655295617768,
+      "park6_intermediate_1_s": 0.008252258603066118,
+      "m3_intermediate_1_s": 0.014004947195818358,
+      "park6_tar_1_s": 0.027668726325535135,
+      "ratio_intermediate_park6_over_m3": 0.5892388230874661
+    },
+    {
+      "furnace_K": 736.0,
+      "park6_wood_1_s": 0.4468312073204199,
+      "m3_wood_1_s": 0.765248530798444,
+      "ratio_park6_over_m3": 0.5839033847659998,
+      "park6_intermediate_1_s": 0.05173029753414621,
+      "m3_intermediate_1_s": 0.08481499175934772,
+      "park6_tar_1_s": 0.09478468818842427,
+      "ratio_intermediate_park6_over_m3": 0.6099192661708283
+    },
+    {
+      "furnace_K": 783.0,
+      "park6_wood_1_s": 1.8643259435900785,
+      "m3_wood_1_s": 3.1113102041539906,
+      "ratio_park6_over_m3": 0.5992092788115337,
+      "park6_intermediate_1_s": 0.25096021526041656,
+      "m3_intermediate_1_s": 0.3994324852458854,
+      "park6_tar_1_s": 0.27341234509763757,
+      "ratio_intermediate_park6_over_m3": 0.6282919505305853
+    },
+    {
+      "furnace_K": 831.0,
+      "park6_wood_1_s": 6.840542354750507,
+      "m3_wood_1_s": 11.175143468048631,
+      "ratio_park6_over_m3": 0.6121212111780594,
+      "park6_intermediate_1_s": 1.0470844927702765,
+      "m3_intermediate_1_s": 1.6224140188683631,
+      "park6_tar_1_s": 0.7128063083024354,
+      "ratio_intermediate_park6_over_m3": 0.6453867388920985
+    },
+    {
+      "furnace_K": 879.0,
+      "park6_wood_1_s": 21.881574650026025,
+      "m3_wood_1_s": 35.13339802853337,
+      "ratio_park6_over_m3": 0.622814070880791,
+      "park6_intermediate_1_s": 3.737697147718715,
+      "m3_intermediate_1_s": 5.65456001357849,
+      "park6_tar_1_s": 1.6736889423825438,
+      "ratio_intermediate_park6_over_m3": 0.6610058322386275
+    }
+  ]
+}

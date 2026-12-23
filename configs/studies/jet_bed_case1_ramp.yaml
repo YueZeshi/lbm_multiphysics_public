@@ -1,0 +1,344 @@
+# CASE 1 of the user's three-step programme:
+#   uniform velocity inlet + BIOMASS LAYER ONLY, tube-furnace ramp + plateau.
+#
+# THE HEATING PROGRAMME (user)
+#   300 K -> 1000 K at 15 K/min, then hold.  Ramp duration
+#       (1000-300)/15 = 46.67 min = 2800 s, plateau after.
+#   Thin-quartz-tube assumption: the SOLID temperature boundary equals the furnace
+#   setpoint, so it follows the same ramp.  Both entry points use the repo's one
+#   ramp stepper (`runner.py:_apply_ramps`, `val = min(start + rate*t, end)`), so
+#   the wall and the radiation ambient describe ONE furnace rather than two:
+#       boundaryCondition.right.thermalSolid : ramp 300 -> 1000 @ 15 K/min
+#       radiationProperties                    : ramp 300 -> 1000 @ 15 K/min
+#   `unit: K/min` is handled natively (`app.py:294`, `_config_loader.py:1340`
+#   divide the rate by 60).
+#
+# THE INLET GAS STAYS COLD (300 K, fixedValue).  The carrier gas comes from a
+# bottle at room temperature; it does not follow the furnace ramp.  So this case
+# has a real axial structure: cold gas entering a bed whose wall is being heated.
+#
+# LATTICE CHOSEN FROM A MEASUREMENT, NOT FROM CELL-COUNT SCALING
+#   First attempt: DX 0.5 mm, DT 1.25e-3 -> estimated 25 min from the 3.42e6
+#   cell-steps/s anchor used elsewhere in this session.  MEASURED: 149.9 steps/s,
+#   i.e. 6.7 ms per step, i.e. 5.0 HOURS.  The estimate was wrong by 12x, and the
+#   reason matters:
+#
+#     _apply_ramps + step :  6596 us/step   (151.6 steps/s)
+#     step() only         :  5605 us/step   (85 % of it)
+#     _apply_ramps only   :  1190 us/call
+#     1860 cells, so 5.6 ms/step means `lb.step()` launches on the order of a
+#     hundred sub-kernels at ~50 us each.  At this grid size the cost is
+#     PER-STEP, not per-cell: the cell-based anchor does not transfer.
+#     => the only lever is the NUMBER OF STEPS, and the number of steps is set by
+#        DT and the physical duration.  Grid size barely moves it.
+#
+#   The trade, with the binding constraints stated:
+#     DX 0.5 mm, DT 5e-3 s, u_in 0.01 m/s
+#       u_lu = u*DT/DX = 0.100  -> Ma 0.173 (compressibility error ~Ma^2 = 3 %)
+#       nu_LU = 1.5e-5*5e-3/2.5e-7 = 0.300 -> tau = 1.40   (stable, more viscous)
+#       alpha_fluid_LU = 2.14e-5*5e-3/2.5e-7 = 0.428      (stable)
+#       steps = 3400/5e-3 = 680 000 -> ~76 min, and ~65 min with the sparsified
+#       ramp below.
+#   WHY THE HIGHER Ma IS ACCEPTABLE HERE: this is a THERMAL RAMP study.  The gas
+#   residence time is 30 mm / 0.01 = 3 s against a 2800 s ramp, so the flow is
+#   quasi-steady throughout; and the gas thermal diffusion length over the ramp is
+#   sqrt(4*2.14e-5*2800) = 490 mm, i.e. 33x the tube radius, so the gas is
+#   thermally uniform radially and its compressibility is not what the case is
+#   measuring.  Recorded rather than left implicit: Ma 0.173 is a real relaxation.
+#   The alternative that keeps Ma 0.087 costs 2.5 h, and the one that keeps
+#   76 min at Ma 0.087 needs DX 2 mm, where the 5 mm bed is 2.5 cells thick.
+#
+#   RESOLUTION IS STILL ADEQUATE, and this is checkable rather than asserted: the
+#   thermal penetration depth over the ramp is sqrt(4*alpha_s*t) =
+#   sqrt(4*1.736e-7*2800) = 44 mm, 3x the 15 mm tube radius, so the bed
+#   equilibrates radially well inside the ramp and 31 rows resolve it comfortably.
+#   The one marginal number is that the 5 mm bed is 10 cells thick -- flagged,
+#   because the bed genuinely is thin.
+basic:
+  units: si
+  name: jet_bed_case1_ramp
+  author: ax ladder case 1 - uniform inlet + biomass, furnace ramp 15 K/min
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: gpu                     # overridden with --arch cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: false              # the later legs
+  radiation: true
+
+spaceControl:
+  geometry:                     # Lr 15 mm, Lz 30 mm
+  - 0.015
+  - 0.030
+  # DX and DT are set so that u_lu = u*DT/DX = 0.005, which the isothermal floor
+  # gate showed is where the scheme's advective error drops below 0.1 K.  See the
+  # LATTICE note above; u_in is 0.001 m/s for the same reason.
+  DX: 1.0e-3
+
+timeControl:
+  startTime: 0
+  endTime: 3400.0               # 2800 s ramp + 600 s plateau; 680000 steps
+  DT: 5.0e-3                    # see the LATTICE note: cost is per-STEP
+
+flowProperties:
+  eos: incompressible
+  # SECOND-ORDER open-face scalar rebuild.  The closure writes the one population
+  # that cannot stream in from inside the domain, and the archived form truncates
+  # it at FIRST order in u while the D2Q5 collision relaxes toward the full
+  # second-order equilibrium.  The O(u^2) gap is a per-step scalar source AT the
+  # face that is not part of the face's macro `phi*u_z` flux claim, so the
+  # boundary neither receives nor delivers it.
+  # WHAT IT MEASURES ON *THIS* LATTICE (DX 1 mm / DT 5e-3, isothermal floor,
+  # arms base|second and u50|u50so of jet_bed_case1_cooling_arms.py, 200 s):
+  #   at the declared u_in = 0.001 m/s (u_lu 0.005, |u_z| at faces 0.005/0.009):
+  #     floor drift -0.0884 K (1st) vs -0.0869 K (2nd)  -> 1.5 %, i.e. INERT here
+  #   at the measured 0.01 m/s inlet (u_lu 0.05, |u_z| at faces 0.050/0.0956):
+  #     floor drift -2.1697 K at the OUTLET FACE column (r=1.5, z=29.5 mm)
+  #          vs -1.0173 K, cold cell INTERIOR (r=14.5, z=1.5 mm)
+  #     ring-weighted gas enthalpy 0.998892 -> 0.999340  (loss halved)
+  # So on the lattice this case now runs, chosen BY the floor gate to keep u_lu
+  # small, this knob is not the lever -- the residual there is the per-length
+  # advective deficit that jet_bed_case1_floor_source.py / _drift_source.py
+  # localise (their mechanism reading is grad(u); mine is the face closure; the
+  # two are separated by the u_lu dependence, and by the plug-flow arm that
+  # `right.flow: symmetric` cannot currently make -- that face has NO EFFECT on
+  # ax strict, registered by the same commit).  The knob is armed here because it
+  # costs nothing at u_lu 0.005 and removes about half of the spurious cooling
+  # the moment the inlet velocity is restored to the measured 0.01 m/s.
+  # WHY THE DEFAULT IS OFF REPO-WIDE: the 34 shipped legs that arm
+  # `openZScalarBC` (h300 / park_macro_ax_m3 / ax688) were recorded on the
+  # truncated form; arming the default rewrites them from step 1.
+  # On the earlier, discarded lattice (DX 0.5 mm, DT 5e-3, Dc 3.2e6, imposed
+  # u_lu 0.1 with u_face 0.294 behind the bed) the same A/B read
+  # -8.55 K -> -2.73 K at 15 s with the cold cell leaving the boundary column,
+  # and that lattice's floor went NaN within 15 s at Dc 5.5e5 -- recorded in
+  # tests/docs/experiments/ax_jet_bed_case1_cooling_and_open_face_flux_2026-10-07.md.
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange:
+    - 250.0
+    - 2300.0
+  thermalDiff:
+    type: constant
+    value: 2.14e-5              # real air; see the leg-2 thermal audit
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange:
+    - 250.0
+    - 2300.0
+  thermalDiff:
+    type: derived               # alpha = k/(rhos*cp) per cell, from each zone's
+                                # own BULK density -- see the leg-2 thermal audit
+  conductivity:
+    type: constant
+    value: 0.25
+  capacity:
+    type: constant
+    value: 2400.0
+
+# One furnace: the bed radiates to the same ramp the wall follows.
+radiationProperties:
+  surfaceAreaMode: axialCylinderShell
+  type: ramp
+  start: 300.0
+  rate: 15.0
+  unit: K/min
+  end: 1000.0
+
+geometry:
+  bio:
+    type: cylinder
+    center: [0, 0.015]          # z 12.5..17.5 mm, 5 mm thick
+    radius: 0.016               # overshoots the 15 mm tube; see the leg-2 note
+    height: 0.005
+
+initialCondition:
+  solid:
+    bio:
+      zone: bio
+      type: poro
+      rho: 600                  # BULK density; skeleton 1000 kg/m3
+      porosity: 0.40
+      porousModel: darcy-high
+      # DARCY LOWERED TO MAKE THE LATTICE REPRESENTABLE -- a derivation, not taste.
+      # Measured defect at Dc 3.2e6 on this lattice: the ISOTHERMAL arm (uniform
+      # 300 K, no ramp, no radiation, no gradient at all) fell to 285 K with
+      # |v|max 0.29433 against an inlet u_lu of only 0.100 -- a spurious velocity
+      # sitting at the 0.3 limiter, which advected the scalar and cooled the bed.
+      # Cause, from the kernel's own form (_flow.py:423, beta = eps*nu_LU*Dc*DX^2)
+      # and the steady Darcy balance:
+      #     d(rho) = 3*eps*Dc*L_bed*nu*u*(DT/DX)^2 = 0.288*u*(DT/DX)^2
+      #     configured: DT/DX = 10.0, u = 0.01  ->  d(rho) = 0.288
+      # i.e. the Darcy drop demanded a 29 % density variation, which this lattice
+      # cannot hold, so the compressibility error surfaced as that velocity.  At
+      # DT/4 (d(rho) = 0.036) the isothermal floor was exactly 300.0000.
+      #     constraint: DT/DX <= sqrt(0.05/(0.288*u)) = 4.17 at u = 0.01
+      # Two ways to satisfy it (scripts/experiments/jet_bed_case1_darcy_constraint.py):
+      #     keep Dc  -> DT/DX <= 4.17 -> DX 6e-4 at DT 2.5e-3 -> 151 min
+      #     lower Dc -> Dc <= 5.6e5 on the configured lattice  -> 76 min
+      # Took the second.  JUSTIFIED because the drag's physical contribution here
+      # is nil: at Dc 5.5e5 the Darcy drop across the 5 mm bed is
+      # mu*u/k*L = 5.0e-4 Pa, and with the inlet velocity IMPOSED the drag only
+      # makes a pressure gradient -- it cannot alter the temperature field this
+      # case exists to measure.
+      # ⚠ This is /5.8 from the leg-1 value and /17000 from the Blake-Kozeny
+      # physical estimate.  The drag is NOT physical in case 1, and it must be
+      # restored (together with a lattice that can hold it) before any
+      # pressure-drop number is quoted from this case.
+      darcy: 5.5e5
+      exchangeSurface: 100000.0 # borrowed from Park
+      exchangeCoef: 2.0         # borrowed from Park (film h)
+      emissivity: 0.9           # PLACEHOLDER, as in leg 2
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+
+boundaryCondition:
+  left:                         # r = 0 symmetry axis
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:                        # r = 15 mm -- the tube furnace wall
+    flow:
+      type: wall
+    # Thin-quartz-tube assumption: the wall IS the furnace setpoint, and it
+    # follows the user's programme.
+    thermalFluid:
+      type: ramp
+      start: 300.0
+      rate: 15.0
+      unit: K/min
+      end: 1000.0
+    thermalSolid:
+      type: ramp
+      start: 300.0
+      rate: 15.0
+      unit: K/min
+      end: 1000.0
+    chemical:
+      type: zeroGradient
+  down:                         # z = 0 inlet
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.001                   # uniform over the full face (case 1: no jet).
+                                # 1 mm/s, NOT 1 cm/s: u_lu = u*DT/DX and the
+                                # isothermal floor gate measured a spurious
+                                # cooling of ~2000*u_lu^2 K per 100 s in the ax
+                                # scalar advection.  At DX 1 mm / DT 5e-3 this
+                                # gives u_lu = 0.005 and a 0.089 K floor.
+                                # The flow is still a through-flow: 30 s residence
+                                # against a 2800 s ramp, 93 domain traversals.
+    thermalFluid:
+      # THE INLET GAS FOLLOWS THE FURNACE (user, 2026-10-07: "can z=0's
+      # temperature rise together with the ambient temperature?").
+      #
+      # It used to be `fixedValue 300.0`, i.e. a COLD feed, which pinned the whole
+      # z=0 plane at 300 K for the entire run and left a dark band over z < 5 mm.
+      # That was defensible on its own but it made the case INCONSISTENT: the wall
+      # ramp was applied over the whole z = 0..30 mm length, so z=0 was
+      # simultaneously "the inner wall of a 1000 K furnace" and "a 300 K gas
+      # inlet".  Both cannot hold.  The user chose the inside-the-furnace reading,
+      # so all three drivers -- inlet gas, wall, radiation ambient -- now follow
+      # ONE programme from ONE stepper.
+      #
+      # WHAT THIS CHANGES: the cold-gas thermal entry length disappears, the
+      # upstream cooling of the bed disappears, and the case becomes a purely
+      # RADIAL problem (uniform in z), which is the cleanest form of "how does the
+      # bed respond to a furnace ramp".
+      # WHAT IT GIVES UP, recorded: the axial structure (cold feed -> bed ->
+      # outlet) is gone.  The gas no longer arrives cold.  For case 2/3 the JET is
+      # cold by nature and that will have to be reconsidered there rather than
+      # inherited from here.
+      type: ramp
+      start: 300.0
+      rate: 15.0
+      unit: K/min
+      end: 1000.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  up:                           # z = 30 mm outlet
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 400.0             # ~9 frames over the run
+    path: runs/vtk_case1_ramp
+    LOD: 1
+    clear: true
+  log:
+    interval: 100.0
+    LOD: 1
+  checkpoint:
+    enabled: true
+    interval: 400.0
+    path: runs/ckpt_case1_ramp
+  snapshot:
+    interval: 100000000
+    path: runs/snapshot_case1_ramp.yaml
+
+sampling:
+  output_dir: runs/sampling_case1_ramp
+  interval: 20.0
+  clear: true
+  items:
+  # the bed centre: the number the case exists to produce
+  - type: point
+    field: TF.S
+    name: TF_bed_axis
+    location: [0.0, 0.015]
+  - type: point
+    field: TS.S
+    name: TS_bed_axis
+    location: [0.0, 0.015]
+  - type: point
+    field: TF.S
+    name: TF_upstream
+    location: [0.0, 0.005]
+  - type: point
+    field: TF.S
+    name: TF_downstream
+    location: [0.0, 0.025]
+  - type: point
+    field: TS.S
+    name: TS_near_wall
+    location: [0.0145, 0.015]

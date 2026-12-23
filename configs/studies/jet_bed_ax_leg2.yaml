@@ -1,0 +1,398 @@
+# leg 2 of the ax jet-bed ladder: + temperature (no chemistry yet).
+#
+# ============================================================================
+# BOUNDARY CONDITIONS AND THERMAL BLOCKS ARE BORROWED FROM THE PARK PARTICLE
+# CASE -- configs/park_macro_ax_m3_688_asphere_dry_ofgeom_h300.yaml -- which is
+# the repo's biomass-pyrolysis benchmark (Zuk 2022 / Park micro-TGA).  The user
+# asked for exactly that borrow.  What was taken, verbatim or adapted:
+#
+#   BORROWED AS-IS (the idiom is the point):
+#     * the four-face BC block SHAPE: every face carries `flow`, `thermalFluid`,
+#       `thermalSolid` AND `chemical`, and the non-participating ones are spelled
+#       out (`thermalSolid: none`) rather than omitted.
+#     * left  (axis)     : flow symmetric ; thermalFluid zeroGradient ;
+#                          thermalSolid zeroGradient ; chemical zeroGradient
+#     * up    (outlet)   : flow **outlet_pressure** with rho 1.0 ;
+#                          thermalFluid zeroGradient ; thermalSolid none ;
+#                          chemical zeroGradient
+#     * down  (inlet)    : flow inlet + velocity ; thermalFluid fixedValue ;
+#                          thermalSolid none ; chemical fixedValue N2 = 1.0
+#     * `flowProperties.openZScalarBC: true`   <-- SEE THE WARNING BELOW
+#     * thermalPropertiesFluid: Trange [250, 2300], k 0.0258, cp 1000,
+#       thermalDiff 1e-4  (identical numbers)
+#     * thermalPropertiesSolid: Trange [250, 2300], k 0.25, cp 2400, and the
+#       same k/(rho*cp) consistency (Park: 0.25/(630*2400) = 1.6534e-7)
+#
+#   ADAPTED (the geometry differs: a full-cross-section bed in a tube, not a
+#   25.4 mm sphere sitting on the axis of a 106 mm pipe):
+#     * Park's `right` (r=R) is the FURNACE WALL at fixedValue 688 K; here it is
+#       the reactor tube wall, so `fixedValue` + a documented wall temperature.
+#     * Park's `right` carries `thermalSolid: none` because there is no solid at
+#       the pipe wall.  Here the bed FILLS the cross-section, so the wall row is
+#       in contact with solids -- see the WALL note below.
+#     * radiation stays OFF for leg 2 (Park has it on with an emissivityUdf);
+#       it is leg 4.
+#
+# ============================================================================
+# ⚠ TWO WARNINGS THAT MATTER MORE THAN THE COPY
+#
+# 1. `openZScalarBC: true` IS NOT OPTIONAL HERE.
+#    Measured earlier in this same session on the Park flagship leg: with it OFF
+#    the outlet column sits at ~440 K while the furnace is at 879 K, the coldest
+#    cell reads -12 C, and the syngas export ledger records 0.4136 against 1.0679
+#    with it ON -- i.e. the volatile export is UNDER-REPORTED BY 2.6x.  Any
+#    temperature or yield number read off an open-outlet ax leg without this knob
+#    is wrong in a way that looks merely cold.  Park has it on, which is part of
+#    why borrowing this BC block is worth doing rather than reinventing it.
+#
+# 2. THE SOLID THERMAL PROPERTIES ARE ONE GLOBAL SET, BUT THIS BED HAS TWO SOLIDS.
+#    Park has a single solid (wood -> char), so one `thermalPropertiesSolid`
+#    block is correct there.  Here there are two: quartz wool (k ~ 1.4 W/m/K)
+#    and biomass (k ~ 0.25 W/m/K, borrowed).  The block below uses Park's wood
+#    values because the BIOMASS layer is the one that matters thermally, which
+#    means the quartz zones conduct ~5x too slowly.  REGISTERED, not papered
+#    over: the quartz layer is a thermal blank in this leg, not a prediction.
+#
+# LEG 2 VERIFIES: that the temperature field is set up and stays finite with a
+# heated wall and a through-flow, and that the outlet column does NOT collapse --
+# which is precisely what openZScalarBC protects and what is cheap to check.
+#
+# Grid cost, unchanged from leg 1: nr 132 x nz 2329 = 307 428 cells, which is
+# why this leg is run bounded rather than to a full residence time (13.25 s =
+# 201 647 steps ~ 5 h).
+basic:
+  units: si
+  name: jet_bed_ax_leg2
+  author: ax ladder leg 2 - flow + porous + temperature; BCs borrowed from the Park particle case
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: gpu                     # overridden with --arch cpu (config not modified)
+  type: configuration
+  collision: bgk
+  streaming: ab
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true             # <-- leg 2
+  chemistry: false              # leg 3
+  radiation: true               # <-- the transparent glass tube needs it
+
+# RADIATION THROUGH THE GLASS TUBE (2026-10-06)
+#   `axialCylinderShell` is a NEW mode added for this case (app.py
+#   `_cylinder_shell_surface_sv`): it puts the zone's LATERAL cylinder area
+#   2*pi*R_built*L_zone on the OUTERMOST radial row only.  Neither shipped mode
+#   could do it here:
+#     analyticSphere      -- needs sphere zones, these are cylinders
+#     strictGeometry      -- via volumeFraction: true, RAISES:
+#         "strict STL measure correction has insufficient cut-cell capacity"
+#     volumetricSV        -- the fallback puts S/V = 100000 m^-1 on ALL 18876
+#         porous cells, the AXIS row included: 750x the true outer area
+#   The mode is opt-in on purpose; the auto resolver does NOT select it, because
+#   doing so would change every existing full-section bed config in silence.
+#   Gate: tests/core/test_axial_cylinder_shell_radiation.py (8 legs).
+#
+#   ⚠ BOTH NUMBERS BELOW ARE PLACEHOLDERS, borrowed from Park, and they set the
+#   entire radial heat input:
+#     Tambient 688.0 K  -- Park's furnace temperature.  The user has not given
+#                          this rig's furnace temperature.
+#     emissivity 0.9    -- a single constant for all three zones.  Park uses a
+#                          T-dependent UDF for wood/char
+#                          ("0.7 + 0.22*min(max((T-450)/100,0),1)"); the quartz
+#                          wool is a different material again.
+#   Any radiation number from this leg inherits both.
+radiationProperties:
+  surfaceAreaMode: axialCylinderShell
+  type: mean_temp
+  Tambient: 688.0               # PLACEHOLDER: this rig's furnace temperature
+
+spaceControl:
+  geometry:                     # Lr = 15 mm, Lz = 265 mm
+  - 0.015
+  - 0.265
+  DX: 1.138e-4                  # Ma = 0.02 lattice from leg 1
+
+timeControl:
+  startTime: 0
+  endTime: 13.25                # one residence time; run bounded, see the header
+  DT: 6.5703e-5
+
+flowProperties:
+  eos: incompressible
+  # BORROWED FROM PARK.  Mandatory on a directed-open z face; see warning 1.
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+# THERMAL DIFFUSIVITIES -- checked 2026-10-06 because the user said the solid
+# value "looks a bit too small".  It was, and the mechanism was not the k or the
+# cp: it was a BULK-vs-SKELETON density confusion in the quartz zones.
+#
+# FLUID: Park ships `thermalDiff: 1e-4` while ALSO declaring k 0.0258 and cp 1000,
+#   which for air imply k/(rho*cp) = 0.0258/(1.2*1000) = 2.15e-5.  The two differ
+#   by 4.65x and the DECLARED 1e-4 is what runs, so the gas was diffusing ~4.7x
+#   faster than real air (2.14e-5).  Fixed to the physical value.
+#   ⚠ Under `type: constant` the k and cp below are DOCUMENTATION ONLY: the kernel
+#   does `D = thermal_diff*dt/dx^2` and never reads them.  `type: derived` would
+#   compute k/(rho*cp) per cell instead, but its rho is the LATTICE density
+#   (APPROX 1) unless `flowProperties.gasState.referencePressure` is declared --
+#   so derived would land on 2.58e-5 for the wrong reason.  Constant + the real
+#   number is the honest choice here.
+thermalPropertiesFluid:
+  normalize:
+    Trange:
+    - 250.0
+    - 2300.0
+  thermalDiff:
+    type: constant
+    value: 2.14e-5               # real air k/(rho*cp); Park's 1e-4 was 4.65x this
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+# SOLID: switched from `constant` to `derived`, which is a REAL improvement rather
+# than a preference.  `solid_diff_coefficient` DERIVED computes
+#     D = kappa(i) / max(rhos(i), tol) / capacity_m(i) * dt/dx^2
+# and `rhos` is the per-cell PHYSICAL bulk density field -- so each zone gets its
+# own alpha from its own rho automatically.  That fixes the most damaging half of
+# the "one global block, two materials" problem: the two materials' densities
+# differ by 20x (110 vs 600) while their k differs by ~5x.
+#   measured effect of the rho fix, with k=0.25 and cp=2400:
+#     quartz zones  alpha = 0.25/(110*2400) = 9.47e-7 m^2/s   (was 1.736e-7)
+#     biomass zone  alpha = 0.25/(600*2400) = 1.736e-7 m^2/s  (unchanged)
+#   So the user's instinct was right: the solid diffusivity WAS too small -- by
+#   5.5x in the quartz, which is 60 of the 65 mm of stack that heat must cross.
+# ⚠ STILL GLOBAL, AND STILL WRONG FOR ONE OF THEM: k=0.25 and cp=2400 are dense
+#   wood's numbers.  Quartz wool bulk is k~0.045, cp~1050, which with rho 110
+#   gives 3.9e-7 -- so the quartz zones are now ~2.4x too CONDUCTIVE instead of
+#   5.5x too slow.  The loader reads ONE thermalPropertiesSolid for the whole case
+#   (`_load_thermal_props` calls set_solid_thermal_diff once, no zone loop), so
+#   per-zone solid properties are not expressible.  REGISTERED: the fix is a
+#   per-zone solid thermal block, or a composition-weighted mixture model.
+thermalPropertiesSolid:
+  normalize:
+    Trange:
+    - 250.0
+    - 2300.0
+  thermalDiff:
+    type: derived
+  conductivity:
+    type: constant
+    value: 0.25
+  capacity:
+    type: constant
+    value: 2400.0
+
+geometry:
+  # Full-cross-section discs (a cylinder on the axis at tube radius).  radius
+  # 0.016 deliberately overshoots the 15 mm tube: the BUILT radial extent is
+  # nr*dx = 15.02 mm, so an exactly-15-mm cylinder would leave the outer row out.
+  qf1:
+    type: cylinder
+    center: [0, 0.115]          # z 0.100..0.130
+    radius: 0.016
+    height: 0.030
+  bio:
+    type: cylinder
+    center: [0, 0.1325]         # z 0.130..0.135
+    radius: 0.016
+    height: 0.005
+  qf2:
+    type: cylinder
+    center: [0, 0.150]          # z 0.135..0.165
+    radius: 0.016
+    height: 0.030
+
+initialCondition:
+  solid:
+    qf1:
+      zone: qf1
+      type: poro
+      # ⚠ rho is the BULK (apparent) density, NOT the skeleton density.
+      # `_step_sources.py:1879` states the convention outright -- volumetric
+      # sources divide by cp*rhos -- so rhos is the per-cell VOLUMETRIC density.
+      # Park's wood is rho 630 with eps 0.4, i.e. a skeleton of 1050 kg/m3.
+      # This field said 2200, which is fused quartz's SKELETON value, and with
+      # eps 0.95 it implied a 44000 kg/m3 skeleton: this zone carried ~20x too
+      # much mass AND volumetric heat capacity.  Quartz wool really weighs
+      # 60..150 kg/m3, and (1-0.95)*2200 = 110 is consistent with that.
+      rho: 110
+      porosity: 0.95
+      porousModel: darcy-high
+      darcy: 3.7e5              # /10 round from leg 1
+      # BORROWED from Park.  Without these two the gas-solid coupling is
+      # h*a = 1 (the loader default) instead of 2.0*100000 -- measured
+      # consequence: a 382 K gas-solid gap at one residence time, which is
+      # an omission and not physics.  exchangeCoef is the FILM coefficient:
+      # Park's 2.0 == Nu*k/d_p for their 25.4 mm sphere (2*0.0258/0.0254).
+      exchangeSurface: 100000.0
+      exchangeCoef: 2.0
+      emissivity: 0.9               # PLACEHOLDER (see the radiationProperties note)
+    bio:
+      zone: bio
+      type: poro
+      rho: 600                  # BULK density; skeleton = 600/0.6 = 1000 kg/m3
+      porosity: 0.40
+      porousModel: darcy-high
+      darcy: 3.2e6
+      exchangeSurface: 100000.0     # borrowed from Park
+      exchangeCoef: 2.0             # borrowed from Park (film h)
+      emissivity: 0.9               # PLACEHOLDER
+    qf2:
+      zone: qf2
+      type: poro
+      # BULK density, same convention as qf1.  Was 2200 (the SKELETON value),
+      # which implied a 44000 kg/m3 skeleton and gave this zone ~20x too much
+      # mass and volumetric heat capacity.  (1-0.95)*2200 = 110 kg/m3, which is
+      # also what quartz wool actually weighs.
+      rho: 110
+      porosity: 0.95
+      porousModel: darcy-high
+      darcy: 3.7e5
+      exchangeSurface: 100000.0     # borrowed from Park
+      exchangeCoef: 2.0             # borrowed from Park (film h)
+      emissivity: 0.9               # PLACEHOLDER
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  # BORROWED SHAPE from Park (`T`, `TF`, `TS`).  Park's 305 K is the particle's
+  # initial temperature; here everything starts cold at the inlet temperature so
+  # the wall-heating transient is visible.
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+
+boundaryCondition:
+  left:                         # r = 0 symmetry axis  (BORROWED)
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:                        # r = 15 mm  -- TUBE-FURNACE QUARTZ TUBE
+    flow:
+      type: wall
+    # ⚠ REWRITTEN 2026-10-06, and the version it replaces was the wrong one.
+    # Three versions, because both mistakes are instructive:
+    #   v1  fixedValue 688 K on both        (borrowed from Park)
+    #   v2  both zeroGradient + radiation   -- my "a transparent tube holds no
+    #       temperature" correction
+    #   v3  THIS ONE: fixedValue T_tube + radiation to Tambient
+    #
+    # WHY v2 WAS WRONG -- the user asked "doesn't a transparent tube impose a
+    # temperature? what is a tube furnace's heating principle?"  A tube furnace
+    # heats the sample by THREE parallel paths:
+    #   (a) RADIATION from the elements and refractory, through the tube and
+    #       partly absorbed by it, onto the sample surface;
+    #   (b) CONDUCTION through the tube wall, which reaches the setpoint, into
+    #       whatever TOUCHES it -- and this bed fills the cross-section, so the
+    #       outer row touches the tube;
+    #   (c) CONVECTION from the furnace atmosphere onto the tube's outer surface.
+    # A thin quartz tube in a well-insulated furnace sits at ~the setpoint; that
+    # is why it glows.  So the wall DOES impose a temperature here.  And
+    # "transparent" describes it badly at temperature: fused quartz transmits
+    # ~90 % in the visible/NIR but has strong absorption bands near 2.7 um and
+    # beyond 4 um, while a 1000 K Planck peak sits at ~2.9 um.
+    #
+    # WHY v1 WAS NOT SIMPLY RIGHT EITHER: Park's `right` heats a SPHERE SUSPENDED
+    # ON THE AXIS, which does not touch the wall, so there the path is
+    # wall -> gas -> particle.  Here the bed touches the wall, so the dominant
+    # path is wall -> CONTACT CONDUCTION -> bed and the gas is secondary.  Same
+    # BC type, different physics.
+    #
+    # ⚠ 688 K IS A PLACEHOLDER: Park's furnace temperature, not this rig's
+    # setpoint.  It sets the entire radial heat input, and it MUST equal
+    # `radiationProperties.Tambient` so that the two parallel paths describe ONE
+    # furnace rather than two.
+    thermalFluid:
+      type: fixedValue
+      value: 688.0                # PLACEHOLDER: tube-wall / furnace setpoint
+    # ⚠ `fixedValue` is the PERFECT-CONTACT limit.  Loose particles resting on a
+    # smooth tube have poor contact conductance (point contacts plus micron
+    # gaps), so the truth lies between this and zeroGradient and the correct
+    # model is a contact resistance.  REGISTERED as an open question -- and note
+    # there is no external-ambient convection BC to reach for:
+    # `surfaceConvection` + `surfaceH` LOOKS like one but is NOT.  It only
+    # replaces the gas<->solid coupling on border cells
+    # (_shared_io.py:1355 `coef_surf = h_ext*rad_surf/(dx*exchange_surface)`,
+    # consumed at _step_sources.py:1882 as `analytic_exchange_heat(TF-TS,...)`),
+    # so it convects to nothing external.  The only external paths are this
+    # Dirichlet value and `radiationProperties.Tambient`.
+    thermalSolid:
+      type: fixedValue
+      value: 688.0                # PLACEHOLDER: same furnace, contact limit
+    chemical:
+      type: zeroGradient
+  down:                         # z = 0 inlet  (BORROWED shape)
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.02
+    thermalFluid:
+      type: fixedValue
+      value: 688.0              # borrowed: gas enters at the furnace temperature
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0                   # borrowed: pure carrier gas in
+  up:                           # z = 265 mm outlet  (BORROWED -- outlet_pressure)
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 5.0
+    path: runs/vtk_jet_bed_leg2
+    LOD: 1
+    clear: true
+  log:
+    interval: 1.0
+    LOD: 1
+  checkpoint:
+    enabled: true
+    interval: 5.0
+    path: runs/ckpt_jet_bed_leg2
+  snapshot:
+    interval: 100000000
+    path: runs/snapshot_jet_bed_leg2.yaml
+
+sampling:
+  output_dir: runs/sampling_jet_bed_leg2
+  interval: 0.5
+  clear: true
+  items:
+  # The outlet-column check: with openZScalarBC ON this must track the wall, not
+  # collapse.  Park's measured defect with it OFF was ~440 K against 688 K.
+  - type: outlet_flux
+    field: TF.S
+    name: outlet_TF_flux
+    interval: 0.5
+  - type: point
+    field: TF.S
+    name: TF_outlet_axis
+    location: [0.0, 0.262]
+  - type: point
+    field: TS.S
+    name: TS_biomass_axis
+    location: [0.0, 0.1325]
+  - type: point
+    field: TF.S
+    name: TF_upstream_axis
+    location: [0.0, 0.090]

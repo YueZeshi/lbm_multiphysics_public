@@ -1,0 +1,45 @@
+{
+  "kind": "ax_loopmerge_gpu_launch_count",
+  "date": "2026-12-07",
+  "tree_before": "main HEAD 0fbca6289",
+  "tree_after": "worktree HEAD 0fbca6289 + ab_step_fluid two-loop->one-loop text transform",
+  "arch": "cuda",
+  "format": "ax",
+  "streaming": "ab",
+  "grid": {
+    "nx": 512,
+    "ny": 128,
+    "nz": 1,
+    "cells": 65536
+  },
+  "steps_profiled": 40,
+  "swap_fold_flag": "0 (isolated)",
+  "before_ab_step_fluid_launches": 3,
+  "after_ab_step_fluid_launches": 1,
+  "before_launch_names": [
+    "ab_step_fluid_c322_0_kernel_0_range_for",
+    "ab_step_fluid_c322_0_kernel_2_range_for",
+    "ab_step_fluid_c322_0_kernel_1_serial"
+  ],
+  "after_launch_names": [
+    "ab_step_fluid_c322_0_kernel_0_range_for"
+  ],
+  "before_ab_kernel_avg_ms": [
+    0.214,
+    0.027,
+    0.014
+  ],
+  "after_ab_kernel_avg_ms": [
+    0.049
+  ],
+  "before_ab_regs_trace": [
+    69
+  ],
+  "after_ab_regs_trace": [
+    78
+  ],
+  "before_total_kernels": 9,
+  "after_total_kernels": 7,
+  "verdict": "LAUNCH_REDUCED_3_TO_1",
+  "note": "CUDA-event kernel profiler, instrumented=true: per-launch event overhead inflates kernel-sum; these numbers are LAUNCH-COUNT / register evidence only, NOT an absolute speedup. CPU slow-lane held host clock (R92), so clean wall-clock MLUPS A/B is pending. CPU bitwise proof: ax_loopmerge_bitwise_2026-12-07.json."
+}

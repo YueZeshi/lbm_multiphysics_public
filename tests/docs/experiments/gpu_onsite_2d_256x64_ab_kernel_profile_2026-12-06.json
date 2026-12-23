@@ -1,0 +1,65 @@
+{
+  "timestamp": "2026-12-06T06:23:09+08:00",
+  "arch_requested": "cuda",
+  "arch_resolved": "Arch.cuda",
+  "taichi_version": [
+    1,
+    7,
+    4
+  ],
+  "format": "2d",
+  "streaming": "ab",
+  "grid": {
+    "nx": 256,
+    "ny": 64,
+    "nz": 1,
+    "cells": 16384
+  },
+  "steps_profiled": 200,
+  "warmup_steps": 50,
+  "instrumented": true,
+  "thermal": {
+    "summary": "gpu 66°C 63% mem 514MB/8188MB; cpu load 18% temp n/a",
+    "gpu_temp_c": 66.0,
+    "cpu_temp_c": null,
+    "gpu_util_pct": 63.0,
+    "exit_code": 1,
+    "verdict": "WARN",
+    "reasons": [
+      "GPU is already 63% busy before this leg starts: another leg is running and both will slow down",
+      "note: CPU temperature not exposed by this platform"
+    ],
+    "suggestions": [
+      "serialise legs: let the running one finish, or use a smaller case"
+    ]
+  },
+  "kernels": [
+    {
+      "name": "ab_step_fluid_bgk_c136_0_kernel_0_range_for",
+      "count": 200,
+      "avg_ms": 0.019,
+      "total_time_ms": 3.8,
+      "share_pct": 52.36
+    },
+    {
+      "name": "ab_macro_flow_kernel_c142_0_kernel_0_range_for",
+      "count": 200,
+      "avg_ms": 0.013,
+      "total_time_ms": 2.6,
+      "share_pct": 35.76
+    },
+    {
+      "name": "snode_writer_10_kernel_0_serial",
+      "count": 200,
+      "avg_ms": 0.004,
+      "total_time_ms": 0.8,
+      "share_pct": 11.88
+    }
+  ],
+  "kernels_total_time_ms": 7.2,
+  "ms_per_step_instrumented": 0.036,
+  "mlups_instrumented": 455.11,
+  "raw_table": "============================================================================\nKernel Profiler(count, default) @ CUDA on NVIDIA GeForce RTX 4060 Laptop GPU\n============================================================================\n[      %     total   count |      min       avg       max   ] Kernel name\n----------------------------------------------------------------------------\n[ 52.36%   0.004 s    200x |    0.011     0.019     0.148 ms] ab_step_fluid_bgk_c136_0_kernel_0_range_for\n[ 35.76%   0.003 s    200x |    0.011     0.013     0.026 ms] ab_macro_flow_kernel_c142_0_kernel_0_range_for\n[ 11.88%   0.001 s    200x |    0.003     0.004     0.015 ms] snode_writer_10_kernel_0_serial\n----------------------------------------------------------------------------\n[100.00%] Total execution time:   0.007 s   number of results: 3\n============================================================================\n",
+  "raw_trace": "",
+  "note": "kernel_profiler adds CUDA-event overhead per kernel; use share_pct for relative weight only, never as an absolute GPU speed number (R59/R34)."
+}

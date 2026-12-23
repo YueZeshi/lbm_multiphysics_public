@@ -1,0 +1,20 @@
+{
+  "timestamp_utc": "2026-12-05T13:20:00Z",
+  "kind": "gpu_onsite_ab",
+  "format": "2d",
+  "arch": "cuda",
+  "grid": "256x128",
+  "streaming": "ab",
+  "is_thermal": true,
+  "tf_delay_s": 0.005,
+  "steps_per_repeat": 200,
+  "warmup_steps": 20,
+  "repeats": 3,
+  "arms": {
+    "before": {"source": "eae27461b", "ms_per_step": [1.5069, 1.5665, 1.5558], "median": 1.5558},
+    "after":  {"source": "working tree", "ms_per_step": [1.3926, 1.3991, 1.4118], "median": 1.3991}
+  },
+  "speedup": 1.1120,
+  "note": "2D thermal case: the step gate used to read TF_delay[None] and TS_delay[None] from the device every step (~120 us each, forces a device sync); now it reads host mirrors the setters/restore keep in lock-step. Delta 157 us/step = 10.1% at 256x128.",
+  "verdict": "GPU_ONSITE_EVIDENCE"
+}

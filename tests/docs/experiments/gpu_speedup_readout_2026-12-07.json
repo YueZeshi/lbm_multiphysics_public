@@ -1,0 +1,51 @@
+{
+  "kind": "gpu_speedup_readout",
+  "items": {
+    "nee_sync_merge": {
+      "status": "TRUSTED",
+      "verdict": "GPU_ONSITE_EVIDENCE",
+      "speedup": 0.9907,
+      "effect": -0.009348,
+      "significance": "WITHIN_NOISE"
+    },
+    "slbm_sync_fold": {
+      "status": "TRUSTED",
+      "verdict": "GPU_ONSITE_EVIDENCE",
+      "speedup": 1.0117,
+      "effect": 0.011735,
+      "significance": "WITHIN_NOISE"
+    },
+    "ax_swap_fold": {
+      "status": "TRUSTED",
+      "verdict": "GPU_ONSITE_EVIDENCE",
+      "speedup": 1.1379,
+      "effect": 0.137854,
+      "significance": "RESOLVED"
+    },
+    "cumulative_base_to_head": {
+      "status": "TRUSTED",
+      "verdict": "GPU_ONSITE_EVIDENCE",
+      "speedup": 1.2429,
+      "effect": 0.242893,
+      "significance": "RESOLVED"
+    },
+    "cumulative_3d_base_to_head": {
+      "status": "TRUSTED",
+      "verdict": "GPU_ONSITE_EVIDENCE",
+      "speedup": 1.1169,
+      "effect": 0.116938,
+      "significance": "RESOLVED"
+    },
+    "cumulative_ax_base_to_head": {
+      "status": "TRUSTED",
+      "verdict": "GPU_ONSITE_EVIDENCE",
+      "speedup": 1.2176,
+      "effect": 0.217555,
+      "significance": "RESOLVED"
+    }
+  },
+  "overall": "ALL_TRUSTED",
+  "overall_significance": "MIXED",
+  "control_noise": 0.05097748082157871,
+  "note": "TRUSTED means every measurement dial passed: the harness verdict is GPU_ONSITE_EVIDENCE, the speedup is finite and positive, and a git-ref A/B's trees differ on an executed function. It is NOT a claim about effect size. ``significance`` compares the effect to the identity-tree control's noise floor (k=1.5): RESOLVED effects may be quoted as speedups; WITHIN_NOISE ones may not, and NO_CONTROL never promotes."
+}

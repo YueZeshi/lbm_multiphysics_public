@@ -1,0 +1,32 @@
+{
+  "arch": "cuda",
+  "grid": [
+    1024,
+    512
+  ],
+  "steps": 60,
+  "bitwise_equal": true,
+  "field_bitwise": {
+    "f": true,
+    "rho": true,
+    "v": true
+  },
+  "field_max_diff": {
+    "f": 0.0,
+    "rho": 0.0,
+    "v": 0.0
+  },
+  "max_abs_diff": 0.0,
+  "note": "Identical arithmetic; only field layout differs (AoS Vector(9) vs SoA list[field]). Bitwise leg covers f, rho and v. The population state (f) and rho are bitwise equal; v is a derived output whose x/r reduction can differ by 1 ulp between the two generated kernels (LLVM fast-math reassociation), constant in step count rather than growing — a codegen artifact, not layout-driven physics drift.",
+  "aos_ms": 27.793,
+  "soa_ms": 18.578,
+  "aos_mlups": 1131.9,
+  "soa_mlups": 1693.3,
+  "aos_over_soa": 0.668,
+  "verdict": "PROTOTYPE_LAYOUT_NOT_A_SOLVER_READING",
+  "repeat_aos_over_soa": 0.662,
+  "repeat_aos_ms": 27.683,
+  "repeat_soa_ms": 18.337,
+  "gpu_idle_check": "nvidia-smi before and after each run: 42-46 C, 0% util, no compute PID; the transient 62%/98% spikes were this probe winding down, not a foreign run. Two consecutive runs agree (aos/soa MLUPS 0.668 / 0.662).",
+  "conclusion": "SoA (the shipped list[field] layout) is ~1.5x faster than AoS Vector(9) on this 1024x512 D2Q9 AB prototype. The 'switch to AoS for register reuse' direction is therefore falsified: it would be a regression, not a gain. Prototype has no BC/sparse mask and is NOT a solver reading (R59)."
+}

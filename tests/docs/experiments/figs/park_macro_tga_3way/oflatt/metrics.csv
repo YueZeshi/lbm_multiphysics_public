@@ -1,0 +1,109 @@
+T_furnace_K,quantity,unit,fig3_center,fig3_surface,ofax,of3d,exp_mass,lbm,delta_lbm_minus_fig3,delta_lbm_minus_exp,delta_lbm_minus_ofax,delta_lbm_minus_of3d,lbm_leg_dir,lbm_leg_origin,lbm_leg_t_end_s
+633,conversion_end_pct,pct,,,69.292,68.763,67.9,70.3116,,+2.41158,+1.01958,+1.54858,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,conversion_at_200s,pct,,,,,,2.68382,,,,,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,conversion_at_300s,pct,,,9.3502,5.474,9.65,20.6112,,+10.9612,+11.261,+15.1372,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,char_frac_end,1,,,0.181267,0.17229,,0.158513,,,-0.0227535,-0.0137765,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,m0_kg,kg,,,0.00534141,0.00542606,,0.00540556,,,+6.41455e-05,-2.05045e-05,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,te_Ys_090,s,,,304.867,336.325,303.256,254.577,,-48.6788,-50.2904,-81.7479,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,te_Ys_075,s,,,394.884,422.679,404.058,315.958,,-88.1003,-78.9259,-106.721,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,te_Ys_050,s,,,582.788,603.148,570.4,414.67,,-155.73,-168.118,-188.478,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,T_center_peak_K,K,636.925,,629.919,621.926,,644.984,+8.05868,,+15.0649,+23.0582,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,T_center_peak_t_s,s,960.04,,956,834,,675,-285.04,,-281,-159,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,T_center_at_250s,K,483.392,,525.165,512.942,,554.042,+70.6499,,+28.8767,+41.1002,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,T_center_at_300s,K,514.186,,555.314,545.413,,586.591,+72.4049,,+31.2768,+41.178,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,T_center_at_400s,K,569.528,,586.765,582.206,,621.287,+51.7588,,+34.5216,+39.0812,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,T_center_at_600s,K,618.084,,599.846,600.096,,642.562,+24.4778,,+42.7155,+42.4657,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,T_surface_peak_K,K,,621.461,634.228,633.83,,633.742,+12.2809,,-0.486194,-0.0882945,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,T_surface_peak_t_s,s,,956.05,956,834,,655,-301.05,,-301,-179,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,T_surface_at_300s,K,,595.5,594.356,597.379,,622.456,+26.9557,,+28.1,+25.0771,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+633,Tgas_center_peak_K,K,,,630.882,623.172,,644.354,,,+13.4721,+21.1817,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T633_park3_oflatt\sampling,glob,1060
+688,conversion_end_pct,pct,,,76.9908,76.9823,75.8,78.6782,,+2.87818,+1.68738,+1.69588,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,conversion_at_200s,pct,,,,,,37.8964,,,,,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,conversion_at_300s,pct,,,47.0456,44.1097,33.7,76.5893,,+42.8893,+29.5437,+32.4796,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,char_frac_end,1,,,0.230092,0.230177,,0.213218,,,-0.0168739,-0.0169589,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,m0_kg,kg,,,0.00534141,0.00542606,,0.00540556,,,+6.41455e-05,-2.05045e-05,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,te_Ys_090,s,,,171.493,199.505,192.941,145.5,,-47.4415,-25.9935,-54.0049,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,te_Ys_075,s,,,230.311,244.814,266.667,177.41,,-89.257,-52.9016,-67.4042,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,te_Ys_050,s,,,310.667,319.984,366.265,221.573,,-144.692,-89.0941,-98.4112,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,T_center_peak_K,K,722.418,,993.946,948.258,,822.117,+99.6995,,-171.829,-126.14,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,T_center_peak_t_s,s,719.93,,447,457,,295,-424.93,,-152,-162,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,T_center_at_250s,K,523.938,,576.763,568.733,,665.124,+141.186,,+88.361,+96.3912,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,T_center_at_300s,K,565.131,,599.664,595.644,,796.783,+231.652,,+197.12,+201.14,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,T_center_at_400s,K,623.661,,628.821,625.966,,689.441,+65.7802,,+60.62,+63.4751,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,T_center_at_600s,K,669.587,,702.383,702.436,,688.152,+18.5653,,-14.2302,-14.2834,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,T_surface_peak_K,K,,678.831,700.846,697.071,,700.593,+21.7621,,-0.253363,+3.52244,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,T_surface_peak_t_s,s,,726,446,456,,305,-421,,-141,-151,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,T_surface_at_300s,K,,655.043,670.56,677.542,,699.845,+44.8014,,+29.2843,+22.3025,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+688,Tgas_center_peak_K,K,,,911.869,929.369,,813.988,,,-97.8806,-115.38,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T688_park3_oflatt\sampling,glob,1200
+736,conversion_end_pct,pct,,,78.7232,78.7618,78.9,80.951,,+2.05096,+2.22776,+2.18916,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,conversion_at_200s,pct,,,,,,80.8528,,,,,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,conversion_at_300s,pct,,,73.5584,73.0113,59.4,80.9509,,+21.5509,+7.39253,+7.93963,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,char_frac_end,1,,,0.212768,0.212382,,0.19049,,,-0.0222776,-0.0218916,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,m0_kg,kg,,,0.00534141,0.00542606,,0.00540556,,,+6.41455e-05,-2.05045e-05,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,te_Ys_090,s,,,107.777,132.437,131.368,93.2754,,-38.093,-14.5015,-39.1617,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,te_Ys_075,s,,,158.117,164.583,187.797,113.277,,-74.5195,-44.8403,-51.3056,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,te_Ys_050,s,,,221.058,221.32,265.455,145.295,,-120.16,-75.7635,-76.0255,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,T_center_peak_K,K,794.401,,958.914,948.929,,904.72,+110.319,,-54.1937,-44.2093,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,T_center_peak_t_s,s,434.92,,326,331,,185,-249.92,,-141,-146,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,T_center_at_250s,K,568.779,,607.808,606.334,,737.783,+169.004,,+129.975,+131.449,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,T_center_at_300s,K,632.716,,633.559,632.339,,736.242,+103.527,,+102.683,+103.904,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,T_center_at_400s,K,664.601,,749.893,750.487,,736.207,+71.606,,-13.6868,-14.2809,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,T_center_at_600s,K,732.799,,749.893,750.487,,736.205,+3.40615,,-13.6886,-14.2827,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,T_surface_peak_K,K,,729.939,738.812,737.502,,742.201,+12.2622,,+3.38937,+4.69917,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,T_surface_peak_t_s,s,,464.98,326,331,,195,-269.98,,-131,-136,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,T_surface_at_300s,K,,709.494,736.106,736.054,,734.218,+24.7239,,-1.88771,-1.83621,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+736,Tgas_center_peak_K,K,,,886.102,900.478,,886.137,,,+0.0348951,-14.3409,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T736_park3_oflatt\sampling,glob,800
+783,conversion_end_pct,pct,,,79.9232,80.0022,77.4,82.6636,,+5.26363,+2.74043,+2.66143,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,conversion_at_200s,pct,,,,,,82.6636,,,,,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,conversion_at_300s,pct,,,79.9232,80.0022,74.4,82.6636,,+8.26363,+2.74043,+2.66143,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,char_frac_end,1,,,0.200768,0.199978,,0.173364,,,-0.0274043,-0.0266143,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,m0_kg,kg,,,0.00534141,0.00542606,,0.00540556,,,+6.41455e-05,-2.05045e-05,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,te_Ys_090,s,,,70.4081,91.0306,87.7311,62.1393,,-25.5918,-8.26879,-28.8914,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,te_Ys_075,s,,,114.626,115.034,134.897,75.3967,,-59.4999,-39.2291,-39.6378,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,te_Ys_050,s,,,170.987,168.389,202.078,99.6635,,-102.414,-71.3235,-68.7251,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,T_center_peak_K,K,808.257,,933.798,947.637,,873.509,+65.2524,,-60.2888,-74.1276,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,T_center_peak_t_s,s,368.11,,270,271,,145,-223.11,,-125,-126,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,T_center_at_250s,K,618.631,,641.442,643.209,,783.301,+164.67,,+141.859,+140.091,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,T_center_at_300s,K,639.208,,814.734,815.324,,783.289,+144.081,,-31.4444,-32.035,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,T_center_at_400s,K,783.325,,814.734,815.324,,783.283,-0.0419648,,-31.451,-32.0416,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,T_center_at_600s,K,,,814.734,815.324,,783.279,,,-31.454,-32.0446,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,T_surface_peak_K,K,,770.917,789.054,783.112,,783.092,+12.1753,,-5.96151,-0.0194054,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,T_surface_peak_t_s,s,,419.06,186,241,,155,-264.06,,-31,-86,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,T_surface_at_300s,K,,758.553,782.725,782.965,,781.144,+22.5914,,-1.58102,-1.82142,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+783,Tgas_center_peak_K,K,,,869.792,878.535,,867.9,,,-1.89155,-10.6351,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T783_park3_oflatt\sampling,glob,600
+831,conversion_end_pct,pct,,,80.8697,81.0016,80.9,84.0845,,+3.18454,+3.21484,+3.08294,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,conversion_at_200s,pct,,,,,,84.0845,,,,,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,conversion_at_300s,pct,,,80.8697,81.0016,79.1,84.0845,,+4.98454,+3.21484,+3.08294,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,char_frac_end,1,,,0.191303,0.189984,,0.159155,,,-0.0321484,-0.0308294,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,m0_kg,kg,,,0.00534141,0.00542606,,0.00540556,,,+6.41455e-05,-2.05045e-05,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,te_Ys_090,s,,,47.812,63.7229,66.8908,42.2547,,-24.6361,-5.55737,-21.4682,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,te_Ys_075,s,,,84.561,82.0061,107.407,51.6526,,-55.7548,-32.9084,-30.3535,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,te_Ys_050,s,,,137.62,132.829,171.799,70.4315,,-101.367,-67.188,-62.3977,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,T_center_peak_K,K,825.067,,931.72,938.046,,902.051,+76.9842,,-29.6683,-35.9951,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,T_center_peak_t_s,s,327.08,,233,232,,115,-212.08,,-118,-117,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,T_center_at_250s,K,635.561,,824.928,827.669,,831.318,+195.757,,+6.3905,+3.6493,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,T_center_at_300s,K,650.787,,824.775,827.669,,831.321,+180.534,,+6.54534,+3.65174,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,T_center_at_400s,K,815.771,,824.775,827.669,,831.324,+15.553,,+6.54864,+3.65504,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,T_center_at_600s,K,,,824.775,827.669,,831.326,,,+6.5506,+3.657,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,T_surface_peak_K,K,,816.96,849.851,834.902,,829.069,+12.1086,,-20.7822,-5.83299,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,T_surface_peak_t_s,s,,408.99,140,156,,465,+56.01,,+325,+309,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,T_surface_at_300s,K,,811.63,831.66,831.184,,829.066,+17.4364,,-2.59422,-2.11782,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+831,Tgas_center_peak_K,K,,,897.777,878.927,,888.377,,,-9.39989,+9.44981,runs\benchmarks\park3_ax\tscan_oflatt_2026-10-20\T831_park3_oflatt\sampling,glob,600
+879,conversion_end_pct,pct,,,81.6413,81.8333,82.9,,,,,,missing: T879,missing,
+879,conversion_at_200s,pct,,,,,,,,,,,missing: T879,missing,
+879,conversion_at_300s,pct,,,81.6413,81.8333,82.4,,,,,,missing: T879,missing,
+879,char_frac_end,1,,,0.183587,0.181667,,,,,,,missing: T879,missing,
+879,m0_kg,kg,,,0.00534141,0.00542606,,,,,,,missing: T879,missing,
+879,te_Ys_090,s,,,33.9426,45.97,51.4286,,,,,,missing: T879,missing,
+879,te_Ys_075,s,,,63.6395,60.2662,83.1746,,,,,,missing: T879,missing,
+879,te_Ys_050,s,,,114.139,107.424,139.869,,,,,,missing: T879,missing,
+879,T_center_peak_K,K,862.581,,961.401,940.855,,,,,,,missing: T879,missing,
+879,T_center_peak_t_s,s,354.03,,206,204,,,,,,,missing: T879,missing,
+879,T_center_at_250s,K,663.639,,866.06,865.901,,,,,,,missing: T879,missing,
+879,T_center_at_300s,K,858.356,,866.06,865.901,,,,,,,missing: T879,missing,
+879,T_center_at_400s,K,,,866.06,865.901,,,,,,,missing: T879,missing,
+879,T_center_at_600s,K,,,866.06,865.901,,,,,,,missing: T879,missing,
+879,T_surface_peak_K,K,,868.92,919.223,890.693,,,,,,,missing: T879,missing,
+879,T_surface_peak_t_s,s,,346.03,109,124,,,,,,,missing: T879,missing,
+879,T_surface_at_300s,K,,865.275,879.98,879.398,,,,,,,missing: T879,missing,
+879,Tgas_center_peak_K,K,,,878.738,887.674,,,,,,,missing: T879,missing,

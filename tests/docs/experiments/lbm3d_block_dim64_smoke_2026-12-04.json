@@ -1,0 +1,7 @@
+{
+  "timestamp": "2026-12-04T23:44:00+08:00",
+  "gate": "LBM_GPU_BLOCK_DIM=64 3D NEE BC smoke",
+  "command": "LBM_GPU_BLOCK_DIM=64 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 TI_CPU_MULTI_THREAD=0 .venv/Scripts/python.exe -X utf8 -m pytest -q -m 'not slow or slow' tests/flow/test_lbm3d_bc_model_smoke.py::test_bc_model_compiles_and_steps[NEE]",
+  "result": "1 passed, 1 warning in 128.88s",
+  "note": "CPU backend; verifies the opt-in block_dim directive compiles and steps in the 3D AB path. Not a GPU speedup measurement."
+}

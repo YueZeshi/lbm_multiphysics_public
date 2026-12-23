@@ -1,0 +1,3 @@
+book,sum_over_analytic,cells_with_area,cut_cells,cut_cells_without_area,cut_cells_without_area_pct,cells_with_area_but_no_patch,rel_err_median_pct,rel_err_mean_pct,rel_err_p90_pct,rel_err_max_pct,max_over_mean_area
+old (MC + nearest lower corner),1.0000000000000002,473,632,159,25.158227848101266,0,59.51691369321096,188.90391307223646,351.9645904938881,3998.434130851523,2.090992816356604
+new (exact patch integral),0.9999999999999994,632,632,0,0.0,0,0.0,0.0,0.0,0.0,1.7696256064706317

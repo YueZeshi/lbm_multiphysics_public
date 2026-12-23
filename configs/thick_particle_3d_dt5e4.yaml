@@ -1,0 +1,269 @@
+basic:
+  units: si
+  name: thick_particle_3d_dt5e4
+  author: LBM cross-format comparison - thermally-thick single particle
+  date: 2026-10
+  dimension: 3
+  arch: gpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: false
+
+spaceControl:
+  geometry:                          # 16 mm cube, DX=0.5 mm -> 32^3
+  - 0.016
+  - 0.016
+  - 0.3
+  DX: 5e-4
+
+timeControl:
+  startTime: 0
+  endTime: 20.0             # 40000 steps x DT=5e-4 s (DT-matched to the ax run)
+  DT: 5e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 2000]
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 2000]
+  thermalDiff:
+    type: constant
+    value: 3.4e-7           # k/(rho_s*cp) = 0.20487/(400*1500)
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+  reactions:
+  - name: R1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 1.08e10, b: 0.0, Ea: 148000.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R2_wood_to_syngas
+    equation: wood => syngas
+    rate-constant: {A: 4.38e9, b: 0.0, Ea: 152700.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R3_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 3.75e6, b: 0.0, Ea: 111700.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R4_intermediate_to_char
+    equation: intermediate => char
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+    deltaH: -300000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R5_tar_to_char
+    equation: tar => char
+    rate-constant: {A: 1.0e5, b: 0.0, Ea: 108000.0}
+    deltaH: -42000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R6_tar_to_syngas
+    equation: tar => syngas
+    rate-constant: {A: 4.28e6, b: 0.0, Ea: 108000.0}
+    deltaH: -42000
+    unit: mass-based
+    kinetics: mass-based
+
+geometry:
+  wood_particle:
+    type: sphere            # full 3D sphere = the Park 2010 geometry
+    center:
+    - 0.008
+    - 0.008
+    - 0.15
+    radius: 0.003           # R = 3 mm (6 cells)
+    # Analytic cut-cell occupancy: match the exact sphere volume used by ax.
+    volumeFraction: true
+
+initialCondition:
+  solid:
+    particle:
+      zone: wood_particle
+      type: poro
+      rho: 400
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 100
+      exchangeCoef: 1000
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+  chemical:
+    wood:
+      zone: wood_particle
+      value: 400
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  right:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  up:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  forward:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  back:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 2
+    path: runs/vtk_3d
+    LOD: 1
+    clear: true
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 100000
+    path: runs/snapshot_3d.yaml
+
+sampling:
+  output_dir: runs/sampling_3d
+  interval: 0.5
+  clear: true
+  items:
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: intermediate.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  - type: point
+    field: TS.S
+    name: TS_center
+    location: [0.008, 0.008, 0.15]
+  - type: point
+    field: TF.S
+    name: TF_center
+    location: [0.008, 0.008, 0.15]
+
+
+

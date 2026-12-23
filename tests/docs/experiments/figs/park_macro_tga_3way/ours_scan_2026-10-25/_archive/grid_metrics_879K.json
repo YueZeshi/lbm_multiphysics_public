@@ -1,0 +1,38 @@
+{
+  "coarse": {
+    "Tc_at_250s": 864.4180327560308,
+    "Tc_peak_K": 886.44538522,
+    "Ts_at_100s": 661.6248814509805,
+    "Ts_peak_K": 897.98117578,
+    "X_end_pct": 83.2635239811855,
+    "m0_kg": 0.0054055554792,
+    "samples": 100,
+    "sampling": "runs\\sampling_ax_T879_conv_coarse",
+    "t_end_s": 495.0619,
+    "te_Ys_075": 91.2828680918207,
+    "te_Ys_090": 74.38511862806186
+  },
+  "figure": "_tmp\\figs_grid\\park_macro_tga_grid_879K.png",
+  "fine": {
+    "Tc_at_250s": 871.51962966,
+    "Tc_peak_K": 880.95577657,
+    "Ts_at_100s": 843.81480515,
+    "Ts_peak_K": 879.16117907,
+    "X_end_pct": 83.63701508783844,
+    "m0_kg": 0.0054055554792,
+    "samples": 101,
+    "sampling": "runs\\sampling_ax_T879_conv_fine",
+    "t_end_s": 500.0,
+    "te_Ys_075": 67.44288544832222,
+    "te_Ys_090": 52.886675643532826
+  },
+  "level_K": 879,
+  "reference": {
+    "Tc_peak_fig3": 862.581,
+    "Tc_peak_ofax": 961.4006,
+    "X_exp": 82.9,
+    "X_ofax": 81.6413,
+    "te90_exp": 51.42857143,
+    "te90_ofax": 33.94260502
+  }
+}

@@ -1,0 +1,105 @@
+basic:
+  name      : rectangle
+  author    : Sylvain
+  date      : 2025-12-15
+  dimension : 2
+  arch      : cpu
+  type      : configuration 
+
+module : 
+  flow : true
+  chemistry : false
+  temperature : false
+  porous_media : false
+  radiation : false
+
+
+spaceControl:
+  geometry : [1,0.1]
+  DX : 1e-3
+
+
+timeControl:
+  startTime : 0
+  endTime : 1000
+  DT : 1e-3
+
+flowProperties:
+  eos: compressible
+  viscosity : 0.002
+
+chemicalProperties:
+  source : cantera
+
+geometry:
+  # zone1 :
+  #   type : circle
+  #   center : [0.2,0.05]
+  #   radius : 0.02
+  zone2:
+    type : rectangle
+    point1 : [0.1,0.03]
+    point2 : [0.2,0.07]
+
+initialCondition:
+  solid:
+    zone : ALL
+    porosity : 0.6
+  flow:
+    rho : 1
+    velocity : [0,0,0]
+  thermal:
+    T : 300
+  chemical:
+    N2 : 
+      zone : ALL
+      value : 1
+    wood(S):
+      zone : zone1
+      vaue : 400
+
+boundaryCondition:
+  left:
+    flow:
+      type: inlet
+      velocity : [0.01,0,0]
+    thermal:
+      type:
+    chemical:
+      type:
+  right:
+    flow:
+      type: outlet
+      rho: 1
+    thermal:
+      type:
+    chemical:
+      type:
+  down:
+    flow:
+      type: wall
+    thermal:
+      type:
+    chemical:
+      type:
+  up:
+    flow:
+      type : wall
+    thermal:
+      type:
+    chemical:
+      type:
+  
+
+outputControl:
+  vtk:
+    interval : 10
+    path : vtk
+    LOD : 1
+    clear : true
+  log:
+    interval : 100
+    LOD : 1
+  snapshot:
+    interval : 1000
+    path : snapshot

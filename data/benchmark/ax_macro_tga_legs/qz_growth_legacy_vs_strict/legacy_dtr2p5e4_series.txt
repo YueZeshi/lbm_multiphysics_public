@@ -1,0 +1,58 @@
+# 生成命令（工作树 D:/YZS/lbm-wt-axbench；ZH 腿在 D:/YZS/lbm-wt-axzh）：
+#   python D:/YZS/lbm-wt-axbench/scripts/experiments/ax_qz_growth_location.py vtk_ax688_diag_surf_dtr2p5e4 --dx 5e-4 --dt 2.5e-4 --series
+#   python D:/YZS/lbm-wt-axbench/scripts/experiments/ax_qz_growth_location.py <vtk_dir> --step N --dx 5e-4 --dt <DT> [--every 4] [--r-ratio-test] [--eps-weight] [--gas-balance sampling_<leg>]
+# Q = 环积分**质量**通量 [kg/s]（rho≈1.00 时与体积通量差 <0.1 %）。DX=5e-4 全部；
+# u_in 物理 5 mm/s（legacy DT=2.5e-4 → 0.0025 LU，5e-4 → 0.005 LU，strictzh DT=1e-3 → 0.01 LU）
+
+## 1) 化学启动对照：逐帧三段增长（legacy DT=2.5e-4）
+D:\YZS\lbm-wt-axbench\scripts\experiments\ax_qz_growth_location.py:76: RuntimeWarning: invalid value encountered in divide
+  seg = {"upstream": Q[:lo] / Q0, "in-block": Q[lo:hi + 1] / Q0,
+D:\YZS\lbm-wt-axbench\scripts\experiments\ax_qz_growth_location.py:77: RuntimeWarning: invalid value encountered in divide
+  "downstream": Q[hi + 1:] / Q0}
+D:\YZS\lbm-wt-axbench\scripts\experiments\ax_qz_growth_location.py:195: RuntimeWarning: invalid value encountered in scalar divide
+  print(f"{s:>7} {s * args.dt:>7.1f} {Q[-1] / Q[0]:>10.4f} "
+# D:/YZS/lbm-wt-axbench/vtk_ax688_diag_surf_dtr2p5e4  dx=0.0005  dt=0.00025  
+   step    t[s] Q_out/Q_in peak_blk    up_dQ  block_dQ  down_dQ
+      0     0.0        nan    0.223      nan      nan      nan
+  40000    10.0     1.0929    0.223  -0.0075   0.1097  -0.0135
+  80000    20.0     1.0929    0.223  -0.0075   0.1097  -0.0135
+ 120000    30.0     1.0932    0.223  -0.0075   0.1099  -0.0135
+ 160000    40.0     1.0945    0.223  -0.0073   0.1110  -0.0135
+ 200000    50.0     1.0992    0.223  -0.0069   0.1151  -0.0135
+ 240000    60.0     1.1159    0.223  -0.0062   0.1312  -0.0137
+ 280000    70.0     1.1626    0.223  -0.0054   0.1773  -0.0142
+ 320000    80.0     1.2313    0.223  -0.0048   0.2461  -0.0149
+ 360000    90.0     1.3051    0.223  -0.0048   0.3203  -0.0154
+ 400000   100.0     1.3817    0.222  -0.0054   0.3981  -0.0159
+ 440000   110.0     1.4586    0.221  -0.0064   0.4766  -0.0164
+ 480000   120.0     1.5343    0.219  -0.0078   0.5546  -0.0169
+ 520000   130.0     1.6074    0.216  -0.0097   0.6303  -0.0174
+ 560000   140.0     1.6751    0.212  -0.0119   0.7009  -0.0176
+ 600000   150.0     1.7305    0.206  -0.0147   0.7594  -0.0174
+
+## 2) 产气率 vs 阻塞段通量增益（同一腿，CSV 叠加）
+# gas balance: D:/YZS/lbm-wt-axbench/vtk_ax688_diag_surf_dtr2p5e4 vs D:/YZS/lbm-wt-axbench/sampling_ax688_diag_surf_dtr2p5e4
+#   t[s]     -dmw/dt    dQ_block      dQ_out  Q_in[kg/s] in-block %
+#     10.0 -0.0000e+00  7.2473e-07  6.1383e-07  6.6058e-06     10.97 %
+#     20.0 -0.0000e+00  7.2461e-07  6.1373e-07  6.6058e-06     10.97 %
+#     30.0  3.7252e-10  7.2601e-07  6.1577e-07  6.6058e-06     10.99 %
+#     40.0  1.4901e-09  7.3326e-07  6.2435e-07  6.6058e-06     11.10 %
+#     50.0  1.1548e-08  7.6047e-07  6.5509e-07  6.6059e-06     11.51 %
+#     60.0  1.7472e-07  8.6639e-07  7.6584e-07  6.6059e-06     13.12 %
+#     70.0  6.0545e-07  1.1711e-06  1.0738e-06  6.6060e-06     17.73 %
+#     80.0  1.4577e-06  1.6255e-06  1.5279e-06  6.6060e-06     24.61 %
+#     90.0  2.8932e-06  2.1159e-06  2.0158e-06  6.6060e-06     32.03 %
+#    100.0  5.0698e-06  2.6296e-06  2.5217e-06  6.6060e-06     39.81 %
+#    110.0  8.0540e-06  3.1480e-06  3.0295e-06  6.6058e-06     47.66 %
+#    120.0  1.1826e-05  3.6632e-06  3.5297e-06  6.6057e-06     55.46 %
+#    130.0  1.6177e-05  4.1634e-06  4.0120e-06  6.6055e-06     63.03 %
+#    140.0  2.0784e-05  4.6294e-06  4.4589e-06  6.6053e-06     70.09 %
+#    150.0  1.2075e-05  5.0162e-06  4.8253e-06  6.6051e-06     75.94 %
+
+## 3) 表观（Darcy，面积×(1-solid)）vs 本征通量：t=10 s（零产气）
+#   upstream   Q/Q_in 1.0000 -> 0.9925  (growth -0.0075)
+#   in-block   Q/Q_in 0.9957 -> 1.1074  (growth +0.1118)
+#   downstream Q/Q_in 1.1064 -> 1.0929  (growth -0.0135)
+#   upstream   Q/Q_in 1.0000 -> 0.9925  (growth -0.0075)
+#   in-block   Q/Q_in 1.0002 -> 1.1099  (growth +0.1097)
+#   downstream Q/Q_in 1.1064 -> 1.0929  (growth -0.0135)

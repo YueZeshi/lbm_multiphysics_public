@@ -1,0 +1,554 @@
+[
+  {
+    "furnace_K": 633,
+    "series": "aligned",
+    "experiment_mass_K": 633,
+    "experiment_temperature_K": 638,
+    "t50_s": 681.922807984799,
+    "X200_pct": 3.028673600871623,
+    "mass_rmse_exp_pct": 6.086472104561697,
+    "mass_window": [
+      0.0,
+      800.0,
+      21
+    ],
+    "centre_rmse_exp_K": 27.73646357981529,
+    "temperature_window": [
+      1.02,
+      800.0,
+      700
+    ],
+    "OF_constant_tail_start_s": 800.0,
+    "centre_peak_K": 643.62450242,
+    "last_time_s": 1500.0
+  },
+  {
+    "furnace_K": 633,
+    "series": "previous",
+    "experiment_mass_K": 633,
+    "experiment_temperature_K": 638,
+    "t50_s": 662.0330893906329,
+    "X200_pct": 2.9190447228226946,
+    "mass_rmse_exp_pct": 5.387926371136003,
+    "mass_window": [
+      0.0,
+      800.0,
+      21
+    ],
+    "centre_rmse_exp_K": 31.302375501083134,
+    "temperature_window": [
+      1.02,
+      800.0,
+      700
+    ],
+    "OF_constant_tail_start_s": 800.0,
+    "centre_peak_K": 638.50448653,
+    "last_time_s": 1500.0
+  },
+  {
+    "furnace_K": 633,
+    "series": "OF",
+    "experiment_mass_K": 633,
+    "experiment_temperature_K": 638,
+    "t50_s": 697.2979094076654,
+    "X200_pct": 1.4032999999999962,
+    "mass_rmse_exp_pct": 6.74112336466401,
+    "mass_window": [
+      0.0,
+      800.0,
+      21
+    ],
+    "centre_rmse_exp_K": 28.002288076516262,
+    "temperature_window": [
+      1.02,
+      800.0,
+      700
+    ],
+    "OF_constant_tail_start_s": 800.0,
+    "centre_peak_K": 596.7083,
+    "last_time_s": 800.0
+  },
+  {
+    "furnace_K": 633,
+    "series": "experiment",
+    "experiment_mass_K": 633,
+    "experiment_temperature_K": 638,
+    "t50_s": 570.4000000000001,
+    "X200_pct": 2.9000000000000026,
+    "mass_rmse_exp_pct": 0.0,
+    "mass_window": [
+      0.0,
+      800.0,
+      21
+    ],
+    "centre_rmse_exp_K": 0.0,
+    "temperature_window": [
+      1.02,
+      800.0,
+      700
+    ],
+    "OF_constant_tail_start_s": 800.0,
+    "centre_peak_K": 636.925,
+    "last_time_s": 1000.0
+  },
+  {
+    "furnace_K": 688,
+    "series": "aligned",
+    "experiment_mass_K": 683,
+    "experiment_temperature_K": 688,
+    "t50_s": 357.6637580122729,
+    "X200_pct": 16.795157417760166,
+    "mass_rmse_exp_pct": 3.224041497619225,
+    "mass_window": [
+      0.0,
+      800.0,
+      21
+    ],
+    "centre_rmse_exp_K": 25.979054656639875,
+    "temperature_window": [
+      1.02,
+      660.0,
+      628
+    ],
+    "OF_constant_tail_start_s": 660.0,
+    "centre_peak_K": 730.87246418,
+    "last_time_s": 1200.0
+  },
+  {
+    "furnace_K": 688,
+    "series": "previous",
+    "experiment_mass_K": 683,
+    "experiment_temperature_K": 688,
+    "t50_s": 353.66714206311184,
+    "X200_pct": 16.638801311352193,
+    "mass_rmse_exp_pct": 3.3384226506858807,
+    "mass_window": [
+      0.0,
+      800.0,
+      21
+    ],
+    "centre_rmse_exp_K": 31.784011133762405,
+    "temperature_window": [
+      1.02,
+      660.0,
+      628
+    ],
+    "OF_constant_tail_start_s": 660.0,
+    "centre_peak_K": 718.84831265,
+    "last_time_s": 1200.0
+  },
+  {
+    "furnace_K": 688,
+    "series": "OF",
+    "experiment_mass_K": 683,
+    "experiment_temperature_K": 688,
+    "t50_s": 349.27946127946126,
+    "X200_pct": 15.566999999999997,
+    "mass_rmse_exp_pct": 3.0688340588041236,
+    "mass_window": [
+      0.0,
+      800.0,
+      21
+    ],
+    "centre_rmse_exp_K": 45.65822460498622,
+    "temperature_window": [
+      1.02,
+      660.0,
+      628
+    ],
+    "OF_constant_tail_start_s": 660.0,
+    "centre_peak_K": 849.7983,
+    "last_time_s": 800.0
+  },
+  {
+    "furnace_K": 688,
+    "series": "experiment",
+    "experiment_mass_K": 683,
+    "experiment_temperature_K": 688,
+    "t50_s": 366.26506024096386,
+    "X200_pct": 10.899999999999999,
+    "mass_rmse_exp_pct": 0.0,
+    "mass_window": [
+      0.0,
+      800.0,
+      21
+    ],
+    "centre_rmse_exp_K": 0.0,
+    "temperature_window": [
+      1.02,
+      660.0,
+      628
+    ],
+    "OF_constant_tail_start_s": 660.0,
+    "centre_peak_K": 722.418,
+    "last_time_s": 1000.0
+  },
+  {
+    "furnace_K": 736,
+    "series": "aligned",
+    "experiment_mass_K": 736,
+    "experiment_temperature_K": 736,
+    "t50_s": 246.7219322379757,
+    "X200_pct": 36.539286252452165,
+    "mass_rmse_exp_pct": 3.762364622489815,
+    "mass_window": [
+      0.0,
+      600.0,
+      16
+    ],
+    "centre_rmse_exp_K": 44.424280892493655,
+    "temperature_window": [
+      1.02,
+      470.0,
+      458
+    ],
+    "OF_constant_tail_start_s": 470.0,
+    "centre_peak_K": 772.25017399,
+    "last_time_s": 800.0
+  },
+  {
+    "furnace_K": 736,
+    "series": "previous",
+    "experiment_mass_K": 736,
+    "experiment_temperature_K": 736,
+    "t50_s": 246.32709614012202,
+    "X200_pct": 36.31622185404949,
+    "mass_rmse_exp_pct": 3.5312792241093396,
+    "mass_window": [
+      0.0,
+      600.0,
+      16
+    ],
+    "centre_rmse_exp_K": 50.02319199056184,
+    "temperature_window": [
+      1.02,
+      470.0,
+      458
+    ],
+    "OF_constant_tail_start_s": 470.0,
+    "centre_peak_K": 778.36270481,
+    "last_time_s": 800.0
+  },
+  {
+    "furnace_K": 736,
+    "series": "OF",
+    "experiment_mass_K": 736,
+    "experiment_temperature_K": 736,
+    "t50_s": 246.32419367620253,
+    "X200_pct": 36.785599999999995,
+    "mass_rmse_exp_pct": 3.6406388730207766,
+    "mass_window": [
+      0.0,
+      600.0,
+      16
+    ],
+    "centre_rmse_exp_K": 31.93921279320158,
+    "temperature_window": [
+      1.02,
+      470.0,
+      458
+    ],
+    "OF_constant_tail_start_s": 470.0,
+    "centre_peak_K": 846.9844,
+    "last_time_s": 800.0
+  },
+  {
+    "furnace_K": 736,
+    "series": "experiment",
+    "experiment_mass_K": 736,
+    "experiment_temperature_K": 736,
+    "t50_s": 265.45454545454544,
+    "X200_pct": 28.6,
+    "mass_rmse_exp_pct": 0.0,
+    "mass_window": [
+      0.0,
+      600.0,
+      16
+    ],
+    "centre_rmse_exp_K": 0.0,
+    "temperature_window": [
+      1.02,
+      470.0,
+      458
+    ],
+    "OF_constant_tail_start_s": 470.0,
+    "centre_peak_K": 794.401,
+    "last_time_s": 600.0
+  },
+  {
+    "furnace_K": 783,
+    "series": "aligned",
+    "experiment_mass_K": 783,
+    "experiment_temperature_K": 783,
+    "t50_s": 185.38250023780614,
+    "X200_pct": 54.687864769033936,
+    "mass_rmse_exp_pct": 4.032766130008708,
+    "mass_window": [
+      0.0,
+      320.0,
+      9
+    ],
+    "centre_rmse_exp_K": 22.35452588901962,
+    "temperature_window": [
+      1.02,
+      360.0,
+      354
+    ],
+    "OF_constant_tail_start_s": 360.0,
+    "centre_peak_K": 790.85029066,
+    "last_time_s": 800.0
+  },
+  {
+    "furnace_K": 783,
+    "series": "previous",
+    "experiment_mass_K": 783,
+    "experiment_temperature_K": 783,
+    "t50_s": 186.6394879987488,
+    "X200_pct": 54.43195290089699,
+    "mass_rmse_exp_pct": 3.496246592735648,
+    "mass_window": [
+      0.0,
+      320.0,
+      9
+    ],
+    "centre_rmse_exp_K": 27.251483830352857,
+    "temperature_window": [
+      1.02,
+      360.0,
+      354
+    ],
+    "OF_constant_tail_start_s": 360.0,
+    "centre_peak_K": 797.71080464,
+    "last_time_s": 800.0
+  },
+  {
+    "furnace_K": 783,
+    "series": "OF",
+    "experiment_mass_K": 783,
+    "experiment_temperature_K": 783,
+    "t50_s": 190.66130739711525,
+    "X200_pct": 52.787800000000004,
+    "mass_rmse_exp_pct": 3.3297738266535006,
+    "mass_window": [
+      0.0,
+      320.0,
+      9
+    ],
+    "centre_rmse_exp_K": 41.933724333471595,
+    "temperature_window": [
+      1.02,
+      360.0,
+      354
+    ],
+    "OF_constant_tail_start_s": 360.0,
+    "centre_peak_K": 866.7403,
+    "last_time_s": 800.0
+  },
+  {
+    "furnace_K": 783,
+    "series": "experiment",
+    "experiment_mass_K": 783,
+    "experiment_temperature_K": 783,
+    "t50_s": 202.07792207792207,
+    "X200_pct": 49.2,
+    "mass_rmse_exp_pct": 0.0,
+    "mass_window": [
+      0.0,
+      320.0,
+      9
+    ],
+    "centre_rmse_exp_K": 0.0,
+    "temperature_window": [
+      1.02,
+      360.0,
+      354
+    ],
+    "OF_constant_tail_start_s": 360.0,
+    "centre_peak_K": 808.257,
+    "last_time_s": 320.0
+  },
+  {
+    "furnace_K": 831,
+    "series": "aligned",
+    "experiment_mass_K": 831,
+    "experiment_temperature_K": 831,
+    "t50_s": 144.59982589462157,
+    "X200_pct": 68.06168841753323,
+    "mass_rmse_exp_pct": 6.463520267022511,
+    "mass_window": [
+      0.0,
+      320.0,
+      9
+    ],
+    "centre_rmse_exp_K": 43.7985197569849,
+    "temperature_window": [
+      1.02,
+      325.0,
+      321
+    ],
+    "OF_constant_tail_start_s": 325.0,
+    "centre_peak_K": 831.0160026,
+    "last_time_s": 600.0
+  },
+  {
+    "furnace_K": 831,
+    "series": "previous",
+    "experiment_mass_K": 831,
+    "experiment_temperature_K": 831,
+    "t50_s": 146.95365403617956,
+    "X200_pct": 68.26952979134266,
+    "mass_rmse_exp_pct": 6.061098600274236,
+    "mass_window": [
+      0.0,
+      320.0,
+      9
+    ],
+    "centre_rmse_exp_K": 50.21201300504136,
+    "temperature_window": [
+      1.02,
+      325.0,
+      321
+    ],
+    "OF_constant_tail_start_s": 325.0,
+    "centre_peak_K": 830.94989806,
+    "last_time_s": 600.0
+  },
+  {
+    "furnace_K": 831,
+    "series": "OF",
+    "experiment_mass_K": 831,
+    "experiment_temperature_K": 831,
+    "t50_s": 154.22033601680084,
+    "X200_pct": 63.973499999999994,
+    "mass_rmse_exp_pct": 4.506772878309561,
+    "mass_window": [
+      0.0,
+      320.0,
+      9
+    ],
+    "centre_rmse_exp_K": 52.29919650164566,
+    "temperature_window": [
+      1.02,
+      325.0,
+      321
+    ],
+    "OF_constant_tail_start_s": 325.0,
+    "centre_peak_K": 839.8063,
+    "last_time_s": 800.0
+  },
+  {
+    "furnace_K": 831,
+    "series": "experiment",
+    "experiment_mass_K": 831,
+    "experiment_temperature_K": 831,
+    "t50_s": 171.79856115107913,
+    "X200_pct": 59.8,
+    "mass_rmse_exp_pct": 0.0,
+    "mass_window": [
+      0.0,
+      320.0,
+      9
+    ],
+    "centre_rmse_exp_K": 0.0,
+    "temperature_window": [
+      1.02,
+      325.0,
+      321
+    ],
+    "OF_constant_tail_start_s": 325.0,
+    "centre_peak_K": 825.067,
+    "last_time_s": 320.0
+  },
+  {
+    "furnace_K": 879,
+    "series": "aligned",
+    "experiment_mass_K": 879,
+    "experiment_temperature_K": 879,
+    "t50_s": 115.92977357004071,
+    "X200_pct": 76.79774461965899,
+    "mass_rmse_exp_pct": 5.880945708551549,
+    "mass_window": [
+      0.0,
+      360.0,
+      10
+    ],
+    "centre_rmse_exp_K": 35.01066108044258,
+    "temperature_window": [
+      1.02,
+      310.0,
+      308
+    ],
+    "OF_constant_tail_start_s": 310.0,
+    "centre_peak_K": 878.90604734,
+    "last_time_s": 500.0
+  },
+  {
+    "furnace_K": 879,
+    "series": "previous",
+    "experiment_mass_K": 879,
+    "experiment_temperature_K": 879,
+    "t50_s": 118.74622554642036,
+    "X200_pct": 77.45662720382722,
+    "mass_rmse_exp_pct": 5.437206696587144,
+    "mass_window": [
+      0.0,
+      360.0,
+      10
+    ],
+    "centre_rmse_exp_K": 36.904349838031635,
+    "temperature_window": [
+      1.02,
+      310.0,
+      308
+    ],
+    "OF_constant_tail_start_s": 310.0,
+    "centre_peak_K": 878.85442227,
+    "last_time_s": 500.0
+  },
+  {
+    "furnace_K": 879,
+    "series": "OF",
+    "experiment_mass_K": 879,
+    "experiment_temperature_K": 879,
+    "t50_s": 128.4667430566923,
+    "X200_pct": 71.8745,
+    "mass_rmse_exp_pct": 3.786255597288699,
+    "mass_window": [
+      0.0,
+      360.0,
+      10
+    ],
+    "centre_rmse_exp_K": 23.69297454539005,
+    "temperature_window": [
+      1.02,
+      310.0,
+      308
+    ],
+    "OF_constant_tail_start_s": 310.0,
+    "centre_peak_K": 865.1107,
+    "last_time_s": 800.0
+  },
+  {
+    "furnace_K": 879,
+    "series": "experiment",
+    "experiment_mass_K": 879,
+    "experiment_temperature_K": 879,
+    "t50_s": 139.86928104575162,
+    "X200_pct": 70.39999999999999,
+    "mass_rmse_exp_pct": 0.0,
+    "mass_window": [
+      0.0,
+      360.0,
+      10
+    ],
+    "centre_rmse_exp_K": 0.0,
+    "temperature_window": [
+      1.02,
+      310.0,
+      308
+    ],
+    "OF_constant_tail_start_s": 310.0,
+    "centre_peak_K": 862.581,
+    "last_time_s": 360.0
+  }
+]

@@ -1,0 +1,160 @@
+# =============================================================================
+# qz_wool_biomass_bed_2d.yaml
+#   LBM2D (笛卡尔 2D) 受限层流流动仿真:
+#     石英棉层 | 生物质颗粒堆积层 | 石英棉层  的三明治结构
+#
+#   这是把"射流 + 多孔介质"耦合推到 LBM2D 的第一步尝试 (用户项目下一步方向)。
+#   建模方式: 三个 box 多孔区 (materialRole 默认 porous), 各自独立的 Darcy 阻力:
+#     - 石英棉 (qz_wool_left / qz_wool_right): 高孔隙率、低阻力 (开放纤维介质,
+#       物理上把生物质颗粒夹在中间、几乎不挡气的机械支撑层)
+#     - 生物质颗粒堆积层 (biomass_bed): 低孔隙率、高阻力 (均匀化 Darcy 多孔区,
+#       等效于堆积颗粒床; 离散颗粒(圆)版见下方"扩展")
+#
+#   注意事项:
+#     - basic.units: si  => 边界/初值速度按物理 m/s 书写, 加载器用 DX/DT 转格子单位
+#     - 流动沿 +x: left=inlet, right=outlet; down/up=wall(无滑移壁, 让泊肃叶流发展;
+#       角点由 bchandler 的 wall<->inlet 正则化处理, 不会 NaN)
+#     - v2 几何: 入口/出口各留 25mm 开放段供泊肃叶完整发展; 三明治 = 石英棉15mm +
+#       生物质层5mm(薄化, 削弱原 v1 中间阻力过大问题) + 石英棉15mm
+#     - 本 v2 仍仅 flow + porous_media, 验证三区 Darcy 阻力/压降 + 入口泊肃叶发展;
+#       热/化学/辐射默认关
+#     - 床层占满管截面 (y 方向全高) => 接近 1D 填充床流; 速度在层间按孔隙率跳变,
+#       压降集中在高阻力区。要看到 2D 绕流/旁路, 把床的 y 尺寸改小留出旁路 (见"扩展")
+#
+#   运行:
+#     .venv/Scripts/python.exe scripts/experiments/run_qz_wool_biomass_bed_2d.py \
+#         --config configs/qz_wool_biomass_bed_2d.yaml --out output_qz_bed_2d --steps 30000
+# =============================================================================
+
+basic:
+  units: si
+  name: qz_wool_biomass_bed_2d
+  author: LBM2D 石英棉+生物质堆积层+石英棉 受限流动尝试
+  date: 2026-10
+  dimension: 2
+  axisym: false
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+
+module:
+  flow: true
+  porous_media: true
+  temperature: false
+  chemistry: false
+  radiation: false
+
+spaceControl:
+  geometry:                  # Lx=85 mm (流动方向), Ly=15 mm (管径)
+  - 0.085                    #  入口开放段0-25 + 石英棉25-40 + 生物质40-45 + 石英棉45-60 + 出口开放段60-85
+  - 0.015
+  DX: 5e-4                    # 0.5 mm -> 170 x 30 = 5100 cells
+
+timeControl:
+  startTime: 0
+  endTime: 15.0               # 由驱动脚本 --steps 覆盖; 15 s ~ D^2/nu 发展时间
+  DT: 5e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+# -----------------------------------------------------------------------------
+# 几何: 三个 box 多孔区 (沿 x 方向的三明治)
+#   qz_wool_left  : x in [25, 40] mm  (15mm 石英棉)
+#   biomass_bed    : x in [40, 45] mm  (5mm 生物质层, 薄化)
+#   qz_wool_right  : x in [45, 60] mm  (15mm 石英棉)
+#   入口开放段 0-25mm / 出口开放段 60-85mm 无 box -> 开放通道供泊肃叶发展
+#   各 zone 占满管高 (y 全高), 与管共生 -> 填充床流
+#   box 的 z 尺寸取小值 (2D 单 z 层), center z=0
+# -----------------------------------------------------------------------------
+geometry:
+  qz_wool_left:
+    type: box
+    center: [0.0325, 0.0075, 0.0]
+    size: [0.015, 0.015, 0.01]
+  biomass_bed:
+    type: box
+    center: [0.0425, 0.0075, 0.0]
+    size: [0.005, 0.015, 0.01]
+  qz_wool_right:
+    type: box
+    center: [0.0525, 0.0075, 0.0]
+    size: [0.015, 0.015, 0.01]
+
+initialCondition:
+  solid:
+    qz_left:
+      zone: qz_wool_left
+      type: poro
+      rho: 2500.0              # 石英/玻璃密度
+      porosity: 0.9
+      porousModel: darcy
+      darcy: 5.0e5            # 低阻力 (开放纤维, 比生物质层小 5x)
+      exchangeSurface: 100.0
+      exchangeCoef: 100.0
+    biomass:
+      zone: biomass_bed
+      type: poro
+      rho: 663.0               # 生物质表观密度 (沿用 biomass_gasifier_2d 标定值)
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6            # 高阻力 (堆积颗粒等效 Darcy, 沿用仓库标定值)
+      exchangeSurface: 468.0
+      exchangeCoef: 8.0
+    qz_right:
+      zone: qz_wool_right
+      type: poro
+      rho: 2500.0
+      porosity: 0.9
+      porousModel: darcy
+      darcy: 5.0e5
+      exchangeSurface: 100.0
+      exchangeCoef: 100.0
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  # 仅 flow+porous: 不写 thermal/chemical 初始场
+
+boundaryCondition:
+  left:                       # x=0 入口 (均匀来流, 物理 m/s)
+    flow:
+      type: inlet
+      velocity: [0.01, 0.0, 0.0]
+      rho: 1.0
+    thermalFluid: {type: none}
+    thermalSolid: {type: none}
+    chemical: {type: none}
+  right:                      # x=Lx 出口
+    flow:
+      type: outlet
+      rho: 1.0
+    thermalFluid: {type: none}
+    thermalSolid: {type: none}
+    chemical: {type: none}
+  down:                       # y=0 无滑移壁 (泊肃叶发展需要真实壁面)
+    flow: {type: wall}
+    thermalFluid: {type: none}
+    thermalSolid: {type: none}
+    chemical: {type: none}
+  up:                         # y=Ly 无滑移壁
+    flow: {type: wall}
+    thermalFluid: {type: none}
+    thermalSolid: {type: none}
+    chemical: {type: none}
+
+outputControl:
+  vtk:
+    interval: 1.0e9            # 由驱动脚本 npz 接管
+    path: vtk_qz_bed_2d
+    LOD: 1
+    clear: true
+  log:
+    interval: 1000
+    LOD: 1
+  snapshot:
+    interval: 1.0e9
+    path: snapshot_qz_bed_2d.yaml

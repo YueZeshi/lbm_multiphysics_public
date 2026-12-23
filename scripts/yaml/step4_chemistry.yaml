@@ -1,0 +1,143 @@
+# Pyrolysis Step 4: Full chemistry (flow + temperature + species + reaction)
+# Builds on step1_flow:
+#   - Arrhenius reaction: Wood → 0.3 Char + 0.5 Tar + 0.2 Gas
+#   - Mass-based kinetics units
+#   - Endothermic: ΔH = +200000 J/mol
+# Physics:
+#   - Channel: 200×100 cells
+#   - Wood particle zone at centre (radius 20 cells)
+#   - Hot walls 800K → drives reaction inside particle
+#   - 30000 steps = 1.5 seconds physical time
+#   - Check: Wood depletion, Char/Tar/Gas production, mass conservation
+basic:
+  dimension: 2
+  arch: cpu
+  name: step4_chemistry
+  streaming: ab
+  collision: bgk
+  solver_type: lbm
+
+spaceControl:
+  geometry: [0.04, 0.02, 0.0002]
+  DX: 2e-4
+
+timeControl:
+  DT: 5e-5
+  endTime: 1.5                    # 30000 steps × 5e-5
+
+module:
+  temperature: true
+  chemistry: true
+  porous_media: false
+  radiation: false
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 3e-5
+  bodyForce:
+    x: 6.125e-6
+    y: 0.0
+    z: 0.0
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [200, 1200]
+  thermalDiff:
+    type: constant
+    value: 3e-5
+  conductivity:
+    type: constant
+    value: 0.0258                  # W/m·K (N₂ @ ~700K)
+  capacity:
+    type: constant
+    value: 1000.0                  # J/kg·K
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [200, 1200]
+  thermalDiff:
+    type: constant
+    value: 3e-5
+  conductivity:
+    type: constant
+    value: 0.3                     # W/m·K (char/wood)
+  capacity:
+    type: constant
+    value: 1500.0                  # J/kg·K
+
+chemicalProperties:
+  type: input
+  clipSource: true                 # Clip BGK reactions to prevent negative species
+  species:
+    Wood:
+      type: solid
+      molemass: 100.0
+    Char:
+      type: solid
+      molemass: 12.0
+    Tar:
+      type: fluid
+      molemass: 50.0
+    Gas:
+      type: fluid
+      molemass: 30.0
+  reactions:
+    - name: primary_decomposition
+      equation: "Wood => 0.3 Char + 0.5 Tar + 0.2 Gas"
+      rate-constant:
+        A: 5e5
+        Ea: 75000
+        b: 1.0
+      unit: mass-based              # Stoichiometric coefficients in mass units
+      kinetics: mass-based          # Rate law in mass units
+      deltaH: 200000                # Endothermic (J/mol)
+
+boundaryCondition:
+  left:
+    flow: {type: periodic}
+  right:
+    flow: {type: periodic}
+  down:
+    flow: {type: wall}
+    thermalFluid: {type: fixedValue, value: 800}
+    thermalSolid: {type: fixedValue, value: 800}
+    chemical:
+      type: noSlip                 # Prevent species mass loss at walls
+  up:
+    flow: {type: wall}
+    thermalFluid: {type: fixedValue, value: 800}
+    thermalSolid: {type: fixedValue, value: 800}
+    chemical:
+      type: noSlip
+
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+  chemical:
+    Wood:
+      zone: "circle(100,50,20)"
+      value: 1.0
+    Char:
+      zone: ALL
+      value: 0.0
+    Tar:
+      zone: ALL
+      value: 0.0
+    Gas:
+      zone: ALL
+      value: 0.0
+
+outputControl:
+  log:
+    interval: 0.25                 # Log every 0.25 s (5000 steps)
+  vtk:
+    interval: 0
+  snapshot:
+    interval: 0
+  checkpoint:
+    enabled: false

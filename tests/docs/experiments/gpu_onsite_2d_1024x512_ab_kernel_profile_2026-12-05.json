@@ -1,0 +1,76 @@
+{
+  "timestamp": "2026-12-05T14:26:01+08:00",
+  "arch_requested": "cuda",
+  "arch_resolved": "Arch.cuda",
+  "taichi_version": [
+    1,
+    7,
+    4
+  ],
+  "format": "2d",
+  "streaming": "ab",
+  "grid": {
+    "nx": 1024,
+    "ny": 512,
+    "nz": 1,
+    "cells": 524288
+  },
+  "steps_profiled": 100,
+  "warmup_steps": 20,
+  "instrumented": true,
+  "thermal": {
+    "summary": "gpu 45°C 0% mem 129MB/8188MB; cpu load 5% temp n/a",
+    "gpu_temp_c": 45.0,
+    "cpu_temp_c": null,
+    "gpu_util_pct": 0.0,
+    "exit_code": 0,
+    "verdict": "PASS",
+    "reasons": [
+      "thermal headroom OK (gpu 45°C 0% mem 129MB/8188MB; cpu load 5% temp n/a)",
+      "note: CPU temperature not exposed by this platform"
+    ],
+    "suggestions": []
+  },
+  "kernels": [
+    {
+      "name": "ab_step_fluid_bgk_c136_0_kernel_0_range_for",
+      "count": 100,
+      "avg_ms": 0.794,
+      "total_time_ms": 79.4,
+      "share_pct": 49.78
+    },
+    {
+      "name": "ab_macro_flow_c142_0_kernel_0_range_for",
+      "count": 100,
+      "avg_ms": 0.39,
+      "total_time_ms": 39.0,
+      "share_pct": 24.44
+    },
+    {
+      "name": "sync_macro_from_f_c144_0_kernel_0_range_for",
+      "count": 100,
+      "avg_ms": 0.321,
+      "total_time_ms": 32.1,
+      "share_pct": 20.13
+    },
+    {
+      "name": "snode_reader_10_kernel_0_serial",
+      "count": 100,
+      "avg_ms": 0.047,
+      "total_time_ms": 4.7,
+      "share_pct": 2.92
+    },
+    {
+      "name": "snode_writer_10_kernel_0_serial",
+      "count": 100,
+      "avg_ms": 0.043,
+      "total_time_ms": 4.3,
+      "share_pct": 2.72
+    }
+  ],
+  "kernels_total_time_ms": 159.5,
+  "ms_per_step_instrumented": 1.595,
+  "mlups_instrumented": 328.71,
+  "raw_table": "============================================================================\nKernel Profiler(count, default) @ CUDA on NVIDIA GeForce RTX 4060 Laptop GPU\n============================================================================\n[      %     total   count |      min       avg       max   ] Kernel name\n----------------------------------------------------------------------------\n[ 49.78%   0.079 s    100x |    0.757     0.794     1.147 ms] ab_step_fluid_bgk_c136_0_kernel_0_range_for\n[ 24.44%   0.039 s    100x |    0.357     0.390     0.454 ms] ab_macro_flow_c142_0_kernel_0_range_for\n[ 20.13%   0.032 s    100x |    0.283     0.321     0.366 ms] sync_macro_from_f_c144_0_kernel_0_range_for\n[  2.92%   0.005 s    100x |    0.014     0.047     0.142 ms] snode_reader_10_kernel_0_serial\n[  2.72%   0.004 s    100x |    0.014     0.043     0.155 ms] snode_writer_10_kernel_0_serial\n----------------------------------------------------------------------------\n[100.00%] Total execution time:   0.159 s   number of results: 5\n============================================================================\n",
+  "note": "kernel_profiler adds CUDA-event overhead per kernel; use share_pct for relative weight only, never as an absolute GPU speed number (R59/R34)."
+}

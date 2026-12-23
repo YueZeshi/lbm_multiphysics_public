@@ -1,0 +1,10 @@
+{
+  "tag": "nobirth",
+  "purpose": "same but pyroMassSourceEnthalpy: false (born-gas enthalpy off)",
+  "config": "configs/park3_modelterm_probe_2026-10-28/T879_nobirth.yaml",
+  "config_sha256": "bb1bb7c59327e0a2fa9f39e6f96774f383fd4b3ed735d09d045dba7336f3ff1c",
+  "source_commit": "28a670f3",
+  "started_local": "2026-10-29T04:34:39+0800",
+  "returncode": 0,
+  "wall_seconds": 988.601
+}

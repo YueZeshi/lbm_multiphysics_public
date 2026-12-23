@@ -1,0 +1,34 @@
+{
+  "kind": "ax_loopmerge_wallclock_decisive_verdict",
+  "date": "2026-12-07",
+  "host_state": "fully idle: GPU 41C/0% no compute PID, no pytest/run_tests_serialized process",
+  "why_decisive": "previous A/B was inconclusive under slow-lane CPU load; here both arms ran back-to-back on a free host with an identical-tree control",
+  "real_arm": {
+    "speedup": 0.9958223088706308,
+    "before_mlups": 71.81,
+    "after_mlups": 71.51
+  },
+  "control_arm": {
+    "speedup": 0.971781552716552,
+    "before_mlups": 71.23,
+    "after_mlups": 69.22,
+    "note": "identical trees (--control, zero code change) -- measures noise floor only"
+  },
+  "significance": {
+    "verdict": "UNRESOLVED",
+    "noise_floor": 0.028218,
+    "k": 1.5,
+    "required_effect": 0.042328,
+    "smallest_real_effect": 0.004178,
+    "same_side": true,
+    "direction": "slower",
+    "reals": [
+      0.995822
+    ],
+    "controls": [
+      0.971782
+    ]
+  },
+  "verdict": "NO_RESOLVABLE_WALLCLOCK_GAIN",
+  "conclusion": "loop-merge reduces ab_step_fluid launches 3->1 (kernel-profile fact) but has NO resolvable wall-clock speedup even on a free host: the real effect lies inside the identical-tree noise band. DO NOT land the flag. The 1.138x ax improvement already captured is the swap-fold, a separate fold."
+}

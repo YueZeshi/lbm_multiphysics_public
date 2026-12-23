@@ -1,0 +1,38 @@
+{
+  "kind": "gpu_cumulative_head_verdict",
+  "date": "2026-12-07",
+  "host_state": "fully idle: GPU 41C/0% no compute PID, no competing process",
+  "real_arm": {
+    "before_ref": "288dc502d",
+    "after_ref": "f7056fd44",
+    "speedup": 1.2305589114262097,
+    "before_mlups": 314.54,
+    "after_mlups": 387.06,
+    "thermal": "PASS",
+    "harness_verdict": "GPU_ONSITE_EVIDENCE"
+  },
+  "control_arm": {
+    "before_ref": "HEAD",
+    "after_ref": "f7056fd44",
+    "speedup": 1.0010475484810548,
+    "note": "identical HEAD trees (before=HEAD) -- noise floor on the same harness",
+    "harness_verdict": "GPU_ONSITE_EVIDENCE"
+  },
+  "significance": {
+    "verdict": "RESOLVED",
+    "noise_floor": 0.01,
+    "k": 1.5,
+    "required_effect": 0.015,
+    "smallest_real_effect": 0.230559,
+    "same_side": true,
+    "direction": "faster",
+    "reals": [
+      1.230559
+    ],
+    "controls": [
+      1.001048
+    ]
+  },
+  "verdict": "CUMULATIVE_GAIN_RESOLVED",
+  "conclusion": "The cumulative baseline(288dc502d)->HEAD 2D AB gain resolves above the same-harness identity-tree noise floor. The old v4 reading was bound to after_ref 64ed82cd9; this one re-binds it to current HEAD. The 2D kernel sources are bit-identical across that range (only ax-only ax_swap_fold.py changed), so this is a refresh of the evidence ref, not a new kernel change."
+}

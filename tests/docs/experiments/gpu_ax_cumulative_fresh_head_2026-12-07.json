@@ -1,0 +1,50 @@
+{
+  "kind": "merge_gpu_ab",
+  "before_ref": "288dc502d",
+  "after_ref": "9ade29843",
+  "format": "ax",
+  "arch": "cuda",
+  "grid": [
+    512,
+    128
+  ],
+  "streaming": "ab",
+  "bc": "periodic",
+  "steps": 200,
+  "warmup": 50,
+  "repeats": 3,
+  "seed_gradient": true,
+  "arms": {
+    "before": {
+      "mlups_median": 66.42,
+      "ms_per_step_median": 0.9866,
+      "thermal": "PASS",
+      "arch": "Arch.cuda",
+      "post_arm_idle": true,
+      "foreign_pids_during_arm": [],
+      "foreign_cmdlines_during_arm": {},
+      "liveness": {
+        "peak_u": 0.01552165,
+        "rho_dev": 0.0173766,
+        "finite": true
+      }
+    },
+    "after": {
+      "mlups_median": 80.87,
+      "ms_per_step_median": 0.8104,
+      "thermal": "PASS",
+      "arch": "Arch.cuda",
+      "post_arm_idle": true,
+      "foreign_pids_during_arm": [],
+      "foreign_cmdlines_during_arm": {},
+      "liveness": {
+        "peak_u": 0.01552165,
+        "rho_dev": 0.0173766,
+        "finite": true
+      }
+    }
+  },
+  "speedup": 1.2175549533273111,
+  "verdict": "GPU_ONSITE_EVIDENCE",
+  "note": "Both arms wait for an idle GPU; a contended or WARN/BLOCK arm invalidates the reading. A live foreign PID seen during either arm (GpuWatch) also invalidates it. With --seed-gradient a nonfinite or rest field (peak_u == 0) invalidates the arm (R70): a dead field makes a boundary-sync merge trivial. 'before' is a detached worktree, 'after' is the live tree."
+}

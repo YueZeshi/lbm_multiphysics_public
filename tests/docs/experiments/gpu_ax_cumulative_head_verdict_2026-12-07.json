@@ -1,0 +1,39 @@
+{
+  "kind": "gpu_ax_cumulative_head_verdict",
+  "date": "2026-12-07",
+  "format": "ax",
+  "host_state": "fully idle: GPU 41C/0% no compute PID, no competing process",
+  "real_arm": {
+    "before_ref": "288dc502d",
+    "after_ref": "9ade29843",
+    "speedup": 1.2175549533273111,
+    "before_mlups": 66.42,
+    "after_mlups": 80.87,
+    "thermal": "PASS",
+    "harness_verdict": "GPU_ONSITE_EVIDENCE"
+  },
+  "control_arm": {
+    "before_ref": "HEAD",
+    "after_ref": "9ade29843",
+    "speedup": 0.9490225191784213,
+    "note": "identical HEAD trees (before=HEAD) -- noise floor on the same harness",
+    "harness_verdict": "GPU_ONSITE_EVIDENCE"
+  },
+  "significance": {
+    "verdict": "RESOLVED",
+    "noise_floor": 0.050977,
+    "k": 1.5,
+    "required_effect": 0.076466,
+    "smallest_real_effect": 0.217555,
+    "same_side": true,
+    "direction": "faster",
+    "reals": [
+      1.217555
+    ],
+    "controls": [
+      0.949023
+    ]
+  },
+  "verdict": "CUMULATIVE_GAIN_RESOLVED",
+  "conclusion": "The cumulative baseline(288dc502d)->HEAD ax AB gain resolves above the same-harness identity-tree noise floor. This closes the three-format consistency open item (2D and 3D cumulative were already in the readout). ax is host-bound, so the gain comes from the swap-fold launch reduction (DEFAULT ON since b76d4b6c0) plus the host clock/gate mirrors, not from a new kernel. The control arm shows a 5.1% idle-host swing; the 21.8% real effect clears k=1.5x that floor."
+}

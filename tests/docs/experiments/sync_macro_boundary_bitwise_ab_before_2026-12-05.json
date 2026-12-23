@@ -1,0 +1,18 @@
+{
+  "kind": "sync_macro_boundary_bitwise_ab",
+  "tag": "before_full_sweep",
+  "config": "configs\\jet_2d_line_2mm_slot_15mm_chan.yaml",
+  "arch_requested": "cpu",
+  "steps": 100,
+  "grid": {
+    "nx": 240,
+    "ny": 30,
+    "nz": 1
+  },
+  "fields": 20,
+  "hash": "ecfba936796e5171631a0947fadef73508511bcbce2dac8089f313a5fc1e35af",
+  "rho_dev_max": 0.023219943046569824,
+  "v_abs_max": 0.10184898972511292,
+  "finite": true,
+  "note": "Hash covers every f_comp/F_comp population plus rho and v after the step. Compare before/after the boundary-limited sync_macro_from_f change: equal hash == the interior sweep was a no-op."
+}

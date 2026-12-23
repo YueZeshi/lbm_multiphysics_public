@@ -1,0 +1,47 @@
+{
+  "series": {
+    "T_center": {
+      "rmse": NaN,
+      "mae": NaN,
+      "medae": NaN,
+      "bias": NaN,
+      "max_abs": NaN,
+      "n_ref": 59
+    },
+    "T_middle": {
+      "rmse": NaN,
+      "mae": NaN,
+      "medae": NaN,
+      "bias": NaN,
+      "max_abs": NaN,
+      "n_ref": 53
+    },
+    "T_surface": {
+      "rmse": NaN,
+      "mae": NaN,
+      "medae": NaN,
+      "bias": NaN,
+      "max_abs": NaN,
+      "n_ref": 60
+    },
+    "Y": {
+      "rmse": 3516007153116027.5,
+      "mae": 3237995042545128.5,
+      "medae": 3834215562516433.5,
+      "bias": 3237995042545128.5,
+      "max_abs": 3834215562516434.0,
+      "n_ref": 68
+    }
+  },
+  "anchors": {
+    "t_Y_0.9_ref": 132.13,
+    "t_Y_0.5_ref": 265.4,
+    "t_Y_0.9_lbm": 89.85518733489263,
+    "t_Y_0.5_lbm": NaN,
+    "Y_end_ref": 0.21,
+    "Y_end_lbm": 3834215562516434.0,
+    "T_center_peak_ref": 794.57,
+    "T_center_peak_lbm": NaN
+  },
+  "score": NaN
+}

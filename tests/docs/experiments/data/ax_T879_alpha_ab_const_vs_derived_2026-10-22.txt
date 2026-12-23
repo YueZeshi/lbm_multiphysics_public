@@ -1,0 +1,23 @@
+alpha basis A/B, 879 K, darcy 1e10, const gas cp, eps 0.6, inlet 0.010 m/s
+legs: runs/sampling_axT879_alpha_ab_alpha_const | ..._alpha_derived
+quantity                         constant      derived        delta
+te75 [s]                           87.650       80.412       -7.238
+te50 [s]                          136.689      105.242      -31.447
+te25 [s]                          208.717      140.042      -68.675
+Ts_centre @ 20 s [K]              305.040      305.043        0.002
+m/m0 @ 20 s [-]                     1.000        1.000        0.000
+Ts_centre @ 50 s [K]              314.823      315.388        0.565
+m/m0 @ 50 s [-]                     0.975        0.978        0.003
+Ts_centre @ 100 s [K]             422.027      432.675       10.647
+m/m0 @ 100 s [-]                    0.677        0.549       -0.128
+Ts_centre @ 150 s [K]             552.750      620.652       67.902
+m/m0 @ 150 s [-]                    0.443        0.205       -0.238
+Ts_centre @ 200 s [K]             611.535      874.234      262.699
+m/m0 @ 200 s [-]                    0.271        0.160       -0.111
+Ts_centre @ 300 s [K]             856.538      879.090       22.552
+m/m0 @ 300 s [-]                    0.177        0.160       -0.017
+max |dTs| [K]                     262.699
+t of max |dTs| [s]                  200.0
+first |dTs|>0.05K [s]                35.0
+first |dTs|>1K [s]                   60.0
+figure tests\docs\experiments\figs\ax_T879_alpha_ab_const_vs_derived_2026-10-22.png

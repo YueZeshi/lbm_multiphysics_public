@@ -1,0 +1,10 @@
+{
+  "tag": "base",
+  "purpose": "aligned T879, radiation + frozen capacity book + born-gas enthalpy",
+  "config": "configs/park3_modelterm_probe_2026-10-28/T879_base.yaml",
+  "config_sha256": "6631d0fb2972d3df5e74e32c8e30a4fc3a512a3d7f23db28cb364758d97d068c",
+  "source_commit": "28a670f3",
+  "started_local": "2026-10-29T04:01:15+0800",
+  "returncode": 0,
+  "wall_seconds": 983.374
+}

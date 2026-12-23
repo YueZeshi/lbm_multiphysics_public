@@ -1,0 +1,256 @@
+basic:
+  units: si
+  name: park_macro_2d_m3
+  author: LBM2D vs porousGasificationFoam macro-TGA benchmark — Park model-3 scheme
+  date: 2026-09
+  dimension: 2
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+
+# ============================================================================
+# OF 对标配置的 2D 平面版（对标 settings 镜像 configs/park_macro_ax_m3.yaml）：
+#   - OF (Zuk 2022 §5.5 macro-TGA): Park 2010 的 25.4 mm 干木球, 管式炉,
+#     Park model-3 三反应 (Zuk Table 5), 初始 305 K, wood 表观密度 630,
+#     炉温 879 K / 688 K。
+#   - 目标 (OF porGasiFoam 688K 实跑锚点，判据分档: wood<=10%·m0 = 346s/370s(wedge/3D),
+#     Y_solid<=0.5 = 292/320s; 论文 591s 是 "Y_char=1" 图读数、879K 盘内无结果,
+#     重算 scripts/cases/of_macro_tga_anchors.py) + Park Fig.2 实验:
+#     char 终态 0.17@879K / 0.27@688K (OF 实跑 char/m0@end = 0.2275/0.2302)。
+#   - 2D 平面几何 = 无限长圆柱: 与球相比 S/V = 2/R < 3/R, 同半径加热偏慢;
+#     S/V 匹配的等效圆柱半径 R_cyl = (2/3)·R_sph ≈ 8.47 mm 由驱动脚本
+#     (scripts/experiments/2d_macro_tga_of_benchmark.py --radius) 参数化。
+#   - DX=1 mm (40×40): R 方向 12.7 格; TF d_lu=0.1, N2 d_lu=0.01, 固相
+#     d_lu≈2e-4, 全部在显式窗口内。ax 侧有 dx25/dx125 网格敏感性研究。
+# ============================================================================
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: true
+
+spaceControl:
+  geometry:                   # 40 mm square, DX=1 mm -> 40x40
+  - 0.04
+  - 0.3
+  DX: 1e-3
+
+timeControl:
+  startTime: 0
+  endTime: 600.0              # 600000 steps x DT=1e-3 s (覆盖 OF 688K 实跑锚点各档; 879K 仅论文读数)
+  DT: 1e-3
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2.17e-7          # k/(rho_s*cp) = 0.20487/(630*1500)
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+  reactions:
+  - name: M1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 2.0e10, b: 0.0, Ea: 148000.0}
+    deltaH: 110000
+    unit: mass-based
+    kinetics: mass-based
+  - name: M2_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 2.51e7, b: 0.0, Ea: 117000.0}
+    deltaH: 0
+    unit: mass-based
+    kinetics: mass-based
+  - name: M3_intermediate_to_char_gas
+    equation: intermediate => 0.65 char + 0.35 syngas
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+    deltaH: -210000
+    unit: mass-based
+    kinetics: mass-based
+
+geometry:
+  wood_particle:
+    type: cylinder          # 2D 圆截面 = 无限长圆柱 (球的 S/V 匹配变体见驱动脚本)
+    center:
+    - 0.020
+    - 0.15
+    - 0.15
+    radius: 0.0127          # R = 12.7 mm (Park 25.4 mm 球的等半径圆柱)
+    height: 0.005
+    axis: [0, 0, 1]
+
+initialCondition:
+  solid:
+    particle:
+      zone: wood_particle
+      type: poro
+      rho: 630              # Zuk Table 6 wood 表观密度 (eps=0.4 -> 固态 1050)
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 100
+      exchangeCoef: 1000
+      emissivityUdf: "0.7 + 0.22*min(max((T-450)/100,0),1)"
+      # Park Table 7 + Eq.15: eps 0.7 (Ts<450K) -> 0.92 (Ts>550K); was an unsourced 0.6 / a 0.6-anchored ramp
+      emissivity: 0.7
+      # seed for the 2D/3D TS.emissivity field refresh (eps_w, Park Table 7)
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 305                  # Zuk Table 10: 颗粒初始 305K
+    TF: 305
+    TS: 305
+  chemical:
+    wood:
+      zone: wood_particle
+      value: 630
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:      # 吹扫气入口 (对应 ax 的轴向进气的 2D 类比)
+    flow:
+      type: inlet
+      velocity:
+      - 0.01
+      - 0.0
+    thermalFluid:
+      type: fixedValue
+      value: 879.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  right:     # 挥发物出口
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 879.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  up:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 879.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 60
+    path: runs/vtk_2d_macro
+    LOD: 1
+    clear: true
+  log:
+    interval: 2000
+    LOD: 1
+  snapshot:
+    interval: 1000000
+    path: runs/snapshot_2d_macro.yaml
+
+sampling:
+  output_dir: runs/sampling_2d_macro
+  interval: 5.0
+  clear: true
+  items:
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: intermediate.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  - type: point
+    field: TS.S
+    name: TS_center
+    location: [0.020, 0.15]
+  - type: point
+    field: TF.S
+    name: TF_center
+    location: [0.020, 0.15]
+
+radiationProperties:
+  type: mean_temp
+  Tambient: 879.0

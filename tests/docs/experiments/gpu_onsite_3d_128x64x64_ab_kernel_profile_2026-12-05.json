@@ -1,0 +1,70 @@
+{
+  "timestamp": "2026-12-05T17:03:26+08:00",
+  "arch_requested": "cuda",
+  "arch_resolved": "Arch.cuda",
+  "taichi_version": [
+    1,
+    7,
+    4
+  ],
+  "format": "3d",
+  "streaming": "ab",
+  "grid": {
+    "nx": 128,
+    "ny": 64,
+    "nz": 64,
+    "cells": 524288
+  },
+  "steps_profiled": 100,
+  "warmup_steps": 20,
+  "instrumented": true,
+  "thermal": {
+    "summary": "gpu 37°C 0% mem 129MB/8188MB; cpu load 7% temp n/a",
+    "gpu_temp_c": 37.0,
+    "cpu_temp_c": null,
+    "gpu_util_pct": 0.0,
+    "exit_code": 0,
+    "verdict": "PASS",
+    "reasons": [
+      "thermal headroom OK (gpu 37°C 0% mem 129MB/8188MB; cpu load 7% temp n/a)",
+      "note: CPU temperature not exposed by this platform"
+    ],
+    "suggestions": []
+  },
+  "kernels": [
+    {
+      "name": "ab_step_fluid_c258_0_kernel_0_range_for",
+      "count": 100,
+      "avg_ms": 3.618,
+      "total_time_ms": 361.8,
+      "share_pct": 53.92
+    },
+    {
+      "name": "ab_step_fluid_c258_0_kernel_1_range_for",
+      "count": 100,
+      "avg_ms": 3.023,
+      "total_time_ms": 302.3,
+      "share_pct": 45.06
+    },
+    {
+      "name": "snode_reader_2_kernel_0_serial",
+      "count": 100,
+      "avg_ms": 0.036,
+      "total_time_ms": 3.5999999999999996,
+      "share_pct": 0.54
+    },
+    {
+      "name": "snode_writer_2_kernel_0_serial",
+      "count": 100,
+      "avg_ms": 0.033,
+      "total_time_ms": 3.3000000000000003,
+      "share_pct": 0.49
+    }
+  ],
+  "kernels_total_time_ms": 671.0,
+  "ms_per_step_instrumented": 6.71,
+  "mlups_instrumented": 78.14,
+  "raw_table": "============================================================================\nKernel Profiler(count, default) @ CUDA on NVIDIA GeForce RTX 4060 Laptop GPU\n============================================================================\n[      %     total   count |      min       avg       max   ] Kernel name\n----------------------------------------------------------------------------\n[ 53.92%   0.362 s    100x |    3.558     3.618     3.911 ms] ab_step_fluid_c258_0_kernel_0_range_for\n[ 45.06%   0.302 s    100x |    2.941     3.023     3.509 ms] ab_step_fluid_c258_0_kernel_1_range_for\n[  0.54%   0.004 s    100x |    0.017     0.036     0.142 ms] snode_reader_2_kernel_0_serial\n[  0.49%   0.003 s    100x |    0.015     0.033     0.221 ms] snode_writer_2_kernel_0_serial\n----------------------------------------------------------------------------\n[100.00%] Total execution time:   0.671 s   number of results: 4\n============================================================================\n",
+  "raw_trace": "",
+  "note": "kernel_profiler adds CUDA-event overhead per kernel; use share_pct for relative weight only, never as an absolute GPU speed number (R59/R34)."
+}

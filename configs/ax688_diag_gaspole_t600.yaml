@@ -1,0 +1,346 @@
+basic:
+  units: si
+  name: ax688_diag_gaspole_t600
+  author: LBM vs porousGasificationFoam macro-TGA benchmark — Park model-3 scheme
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  pyroMassSourceEnthalpy: true  # same: the birth-enthalpy companion of the mass source
+  streaming: ab
+                                    #（wrap 修复 45aa86d7 + 本键 = 完整边界修复链）
+
+# ============================================================================
+# OF 对标配置 (Zuk 2022 porousGasificationFoam §5.5 macro-TGA):
+#   - 颗粒: Park 2010 的 25.4 mm 干木球 (db=25.4mm), 管式炉 df=106mm/hf=300mm。
+#   - 机理: Park model-3 三反应 (Zuk Table 5, 与 Park Table 9 一致):
+#       k1 wood -> tar            A=2.0e10  Ea=148000  dH=+110 kJ/kg
+#       k2 wood -> char1(inter.)  A=2.51e7  Ea=117000  dH=0
+#       k3 char1 -> 0.65char+0.35gas A=1.38e10 Ea=161000 dH=-210 kJ/kg, γ=0.65
+#     注: Zuk 用 Park model-3 (不是 proposed model 六反应); LBM 的
+#     park_open_{2d,ax,3d}.yaml 是 proposed model, 两者机理不同, 勿混用。
+#   - 初始: T=305K (Zuk Table 10), wood 表观密度 630 kg/m3 (Zuk Table 6,
+#     eps=0.4 -> 固态基质 1050), 炉温壁 879K 或 688K (本文件默认 688 (879K 版: park_macro_ax_m3.yaml))。
+#   - 目标 (OF porGasiFoam 688K 实跑锚点，判据分档: wood<=10%·m0 = 346s(wedge)/370s(3D),
+#     Y_solid<=0.5 = 292/320s, char 达 90% 终值 = 432/453s; 论文 "首个 Y_char=1" 的
+#     591s 是图读数、879K 盘内无结果 —— 重算 scripts/cases/of_macro_tga_anchors.py):
+#     char 终态 0.17@879K / 0.27@688K (Park Fig.2 实验；OF 实跑 char/m0@end = 0.2275/0.2302)。
+#   - 简化说明: LBM 单一固体物性 (不能区分 wood/char1/char 的 k/cp), 取折中:
+#     k_s=0.20487, cp=1500, rho_s=630 -> thermalDiff=0.20487/(630*1500)=2.17e-7。
+#     本文件值 k_s=0.20487=0.6·0.341（把孔隙率折进固体导热，与 OF composedK 同值）。
+#     (2026-09-23 逐行读 porGasiFoam-v2606 源码更正) OF solidThermophysicalProperties 的
+#     wood 实际用 K=0.341 / Cp=1800 / rho=1050（表观 630），char1/char K=0.156/Cp=1054；
+#     论文 Table 6 的 wood k=0.25/cp=2400 与算例字典不符，勿再按 2400 推算。
+#     ⇒ 固相 α_OF = 0.2046/(630·1800) = 1.807e-7（我们 2.17e-7 = +20 %）。
+#   - 孔隙气导热口径（同一源码阅读）：OF EEqn.H 用 alphaEff=kappa/cp 且**不乘 ε**、
+#     容量才乘 ε ⇒ kappa_g ≈ 0.044 W/mK。我们的 thermalDiff 是 alpha=κ/(ρ_config·cp_config)，
+#     本家族 ρ=1/cp=1000 ⇒ 对 OF 应给 4.4e-5；现值 1e-4 等效 κ_g=0.1 = OF 的 2.3×，
+#     合并有效扩散率 1.47× 偏大 = 径向剖面过平的根因（判据与形状复现见
+#     tests/docs/experiments/ax_macro_tga_of_benchmark_2026-09-23.md §5(d)-(f)）。
+#     更稳写法：thermalPropertiesFluid.thermalDiff.type=derived + conductivity=0.044
+#     （D=kappa/(cp·rho) 与 OF 同形式，不必手算 alpha）。
+# ============================================================================
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: true
+
+spaceControl:
+  geometry:                   # radial 20 mm, axial 34 mm
+  - 0.02
+  - 0.3
+  DX: 5e-4                    # 41 x 69 cells (ax 2D, cheap)
+
+timeControl:
+  startTime: 0
+  endTime: 600.0              # 与归档 ax688_long_cleanout 同时长：判 41 K 在其自身时刻 t=600 s 的分解
+  DT: 1e-3
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 4.4e-05   # 气相等效导热口径：OF 孔隙气导热不乘 ε（kappa_g=0.044 → alpha=4.4e-5）；1.76e-5 = eps·kappa 敏感性腿
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 1.807e-7         # OF 真值: 0.6·0.341/(630·1800)，见 porGasiFoam woodCoeffs
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1800   # OF porGasiFoam woodCoeffs Cp
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+  reactions:
+  - name: M1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 2.0e10, b: 0.0, Ea: 148000.0}
+    deltaH: 110000
+    unit: mass-based
+    kinetics: mass-based
+  - name: M2_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 2.51e7, b: 0.0, Ea: 117000.0}
+    deltaH: 0
+    unit: mass-based
+    kinetics: mass-based
+  - name: M3_intermediate_to_char_gas
+    equation: intermediate => 0.65 char + 0.35 syngas
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+    deltaH: -210000
+    unit: mass-based
+    kinetics: mass-based
+
+geometry:
+  wood_particle:
+    type: sphere            # Park 25.4mm sphere centered ON the r=0 axis
+    center:                 # ax sphere cross-section, z centered
+    - 0
+    - 0.15
+    radius: 0.0127          # R = 12.7 mm (25.4 cells)
+
+initialCondition:
+  solid:
+    particle:
+      zone: wood_particle
+      type: poro
+      rho: 630              # Zuk Table 6 wood 表观密度 (eps=0.4 -> 固态 1050)
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 1.0e5
+      # Multi-physics evolution (2026-09-21): pore opening (Zuk Eq.24,
+  #     eps 0.4->~0.84), emissivity charring UDF (Park Eq.15) and
+  #     permeability UDF (Park B=(1-X)Bw+X*Bc in the Zuk Dc convention).
+
+      porosityEvolution: true
+
+      emissivityUdf: "0.7 + 0.22*min(max((T-450)/100,0),1)"
+      # Park Table 7 + Eq.15: eps 0.7 (Ts<450K) -> 0.92 (Ts>550K); was an unsourced 0.6 / a 0.6-anchored ramp
+      darcyUdf: "1/((1-X)/2.5e6 + X/1.25e4)"  # Dc(X): X=1 -> Dc_wood/200 (Bc=200*Bw)
+      exchangeCoef: 2.0
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 305                  # Zuk Table 10: 颗粒初始 305K
+    TF: 305
+    TS: 305
+  chemical:
+    wood:
+      zone: wood_particle
+      value: 630            # 表观密度 (含孔隙), 与 rho 一致
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:      # r=0 symmetry axis
+    flow:
+      type: symmetric       # mapped to the solver's axis BC (u_r=0, fold-back)
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:     # r=R outer wall
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 688.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:      # z=0 wall
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.005
+    thermalFluid:
+      type: fixedValue
+      value: 688.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+      tar: 0.0      # §13.a：不列出 = 静默 zeroGradient（入口回收自己的产物）
+      syngas: 0.0
+  up:        # z=L wall
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 30.0          # 秒（exportInterval = interval/dt）；20000 对 600 s 算例永不出图
+    path: runs/vtk_ax688_diag_gaspole_t600
+    LOD: 1
+    clear: true
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 100000
+    path: runs/snapshot_ax_zukrad_sep.yaml
+
+sampling:
+  output_dir: runs/sampling_ax688_diag_gaspole_t600
+  interval: 5.0
+  clear: true
+  items:
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: intermediate.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  - type: outlet_flux
+    field: tar.S
+    name: tar_outlet
+    interval: 5.0
+  - type: outlet_flux
+    field: syngas.S
+    name: syngas_outlet
+    interval: 5.0
+  - type: point
+    field: TS.S
+    name: TS_center
+    location: [0.0, 0.15]
+  - type: point
+    field: TF.S
+    name: TF_center
+    location: [0.0, 0.15]
+  - type: point
+    field: TS.S
+    name: TS_surface
+    location: [0.0, 0.15]     # particle surface border solid cell (cell-centre grid: j=58, z=58*dx=0.029; 0.0295 falls OUTSIDE the sphere)
+  - type: point
+    field: TF.S
+    name: TF_surface
+    location: [0.0, 0.15]
+  - type: point
+    field: TS.S
+    name: Ts_r2mm
+    location: [0.002, 0.15]
+  - type: point
+    field: TF.S
+    name: Tg_r2mm
+    location: [0.002, 0.15]
+  - type: point
+    field: TS.S
+    name: Ts_r4mm
+    location: [0.004, 0.15]
+  - type: point
+    field: TF.S
+    name: Tg_r4mm
+    location: [0.004, 0.15]
+  - type: point
+    field: TS.S
+    name: Ts_r6.25mm
+    location: [0.00625, 0.15]
+  - type: point
+    field: TF.S
+    name: Tg_r6.25mm
+    location: [0.00625, 0.15]
+  - type: point
+    field: TS.S
+    name: Ts_r9mm
+    location: [0.009, 0.15]
+  - type: point
+    field: TF.S
+    name: Tg_r9mm
+    location: [0.009, 0.15]
+  - type: point
+    field: TS.S
+    name: Ts_r11mm
+    location: [0.011, 0.15]
+  - type: point
+    field: TF.S
+    name: Tg_r11mm
+    location: [0.011, 0.15]
+  - type: point
+    field: TS.S
+    name: Ts_r12.2mm
+    location: [0.0122, 0.15]
+  - type: point
+    field: TF.S
+    name: Tg_r12.2mm
+    location: [0.0122, 0.15]
+
+radiationProperties:
+  surfaceAreaMode: analyticSphere   # 钉住历史标定语义（S/V 作用于全部多孔格，报告数字按此归档）；新默认为表面辐射（PLIC strict/analyticSphere），删除此行即启用
+  absorptionCoeff: 0                # Zuk/OF faithful: NO bulk radiation, only a 1.5 mm
+                                      # surface layer with ab=180 1/m exponential decay
+                                      # (int ab*exp(-ab*x) dx = 1 -> total = eps*sigma*A*(Tamb^4-T^4),
+                                      # exact surface radiation, zero free parameters).
+  type: mean_temp
+  Tambient: 688.0

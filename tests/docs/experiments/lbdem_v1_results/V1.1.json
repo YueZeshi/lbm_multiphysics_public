@@ -1,0 +1,91 @@
+{
+  "case_id": "V1.1",
+  "created_utc": "2026-11-30T08:37:53+00:00",
+  "floor": {},
+  "legs": [
+    {
+      "metrics": {
+        "T_center_rel_err": 0.0008670824286249879,
+        "T_r0p5_rel_err": 0.003018635699459515,
+        "energy_fraction_rel_err": 0.0012233715102124702,
+        "max_abs_err_theta": 0.0017412703251039052
+      },
+      "name": "fo0p1_n40",
+      "params": {
+        "Bi": 1000000000.0,
+        "Fo": 0.1,
+        "dt_s": 0.5,
+        "n_cells": 40
+      }
+    },
+    {
+      "metrics": {
+        "T_center_rel_err": 0.0002437839541860002,
+        "T_r0p5_rel_err": 0.016301733130551044,
+        "energy_fraction_rel_err": 7.338567653479767e-05,
+        "max_abs_err_theta": 0.00024412164620263993
+      },
+      "name": "fo0p5_n40",
+      "params": {
+        "Bi": 1000000000.0,
+        "Fo": 0.5,
+        "dt_s": 0.5,
+        "n_cells": 40
+      }
+    },
+    {
+      "metrics": {
+        "T_center_rel_err": 0.0027035419506775127,
+        "T_r0p5_rel_err": 0.007563292234619272,
+        "energy_fraction_rel_err": 0.0008578885525523088,
+        "max_abs_err_theta": 0.0027468645044771978
+      },
+      "name": "n20",
+      "params": {
+        "Bi": 1000000000.0,
+        "Fo": 0.2,
+        "dt_s": 0.5,
+        "n_cells": 20
+      }
+    },
+    {
+      "metrics": {
+        "T_center_rel_err": 0.0018715945674250833,
+        "T_r0p5_rel_err": 0.006365962465405826,
+        "energy_fraction_rel_err": 0.0006311857862360562,
+        "max_abs_err_theta": 0.0018842490689419678
+      },
+      "name": "n40",
+      "params": {
+        "Bi": 1000000000.0,
+        "Fo": 0.2,
+        "dt_s": 0.5,
+        "n_cells": 40
+      }
+    },
+    {
+      "metrics": {
+        "T_center_rel_err": 0.0016630413965039725,
+        "T_r0p5_rel_err": 0.006066403145679271,
+        "energy_fraction_rel_err": 0.0005745680379595648,
+        "max_abs_err_theta": 0.0016663195742260273
+      },
+      "name": "n80",
+      "params": {
+        "Bi": 1000000000.0,
+        "Fo": 0.2,
+        "dt_s": 0.5,
+        "n_cells": 80
+      }
+    }
+  ],
+  "metrics": {},
+  "reference": {
+    "sphere_center_theta_Fo0p2": 0.2770776101914727
+  },
+  "registry_version": "lbdem-2026-11-30-r4",
+  "runner": "scripts/experiments/lbdem_reference.py",
+  "schema": 1,
+  "tree": "develop@ab930d0ad+dirty",
+  "wall_s": 11.2
+}

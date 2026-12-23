@@ -1,0 +1,86 @@
+﻿ax h300 furnace sweep vs Park/OF -- te<p> = wood fallen to p% of m0 (= OF te_wood_0XX caliber); yields normalized by each leg's own m0;
+char_end = char+0.65*char1 and T_eff read at the matched instant.
+
+### furnace 633 K   (t_match = 1200 s)
+leg             te90    te50    te10  char_end       s   T_eff  dT_eff  TS_c_pk   expcl
+OF/of3d        296.5   443.0   662.5    0.2633  0.4051   592.2      --      --      --
+OF/ofax        263.7   417.0   646.9    0.2630  0.4047   592.4     0.2      --      --
+LBM/darcyhigh   224.3   400.6   669.1    0.2481  0.3818   601.5    35.6    635.1   0.981
+LBM/eq15post   221.7   375.9   590.5    0.2421  0.3724   605.4    39.5    635.6   0.981
+Park/exp          --      --      --    0.3100  0.4769   566.0      --      --      --
+    LBM/darcyhigh: te10=669.1s vs of3d 662.5s = 1.010x   te50 ratio = 0.904x
+    LBM/eq15post: te10=590.5s vs of3d 662.5s = 0.891x   te50 ratio = 0.849x
+
+### furnace 688 K   (t_match = 1200 s)
+leg             te90    te50    te10  char_end       s   T_eff  dT_eff  TS_c_pk   expcl
+OF/of3d        180.6   262.9   369.7    0.2302  0.3541   613.3      --      --      --
+OF/ofax        148.5   252.9   361.7    0.2301  0.3540   613.4     0.1      --      --
+LBM/darcyhigh   134.9   251.1   402.0    0.2245  0.3453   617.2    29.0    690.4   0.981
+LBM/eq15post   130.5   233.6   344.6    0.2156  0.3317   623.5    35.3    692.9   0.981
+Park/exp          --      --      --    0.2700  0.4154   588.2      --      --      --
+LBM/178mm         --      --      --    0.2273  0.3497   615.3    27.0      --      --
+    LBM/darcyhigh: te10=402.0s vs of3d 369.7s = 1.087x   te50 ratio = 0.955x
+    LBM/eq15post: te10=344.6s vs of3d 369.7s = 0.932x   te50 ratio = 0.888x
+
+### furnace 736 K   (t_match = 800 s)
+leg             te90    te50    te10  char_end       s   T_eff  dT_eff  TS_c_pk   expcl
+OF/of3d        121.3   185.3   273.3    0.2124  0.3267   625.9      --      --      --
+OF/ofax         92.9   182.8   270.7    0.2128  0.3273   625.6    -0.3      --      --
+LBM/darcyhigh    93.8   186.0   298.5    0.2107  0.3242   627.1    13.7    736.0   0.981
+LBM/eq15post    89.2   172.4   255.8    0.2006  0.3086   634.8    21.3    736.4   0.980
+Park/exp          --      --      --    0.2300  0.3538   613.4      --      --      --
+LBM/178mm         --      --      --    0.2092  0.3218   628.3    14.8      --      --
+    LBM/darcyhigh: te10=298.5s vs of3d 273.3s = 1.092x   te50 ratio = 1.004x
+    LBM/eq15post: te10=255.8s vs of3d 273.3s = 0.936x   te50 ratio = 0.930x
+
+### furnace 783 K   (t_match = 600 s)
+leg             te90    te50    te10  char_end       s   T_eff  dT_eff  TS_c_pk   expcl
+OF/of3d         84.2   138.7   220.0    0.2000  0.3077   635.3      --      --      --
+OF/ofax         61.4   140.3   220.3    0.2008  0.3089   634.6    -0.6      --      --
+LBM/darcyhigh    69.0   145.3   237.0    0.2001  0.3079   635.2     7.5    781.9   0.980
+LBM/eq15post    64.9   134.0   205.3    0.1896  0.2916   643.6    16.0    783.0   0.979
+Park/exp          --      --      --    0.2100  0.3231   627.6      --      --      --
+LBM/178mm         --      --      --    0.1960  0.3015   638.4    10.8      --      --
+    LBM/darcyhigh: te10=237.0s vs of3d 220.0s = 1.077x   te50 ratio = 1.048x
+    LBM/eq15post: te10=205.3s vs of3d 220.0s = 0.933x   te50 ratio = 0.967x
+
+### furnace 831 K   (t_match = 600 s)
+leg             te90    te50    te10  char_end       s   T_eff  dT_eff  TS_c_pk   expcl
+OF/of3d         59.5   107.3   184.7    0.1900  0.2923   643.3      --      --      --
+OF/ofax         42.1   111.2   186.8    0.1913  0.2943   642.2    -1.1      --      --
+LBM/darcyhigh    52.3   116.4   194.4    0.1909  0.2938   642.5    -0.8    830.5   0.980
+LBM/eq15post    48.9   106.6   171.5    0.1804  0.2776   651.4     8.1    831.2   0.979
+Park/exp          --      --      --    0.1900  0.2923   643.3      --      --      --
+    LBM/darcyhigh: te10=194.4s vs of3d 184.7s = 1.052x   te50 ratio = 1.085x
+    LBM/eq15post: te10=171.5s vs of3d 184.7s = 0.928x   te50 ratio = 0.994x
+
+### furnace 879 K   (t_match = 500 s)
+leg             te90    te50    te10  char_end       s   T_eff  dT_eff  TS_c_pk   expcl
+OF/of3d         43.1    85.4   159.9    0.1817  0.2795   650.3      --      --      --
+OF/ofax         30.1    90.8   163.2    0.1836  0.2824   648.7    -1.7      --      --
+LBM/darcyhigh    40.8    95.3   163.6    0.1829  0.2815   649.2   -11.6    877.6   0.981
+LBM/eq15post    38.1    86.7   147.8    0.1728  0.2659   658.2    -2.6    878.6   0.980
+Park/exp          --      --      --    0.1700  0.2615   660.8      --      --      --
+LBM/178mm         --      --      --    0.1770  0.2723   654.4    -6.4      --      --
+    LBM/darcyhigh: te10=163.6s vs of3d 159.9s = 1.023x   te50 ratio = 1.115x
+    LBM/eq15post: te10=147.8s vs of3d 159.9s = 0.924x   te50 ratio = 1.015x
+
+### dT_eff/dT_furnace
+    §25.2's claim (ours 0.2015 vs Park 0.368) is a fit over the four levels 688/736/783/879, so that set is printed as the comparable one. The six-level fit sits next to it because T_eff(T_furnace) is NOT linear -- it steepens below ~736 K -- and the two differ by ~0.04 K/K.
+  OF/of3d    4pt slope=0.1900 int=484.6 n=4 resid<=2.0K   | all-level slope=0.2296 int=452.6 n=6 resid<=5.7K
+  OF/ofax    4pt slope=0.1810 int=490.9 n=4 resid<=2.1K   | all-level slope=0.2221 int=457.7 n=6 resid<=5.9K
+  LBM/178mm  4pt slope=0.2015 int=478.6 n=4 resid<=2.0K   | all-level slope=0.2015 int=478.6 n=4 resid<=2.0K
+  LBM/base   4pt (n<3, not fittable)             
+  LBM/eq15   4pt (n<3, not fittable)             
+  Park/exp   4pt slope=0.3695 int=337.4 n=4 resid<=4.0K   | all-level slope=0.3836 int=325.7 n=6 resid<=5.4K
+
+### local dT_eff between neighbouring levels (curvature, no fit)
+  pair     OF/of3d     OF/ofax   LBM/178mm    Park/exp
+  633->688       0.384       0.382     --       0.405
+  688->736       0.262       0.254       0.271       0.525
+  736->783       0.200       0.193       0.216       0.302
+  783->831       0.167       0.157     --       0.326
+  783->879       0.157       0.146       0.167       0.346
+  831->879       0.147       0.135     --       0.365
+
+wrote data\benchmark\ax_macro_tga_legs\h300_sweep_darcyhigh_2026-10-02\bench_vs_OF.json

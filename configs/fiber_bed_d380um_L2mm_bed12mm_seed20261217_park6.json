@@ -1,0 +1,164 @@
+{
+  "schema": "packed-bed-park6-request-v1",
+  "source_case": "configs/fiber_bed_d380um_L2mm_bed12mm_seed20261217_case.json",
+  "source_packing": "configs/fiber_bed_d380um_L2mm_bed12mm_seed20261217_packing.json",
+  "domain": {
+    "width_m": 0.02,
+    "height_m": 0.04,
+    "dx_m": 5e-05,
+    "dt_s": 5e-05
+  },
+  "bed": {
+    "x_min_m": 0.004,
+    "x_max_m": 0.016,
+    "packing_bounds_m": [
+      0.004,
+      0.016
+    ],
+    "particle_count": 5738,
+    "particle_diameter_m": 0.00037999999999999997,
+    "packing_seed": 20261217,
+    "packing_metadata_file": "configs/fiber_bed_d380um_L2mm_bed12mm_seed20261217_packing.json",
+    "solid_volume_fraction_inside_envelope": 0.5,
+    "porosity": 0.5,
+    "note": "Fibre-like capsule-chain bed; centres are overlapping sub-disks of capsules."
+  },
+  "flow": {
+    "viscosity_m2_s": 1e-05,
+    "inlet_velocity_m_s": 0.001,
+    "darcy_m2_inv": 100000000.0
+  },
+  "thermal": {
+    "initial_temperature_K": 500.0,
+    "inlet_temperature_K": 500.0,
+    "wall_temperature_K": 500.0,
+    "furnace_ramp": {
+      "start_K": 500.0,
+      "end_K": 1000.0,
+      "rate_K_min": 20.0,
+      "duration_to_end_s": 1500.0,
+      "target": "fluid inlet + upper/lower fixed-temperature gas BC; solid-particle BC remains zero-gradient"
+    },
+    "fluid_capacity_J_kgK": 1000.0,
+    "fluid_diffusivity_m2_s": 2.58e-05,
+    "fluid_conductivity_W_mK": 0.0258,
+    "solid_capacity_J_kgK": 1500.0,
+    "solid_diffusivity_m2_s": 2.17e-07,
+    "solid_conductivity_W_mK": 0.20487,
+    "heat_transfer_coefficient_W_m2K": 500.0,
+    "specific_surface_m2_m3_solid": 1000.0,
+    "reaction_heat_cap_K": 0.0
+  },
+  "chemistry": {
+    "enabled": true,
+    "model": "park6_table10_published",
+    "reaction_delay_s": 0.0,
+    "wood_loading_solver_units": 600.0,
+    "species_stop_relative_to_initial_wood": 1e-06,
+    "species_stop_condition": "max(wood), max(intermediate), and max(tar), each in solver concentration units, are <= initial_max(wood)*1e-6; syngas is terminal product and is not required to disappear",
+    "network_source": "Park 2010 Table 10 proposed six-reaction scheme; parameters copied from scripts/experiments/build_park6_ofaligned.py",
+    "rate_basis": "mass-based; Arrhenius A units s^-1, Ea J/mol, deltaH J/kg as used by repository Park6 configs",
+    "reactions": [
+      {
+        "name": "R1_wood_to_tar",
+        "equation": "wood => tar",
+        "rate": {
+          "A": 10800000000.0,
+          "b": 0.0,
+          "Ea": 148000.0
+        },
+        "A_s_inv": 10800000000.0,
+        "Ea_J_mol": 148000.0,
+        "deltaH_J_kg": 80000.0,
+        "rate_unit": "mass-based",
+        "kinetics_unit": "mass-based"
+      },
+      {
+        "name": "R2_wood_to_syngas",
+        "equation": "wood => syngas",
+        "rate": {
+          "A": 4380000000.0,
+          "b": 0.0,
+          "Ea": 152700.0
+        },
+        "A_s_inv": 4380000000.0,
+        "Ea_J_mol": 152700.0,
+        "deltaH_J_kg": 80000.0,
+        "rate_unit": "mass-based",
+        "kinetics_unit": "mass-based"
+      },
+      {
+        "name": "R3_wood_to_intermediate",
+        "equation": "wood => intermediate",
+        "rate": {
+          "A": 3750000.0,
+          "b": 0.0,
+          "Ea": 111700.0
+        },
+        "A_s_inv": 3750000.0,
+        "Ea_J_mol": 111700.0,
+        "deltaH_J_kg": 80000.0,
+        "rate_unit": "mass-based",
+        "kinetics_unit": "mass-based"
+      },
+      {
+        "name": "R4_intermediate_to_char",
+        "equation": "intermediate => char",
+        "rate": {
+          "A": 13800000000.0,
+          "b": 0.0,
+          "Ea": 161000.0
+        },
+        "A_s_inv": 13800000000.0,
+        "Ea_J_mol": 161000.0,
+        "deltaH_J_kg": -300000.0,
+        "rate_unit": "mass-based",
+        "kinetics_unit": "mass-based"
+      },
+      {
+        "name": "R5_tar_to_char",
+        "equation": "tar => char",
+        "rate": {
+          "A": 100000.0,
+          "b": 0.0,
+          "Ea": 108000.0
+        },
+        "A_s_inv": 100000.0,
+        "Ea_J_mol": 108000.0,
+        "deltaH_J_kg": -42000.0,
+        "rate_unit": "mass-based",
+        "kinetics_unit": "mass-based"
+      },
+      {
+        "name": "R6_tar_to_syngas",
+        "equation": "tar => syngas",
+        "rate": {
+          "A": 4280000.0,
+          "b": 0.0,
+          "Ea": 108000.0
+        },
+        "A_s_inv": 4280000.0,
+        "Ea_J_mol": 108000.0,
+        "deltaH_J_kg": -42000.0,
+        "rate_unit": "mass-based",
+        "kinetics_unit": "mass-based"
+      }
+    ]
+  },
+  "reporting": {
+    "target": "Independent Park6 complete reaction run; no model-3 comparison leg",
+    "output_directory": "runs/packed_disks_2d_thermochem_380um_L2_fiber_bed12_park6_20261217",
+    "segment_seconds": 2.5,
+    "checkpoint_interval_steps": 10000,
+    "finite_check_interval_steps": 1000,
+    "milestone_interval_s": 50.0,
+    "disable_auto_visualization": true,
+    "note": "40-mesh fibre-like morphology study; capsule chains, not a production model-3 case."
+  },
+  "numerics": {
+    "corner_priority": "inlet_wall_NEBB_v2_wall_owns_xy_corners",
+    "inlet_wall_corners_solid": false,
+    "inlet_corner_velocity_zero": false,
+    "note": "NEBB x-faces skip first/last y rows; top/bottom wall faces own corner reconstruction exactly once"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "periodic_diffusion": {
+    "file": "periodic_diffusion.npz",
+    "boundary": "periodic",
+    "cells": 64,
+    "species": 2,
+    "dt": 0.004401281763783052,
+    "steps": 250,
+    "time": 1.1003204409457632,
+    "mass_initial": [
+      0.032204917273277456,
+      0.016088366913928384
+    ],
+    "mass_final": [
+      0.03220491727327746,
+      0.016088366913928384
+    ],
+    "max_mass_abs_error": 6.938893903907228e-18,
+    "min_C": 0.005203004903897361,
+    "min_inert": 0.309020276796331
+  },
+  "wall_diffusion": {
+    "file": "wall_diffusion.npz",
+    "boundary": "wall",
+    "cells": 64,
+    "species": 2,
+    "dt": 0.004401281763783052,
+    "steps": 250,
+    "time": 1.1003204409457632,
+    "mass_initial": [
+      0.032204917273277456,
+      0.016088366913928384
+    ],
+    "mass_final": [
+      0.032204917273277456,
+      0.016088366913928388
+    ],
+    "max_mass_abs_error": 3.469446951953614e-18,
+    "min_C": 0.00031422185336605436,
+    "min_inert": 0.30924888215917196
+  },
+  "periodic_advection": {
+    "file": "periodic_advection.npz",
+    "boundary": "periodic",
+    "cells": 64,
+    "species": 2,
+    "dt": 0.0043601489352846105,
+    "steps": 250,
+    "time": 1.0900372338211526,
+    "mass_initial": [
+      0.032204917273277456,
+      0.016088366913928384
+    ],
+    "mass_final": [
+      0.032204917273277456,
+      0.016088366913928384
+    ],
+    "max_mass_abs_error": 0.0,
+    "min_C": 0.006526430749230802,
+    "min_inert": 0.30757172723431564
+  }
+}

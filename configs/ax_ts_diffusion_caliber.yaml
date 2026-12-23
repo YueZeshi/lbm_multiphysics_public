@@ -1,0 +1,193 @@
+basic:
+  units: si
+  name: ax_ts_diffusion_caliber
+  author: ax TS diffusion-operator calibration fixture (no chemistry / no radiation)
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+
+# ============================================================================
+# CALIBRATION FIXTURE - not a production leg.
+#
+# Purpose: measure the diffusivity the LBM_ax TS (solid-temperature) operator
+# ACTUALLY delivers, against the analytic / finite-volume solution of
+#
+#     dT/dt = alpha * [ (1/r) d/dr (r dT/dr) + d2T/dz2 ]
+#
+# on the same masked (staircase) sphere.  Everything that is not pure
+# conduction is switched off, so whatever the field does is the operator:
+#   * module.chemistry  = false  -> no reaction heat
+#   * module.radiation  = false  -> no radiative source
+#   * exchangeCoef      = 0      -> no gas/solid exchange (h_sav == 0)
+#   * porosityEvolution = false  -> geometry and rhos frozen
+#
+# The gas field is left running but is thermodynamically decoupled from TS, so
+# it cannot transport solid heat.
+#
+# Geometry is the 688 K macro-TGA sphere (R = 12.7 mm) at dx = 5e-4, with the
+# axial extent cut from 300 mm to 30 mm: the sphere is 25.4 mm tall and the
+# test is pure conduction, so the extra 270 mm of furnace would only cost time.
+# ============================================================================
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: false
+  radiation: false
+
+spaceControl:
+  geometry:                   # radial 20 mm, axial 30 mm
+  - 0.02
+  - 0.03
+  DX: 5e-4                    # 41 x 61 cells
+
+timeControl:
+  startTime: 0
+  endTime: 200.0
+  DT: 1e-3
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2.17e-7          # k/(rho_s*cp) = 0.20487/(630*1500)
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+
+geometry:
+  wood_particle:
+    type: sphere
+    center:
+    - 0
+    - 0.015
+    radius: 0.0127          # R = 12.7 mm (25.4 cells)
+
+initialCondition:
+  solid:
+    particle:
+      zone: wood_particle
+      type: poro
+      rho: 630
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 100
+      exchangeCoef: 0          # <-- no gas/solid exchange: pure conduction
+      porosityEvolution: false
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 305
+    TF: 305
+    TS: 305
+  chemical:
+    wood:
+      zone: wood_particle
+      value: 630
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:      # r=0 symmetry axis
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:     # r=R outer wall
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 305.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:      # z=0 wall
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 305.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  up:        # z=L wall
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 305.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  # app.load_time_and_output_control reads exportControl unconditionally, so it
+  # has to exist even though this fixture writes nothing.  A huge interval keeps
+  # the exporter from ever firing.
+  exportControl:
+    interval: 1000000
+  vtk:
+    interval: 1000000
+    path: runs/vtk_ax_ts_diffusion_caliber
+    LOD: 1
+    clear: false
+  snapshot:
+    interval: 1000000
+    path: runs/snapshot_ax_ts_diffusion_caliber.yaml
+  log:
+    interval: 10000
+    LOD: 1

@@ -1,0 +1,6 @@
+T633: done=False te50=- pk=592.71@670 wall=633
+T688: done=False te50=372.2 pk=816.92@615 wall=688
+T736: done=False te50=249.8 pk=868.12@400 wall=736
+T783: done=False te50=180.3 pk=867.99@300 wall=783
+T831: done=True te50=135.9 pk=886.35@240 wall=831
+T879: done=True te50=106.2 pk=908.71@200 wall=879

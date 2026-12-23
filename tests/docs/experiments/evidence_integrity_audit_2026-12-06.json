@@ -1,0 +1,157 @@
+{
+  "kind": "evidence_integrity_audit",
+  "devlog": "docs\\devlog\\2026-12\\2026-12-06.md",
+  "refs_found": 21,
+  "missing": [
+    "tests/docs/experiments/launch_merge_nee_sync_gpu_ab_2d_1024x512_v3_2026-12-06.json"
+  ],
+  "broken": [],
+  "rows": [
+    {
+      "ref": "tests/docs/experiments/ab3d_traffic_census_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 20
+    },
+    {
+      "ref": "tests/docs/experiments/ab_fused_pull_ceiling_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 17
+    },
+    {
+      "ref": "tests/docs/experiments/ab_layout_aos_soa_bitwise_cpu_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 8
+    },
+    {
+      "ref": "tests/docs/experiments/ab_pingpong_equivalence_periodic_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 15
+    },
+    {
+      "ref": "tests/docs/experiments/ab_traffic_census_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 17
+    },
+    {
+      "ref": "tests/docs/experiments/ax_swap_fold_bitwise_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 15
+    },
+    {
+      "ref": "tests/docs/experiments/clock_mirror_bitwise_ab_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 9
+    },
+    {
+      "ref": "tests/docs/experiments/format_pass_census_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 3
+    },
+    {
+      "ref": "tests/docs/experiments/gpu_onsite_3d_128x64x64_ab_clock_mirror_2026-12-05.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 19
+    },
+    {
+      "ref": "tests/docs/experiments/gpu_roofline_2026-12-05.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 8
+    },
+    {
+      "ref": "tests/docs/experiments/launch_merge_gpu_ab_2d_ab_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 15
+    },
+    {
+      "ref": "tests/docs/experiments/launch_merge_nee_sync_gpu_ab_2d_1024x512_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 15
+    },
+    {
+      "ref": "tests/docs/experiments/launch_merge_nee_sync_gpu_ab_2d_1024x512_v2_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 15
+    },
+    {
+      "ref": "tests/docs/experiments/launch_merge_nee_sync_gpu_ab_2d_1024x512_v3_2026-12-06.json",
+      "exists": false
+    },
+    {
+      "ref": "tests/docs/experiments/nee_sync_fold_aae_regression_fix_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 8
+    },
+    {
+      "ref": "tests/docs/experiments/parity_mirror_bitwise_ab_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 8
+    },
+    {
+      "ref": "tests/docs/experiments/session_kernel_gates_consolidated_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 15
+    },
+    {
+      "ref": "tests/docs/experiments/slbm_fold_bitwise_ab_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 13
+    },
+    {
+      "ref": "tests/docs/experiments/slow_gate_r65_reverification_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 8
+    },
+    {
+      "ref": "tests/docs/experiments/step_device_read_audit_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 3
+    },
+    {
+      "ref": "tests/docs/experiments/visco_mirror_bitwise_ab_2026-12-06.json",
+      "exists": true,
+      "parses": true,
+      "substantive": true,
+      "keys": 7
+    }
+  ],
+  "verdict": "OK",
+  "note": "missing = forward reference to a pending output (e.g. a queued job); broken = exists but unparseable or empty stub."
+}

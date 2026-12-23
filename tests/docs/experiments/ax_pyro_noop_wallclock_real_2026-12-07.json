@@ -1,0 +1,52 @@
+{
+  "kind": "ax_pyro_noop_wallclock_ab",
+  "before_ref": "HEAD",
+  "after_ref": "HEAD",
+  "format": "ax",
+  "arch": "cuda",
+  "grid": [
+    512,
+    128
+  ],
+  "streaming": "ab",
+  "bc": "periodic",
+  "steps": 200,
+  "warmup": 50,
+  "repeats": 3,
+  "seed_gradient": true,
+  "arms": {
+    "before": {
+      "mlups_median": 70.1,
+      "ms_per_step_median": 0.9349,
+      "thermal": "PASS",
+      "arch": "Arch.cuda",
+      "post_arm_idle": true,
+      "foreign_pids_during_arm": [],
+      "foreign_cmdlines_during_arm": {},
+      "liveness": {
+        "peak_u": 0.01552165,
+        "rho_dev": 0.0173766,
+        "finite": true
+      }
+    },
+    "after": {
+      "mlups_median": 77.89,
+      "ms_per_step_median": 0.8414,
+      "thermal": "PASS",
+      "arch": "Arch.cuda",
+      "post_arm_idle": true,
+      "foreign_pids_during_arm": [],
+      "foreign_cmdlines_during_arm": {},
+      "liveness": {
+        "peak_u": 0.01552165,
+        "rho_dev": 0.0173766,
+        "finite": true
+      }
+    }
+  },
+  "speedup": 1.111126961483595,
+  "verdict": "GPU_ONSITE_EVIDENCE",
+  "note": "before=verbatim HEAD; after=single _pyro_mass_source_strict True->False default (pure-flow pyro block statically compiled out, structurally bit-identical since drho==0). Both arms LBM_AX_SWAP_FOLD=0. --control makes both arms identical (host noise floor).",
+  "swap_fold_flag": "0",
+  "control": false
+}

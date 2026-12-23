@@ -1,0 +1,158 @@
+# probe_eff_diffusivity -- raw output
+# repo: D:\yzs\lbm_multiphysics   branch: develop   commit: 3eb8447d
+# date: 2026-11-16 22:32:49   host: YYZDEVBOOK
+# env: OMP/MKL/OPENBLAS/NUMEXPR/VECLIB_MAXIMUM_THREADS=1, TI_CPU_MULTI_THREAD=0, --arch cpu
+# purpose: EFFECTIVE solid thermal diffusivity, D3Q7 (3D) vs D2Q5 (ax), one shared
+#          protocol, at the park6 lattice diffusivity 2.7e-4 and at the gate control 0.05.
+# Each format runs in its own process (AGENTS R60).  Legs A/B are the required
+# readings; C/D repeat them at lambda=8 (4x larger k^2) so the size of the
+# deviation can be checked against plain lattice dispersion.
+
+==============================================================================
+# LEG: A control alpha=0.05
+# CMD: .venv\Scripts\python.exe scripts/experiments/probe_eff_diffusivity.py --alpha 0.05 --arch cpu
+==============================================================================
+D:\yzs\lbm_multiphysics\src\LBM\LBM_ax\_evolution.py:426: RuntimeWarning: ax BGK: nu_lu=1.00000e-05 is below the derived stability bound (tau > 0.5, omega < 2), so the in-kernel omega cap runs 3.33x the requested viscosity (OMEGA_BGK_NU_FLOOR=3.33333e-05). This run set `visco` directly, which bypasses the load-time refusal in `set_viscosity`; call `set_viscosity` if this is a flow case.
+  self._advise_bgk_omega_bound()
+# probe_eff_diffusivity --alpha 0.05 --format both
+#   grid: 3D 4x4x64, ax nr=4 nz=64, dx=dt=1; mode cos(2*pi*z/16)
+#   state: S_mean=0.5 (T=1150 K), A0=0.05; all faces periodic (flow and scalar); target decay 30%
+[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13
+[Taichi] Starting on arch=x64
+[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13
+[Taichi] Starting on arch=x64
+
+format       alpha   steps lambda          A0       A_end        D_eff D_eff/alpha
+3d      5.0000e-02      52     16  4.7320e-02  3.3037e-02  5.06538e-02      1.0131
+ax      5.0000e-02      55     16  4.6062e-02  3.2171e-02  5.05927e-02      1.0119
+
+decay over the fit window: 3d 30.2% (A 4.7320e-02 -> 3.3037e-02), ax 30.2%
+fit quality: 3d R2=1.000000 max|resid|=1.81e-05, ax R2=1.000000 max|resid|=3.08e-05
+relaxation: 3d tau=0.700000 omega=1.428571 warmup=6, ax tau=0.650000 omega=1.538462 warmup=9
+exact BGK lattice eigenvalue for the same mode (reference, not a gate): 3d D_eff/alpha=1.01312 ax 1.01178 -> ratio 1.0013
+measured/predicted: 3d 1.0000 ax 1.0001
+RATIO 3D/ax (D_eff/alpha) = 1.0012
+
+VERDICT: at alpha=0.05 the effective solid diffusivity is NOT format-dependent (0.1% apart)
+# EXIT=0
+
+==============================================================================
+# LEG: B park6 alpha=2.7e-4
+# CMD: .venv\Scripts\python.exe scripts/experiments/probe_eff_diffusivity.py --alpha 2.7e-4 --arch cpu
+==============================================================================
+D:\yzs\lbm_multiphysics\src\LBM\LBM_ax\_evolution.py:426: RuntimeWarning: ax BGK: nu_lu=1.00000e-05 is below the derived stability bound (tau > 0.5, omega < 2), so the in-kernel omega cap runs 3.33x the requested viscosity (OMEGA_BGK_NU_FLOOR=3.33333e-05). This run set `visco` directly, which bypasses the load-time refusal in `set_viscosity`; call `set_viscosity` if this is a flow case.
+  self._advise_bgk_omega_bound()
+# probe_eff_diffusivity --alpha 0.00027 --format both
+#   grid: 3D 4x4x64, ax nr=4 nz=64, dx=dt=1; mode cos(2*pi*z/16)
+#   state: S_mean=0.5 (T=1150 K), A0=0.05; all faces periodic (flow and scalar); target decay 30%
+[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13
+[Taichi] Starting on arch=x64
+[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13
+[Taichi] Starting on arch=x64
+
+format       alpha   steps lambda          A0       A_end        D_eff D_eff/alpha
+3d      2.7000e-04    9724     16  4.7139e-02  3.2795e-02  2.74683e-04      1.0173
+ax      2.7000e-04   10110     16  4.6235e-02  3.2218e-02  2.73443e-04      1.0128
+
+decay over the fit window: 3d 30.4% (A 4.7139e-02 -> 3.2795e-02), ax 30.3%
+fit quality: 3d R2=1.000000 max|resid|=4.70e-05, ax R2=1.000000 max|resid|=4.29e-05
+relaxation: 3d tau=0.501080 omega=1.995689 warmup=1158, ax tau=0.500810 omega=1.996765 warmup=1544
+exact BGK lattice eigenvalue for the same mode (reference, not a gate): 3d D_eff/alpha=1.01622 ax 1.01292 -> ratio 1.0033
+measured/predicted: 3d 1.0011 ax 0.9998
+RATIO 3D/ax (D_eff/alpha) = 1.0045
+
+VERDICT: at alpha=0.00027 the effective solid diffusivity is NOT format-dependent (0.5% apart)
+# EXIT=0
+
+==============================================================================
+# LEG: C control alpha=0.05 lambda=8
+# CMD: .venv\Scripts\python.exe scripts/experiments/probe_eff_diffusivity.py --alpha 0.05 --lambda-cells 8 --arch cpu
+==============================================================================
+D:\yzs\lbm_multiphysics\src\LBM\LBM_ax\_evolution.py:426: RuntimeWarning: ax BGK: nu_lu=1.00000e-05 is below the derived stability bound (tau > 0.5, omega < 2), so the in-kernel omega cap runs 3.33x the requested viscosity (OMEGA_BGK_NU_FLOOR=3.33333e-05). This run set `visco` directly, which bypasses the load-time refusal in `set_viscosity`; call `set_viscosity` if this is a flow case.
+  self._advise_bgk_omega_bound()
+# probe_eff_diffusivity --alpha 0.05 --format both
+#   grid: 3D 4x4x64, ax nr=4 nz=64, dx=dt=1; mode cos(2*pi*z/8)
+#   state: S_mean=0.5 (T=1150 K), A0=0.05; all faces periodic (flow and scalar); target decay 30%
+[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13
+[Taichi] Starting on arch=x64
+[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13
+[Taichi] Starting on arch=x64
+
+format       alpha   steps lambda          A0       A_end        D_eff D_eff/alpha
+3d      5.0000e-02      18      8  3.9763e-02  2.6920e-02  5.27031e-02      1.0541
+ax      5.0000e-02      21      8  3.5551e-02  2.4127e-02  5.23815e-02      1.0476
+
+decay over the fit window: 3d 32.3% (A 3.9763e-02 -> 2.6920e-02), ax 32.1%
+fit quality: 3d R2=1.000000 max|resid|=7.85e-05, ax R2=1.000000 max|resid|=1.60e-04
+relaxation: 3d tau=0.700000 omega=1.428571 warmup=6, ax tau=0.650000 omega=1.538462 warmup=9
+exact BGK lattice eigenvalue for the same mode (reference, not a gate): 3d D_eff/alpha=1.05420 ax 1.04810 -> ratio 1.0058
+measured/predicted: 3d 0.9999 ax 0.9995
+RATIO 3D/ax (D_eff/alpha) = 1.0061
+
+VERDICT: at alpha=0.05 the effective solid diffusivity is NOT format-dependent (0.6% apart)
+# EXIT=0
+
+==============================================================================
+# LEG: D park6 alpha=2.7e-4 lambda=8
+# CMD: .venv\Scripts\python.exe scripts/experiments/probe_eff_diffusivity.py --alpha 2.7e-4 --lambda-cells 8 --arch cpu
+==============================================================================
+D:\yzs\lbm_multiphysics\src\LBM\LBM_ax\_evolution.py:426: RuntimeWarning: ax BGK: nu_lu=1.00000e-05 is below the derived stability bound (tau > 0.5, omega < 2), so the in-kernel omega cap runs 3.33x the requested viscosity (OMEGA_BGK_NU_FLOOR=3.33333e-05). This run set `visco` directly, which bypasses the load-time refusal in `set_viscosity`; call `set_viscosity` if this is a flow case.
+  self._advise_bgk_omega_bound()
+# probe_eff_diffusivity --alpha 0.00027 --format both
+#   grid: 3D 4x4x64, ax nr=4 nz=64, dx=dt=1; mode cos(2*pi*z/8)
+#   state: S_mean=0.5 (T=1150 K), A0=0.05; all faces periodic (flow and scalar); target decay 30%
+[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13
+[Taichi] Starting on arch=x64
+[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13
+[Taichi] Starting on arch=x64
+
+format       alpha   steps lambda          A0       A_end        D_eff D_eff/alpha
+3d      2.7000e-04    3300      8  3.9011e-02  2.6661e-02  2.88226e-04      1.0675
+ax      2.7000e-04    3686      8  3.6090e-02  2.4787e-02  2.84224e-04      1.0527
+
+decay over the fit window: 3d 31.7% (A 3.9011e-02 -> 2.6661e-02), ax 31.3%
+fit quality: 3d R2=0.999999 max|resid|=3.07e-04, ax R2=1.000000 max|resid|=1.81e-04
+relaxation: 3d tau=0.501080 omega=1.995689 warmup=1158, ax tau=0.500810 omega=1.996765 warmup=1544
+exact BGK lattice eigenvalue for the same mode (reference, not a gate): 3d D_eff/alpha=1.06681 ax 1.05239 -> ratio 1.0137
+measured/predicted: 3d 1.0006 ax 1.0003
+RATIO 3D/ax (D_eff/alpha) = 1.0141
+
+VERDICT: at alpha=0.00027 the effective solid diffusivity is NOT format-dependent (1.4% apart)
+# EXIT=0
+
+
+==============================================================================
+# LEG: E contract: alpha<=0 must exit 2
+# CMD: .venv\Scripts\python.exe scripts/experiments/probe_eff_diffusivity.py --alpha 0 --format 3d --arch cpu
+==============================================================================
+DEGENERATE: alpha=0.0 <= 0
+# probe_eff_diffusivity --alpha 0 --format 3d
+#   grid: 3D 4x4x64, ax nr=4 nz=64, dx=dt=1; mode cos(2*pi*z/16)
+#   state: S_mean=0.5 (T=1150 K), A0=0.05; all faces periodic (flow and scalar); target decay 30%
+# EXIT=2
+
+==============================================================================
+# LEG: F contract: 2 samples must exit 2
+# CMD: .venv\Scripts\python.exe scripts/experiments/probe_eff_diffusivity.py --alpha 0.05 --samples 2 --arch cpu
+==============================================================================
+DEGENERATE: the 3d child produced no measurement (exit 2)
+DEGENERATE: 3d: 2 usable samples, amplitudes [0.04732011898976389, 0.033036798103509776]
+# probe_eff_diffusivity --alpha 0.05 --format both
+#   grid: 3D 4x4x64, ax nr=4 nz=64, dx=dt=1; mode cos(2*pi*z/16)
+#   state: S_mean=0.5 (T=1150 K), A0=0.05; all faces periodic (flow and scalar); target decay 30%
+[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13
+[Taichi] Starting on arch=x64
+# EXIT=2
+
+==============================================================================
+# LEG: G contract: alpha below the D2Q5 floor must exit 2
+# CMD: .venv\Scripts\python.exe scripts/experiments/probe_eff_diffusivity.py --alpha 2.7e-9 --format ax --arch cpu
+==============================================================================
+DEGENERATE: the solver refused this alpha at construction, so no diffusivity can be measured:
+set_solid_thermal_diff(TS): requested lattice diffusivity D_lu=2.7000e-09 is below what D2Q5 BGK can carry at this dt/dx: the stability condition is tau > 0.5 (omega < 2, TAU_MIN=0.5001), which bounds D_lu >= (1/OMEGA_SCALAR_MAX - 0.5)/3 = 3.3333e-05. This is an error, not a warning: the previous behaviour silently ran 12345.7x the requested diffusivity. Fix it by raising dx or dt, or by declaring a larger diffusivity.
+# probe_eff_diffusivity --alpha 2.7e-09 --format ax
+#   grid: 3D 4x4x64, ax nr=4 nz=64, dx=dt=1; mode cos(2*pi*z/16)
+#   state: S_mean=0.5 (T=1150 K), A0=0.05; all faces periodic (flow and scalar); target decay 30%
+[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13
+[Taichi] Starting on arch=x64
+# EXIT=2

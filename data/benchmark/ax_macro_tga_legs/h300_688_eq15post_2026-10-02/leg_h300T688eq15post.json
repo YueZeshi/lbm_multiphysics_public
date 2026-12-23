@@ -1,0 +1,14 @@
+{
+  "tag": "h300T688eq15post",
+  "tree": "b5179732",
+  "code_tree": "f1dc211a",
+  "config": "park_macro_ax_m3_688_asphere_dry_ofgeom_h300_ofalign.yaml",
+  "driver": "scripts/experiments/ax_h300_bench_688.py",
+  "overrides": [],
+  "caliber_note": "The base config carries `emissivityUdf` (Park Table 7 / Eq.15) since 23d07934, which is the eq15 branch's extra key -- so this leg's physics caliber is eq15, NOT base. Its comparable archived leg is sampling_matrix_h300T688eq15; against that leg: te10 344.6 vs 346.7 s (-0.61%), te50 233.6 vs 235.5 s (-0.84%), te90 130.5 vs 132.7 s (-1.65%), char_end 0.21560 vs 0.21575 (-0.07%), s 0.33169 vs 0.33192 (-0.07%), TS_center peak 692.9 vs 693.2 K (-0.04%). That is the 'did the Qoder-emissivity + kernel-fusion + plain-format-removal chain move the physics' check, and it bounds the move at ~1%.",
+  "seconds": 1200.0,
+  "sampling_dir": "D:\\yzs\\lbm\\_tmp\\sampling_matrix_h300T688eq15post",
+  "anchors": {
+    "wood_m0_kg": 0.0054055554792
+  }
+}

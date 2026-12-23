@@ -1,0 +1,313 @@
+# =============================================================================
+# qz350 床段子算例 —— 20 K/min 升温（TGA 式），只算床层所在的一段管子
+# =============================================================================
+# 父配置：configs/ax_qz350_ifc_dx025.yaml（DX=0.25mm 生产孪生）。
+# 本文件的**唯一目的是**回答"20 K/min 的炉子升温下，48mm 直径的床层能不能跟上"。
+#
+# ── 1. 为什么可以只算一段（这一段的合法性）─────────────────────────────
+# 全算例 z=0–350mm 里，床层在 z=182–195mm（石英棉 5mm + 生物质 3mm + 石英棉 5mm）。
+# 床层的升温是**径向**的：热量从 r=24.5mm 的管壁进来，沿 r 往里推；轴向因为
+# 上下都是同一根恒温管、且气流只有 1mm/s，轴向梯度远小于径向（实测 60s 时
+# 床内沿 z 的温度差 <3K）。收口锥（z>200mm）只影响出口阻力，对床层加热没有
+# 直接作用（darcy 2.5e6 的床本身就把压降吃掉了）。
+# 所以取 z=165–200mm 这一段：上游留 17mm 让 1mm/s 的进气在管内预热/发展，
+# 下游留 5mm 到 z=200mm —— 正好是锥起点的位置（该处壁线 r=24.5mm），
+# 因此**这一段里本来就没有锥**，不需要放锥盒子，也就没有 solidInterfaceBC 的作用对象。
+#
+# 换算：本文件里 z 全部是**局部坐标** = 物理 z − 165mm。
+#   qz_wool_1  物理 182–187mm -> 局部 17–22mm（板心 19.5mm）
+#   bio_bed    物理 187–190mm -> 局部 22–25mm（板心 23.5mm）
+#   qz_wool_2  物理 190–195mm -> 局部 25–30mm（板心 27.5mm）
+#
+# 网格：nr=97（r 0–24.25mm，DX=0.25mm）、nz=140（z 0–35mm）⇒ 13,580 格，
+#   比全算例（135,800 格）少 10×。全算例在 34,300 格时 155 步/s、135,800 格时
+#   44 步/s，这一段预计 ~400-450 步/s。
+#
+# ── 2. 升温曲线（本次任务的口径）─────────────────────────────────────
+# 20 K/min = 0.3333 K/s，从 300 K 升到 1100 K，用时 (1100−300)/0.3333 = 2400 s。
+# **三处一起 ramp**，这是必须的：
+#   right.thermalFluid   = 管壁温度（热源）
+#   down.thermalFluid    = 进气温度（载气到达床层时已被 17mm+ 上游管段加热到炉温）
+#   radiationProperties  = 辐射环境温度 Tambient
+# 为什么 Tambient 必须跟着走：父配置的注释早就点过这个坑（"Tambient 是常数，
+# 锥/床的辐射环境温度跟不住 ramp"）。若壁在 1100 K 而环境还是 300 K，
+# εσ(S/V)(T⁴−Tamb⁴) 会把最外圈固格按满 1100 K 的落差烤，等于假造一个巨大的
+# 表面热源；反之若环境留在 1100 K 而壁在 300 K，表面格会被辐射抽干。
+# `_apply_ramps` 里已有 ("Tambient", ...) 分支，`radiationProperties.type: ramp`
+# 会自动往 ramps 里塞这一条（`_config_loader.load_radiation_properties`）。
+#
+# ── 3. 与全算例的已知差别（读结果时必须记住）─────────────────────────
+# (a) 没有收口锥 ⇒ 下游阻力略低。床 darcy=2.5e6 占主导，可忽略。
+# (b) 进气直接按炉温 ramp 给（全算例里是 300 K 冷气经 187mm 管段被加热）。
+#     两者在到达床层时都约等于炉温，差别是瞬态预热史，量级 <1 个时间常数。
+# (c) 床到壁面的**一气隙**仍然存在且 = DX = 0.25mm（"固相不贴壁"的 trap 规则
+#     把最外一圈径向格强制 solid=0）。这条随 DX→0 收敛，是本配置选 0.25mm
+#     而不是 0.5mm 的原因：0.5mm 气隙实测把床温压低 ~7%（2026-11-01 QC）。
+# (d) 时间尺度：径向热扩散 √(α_eff·t)，α_eff ≈ 1.6e-7 m²/s ⇒ R²/α ≈ 3600 s，
+#     **比 2400 s 的 ramp 还长**，所以这一腿的预期结论就是"床跟不上炉温"。
+#     跑它就是为了把这个说了算，而不是为了拿到"整床都热解"。
+# =============================================================================
+
+basic:
+  units: si
+  name: ax_qz350_bed_ramp20
+  author: bed-segment sub-case of qz350 (20 K/min TGA-like ramp)
+  date: 2026-11
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  pyroMassSourceEnthalpy: true
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: true
+
+spaceControl:
+  geometry:
+  - 0.024                     # Lr = 24mm -> R_eff = int(Lr/DX)+1 格后 = 24.25mm (nr=97)
+  - 0.035                     # Lz = 35mm (物理 z=165–200mm), nz=140
+  DX: 2.5e-4                  # 0.25mm -> nr=97, nz=140 (13,580 cells)
+  # 床-壁一气隙 = DX = 0.25mm（trap 规则），这是选 0.25mm 而非 0.5mm 的唯一原因。
+
+timeControl:
+  startTime: 0
+  endTime: 2400.0             # = ramp 到 1100K 的时刻；脚本会按步数重算这一项
+  DT: 2.5e-4                  # 1 步 = 0.25ms ⇒ 2400s = 960 万步
+
+flowProperties:
+  # 本段没有 solid>=1 的固相（锥不在这一段），此块实际不起作用；
+  # 保留是为了与父配置逐键可比，也为了将来把锥加回来时不用另建文件。
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2.58e-5            # air: k 0.0258 / (rho 1.0 * cp 1000)
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2.17e-7            # k 0.20487 / (630 * 1500)，与父配置逐键相同
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+  # Park model-3 == Zuk 2022 Table 5 == Park Table 9（与父配置逐字相同）
+  reactions:
+  - name: M1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 2.0e10, b: 0.0, Ea: 147996.9}
+    deltaH: 110000
+    unit: mass-based
+    kinetics: mass-based
+  - name: M2_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 2.51e7, b: 0.0, Ea: 116402.5}
+    deltaH: 0
+    unit: mass-based
+    kinetics: mass-based
+  - name: M3_intermediate_to_char_gas
+    equation: intermediate => 0.65 char + 0.35 syngas
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 157975.3}
+    deltaH: -210000
+    unit: mass-based
+    kinetics: mass-based
+
+geometry:
+  # 局部 z = 物理 z − 165mm（见文首换算表）。r 仍然是 0–24.5mm（板心 12.25mm）。
+  qz_wool_1:
+    type: box
+    center: [0.01225, 0.0195, 0.0]
+    size: [0.0245, 0.005, 0.01]      # 局部 z 17–22mm  == 物理 182–187
+  bio_bed:
+    type: box
+    center: [0.01225, 0.0235, 0.0]
+    size: [0.0245, 0.003, 0.01]      # 局部 z 22–25mm  == 物理 187–190
+  qz_wool_2:
+    type: box
+    center: [0.01225, 0.0275, 0.0]
+    size: [0.0245, 0.005, 0.01]      # 局部 z 25–30mm  == 物理 190–195
+
+initialCondition:
+  solid:
+    # 气固换热口径与 OF/Zuk 一致：exchangeSurface=1e5 1/m (OF Sigma_conv)、
+    # exchangeCoef=2.0 W/m2K (OF h) ⇒ h*SAV = 2e5 W/(m3K)。
+    # ⚠ 缺省 1.0/1.0 等于关掉气固换热（父配置实测：40k 步床仍 300K）。
+    qz1:
+      zone: qz_wool_1
+      type: poro
+      rho: 2200
+      porosity: 0.9
+      porousModel: darcy
+      darcy: 5.0e5
+      exchangeSurface: 100000.0
+      exchangeCoef: 2.0
+      emissivity: 0.6
+    bio:
+      zone: bio_bed
+      type: poro
+      rho: 600                    # biomass apparent density
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 100000.0
+      exchangeCoef: 2.0
+      emissivity: 0.6
+    qz2:
+      zone: qz_wool_2
+      type: poro
+      rho: 2200
+      porosity: 0.9
+      porousModel: darcy
+      darcy: 5.0e5
+      exchangeSurface: 100000.0
+      exchangeCoef: 2.0
+      emissivity: 0.6
+  flow:
+    rho: 1.0
+    velocity: [0.0, 0.0, 0.0]
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+  chemical:
+    wood:
+      zone: bio_bed              # ONLY the biomass layer holds wood
+      value: 600
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:                          # r = 0 对称轴
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:                         # r = R_eff = 24.25mm 管外壁 —— 热源（炉子）
+    flow:
+      type: wall
+    thermalFluid:
+      # 20 K/min 炉子升温：300K 起，2400s 到 1100K（天花板由 end 夹住）
+      type: ramp
+      start: 300.0
+      rate: 20.0
+      end: 1100.0
+      unit: K/min
+    thermalSolid:
+      # 与父配置同口径：固相不设 Dirichlet（trap 格 solid=0，施加也只落在无固体的
+      # 那圈），靠「气相导热 → 气固换热」+「辐射」升温。
+      type: none
+    chemical:
+      type: zeroGradient
+  down:                          # 局部 z = 0（物理 165mm）入口
+    flow:
+      type: inlet
+      velocity: [0.0, 0.001, 0.0] # 1 mm/s（喉部收缩不在本段，不用降速）
+      rho: 1.0
+    thermalFluid:
+      # 载气到达本段时已被上游 165mm 管段加热，按同一炉温曲线给（见文首 3(b)）
+      type: ramp
+      start: 300.0
+      rate: 20.0
+      end: 1100.0
+      unit: K/min
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  up:                            # 局部 z = 35mm（物理 200mm = 锥起点）出口
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+
+radiationProperties:
+  # 床层表面模式：只把侧表面面积分到最外一圈固格（= 2πR·L，面积机器精确）。
+  # volumetricSV 会把 S/V 加到每个多孔格上（等于床心颗粒也直看炉膛），
+  # 父配置实测那样做会把整床均匀烤平、径向锋面消失。
+  surfaceAreaMode: axialCylinderShell
+  type: ramp                     # TGA 式升温：辐射环境跟炉温一起走
+  start: 300.0
+  rate: 20.0
+  end: 1100.0
+  unit: K/min
+  Tambient: 300.0                # 仅作初值；每步由 ramps 覆盖
+  # 本段没有锥，volumetricSV 的 surfaceSV 用不到；保留父配置的值以便将来加锥。
+  surfaceSV: 1000.0
+
+outputControl:
+  vtk:
+    interval: 1000000000          # off: 读 npz / 末态场
+    path: runs/vtk_qz350_bed_ramp20
+    LOD: 1
+    clear: true
+  snapshot:
+    interval: 1000000000
+  log:
+    interval: 5.0
+    LOD: 1

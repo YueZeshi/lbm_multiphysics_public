@@ -1,0 +1,10 @@
+736 baseline (lattice C_f)     t_end    800 s  m/m0_end 0.2134  te50   306.0 s  Ts_pk  734.91 K
+736 P1 alpha on rhos(t)        t_end    800 s  m/m0_end 0.2124  te50   275.5 s  Ts_pk  734.94 K
+736 P2 gas C_f physical        t_end    800 s  m/m0_end 0.2103  te50   268.1 s  Ts_pk  783.31 K
+736 P1+P2                      t_end    800 s  m/m0_end 0.2036  te50   245.8 s  Ts_pk  773.16 K
+736 D seepage momentum         t_end    800 s  m/m0_end 0.2180  te50   301.4 s  Ts_pk  734.66 K
+736 P2+volume (running)        t_end    670 s  m/m0_end 0.2020  te50   248.6 s  Ts_pk  914.06 K
+879 baseline (lattice C_f)     t_end    500 s  m/m0_end 0.1807  te50   132.5 s  Ts_pk  877.77 K
+879 P2 gas C_f physical        t_end    500 s  m/m0_end 0.1718  te50   114.9 s  Ts_pk  878.67 K
+879 P1+P2                      t_end    500 s  m/m0_end 0.1557  te50    89.7 s  Ts_pk  878.50 K
+879 P2+volume (running)        t_end    500 s  m/m0_end 0.1627  te50   104.4 s  Ts_pk  912.16 K

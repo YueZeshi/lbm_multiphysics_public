@@ -1,0 +1,55 @@
+{
+  "kind": "ab_traffic_census",
+  "format": "3d",
+  "note": "population bytes/cell are source-derived (AST-verified); aux is an upper-bound estimate. Fused bound assumes collision+stream+macro in one pull-based kernel, each population read once and written once. 3D has three population passes (in-place collide, f->F stream, F->f macro), 2D has two (fused collide+stream, F->f macro).",
+  "mlups": 77.41,
+  "population_passes_per_step": 3,
+  "directions_per_cell": 19,
+  "population_bytes_per_cell": 456,
+  "aux_bytes_per_cell_upper_bound": 60,
+  "total_bytes_per_cell": 516,
+  "achieved_bandwidth_gbs": 39.9,
+  "achieved_population_only_gbs": 35.3,
+  "measured_copy_bandwidth_gbs": 216.2,
+  "fraction_of_measured_copy": 0.185,
+  "fraction_population_only": 0.163,
+  "fused_lower_bound_bytes_per_cell": 212,
+  "fused_achieved_bandwidth_gbs_at_same_mlups": 16.4,
+  "fused_fraction_of_measured_copy": 0.076,
+  "fused_traffic_reduction_vs_current": 3.0,
+  "roofline_source": "tests\\docs\\experiments\\gpu_roofline_2026-12-05.json",
+  "census": {
+    "source": "src\\LBM\\LBM3D\\_evolution.py",
+    "funcs": [
+      {
+        "func": "_ab_fluid_point",
+        "directions": 19,
+        "load_field": "f_comp",
+        "store_field": "f_comp",
+        "observed_load_nodes": 6,
+        "observed_store_nodes": 2,
+        "pattern_checked_in_loop": true
+      },
+      {
+        "func": "_ab_stream_fluid_pop",
+        "directions": 19,
+        "load_field": "f_comp",
+        "store_field": "F_comp",
+        "observed_load_nodes": 4,
+        "observed_store_nodes": 2,
+        "pattern_checked_in_loop": false
+      },
+      {
+        "func": "_ab_macro_flow_sparse",
+        "directions": 19,
+        "load_field": "F_comp",
+        "store_field": "f_comp",
+        "observed_load_nodes": 2,
+        "observed_store_nodes": 1,
+        "pattern_checked_in_loop": true
+      }
+    ],
+    "passes_per_step": 3,
+    "directions": 19
+  }
+}

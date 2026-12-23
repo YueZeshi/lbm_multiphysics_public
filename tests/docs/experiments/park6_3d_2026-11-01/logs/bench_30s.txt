@@ -1,0 +1,93 @@
+# SUPERSEDED 2026-11-16: the ax column of these six verdicts was produced on the
+# pre-fix sphere geometry (2026-11-15 14:15-14:30, before commit cd8b1ce3).
+# Use logs/bench_30s_fixgeom.txt instead; this file is kept only as the archived
+# computation. See README section 8.24.
+=== T633 ax=runs/park6_six/T633_ax30/T633 3d=runs/park6_six/T633_3d30/T633
+.venv\Scripts\python.exe : NO TEETH: 3d: not a directory: runs\park6_six\T633_3d30\T633
+所在位置 行:1 字符: 486
++ ...  utf8 $out; .venv\Scripts\python.exe scripts\experiments\judge_tolera ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (NO TEETH: 3d: n...\T633_3d30\T633:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+exit=2
+=== T688 ax=runs/park6_six/T688_ax30/T688 3d=runs/park6_six/T688_3d30/T688
+## tolerance bench — park6 T688 / 30 s
+bands: surface +-20 K (converged grids only), centre/equal-depth +-10 K, conversion +-2 pp, species +-5 %
+
+### t = 30 s
+| quantity | ax | 3d | delta | band | verdict |
+|---|---|---|---|---|
+| TS_center [K] | 305.2 | 305.1 | -0.09365 | 10 K | PASS |
+| TS_surface [K] | 382.9 | 385.1 | +2.24 | 20 K | PASS |
+| char [kg] | 2.177e-15 | 0 | -2.18e-15 | n/a (below 1e-07 kg) | SKIP |
+| syngas [kg] | 8.422e-13 | 0 | -8.42e-13 | n/a (below 1e-07 kg) | SKIP |
+| tar [kg] | 6.354e-12 | 0 | -6.35e-12 | n/a (below 1e-07 kg) | SKIP |
+| conversion X [%] | -8.865e-06 | -2.516e-07 | +8.613e-06 | 2 pp | PASS |
+
+VERDICT: PASS
+exit=0
+=== T736 ax=runs/park6_six/T736_ax30/T736 3d=runs/park6_six/T736_3d30/T736
+## tolerance bench — park6 T736 / 30 s
+bands: surface +-20 K (converged grids only), centre/equal-depth +-10 K, conversion +-2 pp, species +-5 %
+
+### t = 30 s
+| quantity | ax | 3d | delta | band | verdict |
+|---|---|---|---|---|
+| TS_center [K] | 305.3 | 305.2 | -0.1204 | 10 K | PASS |
+| TS_surface [K] | 402.2 | 406.5 | +4.308 | 20 K | PASS |
+| char [kg] | 5.232e-14 | 0 | -5.23e-14 | n/a (below 1e-07 kg) | SKIP |
+| syngas [kg] | 1.056e-11 | 0 | -1.06e-11 | n/a (below 1e-07 kg) | SKIP |
+| tar [kg] | 5.014e-11 | 0 | -5.01e-11 | n/a (below 1e-07 kg) | SKIP |
+| conversion X [%] | -8.865e-06 | -2.516e-07 | +8.613e-06 | 2 pp | PASS |
+
+VERDICT: PASS
+exit=0
+=== T783 ax=runs/park6_six/T783_ax30/T783 3d=runs/park6_six/T783_3d30/T783
+## tolerance bench — park6 T783 / 30 s
+bands: surface +-20 K (converged grids only), centre/equal-depth +-10 K, conversion +-2 pp, species +-5 %
+
+### t = 30 s
+| quantity | ax | 3d | delta | band | verdict |
+|---|---|---|---|---|
+| TS_center [K] | 305.4 | 305.2 | -0.1517 | 10 K | PASS |
+| TS_surface [K] | 423.6 | 430.7 | +7.06 | 20 K | PASS |
+| char [kg] | 9.277e-13 | 0 | -9.28e-13 | n/a (below 1e-07 kg) | SKIP |
+| syngas [kg] | 1.386e-10 | 0 | -1.39e-10 | n/a (below 1e-07 kg) | SKIP |
+| tar [kg] | 3.53e-10 | 0 | -3.53e-10 | n/a (below 1e-07 kg) | SKIP |
+| conversion X [%] | -8.865e-06 | -2.516e-07 | +8.613e-06 | 2 pp | PASS |
+
+VERDICT: PASS
+exit=0
+=== T831 ax=runs/park6_six/T831_ax30/T831 3d=runs/park6_six/T831_3d30/T831
+## tolerance bench — park6 T831 / 30 s
+bands: surface +-20 K (converged grids only), centre/equal-depth +-10 K, conversion +-2 pp, species +-5 %
+
+### t = 30 s
+| quantity | ax | 3d | delta | band | verdict |
+|---|---|---|---|---|
+| TS_center [K] | 305.5 | 305.3 | -0.1892 | 10 K | PASS |
+| TS_surface [K] | 448.4 | 459.1 | +10.74 | 20 K | PASS |
+| char [kg] | 1.337e-11 | 0 | -1.34e-11 | n/a (below 1e-07 kg) | SKIP |
+| syngas [kg] | 1.796e-09 | 0 | -1.8e-09 | n/a (below 1e-07 kg) | SKIP |
+| tar [kg] | 2.33e-09 | 0 | -2.33e-09 | n/a (below 1e-07 kg) | SKIP |
+| conversion X [%] | 8.364e-06 | -2.516e-07 | -8.615e-06 | 2 pp | PASS |
+
+VERDICT: PASS
+exit=0
+=== T879 ax=runs/park6_six/T879_ax30/T879 3d=runs/park6_six/T879_3d30/T879
+## tolerance bench — park6 T879 / 30 s
+bands: surface +-20 K (converged grids only), centre/equal-depth +-10 K, conversion +-2 pp, species +-5 %
+
+### t = 30 s
+| quantity | ax | 3d | delta | band | verdict |
+|---|---|---|---|---|
+| TS_center [K] | 305.6 | 305.3 | -0.2321 | 10 K | PASS |
+| TS_surface [K] | 476.1 | 491.5 | +15.39 | 20 K | PASS |
+| char [kg] | 1.517e-10 | 2.811e-10 | +1.29e-10 | n/a (below 1e-07 kg) | SKIP |
+| syngas [kg] | 2.001e-08 | 1.614e-08 | -3.88e-09 | n/a (below 1e-07 kg) | SKIP |
+| tar [kg] | 1.398e-08 | 1.733e-08 | +3.35e-09 | n/a (below 1e-07 kg) | SKIP |
+| conversion X [%] | 0.0006028 | 0.001335 | +0.0007322 | 2 pp | PASS |
+
+VERDICT: PASS
+exit=0

@@ -1,0 +1,190 @@
+# 3D cross-check of the ax orifice jet -- the ROUND-jet reference.
+#
+# WHY 3D AND NOT 2D
+# The 2D solver is Cartesian, so its "jet" is a PLANAR slot jet, and a planar jet
+# spreads at d(delta)/dx ~ 0.10-0.11 against a round jet's ~0.084-0.094.  Comparing
+# a round ax jet against a planar 2D one would measure the geometry difference, not
+# the solver.  3D is the correct reference for a round jet.
+#
+# GEOMETRY, built by fill-then-cut (the idiom from thick_particle_3d_cylinder.yaml)
+#   1. `fill`     : the whole box is solid
+#   2. `bore_cut` : subtract a 15 mm-radius cylinder  -> the circular TUBE
+#   3. `plate`    : add the orifice plate at z = 1..3.5 mm
+#   4. `hole_cut` : subtract a 1 mm-radius cylinder   -> the orifice
+# The tube is CIRCULAR (not a square duct) precisely because step 2 cuts a cylinder
+# out of the box; a plain box domain would give a square duct and a different d/D
+# confinement.
+#
+# `concrete` is used rather than `poro` with porosity 0.  `_load_concrete_solid`
+# registers an impermeable wall mask, whereas a near-zero-porosity `poro` zone trips
+# the solver's own calibrated warning ("AX porous advection window exceeded ...
+# calibrated only for eps <= 0.1"), which is how the first ax flange was built and
+# why it was rebuilt.
+#
+# MATCHED TO THE ax RUN
+#   nozzle d = 2 mm, tube D = 30 mm, Re = 12.5, u_lu = 0.02, 0.4 s
+#   DX 0.2 mm here = 10 cells across the nozzle; the ax arms at 10 cells do not exist
+#   (the ax ladder used 20/40/80), so this is compared against the ax DX that gives
+#   the SAME nozzle resolution, which is what makes the comparison about the solver
+#   rather than about the grid.
+basic:
+  units: si
+  name: jet_3d_round_orifice
+  author: 3D round-jet cross-check of the ax orifice jet
+  date: 2026-10
+  dimension: 3
+  arch: gpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+
+module:
+  flow: true
+  # porous_media MUST be true, because the geometry is built from `poro` entries
+  # (see the solid IC below).  With it false the loader takes this branch:
+  #     _load_solid_ic:  elif solidType == "poro":
+  #         logger.warning("... entry type 'poro' ignored: module.porous_media is
+  #                         false -- no porous/physics fields loaded")
+  # so every `poro` entry is IGNORED, `solid` stays 0, and the first `substract`
+  # then drives it to -1 and raises "solid fraction must remain in [0, 1]".
+  # Measured with a traced loader: solid min/max = 0.000000 / 0.000000 immediately
+  # before `bore_cut`, with the bore's occupancy at 1756400 nonzero cells.
+  # This is the SAME trap that caught the ax flange earlier in this line of work,
+  # and both times the loader's warning was in the stream and filtered out of the
+  # captured output -- so the lesson is to read the warnings, not just the numbers.
+  porous_media: true
+  temperature: false
+  chemistry: false
+  radiation: false
+
+spaceControl:
+  geometry:                     # 30 x 30 x 20 mm
+  - 0.030
+  - 0.030
+  - 0.020
+  DX: 2.0e-4                    # 150 x 150 x 100 = 2.25e6 cells
+
+timeControl:
+  startTime: 0
+  endTime: 0.4
+  DT: 4.2610e-5                 # u_lu = 0.02 at u_jet = 0.0938 m/s
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+geometry:
+  domain_box:
+    type: box
+    size: [0.030, 0.030, 0.020]
+    center: [0.015, 0.015, 0.010]
+  bore:
+    type: cylinder
+    radius: 0.015               # the tube bore
+    height: 0.020
+    center: [0.015, 0.015, 0.010]
+    axis: [0, 0, 1]
+  plate:
+    # A CYLINDER STRICTLY INSIDE THE BORE, not a box and not the bore's radius.
+    # Two reasons, both measured:
+    #  * concrete AND poro both go through add_solid, so a plate that overlaps
+    #    the already-solid wall would give 1+1 = 2 -> ValueError; the plate must land
+    #    only where bore_cut has already brought the fraction to 0;
+    #  * at the SAME radius the two voxelisations do not select identical cells
+    #    (different STL z-extents), so the overlap is real even though the nominal
+    #    geometry nests.  0.2 mm smaller = 1 cell at DX 0.2 mm.
+    # COST, recorded: this leaves a ~1-cell annular gap between the plate edge and
+    # the tube wall, i.e. a small leak path around the plate.  Unavoidable with the
+    # available primitives (no booleans); flagged rather than hidden.  `concrete` goes through
+    # `set_solid_density` -> `add_solid`, i.e. it ADDS, so a 30x30 box plate would
+    # add 1 on top of the already-solid fill wherever it overlaps the wall and the
+    # fraction would reach 2 -> ValueError("solid fraction must remain in [0, 1]").
+    # Confining the plate to the bore means it lands only where `bore_cut` has
+    # already brought the fraction to 0, so 0+1 = 1.  Same radius as the bore so the
+    # two voxelisations select the same cells.
+    type: cylinder
+    radius: 0.015
+    height: 0.0025
+    center: [0.015, 0.015, 0.00225]   # z = 1..3.5 mm
+    axis: [0, 0, 1]
+  hole:
+    type: cylinder
+    radius: 0.001               # the 1 mm orifice
+    height: 0.0025
+    center: [0.015, 0.015, 0.00225]
+    axis: [0, 0, 1]
+
+initialCondition:
+  solid:
+    # WHY `poro` AND NOT `concrete`, measured: `set_geometry_roles` is ACCUMULATIVE
+    # (`np.maximum(current_wall, wall)`), so `wall_mask` can only grow.  A `concrete`
+    # entry on a zone covering fluid sets `wall_mask = 1` there and NOTHING can undo
+    # it -- `substract` only subtracts the `solid` FIELD, not the ROLE.  The first
+    # version used `concrete` on the box fill and the result was
+    #     wall_mask nonzero = 2250000 / 2250000   (the whole domain)
+    # with the 3D evolution guard reading
+    #     _evolution.py:623   if self.wall_mask[i] < 1 and self.solid[i] < 1:
+    # so every cell was skipped and NO FLOW ENTERED -- Q(z)/Q(0) = 0 at every station
+    # while the `solid` field looked perfectly correct.  `invert_solid`'s docstring
+    # names this exact failure: "leaving it pre-invert freezes the flow ... (silent
+    # dead field)".
+    # `poro` with porosity 0.0 sets `solid = 1` WITHOUT touching `wall_mask`, so the
+    # subtracts can actually cut, which is the idiom thick_particle_3d_cylinder.yaml
+    # uses.  The box fill here is the SOLID BODY and the two cuts carve the tube and
+    # the orifice out of it.
+    fill:
+      zone: domain_box
+      type: poro
+      rho: 2200.0
+      porosity: 0.0
+      porousModel: darcy-high
+      darcy: 1.0e14
+    bore_cut:
+      zone: bore
+      type: substract
+    plate_solid:
+      zone: plate
+      type: poro
+      rho: 2200.0
+      porosity: 0.0
+      porousModel: darcy-high
+      darcy: 1.0e14
+    hole_cut:
+      zone: hole
+      type: substract
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+
+boundaryCondition:
+  left:
+    flow: {type: wall}
+  right:
+    flow: {type: wall}
+  down:
+    flow: {type: wall}
+  up:
+    flow: {type: wall}
+  forward:                      # z-min inlet
+    flow:
+      type: inlet
+      velocity: [0.0, 0.0, 4.1700e-4]   # = u_jet * (1/15)^2
+  back:                         # z-max outlet
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+
+outputControl:
+  vtk:
+    interval: 1e8
+    path: runs/vtk_jet_3d
+    LOD: 1
+    clear: false
+  log:
+    interval: 1e8
+    LOD: 1
+  snapshot:
+    interval: 1e8
+    path: runs/snapshot_jet_3d.yaml

@@ -1,0 +1,99 @@
+{
+  "case": "static two-level D2Q9/AB/BGK acoustic pulse, fixed patches",
+  "grid": {
+    "nx": 40,
+    "ny": 20,
+    "r": 2,
+    "halo": 1,
+    "dx_L0": 0.001,
+    "dx_L1": 0.0005,
+    "regions": [
+      [
+        7,
+        17,
+        4,
+        12
+      ],
+      [
+        25,
+        34,
+        5,
+        13
+      ]
+    ]
+  },
+  "initial_condition": {
+    "rho_amplitude": 0.02,
+    "sigma_coarse_cells": 2.0,
+    "centre_coarse_cells": [
+      9.0,
+      10.0
+    ],
+    "u0": 0.03,
+    "nu_physical": 1e-05
+  },
+  "m0": 0.0008005010833740234,
+  "snapshots": [
+    {
+      "step": 0,
+      "time_s": 0.0,
+      "mass": 0.0008005010833740234,
+      "mass_over_m0": 1.0,
+      "coarse_rho_min": 1.0,
+      "coarse_rho_max": 1.0199999809265137,
+      "fine_rho_min": 1.000000238418579,
+      "fine_rho_max": 1.019689917564392,
+      "all_finite": true
+    },
+    {
+      "step": 12,
+      "time_s": 0.012,
+      "mass": 0.0008004848937988282,
+      "mass_over_m0": 0.9999797756985824,
+      "coarse_rho_min": 0.9969916939735413,
+      "coarse_rho_max": 1.003793716430664,
+      "fine_rho_min": 0.9968813061714172,
+      "fine_rho_max": 1.0032490491867065,
+      "all_finite": true
+    },
+    {
+      "step": 24,
+      "time_s": 0.024,
+      "mass": 0.0008005139160156251,
+      "mass_over_m0": 1.0000160307610673,
+      "coarse_rho_min": 0.9968447089195251,
+      "coarse_rho_max": 1.0047491788864136,
+      "fine_rho_min": 0.9995364546775818,
+      "fine_rho_max": 1.0018653869628906,
+      "all_finite": true
+    },
+    {
+      "step": 36,
+      "time_s": 0.036000000000000004,
+      "mass": 0.0008004947662353514,
+      "mass_over_m0": 0.9999921085195221,
+      "coarse_rho_min": 0.9976220726966858,
+      "coarse_rho_max": 1.0071442127227783,
+      "fine_rho_min": 0.9991373419761658,
+      "fine_rho_max": 1.0022315979003906,
+      "all_finite": true
+    },
+    {
+      "step": 48,
+      "time_s": 0.048,
+      "mass": 0.000800487648010254,
+      "mass_over_m0": 0.9999832163078246,
+      "coarse_rho_min": 0.9969884157180786,
+      "coarse_rho_max": 1.0046007633209229,
+      "fine_rho_min": 0.9989542365074158,
+      "fine_rho_max": 1.0003974437713623,
+      "all_finite": true
+    }
+  ],
+  "figures": [
+    "grid_layout.png",
+    "density_evolution.png",
+    "speed_final.png"
+  ],
+  "note": "Qualitative interface visualisation, not a validated benchmark."
+}

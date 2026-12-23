@@ -1,0 +1,105 @@
+# 2-D DEM–LBM one-way coupled channel flow: real LBM field drives real particles.
+# The flow is a genuine through-flow (left inlet / right outlet_pressure, walls
+# on down/up). Every frame of the companion GIF comes from lb.v / lb.rho and
+# DEMSystem.pos sampled from this case, not from a hand-drawn static picture.
+basic:
+  units: si
+  name: dem_flow_coupled_2d
+  author: lbm_multiphysics
+  date: 2026-12-02
+  dimension: 2
+  axisym: false
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+module:
+  flow: true
+  porous_media: false
+  temperature: false
+  chemistry: false
+  radiation: false
+spaceControl:
+  geometry: [0.008, 0.004]
+  DX: 1.0e-4
+timeControl:
+  startTime: 0.0
+  endTime: 0.02
+  DT: 1.0e-5
+geometry: {}
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    # nu_lu = nu*dt/dx^2 = 0.03 -> tau = 0.59.  At nu=1.8e-5 (tau 0.554)
+    # the inlet/wall channel diverges after ~190 steps (measured); 3e-5 keeps
+    # the through-flow stable for the full 2000-step GIF run.
+    value: 3.0e-5
+  bodyForce:
+    x: 0.0
+    y: 0.0
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0.0, 0.0, 0.0]
+boundaryCondition:
+  left:
+    flow:
+      type: inlet
+      velocity: [0.2, 0.0, 0.0]
+      rho: 1.0
+  right:
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+  down:
+    flow:
+      type: wall
+  up:
+    flow:
+      type: wall
+outputControl:
+  log:
+    interval: 0.01
+  vtk:
+    interval: 10000000000.0
+    path: runs/dem_flow_coupled_2d
+  snapshot:
+    interval: 10000000000.0
+demModel:
+  maxParticles: 32
+  seed: 20261202
+  material:
+    density: 2500.0
+    restitution: 0.3
+    friction: 0.3
+    rollingFriction: 0.0
+    normalStiffness: 5.0e4
+    tangentialStiffness: 2.0e4
+  gravity: [0.0, -9.81]
+  timeStep:
+    dt: 1.0e-5
+    substeps: auto
+  domain:
+    min: [0.0, 0.0]
+    max: [0.008, 0.004]
+  walls:
+    bc: project
+    boundary: auto
+  injection:
+    - count: 12
+      radius:
+        min: 1.0e-4
+        max: 1.0e-4
+      region:
+        min: [5.0e-4, 2.0e-3]
+        max: [2.0e-3, 3.2e-3]
+      velocity: [0.2, 0.0]
+      packing: lattice
+  coupling:
+    mode: one-way
+    fluidDensity: 1.2
+    fluidViscosity: 3.0e-5
+    sampleEvery: 1
+  output:
+    checkpoint: null

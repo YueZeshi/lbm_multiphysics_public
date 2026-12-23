@@ -1,0 +1,196 @@
+basic:
+  units: si
+  name: thick_particle_3d_cylinder
+  author: LBM cross-format comparison - 3D cylinder domain matching ax geometry
+  date: 2026-10
+  dimension: 3
+  arch: gpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+
+# ============================================================================
+# 3D 圆柱壁面算例, 几何与 ax 圆柱一致 (R=16 mm, H=16 mm, 木粒子 R=3 mm)。
+# 方法: STL box 填满域 -> substract cylinder 挖出圆柱腔 -> sphere 作木粒子。
+# 圆柱外的 concrete 壳 (r 16->17 mm, 上下 0.5 mm 盖) 模拟圆柱壁; 箱体六面
+# thermal zeroGradient (绝热), flow 全 wall。温度初值均匀 TF=TS=300 K。
+# 圆柱壁 (r=16 mm) 的 873 K 加热边界对应 ax 原版, 由壁面壳区温度场处理。
+# ============================================================================
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: false
+  radiation: false
+
+spaceControl:
+  geometry:                          # 34x34x17 mm box -> 68x68x34 cells
+  - 0.034
+  - 0.034
+  - 0.3
+  DX: 5e-4
+
+timeControl:
+  startTime: 0
+  endTime: 45.0               # 45000 steps x DT=1e-3 s
+  DT: 1e-3
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 3.4e-7           # k/(rho_s*cp) = 0.20487/(400*1500)
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+geometry:
+  domain_box:
+    type: box
+    size: [0.034, 0.034, 0.017]
+    center: [0.017, 0.017, 0.0085]
+  cylinder:
+    type: cylinder
+    radius: 0.016
+    height: 0.016
+    center: [0.017, 0.017, 0.0085]
+    axis: [0, 0, 1]
+  wood_particle:
+    type: sphere
+    center:
+    - 0.017
+    - 0.017
+    - 0.15
+    radius: 0.003
+
+initialCondition:
+  solid:
+    fill:
+      zone: domain_box
+      type: poro
+      rho: 2000
+      porosity: 0.0
+      # Explicit model required since the 2026-09-26 hygiene pass (a missing
+      # porousModel used to mean "zero drag" silently -- audit S4).  This region
+      # is ε=0, so β = ε·ν·D = 0 for ANY D: the choice cannot move the physics and
+      # the cells are frozen by the solid mask.  Value = the wall convention used
+      # elsewhere in this repo (high-D, ε≥0.5 regions), picked so a future ε>0
+      # edit inherits resistance rather than inviscid flow.
+      porousModel: darcy
+      darcy: 2.5e8
+      exchangeSurface: 1
+      exchangeCoef: 1
+    cylinder_remove:
+      zone: cylinder
+      type: substract
+    particle:
+      zone: wood_particle
+      type: poro
+      rho: 400
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 100
+      exchangeCoef: 1000
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+
+boundaryCondition:
+  left:
+    flow:
+      type: wall
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+  right:
+    flow:
+      type: wall
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+  down:
+    flow:
+      type: wall
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+  up:
+    flow:
+      type: wall
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+  forward:
+    flow:
+      type: wall
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+  back:
+    flow:
+      type: wall
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 4.5
+    path: runs/vtk_3d_cylinder
+    LOD: 1
+    clear: true
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 100000
+    path: runs/snapshot_3d_cylinder.yaml
+
+sampling:
+  output_dir: runs/sampling_3d_cylinder
+  interval: 0.5
+  clear: true
+  items:
+  - type: point
+    field: TS.S
+    name: TS_center
+    location: [0.017, 0.017, 0.15]
+  - type: point
+    field: TF.S
+    name: TF_center
+    location: [0.017, 0.017, 0.15]

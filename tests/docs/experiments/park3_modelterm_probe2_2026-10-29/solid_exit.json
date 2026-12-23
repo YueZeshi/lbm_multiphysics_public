@@ -1,0 +1,11 @@
+{
+  "tag": "solid",
+  "purpose": "band power split by solid volume (bandVolumeWeighting: solid)",
+  "kind": "weighting",
+  "config": "configs/park3_modelterm_probe2_2026-10-29/T879_solid.yaml",
+  "config_sha256": "6a8de1b09d2d9d67fb35804c046117f58e15f742bd2d1a32cf86d116b97e0d89",
+  "source_commit": "28a670f3",
+  "started_local": "2026-10-29T05:43:44+0800",
+  "returncode": 0,
+  "wall_seconds": 998.066
+}

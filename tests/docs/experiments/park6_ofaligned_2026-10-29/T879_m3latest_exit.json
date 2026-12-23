@@ -1,0 +1,13 @@
+{
+  "leg": "m3latest",
+  "temp": "879",
+  "purpose": "OF-aligned model-3 three reactions, same tree (baseline)",
+  "config": "configs/park6_ofaligned_2026-10-29/T879_m3latest.yaml",
+  "config_sha256": "9d03825c0f26081b6209b9e25c8a859a218fdf68c1bad6ce91799b71a8a62c80",
+  "source": "current checkout src (no pin)",
+  "git_head": "e85c1df8fefae05dd4a66a5a1a15349ba9239287",
+  "git_dirty": true,
+  "started_local": "2026-10-30T01:20:45+08:00",
+  "returncode": 0,
+  "wall_seconds": 4765.521
+}

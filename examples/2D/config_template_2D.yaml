@@ -1,0 +1,361 @@
+basic:
+  name      : YOUR_CASE_NAME
+  author    : YOUR_NAME
+  date      : 1970-01-01
+  dimension : 2 # 2 or 3
+  arch      : cpu # cpu/gpu/vulkan/cuda .etc the platform
+  type      : configuration # configuration / snapshot(saved)
+  streaming : ab # ab/aa — AB is stable for chemistry, AA is faster
+
+module : 
+  flow : true
+  temperature : false
+  porous_media : false
+  chemistry : false
+  radiation : false
+
+flowProperties:
+  eos: compressible # compressible / incompressible
+  viscosity : 
+    type : constant # constant/sutherland/mixture
+    # if constant
+    value : 0.002
+    # # if sutherland
+    # As : 1
+    # Ts : 1
+    # # if mixture
+
+thermalPropertiesFluid : 
+  delay : 10 # delay steps before activation
+  normalize:
+    Trange : [300, 1000] # [a,b] will be mapped to [0,1]
+  thermalDiff :
+    type : derived # constant/Prandtl/derived
+  conductivity: 
+    type: constant # constant/Prandtl/polynomial/mixture
+    # if constant
+    value : 1000
+    # # if Prandtl
+    # Pr : 0.71
+    # # if polynomial
+    # data : [0,0,0,0] # max 4 order
+    # # if mixture
+  capacity : 
+    type : constant # constant/polynomial/NASA7/mixture
+    # if constant
+    value : 2000
+    # # if polynomial
+    # data : [0,0,0,0,0]
+    # # if NASA7
+    # Trange : [0,0,0]
+    # data : [[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]]
+  # if mixture
+
+thermalPropertiesSolid : 
+  delay : 10
+  normalize:
+    Trange : [300, 1000]
+  thermalDiff :
+    type : derived # constant/derived
+  conductivity: 
+    type: constant # constant/polynomial/mixture
+    # if constant
+    value : 0.2
+    # # if polynomial
+    # data : [0,0,0,0] # max 4 order
+    # # if mixture
+  capacity : 
+    type : constant # constant/polynomial/NASA7/mixture
+    # if constant
+    value : 1500
+    # # if polynomial
+    # data : [0,0,0,0,0]
+    # # if NASA7
+    # Trange : [0,0,0]
+    # data : [[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]]
+  # if mixture
+
+# radiationProperties:
+#   type : mean_temp # mean_temp/none
+#   Tambient : 683
+
+chemicalProperties:
+  type : input # cantera/input
+  # delay : 10 # delay steps before activation
+  # inertSpecie : N2
+  # # if cantera
+  # path : YOUR_CANTERA_FILE.yaml
+  # if input
+  species :
+    N2 : 
+      composition : {N : 2}
+      state : fluid
+      viscosity : 
+        type : constant # constant/sutherland
+        # if constant
+        value : 3e-5
+        # # if sutherland
+        # As : 1
+        # Ts : 1
+      thermodynamic :
+        type : constant # constant/NASA7
+        # if constant
+        enthalpy : 100
+        capacity : 1000
+        unit: mass-based
+        # # if NASA7
+        # Trange : [0,0,0]
+        # data : [[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]]
+      diffusitivity:
+        type : constant # constant/Schmidt
+        # if constant
+        value : 1e-5
+        # # if Schmidt
+        # Sc : 1.0
+      conductivity : 
+        type: constant # constant/Prandtl/polynomial
+        value : 0.0258
+    wood :
+      molemass : 28
+      state : solid # solid phase has only thermodynamic properties
+      thermodynamic :
+        type : constant # constant/NASA7
+        # if constant
+        enthalpy : 100
+        capacity : 1500
+        unit: mass-based
+        # # if NASA7
+        # Trange : [0,0,0]
+        # data : [[0,0,0,0,0,0,0],[0,0,0,0,0,0,0]]
+      conductivity:
+        type: constant
+        value : 0.20487
+    # Park (2010) 6-step: wood → tar/syngas/intermediate → char/syngas
+    # tar :
+    #   molemass : 28
+    #   state : fluid
+    #   thermodynamic :
+    #     type : polynomial
+    #     data : [-100, 4.4, -1.57e-3, 0, 0]
+    #     unit: mass-based
+    #   diffusitivity:
+    #     type : constant
+    #     value : 1e-5
+    #   conductivity:
+    #     type: constant
+    #     value : 0.0258
+    # syngas :
+    #   molemass : 28
+    #   state : fluid
+    #   thermodynamic :
+    #     type : polynomial
+    #     data : [770, 0.629, -1.91e-4, 0, 0]
+    #     unit: mass-based
+    #   diffusitivity:
+    #     type : constant
+    #     value : 3e-5
+    #   conductivity:
+    #     type: constant
+    #     value : 0.0258
+    # char :
+    #   molemass : 28
+    #   state : solid
+    #   thermodynamic :
+    #     type : constant
+    #     capacity : 1000
+    #     enthalpy : 100
+    #     unit: mass-based
+    #   conductivity:
+    #     type: constant
+    #     value : 0.0937
+    # intermediate :
+    #   molemass : 28
+    #   state : solid
+    #   thermodynamic :
+    #     type : polynomial
+    #     data : [1500, 1, 0, 0, 0]
+    #     unit: mass-based
+    #   conductivity:
+    #     type: constant
+    #     value : 0.20487
+  # reactions:
+  #   - name : tar formation
+  #     equation: wood <=> tar
+  #     rate-constant: {A: 1.08e10, b: 0.0, Ea: 148000.0}
+  #     deltaH: 80000
+  #     unit: mass-based
+  #     kinetics: mass-based
+
+geometry:
+  zone1:
+    type : sphere # sphere/cylinder/box/cone/stl
+    center : [0.1,0.05,0]
+    radius : 0.01
+  zone2 :
+    type : cylinder
+    center : [0.2,0.05,0]
+    radius : 0.02
+    height : 0.01
+    axis : [0,1,0]
+  zone3 :
+    type : box
+    center : [0.3,0.05,0]
+    size : [0.02,0.01,0.01]
+  zone4 : 
+    type : cone
+    center : [0.4,0.05,0]
+    height : 0.1
+    radius : 0.02
+    axis : [0,0.5,0.5]
+  zone5:
+    type : stl
+    path : YOUR_STL.stl
+    scale : 1
+    translate : [0.6,0.05,0]
+    rotate : [0,0,0]
+
+initialCondition:
+  solid: # to specify the solid area (operation in order)
+    solid1:
+      zone : zone1 # the zones concerned
+      type : concrete # concrete/poro/substract
+      # if concrete
+      # if substract
+      # # if poro
+      # porosity : 0.4
+      # porousModel : darcy # darcy/darcyforchheimer/ergun
+      # darcy : 2.5e10
+      # exchangeSurface : 100
+      # exchangeCoef : 1000
+      # emissivity : 0.6
+    # solid2:
+    #   zone : zone2
+    #   type : substract
+  flow: # initial condition of flow
+    rho : 1
+    velocity : [0,0,0] # initial velocity of non-solid volume (to avoid numerical instablity)
+  thermal: # initial condition of temperature
+    T : 300
+    # TS : 500
+    # TF : 300
+  chemical:
+    N2 : 
+      zone : ALL
+      value : 1
+    wood:
+      zone : zone1
+      value : 400
+
+boundaryCondition:
+  left:
+    flow:
+      type: inlet
+      velocity : [0.01,0,0]
+    thermalFluid:
+      type: fixedValue # periodic/fixedValue/zeroGradient
+      # if fixedValue
+      value : 100
+      # # if zeroGradient
+    thermalSolid : 
+      type : none # if the solid area doesn't contact with this boundary, the boundary condition will not be used
+    chemical:
+      type: fixedValue
+  right:
+    flow:
+      type: outlet_pressure
+      rho: 1
+    thermalFluid:
+      type: fixedValue # periodic/fixedValue/zeroGradient 
+      value : 
+    thermalSolid : 
+      type : none # if the solid area doesn't contact with this boundary, the boundary condition will not be used
+    chemical:
+      type: fixedValue
+  down:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue # periodic/fixedValue/zeroGradient 
+      value : 
+    thermalSolid : 
+      type : none # if the solid area doesn't contact with this boundary, the boundary condition will not be used
+    chemical:
+      type: fixedValue
+  up:
+    flow:
+      type : wall
+    thermalFluid:
+      type: fixedValue # periodic/fixedValue/zeroGradient 
+      value : 
+    thermalSolid : 
+      type : none # if the solid area doesn't contact with this boundary, the boundary condition will not be used
+    chemical:
+      type: fixedValue
+
+spaceControl:
+  geometry : [1,0.1]
+  DX : 1e-3
+
+timeControl:
+  startTime : 0
+  endTime : 1000
+  DT : 1e-3
+
+outputControl:
+  vtk:
+    interval : 1 # the interval of vtk output
+    path : vtk # the relative path of the output folder
+    LOD : 1
+    clear : false # true to clear all the existing output in the folder
+  log:
+    interval : 1
+    LOD : 1 # 
+  snapshot: # resumable state snapshot (legacy; superseded by outputControl.checkpoint)
+    enabled : false # true = dump full state every interval to path (checkpoint format)
+    interval : 100 # the interval of snapshot
+    path : snapshot # the relative path of the snapshot folder
+
+# ── 采样输出（可选） ────────────────────────────────────────────
+# 在模拟过程中将点/通量/积分值写入 CSV 文件，供后处理/绘图使用。
+# 所有采样器共享一个输出目录和默认采样间隔。
+# 每个 item 可以单独覆盖 interval，也可以继承默认值。
+#
+# 采样类型（type）:
+#   point            — 单点值。需要 location: [x, y]（物理坐标，单位 m）
+#   global_integral  — 全场体积分（∫ field · dV）
+#   outlet_flux      — 出口通量（x=nx-1 边界，∫ field · vx · dS），累计质量
+#   inlet_flux       — 入口通量（x=0   边界，只计负 vx 流出）
+#   source_integral  — 源项积分（∫ dS · dV，仅适用于化学物种的 dS 场）
+#
+# 场表达式（field）:
+#   - 基本场: rho, solid, rhos, vx, vy, vz
+#   - 温度场: TS.S（固体温度）, TF.S（流体温度）
+#   - 化学物种: wood.S, tar.S, syngas.S, char.S, N2.S
+#
+# 注意：气相物种（非固体）的 S 是质量分数，采样器自动乘以 ρ
+#       得到实际质量密度。温度场的 TS.S / TF.S 自动从归一化值转换回 K。
+#sampling:
+#  output_dir: "output/sampling"   # CSV 输出目录
+#  interval: 1.0                    # 默认采样间隔（秒）
+#  clear: true                      # 每次运行时清空目录
+#  items:
+#    # 单点温度采样
+#    - type: point
+#      field: TS.S
+#      location: [0.30, 0.10]
+#
+#    # 全场积分（质量分数 → 自动乘以 ρ 得到总质量）
+#    - type: global_integral
+#      field: wood.S
+#
+#    # 出口通量（tar 和 syngas 以 kg/s 离开域）
+#    - type: outlet_flux
+#      field: tar.S
+#
+#    # 入口通量（外部气体流入）
+#    - type: inlet_flux
+#      field: N2.S
+#
+#    # 化学源项积分（tar 生成速率 kg/s）
+#    - type: source_integral
+#      field: tar.S

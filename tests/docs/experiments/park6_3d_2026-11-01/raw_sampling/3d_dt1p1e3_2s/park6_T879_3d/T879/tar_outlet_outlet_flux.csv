@@ -1,0 +1,3 @@
+#,"LBM simulation: park3_T879_park6_3d_dt1p1e3, dx=0.001, dt=0.001097, nx=53, ny=53, nz=300"
+t (s),"tar_outlet_flux (kg/s, rho-weighted)",tar_outlet_cumulative (kg)
+0.000000e+00,0.0000000000e+00,0.0000000000e+00

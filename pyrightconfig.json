@@ -1,0 +1,9 @@
+{
+  "include": ["src"],
+  "typeCheckingMode": "basic",
+  "reportAttributeAccessIssue": "none",
+  "reportMissingImports": "none",
+  "reportMissingModuleSource": "none",
+  "reportArgumentType": "none",
+  "reportInvalidTypeForm": "none"
+}

@@ -1,0 +1,64 @@
+# caliber audit of every published judgment pair (2026-11-16)
+# command: python scripts/experiments/audit_judgment_pairs.py
+# pairs checked: 9; unexpected differentials: 0; negative control flagged: True
+
+six-temp 30 s T633: OK
+    T633_park6_dar1e7_probe30s_judge.yaml  vs  T633_park6_3d_probe30s_judge.yaml
+    differing keys read: 58  (only-ax 26, only-3d 18, value-diff 14)
+    structural (allowed): 58   unexpected: 0
+    caliber OK: every difference is structural
+
+six-temp 30 s T688: OK
+    T688_park6_dar1e7_probe30s_judge.yaml  vs  T688_park6_3d_probe30s_judge.yaml
+    differing keys read: 58  (only-ax 26, only-3d 18, value-diff 14)
+    structural (allowed): 58   unexpected: 0
+    caliber OK: every difference is structural
+
+six-temp 30 s T736: OK
+    T736_park6_dar1e7_probe30s_judge.yaml  vs  T736_park6_3d_probe30s_judge.yaml
+    differing keys read: 58  (only-ax 26, only-3d 18, value-diff 14)
+    structural (allowed): 58   unexpected: 0
+    caliber OK: every difference is structural
+
+six-temp 30 s T783: OK
+    T783_park6_dar1e7_probe30s_judge.yaml  vs  T783_park6_3d_probe30s_judge.yaml
+    differing keys read: 58  (only-ax 26, only-3d 18, value-diff 14)
+    structural (allowed): 58   unexpected: 0
+    caliber OK: every difference is structural
+
+six-temp 30 s T831: OK
+    T831_park6_dar1e7_probe30s_judge.yaml  vs  T831_park6_3d_probe30s_judge.yaml
+    differing keys read: 58  (only-ax 26, only-3d 18, value-diff 14)
+    structural (allowed): 58   unexpected: 0
+    caliber OK: every difference is structural
+
+six-temp 30 s T879: OK
+    T879_park6_dar1e7_probe30s_judge.yaml  vs  T879_park6_3d_probe30s_judge.yaml
+    differing keys read: 58  (only-ax 26, only-3d 18, value-diff 14)
+    structural (allowed): 58   unexpected: 0
+    caliber OK: every difference is structural
+
+150 s T633: OK
+    T633_park6_dar1e7_probe150s_judge.yaml  vs  T633_park6_3d_probe150s_judge.yaml
+    differing keys read: 58  (only-ax 26, only-3d 18, value-diff 14)
+    structural (allowed): 58   unexpected: 0
+    caliber OK: every difference is structural
+
+150 s T831: OK
+    T831_park6_dar1e7_probe150s_judge.yaml  vs  T831_park6_3d_probe150s_judge.yaml
+    differing keys read: 58  (only-ax 26, only-3d 18, value-diff 14)
+    structural (allowed): 58   unexpected: 0
+    caliber OK: every difference is structural
+
+150 s T879: OK
+    T879_park6_dar1e7_probe150s_judge.yaml  vs  T879_park6_3d_probe150s_judge.yaml
+    differing keys read: 58  (only-ax 26, only-3d 18, value-diff 14)
+    structural (allowed): 58   unexpected: 0
+    caliber OK: every difference is structural
+
+CONTROL lam184 (must be flagged): MISMATCH
+    T879_park6_dar1e7_probe150s_judge.yaml  vs  T879_park6_3d_lam184_150s.yaml
+    differing keys read: 60  (only-ax 26, only-3d 18, value-diff 16)
+    structural (allowed): 59   unexpected: 1
+    ! differs  /radiationProperties/bandThickness: ax=0.0015 3d=0.00184
+    caliber mismatch: 1 unexpected key difference(s)

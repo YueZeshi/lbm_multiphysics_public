@@ -1,0 +1,256 @@
+basic:
+  units: si
+  name      : pyrolysis_3d_particle
+  author    : Sylvain
+  date      : 2026-10
+  dimension : 3
+  axisym    : false
+  arch      : cpu
+  type      : configuration
+  collision : bgk
+  streaming : ab
+
+module:
+  flow        : true
+  porous_media: true
+  temperature : true
+  chemistry   : true
+  radiation   : false
+
+spaceControl:
+  geometry : [0.016, 0.016, 0.016]   # 32×32×32 cells × 5e-4m
+  DX       : 5e-4
+
+timeControl:
+  startTime : 0
+  endTime   : 1.0     # 2000 steps × 5e-4s
+  DT        : 5e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 2300]   # v_ref=300, v_scale=2000
+  thermalDiff:
+    type: constant
+    value: 2e-5
+  conductivity:
+    type: constant
+    value: 0.01
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 2300]
+  thermalDiff:
+    type: constant
+    value: 2e-5
+  conductivity:
+    type: constant
+    value: 0.3
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  species:
+    Wood:
+      type: solid
+      molemass: 100
+    Interm:
+      type: solid
+      molemass: 100
+    Char:
+      type: solid
+      molemass: 100
+    N2:
+      type: fluid
+      molemass: 28
+      viscosity:
+        type: constant
+        value: 1.5e-5
+      thermodynamic:
+        type: constant
+        enthalpy: 100
+        capacity: 1000
+      diffusitivity:
+        type: constant
+        value: 1e-5
+      conductivity:
+        type: constant
+        value: 0.01
+    Tar:
+      type: fluid
+      molemass: 100
+      viscosity:
+        type: constant
+        value: 1.5e-5
+      thermodynamic:
+        type: constant
+        enthalpy: 100
+        capacity: 1000
+      diffusitivity:
+        type: constant
+        value: 1e-5
+      conductivity:
+        type: constant
+        value: 0.01
+    Syngas:
+      type: fluid
+      molemass: 100
+      viscosity:
+        type: constant
+        value: 1.5e-5
+      thermodynamic:
+        type: constant
+        enthalpy: 100
+        capacity: 1000
+      diffusitivity:
+        type: constant
+        value: 1e-5
+      conductivity:
+        type: constant
+        value: 0.01
+  reactions:
+    - equation: Wood => 0.80 Interm + 0.20 Syngas
+      rate-constant: {A: 1.0e5, b: 1.0, Ea: 108000}
+      deltaH: 255000
+      name: r0
+    - equation: Interm => 0.10 Char + 0.90 Tar
+      rate-constant: {A: 1.38e10, b: 1.0, Ea: 161000}
+      deltaH: -300000
+      name: r1
+    - equation: Interm => 0.77 Char + 0.23 Syngas
+      rate-constant: {A: 1.0e7, b: 0.5, Ea: 152000}
+      deltaH: -300000
+      name: r2
+    - equation: Tar => 0.35 Char + 0.65 Syngas
+      rate-constant: {A: 1.0e4, b: 0.5, Ea: 105000}
+      deltaH: 0
+      name: r3
+    - equation: Tar => Syngas
+      rate-constant: {A: 1.0e4, b: 0.5, Ea: 100000}
+      deltaH: 0
+      name: r4
+    - equation: Interm => 0.40 Char + 0.20 Tar + 0.40 Syngas
+      rate-constant: {A: 1.0e5, b: 1.0, Ea: 125000}
+      deltaH: 0
+      name: r5
+
+geometry:
+  cyl_region:
+    type: cylinder
+    center : [0.008, 0.008, 0.008]
+    radius : 0.003     # 6 cells
+    height : 0.006     # 12 cells
+    axis   : [0, 0, 1]
+
+initialCondition:
+  solid:
+    particle:
+      zone: cyl_region
+      type: poro
+      porosity: 0.7
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 873
+    TF: 873
+    TS: 873
+  chemical:
+    Wood:
+      zone: cyl_region
+      value: 1.0
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: fixedValue
+      value: 873
+    chemical:
+      type: zeroGradient
+  right:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: fixedValue
+      value: 873
+    chemical:
+      type: zeroGradient
+  down:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: fixedValue
+      value: 873
+    chemical:
+      type: zeroGradient
+  up:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: fixedValue
+      value: 873
+    chemical:
+      type: zeroGradient
+  forward:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: fixedValue
+      value: 873
+    chemical:
+      type: zeroGradient
+  back:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: fixedValue
+      value: 873
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 0.1
+    path: runs/vtk_3d
+    LOD: 1
+    clear: true
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 10000
+    path: runs/snapshot_3d.yaml

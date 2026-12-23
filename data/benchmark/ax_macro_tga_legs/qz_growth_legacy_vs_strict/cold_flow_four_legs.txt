@@ -1,0 +1,98 @@
+# 冷流判别：化学未启动时 Q(z) 是否已在颗粒阻塞段内增长？（Q = 环积分质量通量 [kg/s]）
+# 四腿 = ax688_diag_surf_*（150 s 短窗腿，与生产配方同网格 41x68 / DX=5e-4）；
+#   dtr* 两腿入口按 DT 同折 ⇒ 三腿物理入流都是 5 mm/s（见 §10.a 的 _dt_matched 说明）。
+# dQ(j)=Q(j+1)-Q(j) 对 S(j)=sum_i 2*pi*dx^2*rho*u_r 回归 = legacy r-ratio 链重标
+#   每列造出的质量（F 从环 i 送到 i+1 交付为 F*r_{i+1}/r_i ⇒ 超出 F*dx/r）；
+#   strict 守恒 ⇒ 该系数必须为 0。
+
+### LEGACY (r-ratio 流送)  DT=2.5e-4  vtk_ax688_diag_surf_dtr2p5e4  step 40000 (t=10 s)
+# D:/YZS/lbm-wt-axbench/vtk_ax688_diag_surf_dtr2p5e4  step=40000  dx=0.0005  dt=0.00025  grid=41x68  
+# Q_inlet = 6.605826e-06 kg/s   nominal (rho*u_in*A_domain ~ volume flux): see ledger
+   j    z_mm   Q/Q_in     blk      ubarz     uz_max  rho_mean   [velocities in m/s]
+   0    0.25   1.0000   0.000  5.000e-03  5.000e-03   1.00062
+   8    4.25   0.9925   0.000  4.911e-03  6.468e-03   1.00047
+  16    8.25   1.0541   0.116  4.911e-03  7.852e-03   1.00038
+  24   12.25   1.1007   0.189  4.911e-03  9.088e-03   1.00028
+  32   16.25   1.1305   0.223  4.912e-03  9.866e-03   1.00019
+  40   20.25   1.1458   0.223  4.912e-03  1.003e-02   1.00011
+  48   24.25   1.1426   0.157  4.912e-03  9.625e-03   1.00005
+  56   28.25   1.1176   0.051  4.912e-03  9.019e-03   1.00001
+  64   32.25   1.0949   0.000  4.912e-03  8.696e-03   1.00000
+  67   33.75   1.0929   0.000  4.912e-03  8.677e-03   1.00000
+# blocked columns j=[9,58] (z=[4.5,29.0] mm), peak blk=0.223
+#   upstream   Q/Q_in 1.0000 -> 0.9925  (growth -0.0075)
+#   in-block   Q/Q_in 1.0002 -> 1.1099  (growth +0.1097)
+#   downstream Q/Q_in 1.1064 -> 1.0929  (growth -0.0135)
+# r-ratio test vtk_ax688_diag_surf_dtr2p5e4 step=40000 (t=10 s):  columns j=[9,58)  n=49
+#   dQ = 0.9877 * S,  R^2 = 0.9995
+#   sum dQ = 7.2473e-07 kg/s   sum S = 7.6233e-07 kg/s   ratio = 0.9507
+#   in-block Q gain = +10.97 % of Q_in   (Q_out/Q_in = 1.0929)
+
+### LEGACY (r-ratio 流送)  DT=5e-4    vtk_ax688_diag_surf_dtr5e4    step 20000 (t=10 s)
+# D:/YZS/lbm-wt-axbench/vtk_ax688_diag_surf_dtr5e4  step=20000  dx=0.0005  dt=0.0005  grid=41x68  
+# Q_inlet = 6.621046e-06 kg/s   nominal (rho*u_in*A_domain ~ volume flux): see ledger
+   j    z_mm   Q/Q_in     blk      ubarz     uz_max  rho_mean   [velocities in m/s]
+   0    0.25   1.0000   0.000  5.000e-03  5.000e-03   1.00293
+   8    4.25   0.9970   0.000  4.892e-03  6.277e-03   1.00224
+  16    8.25   1.0580   0.116  4.892e-03  7.335e-03   1.00165
+  24   12.25   1.1087   0.189  4.893e-03  8.786e-03   1.00113
+  32   16.25   1.1496   0.223  4.893e-03  1.004e-02   1.00069
+  40   20.25   1.1792   0.223  4.893e-03  1.065e-02   1.00036
+  48   24.25   1.1890   0.157  4.893e-03  1.043e-02   1.00014
+  56   28.25   1.1723   0.051  4.893e-03  9.871e-03   1.00003
+  64   32.25   1.1499   0.000  4.893e-03  9.510e-03   1.00000
+  67   33.75   1.1475   0.000  4.893e-03  9.485e-03   1.00000
+# blocked columns j=[9,58] (z=[4.5,29.0] mm), peak blk=0.223
+#   upstream   Q/Q_in 1.0000 -> 0.9970  (growth -0.0030)
+#   in-block   Q/Q_in 1.0050 -> 1.1655  (growth +0.1605)
+#   downstream Q/Q_in 1.1622 -> 1.1475  (growth -0.0147)
+# r-ratio test vtk_ax688_diag_surf_dtr5e4 step=20000 (t=10 s):  columns j=[9,58)  n=49
+#   dQ = 0.9806 * S,  R^2 = 0.9992
+#   sum dQ = 1.0627e-06 kg/s   sum S = 1.1122e-06 kg/s   ratio = 0.9555
+#   in-block Q gain = +16.05 % of Q_in   (Q_out/Q_in = 1.1475)
+
+### 对照组 strict Guo2009 + Zou-He 开口面  DT=1e-3  vtk_ax688_diag_surf_strictzh  step 10000 (t=10 s)
+# D:/YZS/lbm-wt-axzh/vtk_ax688_diag_surf_strictzh  step=10000  dx=0.0005  dt=0.001  grid=41x68  
+# Q_inlet = 6.630138e-06 kg/s   nominal (rho*u_in*A_domain ~ volume flux): see ledger
+   j    z_mm   Q/Q_in     blk      ubarz     uz_max  rho_mean   [velocities in m/s]
+   0    0.25   1.0000   0.000  5.000e-03  5.000e-03   1.00384
+   8    4.25   0.9970   0.000  5.641e-03  1.427e-02   1.00333
+  16    8.25   0.9970   0.116  5.055e-03  7.360e-03   1.00140
+  24   12.25   0.9971   0.189  4.336e-03  8.475e-03   1.00001
+  32   16.25   0.9971   0.223  3.801e-03  9.535e-03   0.99889
+  40   20.25   0.9971   0.223  3.311e-03  1.010e-02   0.99821
+  48   24.25   0.9971   0.157  2.727e-03  9.942e-03   0.99820
+  56   28.25   0.9971   0.051  1.902e-03  9.519e-03   0.99896
+  64   32.25   0.9971   0.000  2.128e-03  9.190e-03   0.99996
+  67   33.75   0.9971   0.000  2.217e-03  9.123e-03   1.00000
+# blocked columns j=[9,58] (z=[4.5,29.0] mm), peak blk=0.223
+#   upstream   Q/Q_in 1.0000 -> 0.9970  (growth -0.0030)
+#   in-block   Q/Q_in 0.9970 -> 0.9971  (growth +0.0000)
+#   downstream Q/Q_in 0.9971 -> 0.9971  (growth +0.0000)
+# r-ratio test vtk_ax688_diag_surf_strictzh step=10000 (t=10 s):  columns j=[9,58)  n=49
+#   dQ = 0.0003 * S,  R^2 = 0.2450
+#   sum dQ = 3.1159e-10 kg/s   sum S = 2.2075e-06 kg/s   ratio = 0.0001
+#   in-block Q gain = +0.00 % of Q_in   (Q_out/Q_in = 0.9971)
+
+### 对照组（同腿末帧，化学已启动）  step 150000 (t=150 s)
+# D:/YZS/lbm-wt-axzh/vtk_ax688_diag_surf_strictzh  step=150000  dx=0.0005  dt=0.001  grid=41x68  
+# Q_inlet = 6.616336e-06 kg/s   nominal (rho*u_in*A_domain ~ volume flux): see ledger
+   j    z_mm   Q/Q_in     blk      ubarz     uz_max  rho_mean   [velocities in m/s]
+   0    0.25   1.0000   0.000  5.000e-03  5.000e-03   1.00190
+   8    4.25   0.9971   0.000  5.118e-03  6.083e-03   1.00154
+  16    8.25   0.9970   0.084  5.251e-03  6.734e-03   1.00125
+  24   12.25   0.9971   0.167  5.325e-03  8.012e-03   1.00082
+  32   16.25   0.9971   0.206  5.029e-03  7.357e-03   1.00021
+  40   20.25   0.9971   0.208  4.415e-03  8.144e-03   0.99968
+  48   24.25   0.9971   0.150  3.880e-03  8.416e-03   0.99955
+  56   28.25   0.9971   0.050  3.652e-03  8.185e-03   0.99979
+  64   32.25   0.9971   0.000  3.935e-03  8.027e-03   0.99998
+  67   33.75   0.9971   0.000  3.994e-03  7.988e-03   1.00000
+# blocked columns j=[9,58] (z=[4.5,29.0] mm), peak blk=0.209
+#   upstream   Q/Q_in 1.0000 -> 0.9971  (growth -0.0029)
+#   in-block   Q/Q_in 0.9971 -> 0.9971  (growth +0.0001)
+#   downstream Q/Q_in 0.9971 -> 0.9971  (growth +0.0000)
+# r-ratio test vtk_ax688_diag_surf_strictzh step=150000 (t=150 s):  columns j=[9,58)  n=49
+#   dQ = 0.0004 * S,  R^2 = 0.0703
+#   sum dQ = 4.9855e-10 kg/s   sum S = 5.5152e-07 kg/s   ratio = 0.0009
+#   in-block Q gain = +0.01 % of Q_in   (Q_out/Q_in = 0.9971)

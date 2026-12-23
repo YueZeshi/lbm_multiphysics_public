@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-12-05T00:31:00+08:00",
+  "gate": "LBM3D conservation gates with LBM_STEP_SYNC_INTERVAL=0",
+  "commit": "a97cc1a89",
+  "command": "LBM_STEP_SYNC_INTERVAL=0 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 TI_CPU_MULTI_THREAD=0 .venv/Scripts/python.exe -X utf8 -m pytest -q -m 'not slow or slow' tests/flow/test_lbm3d_conservation_gates.py",
+  "result": "12 passed, 1 warning in 1230.69s",
+  "note": "CPU backend: verifies the opt-in no-per-step-sync path keeps 3D conservation gates green. Not a GPU speedup measurement."
+}

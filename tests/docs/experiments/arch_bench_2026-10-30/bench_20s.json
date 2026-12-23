@@ -1,0 +1,27 @@
+{
+  "base_config": "configs\\park6_ofaligned_2026-10-29\\T879_park6.yaml",
+  "window_s": 20.0,
+  "steps_per_window": 8000,
+  "variants": [
+    {
+      "variant": "cpu1",
+      "arch": "cpu",
+      "note": "single thread",
+      "returncode": 0,
+      "wall_seconds": 210.26676726341248,
+      "steps": 8000,
+      "ms_per_step": 26.28334590792656,
+      "log": "runs\\arch_bench_2026-10-30\\cpu1\\run.log"
+    },
+    {
+      "variant": "cuda_warm",
+      "arch": "cuda",
+      "note": "GPU, cached",
+      "returncode": 0,
+      "wall_seconds": 81.45393776893616,
+      "steps": 8000,
+      "ms_per_step": 10.18174222111702,
+      "log": "runs\\arch_bench_2026-10-30\\cuda_warm\\run.log"
+    }
+  ]
+}

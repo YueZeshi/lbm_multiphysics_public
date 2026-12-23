@@ -1,0 +1,246 @@
+basic:
+  units: si
+  name: park_2d_sphere_demo_683
+  author: 2D porous-sphere-in-channel pyrolysis demo (new solver, model-3 three-reaction)
+  date: 2026-10-29
+  dimension: 2
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+
+# ============================================================================
+# 2D porous SPHERE (circular cross-section) in a 0.1 x 0.1 m channel, heated by
+# a 0.01 m/s crossflow of hot N2 at 683 K.  Rebuilt on the CURRENT schema
+# (derived from configs/park_macro_2d_m3.yaml) to run on the new solver.
+#   - 3-reaction Park model-3 chemistry (consistent with the axisym benchmark).
+#   - Sphere represented as a circle (2D cross-section of a sphere).
+#   - darcy 2.5e10, porosity 0.4, emissivity 0.6 preserved from the archived
+#     examples/2D/pyrolysis_Sphere_Park/config.yaml demo.
+# NOTE: paper text currently says "0.6 x 0.2 m" / "permeability 2.5e-10" --
+#       the archived demo was 0.1 x 0.1 m / darcy 2.5e10.  Flagged for text fix.
+# ============================================================================
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: true
+
+spaceControl:
+  geometry:
+  - 0.1
+  - 0.1
+  DX: 2e-3                 # coarsened from 1e-3 for feasible runtime (~50 min/run)
+
+timeControl:
+  startTime: 0
+  endTime: 50.0             # mid-pyrolysis state: reaction front + tar/gas shells visible
+  DT: 1e-3
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2.17e-7          # k/(rho_s*cp) = 0.20487/(630*1500)
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+  reactions:
+  - name: M1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 2.0e10, b: 0.0, Ea: 148000.0}
+    deltaH: 110000
+    unit: mass-based
+    kinetics: mass-based
+  - name: M2_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 2.51e7, b: 0.0, Ea: 117000.0}
+    deltaH: 0
+    unit: mass-based
+    kinetics: mass-based
+  - name: M3_intermediate_to_char_gas
+    equation: intermediate => 0.65 char + 0.35 syngas
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+    deltaH: -210000
+    unit: mass-based
+    kinetics: mass-based
+
+geometry:
+  particle:
+    type: cylinder          # 2D cross-section of a sphere = a circle (cylinder_sdf_2d)
+    center: [0.05, 0.05, 0.0]
+    radius: 0.02
+    height: 0.005
+    axis: [0, 0, 1]
+
+initialCondition:
+  solid:
+    particle:
+      zone: particle
+      type: poro
+      rho: 630
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6              # 2D explicit Darcy stable ceiling (beta<2); matches
+                                 # park_macro_2d_m3 + paper-text permeability 2.5e-10 m^2.
+                                 # Old archived demo used 2.5e10 -> beta=150 period-2 blowup.
+      exchangeSurface: 1000
+      exchangeCoef: 100
+      emissivity: 0.6
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 305
+    TF: 305
+    TS: 305
+  chemical:
+    wood:
+      zone: particle
+      value: 630
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:      # crossflow inlet (hot N2)
+    flow:
+      type: inlet
+      velocity: [0.01, 0.0, 0.0]
+    thermalFluid:
+      type: fixedValue
+      value: 683.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  right:     # volatile outlet
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 683.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  up:
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 683.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 5
+    path: runs/vtk_2d_sphere_demo
+    LOD: 1
+    clear: true
+  log:
+    interval: 1000
+    LOD: 1
+  snapshot:
+    interval: 1000000
+    path: runs/snapshot_2d_sphere_demo.yaml
+
+sampling:
+  output_dir: runs/sampling_2d_sphere_demo
+  interval: 0.5
+  clear: true
+  items:
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: intermediate.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  - type: point
+    field: TS.S
+    name: TS_center
+    location: [0.05, 0.05]
+  - type: point
+    field: TF.S
+    name: TF_center
+    location: [0.05, 0.05]
+
+radiationProperties:
+  type: mean_temp
+  Tambient: 683.0

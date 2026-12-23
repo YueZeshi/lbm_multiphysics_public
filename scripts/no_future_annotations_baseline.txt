@@ -1,0 +1,15 @@
+scripts/experiments/ax_host_unit_cost.py
+scripts/experiments/ax_mu_lu_kernel_probe.py
+scripts/experiments/ax_zhou_format_ab.py
+scripts/experiments/lbm3d_eq_f32_truncation_probe.py
+scripts/experiments/ts_source_replica_probe.py
+scripts/probe/probe_ax_axis_flow_flux.py
+tests/core/test_lbm3d_audit_regressions.py
+tests/core/test_taichi_kernels.py
+tests/flow/test_lbm3d_pyrolysis_front_gates.py
+tests/misc/test_eq_precision_armour.py
+tests/misc/test_extract_kernel_formulas.py
+tests/scalar/test_lbm2d_scalar_bc_audit.py
+tests/scalar/test_lbm2d_thermal.py
+tests/scalar/test_mrt_chemistry_regression.py
+tests/scalar/test_thermal_diffusivity_models.py

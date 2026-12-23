@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# LBM pre-commit hook - commit-time gate.
+# Blocking: [1] syntax  [2] no future annotations  [4] fast core tests
+# Advisory: [3] ruff on staged .py  [5] validate_physics (timeout 300s)
+# Skip everything: git commit --no-verify
+# Full gate: make lint, then make test-fast (slow lanes in AGENTS.md 7.1)
+# Output stays ASCII/GBK-safe: no emoji, no box-drawing characters.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+# Python 解析（Windows / Unix-like 自适应，与 Makefile 保持一致）
+# 基于 venv 文件存在性而非 $OS 环境变量: MSYS/bash 子进程常不继承 OS
+# (set -u 下未定义变量会直接崩溃), 文件检测在两种平台上都可靠。
+if [ -x ".venv/Scripts/python.exe" ]; then
+    PY=".venv/Scripts/python.exe"
+elif [ -x ".venv/bin/python" ]; then
+    PY=".venv/bin/python"
+elif [ -x ".venv_wsl/bin/python" ]; then
+    PY=".venv_wsl/bin/python"
+else
+    PY="python"
+fi
+
+echo "=== [1/5] Syntax check (blocking) ==="
+"$PY" scripts/check_syntax.py
+
+echo "=== [2/5] No from __future__ import annotations (blocking, R17) ==="
+files=$(git diff --cached --name-only --diff-filter=ACM -- '*.py')
+if [ -n "$files" ]; then
+    "$PY" scripts/no_future_annotations.py $files
+else
+    echo "  skip: no staged .py"
+fi
+
+echo "=== [3/5] Ruff on staged .py files (advisory) ==="
+STAGED_PY=$(git diff --cached --name-only --diff-filter=ACM -- '*.py')
+if [ -n "$STAGED_PY" ]; then
+    echo "$STAGED_PY" | xargs "$PY" -m ruff check --quiet \
+        || echo "  [warn] ruff reported issues - run make lint before merging"
+else
+    echo "  [skip] no staged .py file"
+fi
+
+echo "=== [4/5] Fast core tests (blocking) ==="
+"$PY" -m pytest tests/core/test_util.py \
+    tests/core/test_config_validator.py tests/core/test_config_loader.py \
+    tests/core/test_reference_data.py -q --tb=line
+
+echo "=== [5/5] Physics validation (advisory, timeout 300s) ==="
+timeout 300 "$PY" scripts/validate_physics.py \
+    || echo "  [warn] physics validation failed/timed out - commit proceeds"
+
+echo "=== Pre-commit OK ==="

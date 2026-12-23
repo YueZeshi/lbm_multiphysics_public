@@ -1,0 +1,11 @@
+
+### T879: t = 300 s, same caliber (300 s twins)
+| quantity | ax | 3D | d (3D-ax) | 3D reached |
+|---|---|---|---|---|
+| TS surface [K] | 861.42 | -- | -- | 96.0 s |
+| TS center [K] | 646.87 | -- | -- | 96.0 s |
+| X [%] | 98.822 | -- | -- | 96.0 s |
+| cross-check: ax X @150 s [%] | 40.031 | -- | -- | -- |
+
+### T783: t = 300 s, same caliber (300 s twins)
+(3D leg not started: D:\yzs\lbm_multiphysics\runs\park6_long\T783_3d300 does not exist -- nothing to compare yet)

@@ -1,0 +1,16 @@
+{
+  "base": "configs/park3_ax3r_2026-10-28/T879.yaml",
+  "config": "configs/park3_ax3r_2026-10-28/T879_dx05.yaml",
+  "DX": 0.0005,
+  "DT": 0.0025,
+  "endTime": 200.0,
+  "geometry": [
+    0.053,
+    0.3
+  ],
+  "cells": [
+    106,
+    600
+  ],
+  "note": "DT kept at 2.5e-3 while DX halves: lattice inlet velocity doubles (u_LU 0.025 -> 0.05, Ma still ~1e-2) and the gas thermal diffusion per step halves in cell units. Solid a*dt/dx^2 = 1.8e-3 << 0.25."
+}

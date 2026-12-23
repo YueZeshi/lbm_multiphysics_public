@@ -1,0 +1,7 @@
+# 879 K transport book comparison (ax AB/BGK, DT 2.5e-3 unless noted)
+# leg, dir, te50 [s], T_centre peak [K], t(peak) [s], m/m0 end
+kinematic nu, DT 5e-3 (baseline), sampling_ax_T879_epsfit_e0.54, 132.52, 877.77, 500.0, 0.1807
+kinematic nu, DT 2.5e-3 (time-step control), sampling_ax_T879_trsp_kin_dt2p5, 140.29, 878.93, 500.0, 0.1843
+dynamic nu = mu/rho_g, DT 2.5e-3 (OF book), sampling_ax_T879_trsp_dynvisc_dt2p5_dt2p5, 139.33, 878.48, 500.0, 0.1840
+Park experiment, exp_level879, 139.87, 862.58, 354.0, 0.1710
+OpenFOAM v2606, of_ax_level879, 128.47, 865.11, 310.0, 0.1923

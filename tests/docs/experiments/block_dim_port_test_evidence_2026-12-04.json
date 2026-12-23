@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-04T22:34:00+08:00",
+  "commit": "64d090faa",
+  "gate": "block_dim_port_targeted_pytest",
+  "environment": {
+    "gpu": "none available (nvidia-smi not found)",
+    "backend": "taichi x64 CPU, default_fp=ti.f32",
+    "env": "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 TI_CPU_MULTI_THREAD=0"
+  },
+  "runs": [
+    {
+      "command": ".venv/Scripts/python.exe -X utf8 -m pytest tests/axisym/test_ax_format_hygiene.py -q -m 'not slow or slow'",
+      "result": "43 passed, 1 warning in 126.41s",
+      "exit_code": 0,
+      "covers": "ax format hygiene after loop_config in LBM_ax/_flow.py and LBM_ax/_evolution.py"
+    },
+    {
+      "command": ".venv/Scripts/python.exe -X utf8 -m pytest 'tests/flow/test_lbm3d_bc_model_smoke.py::test_bc_model_compiles_and_steps[NEE]' -q -m 'not slow or slow'",
+      "result": "1 passed, 1 warning in 20.25s",
+      "exit_code": 0,
+      "covers": "3D kernel compilation after loop_config in LBM3D/_slbm.py"
+    }
+  ],
+  "bitwise_gates": [
+    "lbm2d_block_dim_bitwise_ab_20261204.json PASS commit=775923f28",
+    "lbm_ax_block_dim_bitwise_ab_20261204.json PASS commit=775923f28",
+    "lbm3d_slbm_block_dim_bitwise_ab_20261204.json PASS commit=775923f28"
+  ],
+  "verdict": "PASS (targeted)",
+  "errata_2026_12_05": "The line '3D AB/AA kernels not ported' was true at this dated run. They were ported in commit d9e08491c and re-verified in report §14; do not cite this line as current status.",
+  "limits": [
+    "Full make test-fast / make test-slow suites NOT completed; no full-suite green claim.",
+    "No real GPU measurement; block_dim GPU benefit unmeasured and not extrapolated from CPU.",
+    "3D AB/AA kernels not ported: LBM3D/_evolution.py has concurrent uncommitted edits."
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "timestamp_utc": "2026-12-05T08:15:27.658405+00:00",
+  "kind": "lbm_block_dim_gpu_sweep",
+  "format": "3d",
+  "arch_requested": "cuda",
+  "arch_resolved": [
+    "Arch.cuda"
+  ],
+  "gpu_available_on_host": true,
+  "grid": [
+    128,
+    64,
+    64
+  ],
+  "streaming": "slbm",
+  "seed_gradient": true,
+  "step_sync_interval": 1,
+  "steps_per_repeat": 100,
+  "warmup_steps": 20,
+  "repeats": 3,
+  "arms": [
+    {
+      "block_dim": 0,
+      "exit_code": 0,
+      "stdout": "[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13\n[Taichi] Starting on arch=cuda\nformat=3d arch=Arch.cuda streaming=slbm grid=128x64x64 steps=100 warmup=20 MLUPS median=292.03 [256.0..302.94] liveness={'peak_u': 0.0142906, 'rho_dev': 0.0, 'finite': True} thermal=PASS\nevidence: _tmp\\block_dim_sweep\\probe_0.json",
+      "stderr": "",
+      "probe": {
+        "timestamp": "2026-12-05T16:15:16+08:00",
+        "arch_requested": "cuda",
+        "arch_resolved": "Arch.cuda",
+        "gpu_available": true,
+        "taichi_version": [
+          1,
+          7,
+          4
+        ],
+        "format": "3d",
+        "streaming": "slbm",
+        "seed_gradient": true,
+        "grid": {
+          "nx": 128,
+          "ny": 64,
+          "nz": 64,
+          "cells": 524288
+        },
+        "liveness": {
+          "peak_u": 0.0142906,
+          "rho_dev": 0.0,
+          "finite": true
+        },
+        "steps_per_repeat": 100,
+        "warmup_steps": 20,
+        "repeats": 3,
+        "thermal": {
+          "summary": "gpu 42°C 0% mem 129MB/8188MB; cpu load 10% temp n/a",
+          "gpu_temp_c": 42.0,
+          "cpu_temp_c": null,
+          "gpu_util_pct": 0.0,
+          "exit_code": 0,
+          "verdict": "PASS",
+          "reasons": [
+            "thermal headroom OK (gpu 42°C 0% mem 129MB/8188MB; cpu load 10% temp n/a)",
+            "note: CPU temperature not exposed by this platform"
+          ],
+          "suggestions": []
+        },
+        "measurements": [
+          {
+            "elapsed_s": 0.179535,
+            "ms_per_step": 1.7954,
+            "mlups": 292.03
+          },
+          {
+            "elapsed_s": 0.204801,
+            "ms_per_step": 2.048,
+            "mlups": 256.0
+          },
+          {
+            "elapsed_s": 0.173068,
+            "ms_per_step": 1.7307,
+            "mlups": 302.94
+          }
+        ],
+        "mlups_median": 292.03,
+        "mlups_min": 256.0,
+        "mlups_max": 302.94,
+        "note": "GPU run; keep hardware/temperature provenance with this JSON."
+      }
+    },
+    {
+      "block_dim": 256,
+      "exit_code": 0,
+      "stdout": "[Taichi] version 1.7.4, llvm 15.0.1, commit b4b956fd, win, python 3.12.13\n[Taichi] Starting on arch=cuda\nformat=3d arch=Arch.cuda streaming=slbm grid=128x64x64 steps=100 warmup=20 MLUPS median=293.13 [281.73..307.37] liveness={'peak_u': 0.0142906, 'rho_dev': 0.0, 'finite': True} thermal=PASS\nevidence: _tmp\\block_dim_sweep\\probe_256.json",
+      "stderr": "",
+      "probe": {
+        "timestamp": "2026-12-05T16:15:27+08:00",
+        "arch_requested": "cuda",
+        "arch_resolved": "Arch.cuda",
+        "gpu_available": true,
+        "taichi_version": [
+          1,
+          7,
+          4
+        ],
+        "format": "3d",
+        "streaming": "slbm",
+        "seed_gradient": true,
+        "grid": {
+          "nx": 128,
+          "ny": 64,
+          "nz": 64,
+          "cells": 524288
+        },
+        "liveness": {
+          "peak_u": 0.0142906,
+          "rho_dev": 0.0,
+          "finite": true
+        },
+        "steps_per_repeat": 100,
+        "warmup_steps": 20,
+        "repeats": 3,
+        "thermal": {
+          "summary": "gpu 42°C 0% mem 129MB/8188MB; cpu load 11% temp n/a",
+          "gpu_temp_c": 42.0,
+          "cpu_temp_c": null,
+          "gpu_util_pct": 0.0,
+          "exit_code": 0,
+          "verdict": "PASS",
+          "reasons": [
+            "thermal headroom OK (gpu 42°C 0% mem 129MB/8188MB; cpu load 11% temp n/a)",
+            "note: CPU temperature not exposed by this platform"
+          ],
+          "suggestions": []
+        },
+        "measurements": [
+          {
+            "elapsed_s": 0.186098,
+            "ms_per_step": 1.861,
+            "mlups": 281.73
+          },
+          {
+            "elapsed_s": 0.170575,
+            "ms_per_step": 1.7057,
+            "mlups": 307.37
+          },
+          {
+            "elapsed_s": 0.178857,
+            "ms_per_step": 1.7886,
+            "mlups": 293.13
+          }
+        ],
+        "mlups_median": 293.13,
+        "mlups_min": 281.73,
+        "mlups_max": 307.37,
+        "note": "GPU run; keep hardware/temperature provenance with this JSON."
+      }
+    }
+  ],
+  "table": [
+    {
+      "block_dim": 0,
+      "mlups_median": 292.03,
+      "mlups_min": 256.0,
+      "mlups_max": 302.94,
+      "ms_per_step_median": 1.7954,
+      "thermal_verdict": "PASS",
+      "gpu_temp_c": 42.0,
+      "cpu_temp_c": null,
+      "arch_resolved": "Arch.cuda"
+    },
+    {
+      "block_dim": 256,
+      "mlups_median": 293.13,
+      "mlups_min": 281.73,
+      "mlups_max": 307.37,
+      "ms_per_step_median": 1.7886,
+      "thermal_verdict": "PASS",
+      "gpu_temp_c": 42.0,
+      "cpu_temp_c": null,
+      "arch_resolved": "Arch.cuda"
+    }
+  ],
+  "verdict": "GPU_ONSITE_EVIDENCE",
+  "note": "Raw medians only; do not compare across machines or extrapolate from CPU. R92: if thermal verdict is WARN/BLOCK, stop and cool down before another arm."
+}

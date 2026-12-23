@@ -1,0 +1,10 @@
+{
+  "tag": "deepcell",
+  "purpose": "bandSupport: particle, cell-volume split (support change only)",
+  "config": "configs/park3_modelterm_probe3_2026-10-29/T879_deepcell.yaml",
+  "config_sha256": "a0ba17deee60a6221446e77c6bf17b7a0fc15d29d1ba982426f77ba6f4501c7e",
+  "source_commit": "28a670f3",
+  "started_local": "2026-10-29T08:13:22+0800",
+  "returncode": 0,
+  "wall_seconds": 1082.704
+}

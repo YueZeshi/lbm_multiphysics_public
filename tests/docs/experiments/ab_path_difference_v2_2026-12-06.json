@@ -1,0 +1,38 @@
+{
+  "kind": "ab_path_difference",
+  "evidence": "tests\\docs\\experiments\\launch_merge_nee_sync_gpu_ab_2d_1024x512_v2_2026-12-06.json",
+  "before_ref": "29237b229^",
+  "after_ref": "3a82d199a",
+  "streaming": "ab",
+  "bc": "nee-box",
+  "on_path": [
+    "src/LBM/LBM2D/_flow.py::ab_step_fluid_bgk",
+    "src/LBM/LBM2D/_flow.py::ab_step_fluid_mrt",
+    "src/LBM/LBM2D/_flow.py::ab_macro_flow",
+    "src/LBM/LBM2D/_flow.py::ab_macro_flow_kernel",
+    "src/LBM/LBM2D/_flow.py::ab_buffers",
+    "src/LBM/LBM2D/_flow.py::ab_current_buffer",
+    "src/LBM/LBM2D/_flow.py::ab_previous_buffer",
+    "src/LBM/LBM2D/_flow.py::apply_boundary_model",
+    "src/LBM/LBM2D/_flow.py::sync_macro_from_f",
+    "src/LBM/LBM2D/_flow.py::_sync_macro_faces",
+    "src/LBM/LBM2D/_boundary.py::boundary_condition_nee",
+    "src/LBM/LBM2D/_boundary.py::_apply_boundary_NEE",
+    "src/LBM/LBM2D/_boundary.py::_nee_aa",
+    "src/LBM/LBM2D/_boundary.py::_nee_et"
+  ],
+  "changed_functions": [
+    "src/LBM/LBM2D/_boundary.py::boundary_condition_nee",
+    "src/LBM/LBM2D/_boundary.py::boundary_condition_nee_aa",
+    "src/LBM/LBM2D/_boundary.py::boundary_condition_nee_et",
+    "src/LBM/LBM2D/_flow.py::_slbm_apply_scalar_bc",
+    "src/LBM/LBM2D/_flow.py::_slbm_sync_u",
+    "src/LBM/LBM2D/_flow.py::_sync_macro_faces",
+    "src/LBM/LBM2D/_flow.py::apply_boundary_model",
+    "src/LBM/LBM2D/_flow.py::step_bgk",
+    "src/LBM/LBM2D/_flow.py::step_mrt",
+    "src/LBM/LBM2D/_flow.py::sync_macro_from_f"
+  ],
+  "verdict": "ARMS_DISTINGUABLE",
+  "note": "A merge A/B is only interpretable when the two trees differ on a function the probe actually executes. A periodic fixture cannot measure a NEE boundary fold; VACUOUS_AB means any speedup is noise. NO_TEETH means the dial combination named no on-path functions."
+}

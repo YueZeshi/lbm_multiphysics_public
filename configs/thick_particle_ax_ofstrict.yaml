@@ -1,0 +1,270 @@
+basic:
+  units: si
+  name: thick_particle_ax_ofstrict
+  author: 热厚颗粒 ax 腿 — 换用远程最新 ax 热参数（OF v2606 体相基准固相 k/Cp + derived 冻结表观扩散率）
+  date: 2026-10-23
+  dimension: 2
+  axisym: true
+  arch: gpu                    # 本机无独显，运行脚本覆盖为 cpu（同 2d_thick_pyro_temp_sweep 先例）
+  type: configuration
+  collision: bgk
+  streaming: ab
+  # plain-f flow is stable on the identical scenario and passed the dual-
+  # format Poiseuille acceptance.
+  pyroMassSourceEnthalpy: false   # 不钉则本腿静默吃新默认（质量源 + #32 出生焓伴生项），归档 conv/TS_c 不再可复现
+  # Axis closure keys (2026-09-17; derivation:
+  # tests/docs/experiments/ax_axis_symmetry_derivation_2026-09-17.md §3).
+  # dragSeedCompensation removes the momentum reconstruction's raw-moment
+  # offset (-1/(6 r_lu)) from the porous drag — without it the drag is
+  # inflated on every inner row and the channel density settles
+  # dc-proportionally low (rho_ax 0.936/0.786 at dc=0.3/1.0); with it the
+  # density field is EXACTLY uniform (rho == 1.0000) and the terminal
+  # velocity matches a/(nu*dc) to 0.3%.  wallMassProjection closes the
+  # companion NEES-stamp H drain.  Both solver-default OFF; enabled here
+  # for the porous sphere scenario pending production-family revalidation.
+  dragSeedCompensation: true
+  wallMassProjection: true
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true
+  radiation: false
+
+spaceControl:
+  geometry:                   # radial extent 16 mm, axial extent 300 mm（2026-09-30 炉管迁移，用户永久规则）
+  - 0.016
+  - 0.3
+  DX: 5e-4
+
+timeControl:
+  startTime: 0
+  endTime: 45.0               # 45000 steps x DT=1e-3 s
+  # DT = 1e-3 puts the TF closure at d_lu = 0.4, outside the explicit-CFL
+  # window d_lu <= 1/4 — but the radial-FV substepping (auto-armed on
+  # mode 20/21 for CONSTANT diffusivities, m = ceil(4*d_lu) = 2 for TF)
+  # keeps it stable at any d_lu, so DT = 1e-3 stays usable at half the step
+  # count of thick_particle_ax_dt5e4.yaml.  Coupled 20 s acceptance on this
+  # config (mode 20, substepped): conv 1.86 %, TS_c 624.0 K, TS_s 634.5 K —
+  # within +-0.7 K-scale of the in-window DT=5e-4 reference
+  # (1.92 % / 619.4 / 637.0; 3D baseline 4.08 % / 641.7 / 653.4).
+  # Evidence: tests/docs/experiments/ax_scalar_subcycle_2026-09.md.
+  DT: 1e-3
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 2000]
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange:                 # 远程最新 ax 家族（benchmarks/park3_ax/final_u01_2026-10-22）同款区间
+    - 250.0
+    - 2300.0
+  thermalDiff:
+    type: derived           # α = k/(cp·rhos_ref)，rhos_ref 冻结在 t=0 表观密度
+                            # （Zuk Table 6 配对；2026-10-22 ax 侧 d3692667 定，2D/3D 同口径）
+  conductivity:
+    type: mixture           # 按相质量加权（wood/intermediate/char 的 species.thermal.k）
+  capacity:
+    type: mixture           # 按相质量加权（wood/intermediate/char 的 species.thermal.cp）
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+      thermal: {capacity: 1800, conductivity: 0.2046}   # 远程最新 ax 参数（OF v2606 体相基准：0.341*0.6 / Cp 1800）
+    intermediate:
+      type: solid
+      molemass: 100
+      thermal: {capacity: 1054, conductivity: 0.0936}   # 远程最新 ax 参数（OF v2606：0.156*0.6 / Cp 1054）
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+      thermal: {capacity: 1054, conductivity: 0.0936}   # 远程最新 ax 参数（OF v2606：0.156*0.6 / Cp 1054）
+  reactions:
+  - name: R1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 1.08e10, b: 0.0, Ea: 148000.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R2_wood_to_syngas
+    equation: wood => syngas
+    rate-constant: {A: 4.38e9, b: 0.0, Ea: 152700.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R3_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 3.75e6, b: 0.0, Ea: 111700.0}
+    deltaH: 80000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R4_intermediate_to_char
+    equation: intermediate => char
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 161000.0}
+    deltaH: -300000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R5_tar_to_char
+    equation: tar => char
+    rate-constant: {A: 1.0e5, b: 0.0, Ea: 108000.0}
+    deltaH: -42000
+    unit: mass-based
+    kinetics: mass-based
+  - name: R6_tar_to_syngas
+    equation: tar => syngas
+    rate-constant: {A: 4.28e6, b: 0.0, Ea: 108000.0}
+    deltaH: -42000
+    unit: mass-based
+    kinetics: mass-based
+
+geometry:
+  wood_particle:
+    type: sphere            # sphere centered ON the r=0 axis -> ax sphere cross-section
+    center:
+    - 0
+    - 0.15
+    radius: 0.003           # R = 3 mm (6 cells)
+
+initialCondition:
+  solid:
+    particle:
+      zone: wood_particle
+      type: poro
+      rho: 400
+      porosity: 0.4
+      porousModel: darcy
+      darcy: 2.5e6
+      exchangeSurface: 100
+      exchangeCoef: 1000
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+  chemical:
+    wood:
+      zone: wood_particle
+      value: 400
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:      # r=0 symmetry axis
+    flow:
+      type: symmetric       # mapped to the solver's axis BC (u_r=0, fold-back)
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:     # r=R outer wall
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:      # z=0 wall
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  up:        # z=L wall
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 873
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 4.5
+    path: runs/vtk_ax_ofstrict
+    LOD: 1
+    clear: true
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 100000
+    path: runs/snapshot_ax_ofstrict.yaml
+
+sampling:
+  output_dir: runs/sampling_ax_ofstrict
+  interval: 0.5
+  clear: true
+  items:
+  - type: global_integral
+    field: wood.S
+  - type: global_integral
+    field: intermediate.S
+  - type: global_integral
+    field: char.S
+  - type: global_integral
+    field: tar.S
+  - type: global_integral
+    field: syngas.S
+  - type: point
+    field: TS.S
+    name: TS_center
+    location: [0.0, 0.15]
+  - type: point
+    field: TF.S
+    name: TF_center
+    location: [0.0, 0.15]

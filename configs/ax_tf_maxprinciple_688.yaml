@@ -1,0 +1,195 @@
+# §25.7.2(2d) 最小复现：ax TF 在 fixedValue 壁面附近越过边界值 = 离散极大值原理违背。
+#
+# 生产腿（park_macro_ax_m3_688_*）里紧邻管壁的**纯气格**读到 693~705 K，而炉温/壁温/入口
+# 全是 688 K。静态排查已排除全部物理源（辐射只写 TS_dS、气固换热门在 solid>0、
+# 反应热的气相份额需要固相物种、mode-8/14/15 的 CE 圆柱源不编译）。
+# 本文件把那条腿里**能违反极值原理的那一半**单独留下：空管、无固相、无化学、无辐射，
+# 只有「全域初值 305 + 壁与入口 688 + 出口 zeroGradient」。
+# ⇒ 任何 TF > 688 都是求解器缺陷，与热化学无关；判据 = 采样里 TF_wall_i39 / tmax 是否越过 688。
+#
+# ⚠ 时间窗口径（25.7.2(2e) 的定律逼出来的）：热池是**慢积累**的——基线腿
+# tmax 从 701.36@120s 爬到 704.52@600s 才接近平台（736/783/879 腿在 600 s 已平）。
+# 所以本夹具跑到 **600 s**：120 s 只够看到 +13 K，可能把「缺陷还没长出来」误读成「无缺陷」。
+# 对照数（同一 t 的 tmax）：基线 688 → 704.52@600 / 704.89@1200。
+# 若空管在 600 s 也给出 ~704 ⇒ 纯边界缺陷坐实，且量级都对得上；
+# 若 ≤688 ⇒ 池需要固相侧耦合，(2e) 的跨温度不变性要重新解释。
+#
+# 逐字段继承 configs/park_macro_ax_m3_688_probehot.yaml 的网格/物性/BC/流送模式，
+# 只删掉 module.chemistry|radiation|porous_media、geometry 段与 solid/chemical 初值。
+# 入口速度 0.01 是**格子速度**（与家族口径一致：忠实值应为 0.02 LU，此处刻意不改，
+# 为的是与已归档腿同参）。
+#
+# 【25.7.10 的第二次用途 = A1 残留 +0.27 K 的归因腿（修复后重跑本文件）】
+# 修复后的耦合生产腿只剩 2 格越界，都在「贴壁行 × 距入口面一行」的角区
+# ((i=39,j=1) +0.269 / (i=38,j=1) +0.170 K @540 s；那里 solid=0 ⇒ 化学/气固换热/辐射
+# 三条物理源都不存在)。本腿**没有任何固相**，若同一角区给出同量级越界 ⇒ 残留属
+# 气侧边界（入口 fixedValue 与壁面记账在角区的相互作用），与热化学彻底无关；
+# 若给 0 ⇒ 残留需要气侧以外的耦合，回来查 #17（TS/物种同构跳过）。
+# 预注册判据 = `TF_corner_i39j1 − 688` 的符号与量级（对照：生产腿同时刻 +0.27 K）。
+# 修复前的产物已改名留档，不被本腿覆盖：vtk_ax_maxprinciple_prefix /
+# sampling_ax_maxprinciple_prefix / _tmp/run_maxprinciple_688_prefix.log。
+basic:
+  units: si
+  name: ax_tf_maxprinciple_688
+  author: §25.7.2(2d) minimal reproduction
+  date: 2026-09
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  pyroMassSourceEnthalpy: true  # same: the birth-enthalpy companion of the mass source
+  streaming: ab
+
+module:
+  flow: true
+  temperature: true
+
+spaceControl:
+  geometry: [0.02, 0.034]
+  DX: 5e-4
+
+timeControl:
+  startTime: 0
+  endTime: 600.0
+  DT: 1e-3
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange:
+    - 250.0
+    - 2300.0
+  thermalDiff:
+    type: constant
+    value: 1e-4
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+# 本夹具无固相（initialCondition 里 TS 只是 305 的常量背景，无固体格），但校验器在
+# module.temperature=True 时无条件要求该段——给一组与探针腿同口径的值（Zuk Table 6
+# wood 行 k=0.25, rho_s=630, cp=2400）以满足 schema，不参与任何物理。
+thermalPropertiesSolid:
+  normalize:
+    Trange:
+    - 250.0
+    - 2300.0
+  thermalDiff:
+    type: constant
+    value: 1.6534391534391534e-07 # k/(rho_s*cp) = 0.25/(630*2400)
+  conductivity:
+    type: constant
+    value: 0.25
+  capacity:
+    type: constant
+    value: 2400
+
+initialCondition:
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 305
+    TF: 305
+    TS: 305
+
+boundaryCondition:
+  left:      # r=0 axis
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+  right:     # furnace wall — the Dirichlet face the overshoot sits next to
+    flow:
+      type: wall
+    thermalFluid:
+      type: fixedValue
+      value: 688.0
+  down:      # inlet, also 688
+    flow:
+      type: inlet
+      velocity: [0, 0.01]
+ # Zuk 2022 Table 10 measured carrier-gas inlet (was the halved 0.005)
+    thermalFluid:
+      type: fixedValue
+      value: 688.0
+  up:        # outlet
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+
+outputControl:
+  vtk:
+    interval: 20.0
+    path: runs/vtk_ax_maxprinciple
+    LOD: 1
+    clear: false
+  checkpoint:
+    # 25.7.10 的规矩：>30 min 的腿必须留 checkpoint（interval = 物理秒）。
+    enabled: true
+    interval: 60.0
+    path: runs/ckpt_ax_maxprinciple
+  log:
+    interval: 100
+    LOD: 1
+  snapshot:
+    interval: 100000
+    path: runs/snap_ax_maxprinciple.yaml
+
+sampling:
+  output_dir: runs/sampling_ax_maxprinciple
+  interval: 2.0
+  clear: true
+  items:
+  - type: global_integral
+    field: TF.S
+    name: TF_integral
+  # 壁法向四行（r = i·dx，i=40 是 Dirichlet 行本身）+ 轴列两点作对照。
+  - type: point
+    field: TF.S
+    name: TF_wall_i40
+    location: [0.02, 0.017]
+  - type: point
+    field: TF.S
+    name: TF_wall_i39
+    location: [0.0195, 0.017]
+  - type: point
+    field: TF.S
+    name: TF_wall_i37
+    location: [0.0185, 0.017]
+  - type: point
+    field: TF.S
+    name: TF_gap_i32
+    location: [0.016, 0.017]
+  - type: point
+    field: TF.S
+    name: TF_axis_mid
+    location: [0.0, 0.017]
+  - type: point
+    field: TF.S
+    name: TF_inlet_row1
+    location: [0.0, 0.0005]
+  # 角区两格 = 生产腿残留 +0.27 K 的所在（r = i·dx，j=1 是距入口 Dirichlet 面一行）。
+  - type: point
+    field: TF.S
+    name: TF_corner_i39j1
+    location: [0.0195, 0.0005]
+  - type: point
+    field: TF.S
+    name: TF_corner_i38j1
+    location: [0.0190, 0.0005]
+  - type: point
+    field: TF.S
+    name: TF_outlet_row
+    location: [0.0195, 0.0335]

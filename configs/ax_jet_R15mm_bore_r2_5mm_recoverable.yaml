@@ -1,0 +1,100 @@
+basic:
+  units: si
+  name: ax_jet_R15mm_bore_r2_5mm
+  author: confined round jet - 15 mm pipe, 2.5 mm-radius bore, sealed axial plate
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  pyroMassSourceEnthalpy: false
+  dragSeedCompensation: true
+  wallMassProjection: true
+
+# Isothermal pure-flow run with no chemistry, heat transfer or radiation.
+module:
+  flow: true
+  porous_media: true  # carries the impermeable orifice plate
+  temperature: false
+  chemistry: false
+  radiation: false
+
+spaceControl:
+  # R25 checkpoint grid is 122 x 960: Lr=121*dx gives nr=int(Lr/dx)+1.
+  geometry: [0.015125, 0.12]
+  DX: 0.000125
+
+timeControl:
+  startTime: 0
+  endTime: 6.0
+  DT: 1.0416666666666667e-4
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+geometry:
+  # Bore plus downstream annulus are fluid seed regions. Their complement is
+  # the 1 mm-thick orifice plate (r >= 2.5 mm, z <= 1 mm), including the
+  # outermost radial row the ordinary zone rasterizer cannot fill.
+  bore:
+    type: cylinder
+    center: [0.0, 0.06]
+    radius: 0.0025
+    height: 0.12
+    axis: [0, 1, 0]
+  downstream:
+    type: box
+    center: [0.0089375, 0.0605]
+    size: [0.012875, 0.119, 0.012875]
+
+initialCondition:
+  solid:
+    bore_solid:
+      zone: bore
+      type: concrete
+      rho: 2200.0
+    down_solid:
+      zone: downstream
+      type: concrete
+      rho: 2200.0
+    flip:
+      type: invert
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+
+boundaryCondition:
+  left:
+    flow:
+      type: symmetric
+  right:
+    flow:
+      type: wall
+  down:
+    flow:
+      type: inlet
+      velocity: [0.0, 0.0684, 0.0]
+      rho: 1.0
+  up:
+    flow:
+      type: outlet
+      rho: 1.0
+
+outputControl:
+  vtk:
+    interval: 1000000000
+    path: runs/vtk_ax_jet_r15_recoverable
+    LOD: 1
+    clear: true
+  snapshot:
+    interval: 1000000000
+  log:
+    interval: 1.0
+    LOD: 1

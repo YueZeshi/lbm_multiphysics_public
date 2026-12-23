@@ -1,0 +1,278 @@
+# =============================================================================
+# ax_bed_850mm_leg3_pyrolysis.yaml -- leg 3 of the handoff ladder: + chemistry.
+#
+# Base: configs/ax_bed_850mm_leg2_heat.yaml (leg 2, flow + porous + temperature
+# + radiation, verified).  This leg adds Park model-3 kinetics on the biomass
+# layer ONLY -- the quartz-wool layers stay inert, which is the whole point of
+# the sandwich geometry the handoff describes.
+#
+# WHAT IS ADDED vs leg 2
+#   module.chemistry: true
+#   chemicalProperties: Park model-3 (Zuk 2022 Table 5 == Park Table 9),
+#     the same scheme the archived OF benchmark family runs, so the numbers
+#     can be compared with an existing anchor rather than invented here.
+#   initialCondition.chemical: wood loaded in the biomass zone at 600 kg/m3
+#     (apparent, i.e. including the 0.40 porosity), N2 = 1.0 elsewhere.
+#   basic.pyroMassSource: true + pyroMassSourceEnthalpy: true -- the produced
+#     gas enters the continuity and carries its birth enthalpy.  Both are
+#     written explicitly so they cannot drift with a default flip.
+#
+# PARK MODEL-3 (mass-based, deltaH negative = exothermic per R26)
+#   M1  wood       -> tar                      A=2.0e10  Ea=1.48e5  dH=+1.1e5
+#   M2  wood       -> char1 (intermediate)     A=2.51e7  Ea=1.17e5  dH=0
+#   M3  char1      -> 0.65 char + 0.35 syngas  A=1.38e10 Ea=1.61e5  dH=-2.1e5
+#
+# ANALYTIC CHECK (pre-registered)
+#   At 300 K nothing reacts: k = A*exp(-Ea/(R T)) is ~1e-30 of its 688 K value
+#   (computed in the runner), so the first ~150 s must be a flat line.  The
+#   wall ramp then reaches the ignition range and wood starts to convert.
+#   The check is: (a) no conversion below the computed ignition threshold,
+#   (b) wood mass decreases monotonically once it starts, (c) char appears
+#   AFTER wood starts falling (M3 needs char1, which needs M2), (d) total
+#   SOLID mass never exceeds its initial value (nothing is created).
+# =============================================================================
+
+basic:
+  units: si
+  name: ax_bed_850mm_leg3_pyrolysis
+  author: handoff ladder leg 3 -- add Park model-3 chemistry
+  date: 2026-10
+  dimension: 2
+  axisym: true
+  arch: cpu
+  type: configuration
+  collision: bgk
+  streaming: ab
+  pyroMassSourceEnthalpy: true  # question (A19 merge) and this leg needs both
+
+module:
+  flow: true
+  porous_media: true
+  temperature: true
+  chemistry: true              # <-- leg 3
+  radiation: true
+
+spaceControl:
+  geometry:
+  - 0.015                     # Lr = 15 mm -> built radius nr*dx = 15.02 mm
+  - 0.850                     # Lz = 850 mm
+  DX: 1.0e-3
+
+timeControl:
+  startTime: 0
+  endTime: 900.0              # demo: 300 K/min ramp hits 800 K at t=100 s, then holds
+                              # pass 688 K and the front to cross the 5 mm bed
+  DT: 5.0733e-3
+
+flowProperties:
+  eos: incompressible
+  viscosity:
+    type: constant
+    value: 1.5e-5
+
+thermalPropertiesFluid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2.58e-5
+  conductivity:
+    type: constant
+    value: 0.0258
+  capacity:
+    type: constant
+    value: 1000
+
+thermalPropertiesSolid:
+  normalize:
+    Trange: [300, 1300]
+  thermalDiff:
+    type: constant
+    value: 2.17e-7            # k 0.20487 / (630 * 1500)
+  conductivity:
+    type: constant
+    value: 0.20487
+  capacity:
+    type: constant
+    value: 1500
+
+chemicalProperties:
+  type: input
+  diffusionForm: concentration
+  inertSpecie: N2
+  species:
+    N2:
+      type: fluid
+      molemass: 28
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    wood:
+      type: solid
+      molemass: 100
+    intermediate:
+      type: solid
+      molemass: 100
+    tar:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    syngas:
+      type: fluid
+      molemass: 100
+      diffusitivity:
+        type: constant
+        value: 1e-5
+    char:
+      type: solid
+      molemass: 100
+  reactions:
+  - name: M1_wood_to_tar
+    equation: wood => tar
+    rate-constant: {A: 2.0e10, b: 0.0, Ea: 147996.9}
+    deltaH: 110000
+    unit: mass-based
+    kinetics: mass-based
+  - name: M2_wood_to_intermediate
+    equation: wood => intermediate
+    rate-constant: {A: 2.51e7, b: 0.0, Ea: 116402.5}
+    deltaH: 0
+    unit: mass-based
+    kinetics: mass-based
+  - name: M3_intermediate_to_char_gas
+    equation: intermediate => 0.65 char + 0.35 syngas
+    rate-constant: {A: 1.38e10, b: 0.0, Ea: 157975.3}
+    deltaH: -210000
+    unit: mass-based
+    kinetics: mass-based
+
+geometry:
+  qz_up:
+    type: cylinder
+    center: [0, 0.415]
+    radius: 0.016
+    height: 0.015
+  bio:
+    type: cylinder
+    center: [0, 0.425]
+    radius: 0.016
+    height: 0.005
+  qz_dn:
+    type: cylinder
+    center: [0, 0.435]
+    radius: 0.016
+    height: 0.015
+
+initialCondition:
+  solid:
+    qz_up:
+      zone: qz_up
+      type: poro
+      rho: 2200
+      porosity: 0.95
+      porousModel: darcy-high
+      darcy: 3.7e5
+      exchangeSurface: 100.0
+      exchangeCoef: 100.0
+    bio:
+      zone: bio
+      type: poro
+      rho: 600                # biomass apparent density
+      porosity: 0.40
+      porousModel: darcy-high
+      darcy: 3.2e6
+      exchangeSurface: 468.0
+      exchangeCoef: 8.0
+    qz_dn:
+      zone: qz_dn
+      type: poro
+      rho: 2200
+      porosity: 0.95
+      porousModel: darcy-high
+      darcy: 3.7e5
+      exchangeSurface: 100.0
+      exchangeCoef: 100.0
+  flow:
+    rho: 1.0
+    velocity: [0, 0, 0]
+  thermal:
+    T: 300
+    TF: 300
+    TS: 300
+  chemical:
+    wood:
+      zone: bio                # ONLY the biomass layer holds wood
+      value: 600               # apparent density, consistent with rho 600
+    N2:
+      zone: ALL
+      value: 1.0
+
+boundaryCondition:
+  left:                       # r = 0 symmetry axis
+    flow:
+      type: symmetric
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: zeroGradient
+    chemical:
+      type: zeroGradient
+  right:                      # r = 15 mm tube wall -- the heat source
+    flow:
+      type: wall
+    thermalFluid:
+      type: ramp
+      start: 300.0
+      rate: 300.0
+      unit: K/min
+      end: 800.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+  down:                       # z = 0 inlet
+    flow:
+      type: inlet
+      velocity:
+      - 0.0
+      - 0.005
+    thermalFluid:
+      type: fixedValue
+      value: 300.0
+    thermalSolid:
+      type: none
+    chemical:
+      type: fixedValue
+      N2: 1.0
+  up:                         # z = 850 mm outlet
+    flow:
+      type: outlet_pressure
+      rho: 1.0
+    thermalFluid:
+      type: zeroGradient
+    thermalSolid:
+      type: none
+    chemical:
+      type: zeroGradient
+
+radiationProperties:
+  surfaceAreaMode: volumetricSV
+  type: ramp
+  start: 300.0
+  rate: 300.0
+  unit: K/min
+  end: 800.0
+
+outputControl:
+  vtk:
+    interval: 1000000000
+    path: runs/vtk_ax_bed850_leg3
+    LOD: 1
+    clear: true
+  snapshot:
+    interval: 1000000000
+  log:
+    interval: 1.0
+    LOD: 1
