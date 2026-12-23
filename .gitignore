@@ -17,11 +17,6 @@ data/benchmark/wood_sphere_legs/*/ckpt/
 data/benchmark/wood_sphere_legs/*/snap.yaml
 data/benchmark/wood_sphere_legs/*/config.yaml
 
-# agent tmp files
-.dsh/
-.tmp_ref/
-.zcode/
-.workbuddy/
 **/node_modules/
 
 # Python
@@ -71,7 +66,6 @@ _diag_*.py
 _tmp_*.py
 _update_*.py
 _cleanup_probe_test.py
-_probe_dsh_env_test.py
 probe_ax_dump.py
 probe_ax_flags.py
 scripts/test_*.py
@@ -132,7 +126,6 @@ build/
 frontend/_canvas_*.png
 
 # personal scratch / run outputs (2026-09-19: swept into a commit by accident)
-.dsh-lark/
 baseline2d_now/
 vtk_3d_688/
 vtk_3d_688_ext/
@@ -202,7 +195,7 @@ checkpoint_ax688_run_surf_ofgas_20s/
 docs/archive/experiments/checkpoints/
 docs/archive/experiments/*.tar
 
-# 本机大件与工具产物（不入库）：2026-10-19 集成用的临时工作区（4.4 GB）+ DSH ACL 修复残留
+# 本机大件与工具产物（不入库）：集成用的临时工作区 + ACL 修复残留
 temp-data/
 _acl_recovery/
 # 本地派生配置（R75：_ 前缀为草稿；不由 git add -A 入库）

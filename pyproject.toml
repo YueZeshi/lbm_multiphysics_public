@@ -60,8 +60,7 @@ json2yaml = "LBM.config._config_codec:cli_json2yaml"
 yaml2json = "LBM.config._config_codec:cli_yaml2json"
 
 [project.urls]
-Repository = "https://gitee.com/yuezeshi/lbm_multiphysics"
-Mirror = "https://github.com/YueZeshi/LBM_porousChem"
+Repository = "https://github.com/YueZeshi/lbm_multiphysics_public"
 
 [dependency-groups]
 dev = [

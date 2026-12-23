@@ -256,7 +256,7 @@ Taichi implementation and module layout). Provenance and the removal record:
 
 If you use this project in your research, please cite it. Machine-readable
 citation metadata lives in [`CITATION.cff`](CITATION.cff) (rendered as
-"Cite this repository" on GitHub and Gitee):
+"Cite this repository" on GitHub):
 
 ```bibtex
 @software{LBM2026,
@@ -264,9 +264,8 @@ citation metadata lives in [`CITATION.cff`](CITATION.cff) (rendered as
   title = {LBM: Multi-Physics Lattice Boltzmann Framework for Biomass Pyrolysis},
   version = {0.2.0},
   year = {2026},
-  url = {https://gitee.com/yuezeshi/lbm_multiphysics}
+  url = {https://github.com/YueZeshi/lbm_multiphysics_public}
 }
 ```
 
-Primary repository: <https://gitee.com/yuezeshi/lbm_multiphysics>.
-GitHub mirror: <https://github.com/YueZeshi/LBM_porousChem>.
+Repository: <https://github.com/YueZeshi/lbm_multiphysics_public>.
