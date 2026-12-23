@@ -36,7 +36,7 @@ one leg is millions of cells, so plan hours per temperature on CPU.
 
 | Supplement section | Configuration family |
 |---|---|
-| S5 finite-volume comparison | OpenFOAM reference runs, see below |
+| S5 finite-volume comparison | `data/reference/park_macro_tga_of8/` (`of_ax_level<K>.csv`, `of_3d_level<K>.csv`, `exp_level<K>.csv`, `summary.csv`; six furnace temperatures 633–879 K), `data/reference/of_case_macroTGA_879K/` (OpenFOAM-8 case dictionaries), `docs/audit/tools/build_dataset.py` and `build_3d_dataset.py` |
 | S6 radiation deposition | `configs/cf_t09_2026-12-02/T736_p3_{norad,radon_current}.yaml`, `configs/park3_ax3r_2026-10-28/radprobe_dx{05,10,20}.yaml` |
 | S7 grid, LTNE, reaction heat | `configs/cf_t08b_2026-12-03/T*_p3_{ltne,quasi_lte}.yaml`, `scripts/experiments/park3_ax3r_dx05_2026-10-28.py` |
 
@@ -55,8 +55,13 @@ above (or restored from the archived runs).
 
 ## Not reproducible from this repository alone
 
-- **Finite-volume reference solution.**  It was produced with `porousGasificationFoam`
-  (upstream `pjzuk/porousGasificationFoam` @ `a9da3e5`) on OpenFOAM 8, an external code base.
+- **Finite-volume reference runs.**  The compiled OpenFOAM-8 solver itself is an
+  external code base (`pjzuk/porousGasificationFoam` @ `a9da3e5`), so the CFD runs
+  cannot be re-executed from this repository alone.  The resulting six-temperature
+  axisymmetric and full-3D comparison tables *are* shipped under
+  `data/reference/park_macro_tga_of8/` (see S5 above).  Do not use
+  `docs/audit/data/of_3d_level*.csv` — those legacy exports have constant solid
+  density and hide the mass loss.
 - **Wall-clock timings.**  They depend on the machine and the GPU.
 
 ## Status and caveats

@@ -19,7 +19,7 @@ Sources (all already in the repo, no new downloads):
 import json
 from pathlib import Path
 
-REPO   = Path('D:/YZS/lbm_multiphysics')
+REPO   = Path(__file__).resolve().parents[3]
 REF    = REPO/'data/reference/park_macro_tga'
 AUD    = REPO/'docs/audit/data'
 OUT    = REPO/'data/reference/park_macro_tga_of8'
