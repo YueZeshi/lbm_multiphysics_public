@@ -3,22 +3,24 @@
 Recipe for regenerating the six-temperature wood-sphere campaign that the paper
 reports.  It is written to be run on any machine with the code checkout.
 
-## 1. Pin the code tree
+## 1. Use the latest code
 
-The paper's numbers were produced from tree `36414b1d` (2026-10-30, branch
-`lbm_multiphysics`/`develop` at that date).  `develop` has since changed its
-numerical kernels, so a run on the current head is a *new* result, not a
-reproduction.
+Run on the current `develop`.  The paper's numbers were produced from tree
+`36414b1d` (2026-10-30), but the solver has changed since and later commits fix
+defects in the older kernels, so the current head is the version to trust.
+A run on the current head is therefore a *new* result: compare it with the
+paper values in section 4 and update the paper when they differ.
 
 ```bash
 git clone <repository> lbm_multiphysics
 cd lbm_multiphysics
-git checkout 36414b1d
-git switch -c rerun-paper-36414b1d
+git switch develop
+git pull
+git log -1 --format='%h %ad %s' --date=short   # record the tree you ran
 ```
 
-If the commit is not available in your clone (it lives on a development branch),
-fetch that branch first or use the archived export.
+The old tree is still reachable with `git checkout 36414b1d`; use it only to
+explain a difference, not as the default.
 
 ## 2. Environment
 
@@ -53,9 +55,10 @@ Each leg is a long run (hours on CPU, minutes on GPU).  Expected record length
 per leg: 633 K 1200 s, 688 K 900 s, 736 K 650 s, 783 K 600 s, 831 K 500 s,
 879 K 450 s.
 
-## 4. Reference values (paper, Table 3)
+## 4. Comparison baseline (paper, Table 3)
 
-Compare the regenerated landmarks with these before trusting a re-run:
+With the latest code some deviation from these is expected.  Record it rather
+than forcing a match:
 
 | T_wall (K) | 633 | 688 | 736 | 783 | 831 | 879 |
 |---|---|---|---|---|---|---|
@@ -76,7 +79,9 @@ python scripts/experiments/archive_run_outputs.py \
 ```
 
 Then drop `--dry-run` once the file list and size look right.  The script writes
-`MANIFEST.sha256` next to the archived files.
+`MANIFEST.sha256` next to the archived files.  Note the tree commit from
+section 1 in the archive directory name or a small `README`, so an archive is
+never confused with one produced by another tree.
 
 ## 6. Regenerate the figures
 
